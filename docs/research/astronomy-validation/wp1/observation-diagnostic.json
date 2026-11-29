@@ -1,0 +1,254 @@
+{
+  "status": "exploratory_known_data_no_fit",
+  "common_radial_range_kpc": [
+    6.58,
+    13
+  ],
+  "series": {
+    "poder2023": {
+      "full": {
+        "n": 8,
+        "bias_kms": -2.193710609051159,
+        "mae_kms": 7.772740403793932,
+        "rmse_kms": 9.030604746888603,
+        "all_negative": false,
+        "rows": [
+          {
+            "r_kpc": 5.5,
+            "observed_kms": 221.3,
+            "model_kms": 239.05926973622246,
+            "residual_kms": 17.75926973622245
+          },
+          {
+            "r_kpc": 6.5,
+            "observed_kms": 231,
+            "model_kms": 235.55684944274864,
+            "residual_kms": 4.556849442748643
+          },
+          {
+            "r_kpc": 7.5,
+            "observed_kms": 234.6,
+            "model_kms": 231.86047702378903,
+            "residual_kms": -2.7395229762109636
+          },
+          {
+            "r_kpc": 8.5,
+            "observed_kms": 232.7,
+            "model_kms": 228.4204135038662,
+            "residual_kms": -4.279586496133788
+          },
+          {
+            "r_kpc": 9.5,
+            "observed_kms": 229.8,
+            "model_kms": 225.3760287255749,
+            "residual_kms": -4.423971274425099
+          },
+          {
+            "r_kpc": 10.5,
+            "observed_kms": 231.2,
+            "model_kms": 222.7393904737947,
+            "residual_kms": -8.460609526205275
+          },
+          {
+            "r_kpc": 11.5,
+            "observed_kms": 230.6,
+            "model_kms": 220.47443880203798,
+            "residual_kms": -10.125561197962014
+          },
+          {
+            "r_kpc": 13,
+            "observed_kms": 227.5,
+            "model_kms": 217.66344741955677,
+            "residual_kms": -9.836552580443225
+          }
+        ]
+      },
+      "common_range": {
+        "n": 6,
+        "bias_kms": -6.644300675230061,
+        "mae_kms": 6.644300675230061,
+        "rmse_kms": 7.260142771190644,
+        "all_negative": true,
+        "rows": [
+          {
+            "r_kpc": 7.5,
+            "observed_kms": 234.6,
+            "model_kms": 231.86047702378903,
+            "residual_kms": -2.7395229762109636
+          },
+          {
+            "r_kpc": 8.5,
+            "observed_kms": 232.7,
+            "model_kms": 228.4204135038662,
+            "residual_kms": -4.279586496133788
+          },
+          {
+            "r_kpc": 9.5,
+            "observed_kms": 229.8,
+            "model_kms": 225.3760287255749,
+            "residual_kms": -4.423971274425099
+          },
+          {
+            "r_kpc": 10.5,
+            "observed_kms": 231.2,
+            "model_kms": 222.7393904737947,
+            "residual_kms": -8.460609526205275
+          },
+          {
+            "r_kpc": 11.5,
+            "observed_kms": 230.6,
+            "model_kms": 220.47443880203798,
+            "residual_kms": -10.125561197962014
+          },
+          {
+            "r_kpc": 13,
+            "observed_kms": 227.5,
+            "model_kms": 217.66344741955677,
+            "residual_kms": -9.836552580443225
+          }
+        ]
+      }
+    },
+    "feng2026": {
+      "full": {
+        "n": 12,
+        "bias_kms": -13.240318558713184,
+        "mae_kms": 13.240318558713184,
+        "rmse_kms": 14.421872664688681,
+        "all_negative": true,
+        "rows": [
+          {
+            "r_kpc": 6.58,
+            "observed_kms": 242.92,
+            "model_kms": 235.25922372681327,
+            "residual_kms": -7.660776273186713
+          },
+          {
+            "r_kpc": 7.49,
+            "observed_kms": 239.31,
+            "model_kms": 231.89657704064456,
+            "residual_kms": -7.413422959355444
+          },
+          {
+            "r_kpc": 8.48,
+            "observed_kms": 236.54,
+            "model_kms": 228.48551576654077,
+            "residual_kms": -8.05448423345922
+          },
+          {
+            "r_kpc": 9.5,
+            "observed_kms": 232.36,
+            "model_kms": 225.3760287255749,
+            "residual_kms": -6.983971274425102
+          },
+          {
+            "r_kpc": 10.52,
+            "observed_kms": 229.97,
+            "model_kms": 222.6906067992378,
+            "residual_kms": -7.2793932007622
+          },
+          {
+            "r_kpc": 11.42,
+            "observed_kms": 233.57,
+            "model_kms": 220.6431194627418,
+            "residual_kms": -12.9268805372582
+          },
+          {
+            "r_kpc": 12.5,
+            "observed_kms": 233.38,
+            "model_kms": 218.5307930555865,
+            "residual_kms": -14.849206944413481
+          },
+          {
+            "r_kpc": 13.5,
+            "observed_kms": 237.05,
+            "model_kms": 216.85774047223188,
+            "residual_kms": -20.19225952776813
+          },
+          {
+            "r_kpc": 14.46,
+            "observed_kms": 237.11,
+            "model_kms": 215.46365314820795,
+            "residual_kms": -21.64634685179206
+          },
+          {
+            "r_kpc": 15.21,
+            "observed_kms": 237,
+            "model_kms": 214.49598057080388,
+            "residual_kms": -22.50401942919612
+          },
+          {
+            "r_kpc": 15.88,
+            "observed_kms": 231.03,
+            "model_kms": 213.70866949771744,
+            "residual_kms": -17.321330502282564
+          },
+          {
+            "r_kpc": 17.58,
+            "observed_kms": 224.03,
+            "model_kms": 211.97826902934102,
+            "residual_kms": -12.05173097065898
+          }
+        ]
+      },
+      "common_range": {
+        "n": 7,
+        "bias_kms": -9.309733631837194,
+        "mae_kms": 9.309733631837194,
+        "rmse_kms": 9.76794799905006,
+        "all_negative": true,
+        "rows": [
+          {
+            "r_kpc": 6.58,
+            "observed_kms": 242.92,
+            "model_kms": 235.25922372681327,
+            "residual_kms": -7.660776273186713
+          },
+          {
+            "r_kpc": 7.49,
+            "observed_kms": 239.31,
+            "model_kms": 231.89657704064456,
+            "residual_kms": -7.413422959355444
+          },
+          {
+            "r_kpc": 8.48,
+            "observed_kms": 236.54,
+            "model_kms": 228.48551576654077,
+            "residual_kms": -8.05448423345922
+          },
+          {
+            "r_kpc": 9.5,
+            "observed_kms": 232.36,
+            "model_kms": 225.3760287255749,
+            "residual_kms": -6.983971274425102
+          },
+          {
+            "r_kpc": 10.52,
+            "observed_kms": 229.97,
+            "model_kms": 222.6906067992378,
+            "residual_kms": -7.2793932007622
+          },
+          {
+            "r_kpc": 11.42,
+            "observed_kms": 233.57,
+            "model_kms": 220.6431194627418,
+            "residual_kms": -12.9268805372582
+          },
+          {
+            "r_kpc": 12.5,
+            "observed_kms": 233.38,
+            "model_kms": 218.5307930555865,
+            "residual_kms": -14.849206944413481
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Different sampling radii even within overlap",
+    "No solar parameter harmonisation",
+    "No covariance or significance test",
+    "Both datasets known during design; not blind holdout",
+    "No cause identified"
+  ]
+}

@@ -16,4 +16,4 @@ Dit dossier staat buiten de publicatiebron van de website. De oorspronkelijke be
 
 WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: verkennende aanwijzingen van modelbias; nog geen volledige parametercontrole. WP3–WP7: gepland, niet uitgevoerd.
 
-De grote oorspronkelijke ZIP en ruwe JSON zijn nog niet byte-identiek naar GitHub overgezet. Zie EVIDENCE.md voor de originele hashes, en wp1 voor de uitvoerbare reconstructie. Geen nieuwe testuitkomst claimen op grond van deze archiveringscommit.
+Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief de volledige ruwe resultaten en de eerste poging. De oorspronkelijke paden en inhoud zijn behouden. Zie [archiefverantwoording](wp1/ARCHIVE.md) en [volledige controlelijst](wp1/ARCHIVE-SHA256SUMS). De ZIP-container zelf staat niet in GitHub. De eerdere afzonderlijke tegenproef is nog niet volledig overgezet.

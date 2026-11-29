@@ -1,0 +1,129 @@
+{
+  "archive": "astronomy-wp1-broncontrole.zip",
+  "sha256": "559870d7f3e55077ab54ece76690bb63abde00935ac7196919e1fca2c1734018",
+  "archive_bytes": 745101,
+  "original_member_count": 18,
+  "member_path_prefix": "astronomy-validation-wp1/",
+  "destination": "wp1/",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha1": "386413370bc2aacdaa86974b3ce9dd6bfc2f5d1b",
+      "sha256": "da718c9c3f337b351acd147de328eea0bac1b21ac39d42340b6e1bc711fa41cb",
+      "bytes": 5668
+    },
+    {
+      "path": "SHA256SUMS",
+      "git_blob_sha1": "46b9647bbc8fd7c2bb17d7a946ecf0247e89c8ff",
+      "sha256": "1d321995f4cbc899d7cfb33abc8baf23dfadecfe7e184bf5cb102432b6e66700",
+      "bytes": 575
+    },
+    {
+      "path": "audit.py",
+      "git_blob_sha1": "192bd8ca47e44590972fa9ceca1b2dd3266d11fb",
+      "sha256": "b07b917cc9ac9446091b08effe4f0f5a033c092ba5b4e14bf6f54a44af4e9b50",
+      "bytes": 4897
+    },
+    {
+      "path": "fixture.json",
+      "git_blob_sha1": "8c7b4d457a9525eb7cf65121f2a2d9a478d06967",
+      "sha256": "e33dac8a8093c4bc8bd5cc3f88a0ae00d925871e204bc92fdc2f70c38efa80cb",
+      "bytes": 472
+    },
+    {
+      "path": "initial/audit.py",
+      "git_blob_sha1": "d27ad22f2de18740f7798e6a2d25ce9f985800b1",
+      "sha256": "bc8e623ca1936fef65945d493f97d91156d1e6d58c49db033ffe6cc4cac271f6",
+      "bytes": 3871
+    },
+    {
+      "path": "initial/fixture.json",
+      "git_blob_sha1": "8c7b4d457a9525eb7cf65121f2a2d9a478d06967",
+      "sha256": "e33dac8a8093c4bc8bd5cc3f88a0ae00d925871e204bc92fdc2f70c38efa80cb",
+      "bytes": 472
+    },
+    {
+      "path": "initial/probe.mjs",
+      "git_blob_sha1": "851655bd09fc27c614369b2f6c8958c7a70de706",
+      "sha256": "f0e46a2cbe22b8e62ef0689766771e0c2f15cc9d4c4079950f1175927435a44b",
+      "bytes": 3541
+    },
+    {
+      "path": "initial/results.json",
+      "git_blob_sha1": "42a343e338c09197fdc3a7fc0bde4df26477685a",
+      "sha256": "50d3e45469e37f6655bf6befc70fe9608c9d2ce9083f988024c4352f53d4515a",
+      "bytes": 45735
+    },
+    {
+      "path": "initial/run.log",
+      "git_blob_sha1": "c7b8930a795b0e6df2252760d982615393840e8d",
+      "sha256": "57f44c01b7081191dc342ae83f7b2ad4243716ecbe1d2bbf0e496ce751fddb26",
+      "bytes": 1269
+    },
+    {
+      "path": "initial/source-extract.js",
+      "git_blob_sha1": "8c5236913f99e8ce33094c30595be6bb4e565256",
+      "sha256": "6d6ba548fc91c8211925a165d9ae1468dbf7318adcfd1ee04907b3e0a87fdaa0",
+      "bytes": 956
+    },
+    {
+      "path": "observation-diagnostic.json",
+      "git_blob_sha1": "5c0b0351879c9498b994d4a709793a82ebe4f15a",
+      "sha256": "4cb71dcb26997e039a917efc11a642b4230f1f6b1d2bc5a05b39a1df63da421d",
+      "bytes": 7190
+    },
+    {
+      "path": "observation_diagnostic.py",
+      "git_blob_sha1": "c90c1170b1b6aa33cb3c595d389743ea02dd356c",
+      "sha256": "65b9efa91dda508853a663921908872839b021f68f3fdf684fae37a14302fde4",
+      "bytes": 1503
+    },
+    {
+      "path": "original-results.json",
+      "git_blob_sha1": "e11910e423df46cbef3fae0bd8579069103842cf",
+      "sha256": "872b9d6d737e4544100b649445276e2a7d9c23b4deabbb28f8cee2333c2005f0",
+      "bytes": 1917054
+    },
+    {
+      "path": "probe.mjs",
+      "git_blob_sha1": "29dae37d42855baccf4361c72d01b9f710de0ccf",
+      "sha256": "16848a9fba929f347694350e0f0ccb976a4a2d56c114c9d19ccfe15c31819628",
+      "bytes": 3586
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob_sha1": "c15b476b5e528d9af6c17f6959bff7dee97ca39a",
+      "sha256": "a699f46ed76bd216f1081b6b2330e4fb45d7c8c5a5354b208694d6590a5a8645",
+      "bytes": 14
+    },
+    {
+      "path": "results.json",
+      "git_blob_sha1": "045b5b3e7bb66e32246272649fc38ab83165d405",
+      "sha256": "9489b08b27a347d9e2a7fa1f7f233a7781b738fc560395c1317f46cb1c22eef7",
+      "bytes": 49897
+    },
+    {
+      "path": "run.log",
+      "git_blob_sha1": "3308b89c24663e1106638a6aced51cbcf91c2086",
+      "sha256": "388c899667c60411f6a309cedb5aee24e3a9bd254011fc2825c5917c49d0d777",
+      "bytes": 1469
+    },
+    {
+      "path": "source-extract.js",
+      "git_blob_sha1": "8c5236913f99e8ce33094c30595be6bb4e565256",
+      "sha256": "6d6ba548fc91c8211925a165d9ae1468dbf7318adcfd1ee04907b3e0a87fdaa0",
+      "bytes": 956
+    }
+  ],
+  "recovery": {
+    "run_id": 46301377016,
+    "commit": "7dd3e50460b1714a49366c171aabcc0026d745ae",
+    "method": "exact_sha256_gated_reproduction",
+    "files": [
+      "results.json",
+      "original-results.json",
+      "observation-diagnostic.json",
+      "initial/results.json"
+    ]
+  }
+}
