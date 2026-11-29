@@ -1,0 +1,21 @@
+name: WP3 Gaia source availability
+on:
+  push:
+    branches:
+      - research/wp3-source-audit-run
+    paths:
+      - .github/workflows/wp3-gaia-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: pip install astropy==7.1.1
+      - name: Inspect public source files and possible intersections
+        run: python docs/research/astronomy-validation/wp3/probe_gaia_sources.py
