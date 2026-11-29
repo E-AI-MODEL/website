@@ -1,0 +1,11 @@
+2026-11-29T20:41:57.1233648Z {"development_rows": [28, 43], "locked_input_files": 4, "models": 5, "status": "passed_no_fit_no_reserved_scoring", "synthetic_covariance_matrices_positive_definite": 243}
+2026-11-29T20:41:57.1571644Z Rejected ['input_lock', 'no_combined_gaia_likelihood'] Gaia pooling prohibited
+2026-11-29T20:41:57.1572142Z Rejected ['input_lock', 'development', 0, 'id'] wrong development roles
+2026-11-29T20:41:57.1572553Z Rejected ['input_lock', 'development', 1, 'columns'] Bovy double use
+2026-11-29T20:41:57.1573023Z Rejected ['input_lock', 'development', 0, 'git_blob'] input allowlist or identity changed
+2026-11-29T20:41:57.1573470Z Rejected ['covariance', 'q'] target-dependent covariance scale
+2026-11-29T20:41:57.1573836Z Rejected ['external', 'no_refit_on_reserved'] holdout leakage
+2026-11-29T20:41:57.1574157Z Rejected ['models', 4, 'gamma'] model set changed
+2026-11-29T20:41:57.1574478Z Rejected ['parameters', 'b', 'bounds'] invalid bounds for b
+2026-11-29T20:41:57.1574816Z Rejected indefinite covariance: not positive definite
+2026-11-29T20:41:57.1575200Z 9/9 negative controls rejected; no fits or reserved-data scores executed.
