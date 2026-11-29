@@ -1,0 +1,235 @@
+{
+  "scenario": "R0_3",
+  "settings": {
+    "fo": 0.03,
+    "fb": 0.1,
+    "w": 0.5,
+    "rho": 0.0,
+    "Lscale": 1.0,
+    "stat": "mean",
+    "R0": 8.277,
+    "H": 68.14770507783085,
+    "bh": 0.0
+  },
+  "protocol_blob": "70b3a0278d54a45587766ea08610f2570c2bb1a8",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "summary": [
+    {
+      "model": "M0",
+      "status": "fixed_reference",
+      "nll": 233.69690899409744,
+      "parameters": {
+        "Md": 6.8,
+        "Mb": 1.0,
+        "Mh": 1.12,
+        "c2": 10.0,
+        "a": 2.6,
+        "b": 0.28
+      },
+      "diagnostics": {},
+      "ou_rmse": 5.219548195531214,
+      "bovy_rmse": 17.380494632120403,
+      "folds": {
+        "ou": {
+          "delta_conditional_logscore_per_row": 0.0,
+          "delta_marginal_logscore_per_row": 0.0,
+          "conditional_rmse": 4.073313780119751,
+          "all_converged": true
+        },
+        "bovy": {
+          "delta_conditional_logscore_per_row": 0.0,
+          "delta_marginal_logscore_per_row": 0.0,
+          "conditional_rmse": 12.595125338124355,
+          "all_converged": true
+        }
+      }
+    },
+    {
+      "model": "M1",
+      "status": "converged",
+      "nll": 232.3478790406739,
+      "parameters": {
+        "Md": 7.313949724763846,
+        "Mb": 0.2,
+        "Mh": 1.1988325866344065,
+        "c2": 10.0,
+        "a": 2.6,
+        "b": 0.28
+      },
+      "diagnostics": {
+        "boundary_parameters": [
+          "Mb"
+        ],
+        "singular_values": [
+          25.07711165983889,
+          15.181888176779813,
+          0.38967498598549494
+        ],
+        "condition_number": 64.3539168838832,
+        "rank": 3,
+        "near_best_successful_starts": 32,
+        "best_success_gap_to_any_start": 0.0
+      },
+      "ou_rmse": 5.363372480761134,
+      "bovy_rmse": 15.38769555407764,
+      "folds": {
+        "ou": {
+          "delta_conditional_logscore_per_row": -0.3927477130938802,
+          "delta_marginal_logscore_per_row": -0.307395417440537,
+          "conditional_rmse": 5.893537516186593,
+          "all_converged": true
+        },
+        "bovy": {
+          "delta_conditional_logscore_per_row": -0.006901528041911327,
+          "delta_marginal_logscore_per_row": 0.011600196745312985,
+          "conditional_rmse": 12.788940969302566,
+          "all_converged": true
+        }
+      }
+    },
+    {
+      "model": "M2",
+      "status": "converged",
+      "nll": 230.69025234291712,
+      "parameters": {
+        "Md": 6.070701175636348,
+        "Mb": 0.2,
+        "Mh": 0.676825911340469,
+        "c2": 18.841527651366512,
+        "a": 2.6,
+        "b": 0.28
+      },
+      "diagnostics": {
+        "boundary_parameters": [
+          "Mb"
+        ],
+        "singular_values": [
+          30.471025739374937,
+          15.116829943012542,
+          3.6552218509976155,
+          0.27200146426277266
+        ],
+        "condition_number": 112.02522685663843,
+        "rank": 4,
+        "near_best_successful_starts": 32,
+        "best_success_gap_to_any_start": 0.0
+      },
+      "ou_rmse": 2.6522709360119867,
+      "bovy_rmse": 22.606476344084697,
+      "folds": {
+        "ou": {
+          "delta_conditional_logscore_per_row": -0.06502822341046015,
+          "delta_marginal_logscore_per_row": -0.048716836434848254,
+          "conditional_rmse": 4.636109396267373,
+          "all_converged": true
+        },
+        "bovy": {
+          "delta_conditional_logscore_per_row": -0.005587200221991693,
+          "delta_marginal_logscore_per_row": -0.04528304298378382,
+          "conditional_rmse": 13.179822933079633,
+          "all_converged": true
+        }
+      }
+    },
+    {
+      "model": "M3",
+      "status": "converged",
+      "nll": 226.6845807809318,
+      "parameters": {
+        "Md": 9.22868743242694,
+        "Mb": 0.2,
+        "Mh": 0.4413539539158364,
+        "c2": 18.915186380565775,
+        "a": 3.577451515315793,
+        "b": 1.0
+      },
+      "diagnostics": {
+        "boundary_parameters": [
+          "Mb",
+          "b"
+        ],
+        "singular_values": [
+          30.541195227926142,
+          16.098180365121664,
+          8.911462063829193,
+          3.5948556750450704,
+          0.41335127759080653,
+          0.07406406080224988
+        ],
+        "condition_number": 412.361878313299,
+        "rank": 6,
+        "near_best_successful_starts": 32,
+        "best_success_gap_to_any_start": 0.0
+      },
+      "ou_rmse": 2.72420910220501,
+      "bovy_rmse": 18.34586844605326,
+      "folds": {
+        "ou": {
+          "delta_conditional_logscore_per_row": -0.05142567446397628,
+          "delta_marginal_logscore_per_row": -0.06411087881147719,
+          "conditional_rmse": 4.966015233928984,
+          "all_converged": true
+        },
+        "bovy": {
+          "delta_conditional_logscore_per_row": -0.12276255979887263,
+          "delta_marginal_logscore_per_row": -0.07629628687115972,
+          "conditional_rmse": 17.967525940780785,
+          "all_converged": true
+        }
+      }
+    },
+    {
+      "model": "M4",
+      "status": "converged",
+      "nll": 226.33499202084144,
+      "parameters": {
+        "Md": 9.318915619098759,
+        "Mb": 0.2,
+        "Mh": 0.4052113636854844,
+        "c2": 18.885724948165354,
+        "a": 3.428501893596959,
+        "b": 1.0
+      },
+      "diagnostics": {
+        "boundary_parameters": [
+          "Mb",
+          "b"
+        ],
+        "singular_values": [
+          30.845450514661398,
+          17.120636942040413,
+          8.916005057333466,
+          3.9768547586655307,
+          0.33439571834667814,
+          0.07627458938619949
+        ],
+        "condition_number": 404.4000860952825,
+        "rank": 6,
+        "near_best_successful_starts": 32,
+        "best_success_gap_to_any_start": 0.0
+      },
+      "ou_rmse": 2.588834697373532,
+      "bovy_rmse": 18.15539831241902,
+      "folds": {
+        "ou": {
+          "delta_conditional_logscore_per_row": -0.026134647321828526,
+          "delta_marginal_logscore_per_row": -0.045764438079096505,
+          "conditional_rmse": 4.88538982357572,
+          "all_converged": true
+        },
+        "bovy": {
+          "delta_conditional_logscore_per_row": -0.11574306170120137,
+          "delta_marginal_logscore_per_row": -0.07153354932556709,
+          "conditional_rmse": 17.65670149302086,
+          "all_converged": true
+        }
+      }
+    }
+  ],
+  "attempts": 1152,
+  "inconclusive": []
+}

@@ -1,0 +1,323 @@
+{
+  "run_id": 46309034024,
+  "run_commit": "34b4258d435777df494e4754b861e2025b3b90af",
+  "archive_commit": "83c8e343ec5e6397dd756561f709ea2ddf59272d",
+  "result_tree": "e3c477722a493f808b6814e771f7472e2601b12b",
+  "index_blob": "59a55526fa96f49b423cd9f19d52b15cab01d3c9",
+  "files": [
+    {
+      "path": "H_1.json.gz",
+      "git_blob": "3e27e43f041328bd9b399da97a4b0bbc03413df5",
+      "bytes": 195744
+    },
+    {
+      "path": "H_1.summary.json",
+      "git_blob": "3978fa2e0ce426fe76d1a6e3b7dfe4feecbc2ea8",
+      "bytes": 6446
+    },
+    {
+      "path": "H_2.json.gz",
+      "git_blob": "a9d813582c337fb727fae729e4d579f0dc8dddf0",
+      "bytes": 196200
+    },
+    {
+      "path": "H_2.summary.json",
+      "git_blob": "db1ac9905bd9784ccf7171aa89be6d26081883ac",
+      "bytes": 6445
+    },
+    {
+      "path": "Lscale_1.json.gz",
+      "git_blob": "37a7d1eedccb43ea36e3fa83149740e39ab5bfc4",
+      "bytes": 199405
+    },
+    {
+      "path": "Lscale_1.summary.json",
+      "git_blob": "a1508adfd39b0c0c40354e0d8c05b2dcc387b3f8",
+      "bytes": 6465
+    },
+    {
+      "path": "Lscale_2.json.gz",
+      "git_blob": "64caea7c1d0eb35a6485be33b2787ed000265612",
+      "bytes": 197514
+    },
+    {
+      "path": "Lscale_2.summary.json",
+      "git_blob": "873386623e39b7ff26d20e26a8f582324d686424",
+      "bytes": 6459
+    },
+    {
+      "path": "R0_1.json.gz",
+      "git_blob": "68fff8765ccc02e268dbfb86f25d40ec83e7cf21",
+      "bytes": 195178
+    },
+    {
+      "path": "R0_1.summary.json",
+      "git_blob": "3c562cd975b48654fbf9e49a41c52fb0d2e9e2b1",
+      "bytes": 6479
+    },
+    {
+      "path": "R0_2.json.gz",
+      "git_blob": "7242054b0ecf7020cfa9f03f0604b9b1bf5c5b0d",
+      "bytes": 195897
+    },
+    {
+      "path": "R0_2.summary.json",
+      "git_blob": "e143ed5f80a8e71e1cf387dd8ba6302cb5371eb6",
+      "bytes": 6459
+    },
+    {
+      "path": "R0_3.json.gz",
+      "git_blob": "75e7c981843fea3ee39475e195355e807269f297",
+      "bytes": 195653
+    },
+    {
+      "path": "R0_3.summary.json",
+      "git_blob": "9fd43071820aca4620407c2d174467280eb4bf31",
+      "bytes": 6457
+    },
+    {
+      "path": "SHA256SUMS",
+      "git_blob": "9cab093f78842fb7cd9993bacc5473d216bba397",
+      "bytes": 3200
+    },
+    {
+      "path": "bh_1.json.gz",
+      "git_blob": "1c0fec501cccebce49b072de396e73ae5bc34fda",
+      "bytes": 195819
+    },
+    {
+      "path": "bh_1.summary.json",
+      "git_blob": "fbcb432434c523c1b1ab14c7d7eb99b138c59d78",
+      "bytes": 6478
+    },
+    {
+      "path": "fb_1.json.gz",
+      "git_blob": "64a7cec9ffd50ebbe9f291ffb4b36b3f0ef61750",
+      "bytes": 197264
+    },
+    {
+      "path": "fb_1.summary.json",
+      "git_blob": "1ed783ed879498f1de41907804001b69fa4badef",
+      "bytes": 6448
+    },
+    {
+      "path": "fb_2.json.gz",
+      "git_blob": "6a9a85a8e54543dfdeadcc224589b03a8a194e06",
+      "bytes": 194973
+    },
+    {
+      "path": "fb_2.summary.json",
+      "git_blob": "e846b04b24e7f404c38008a1bb4edb4d0c88b199",
+      "bytes": 6463
+    },
+    {
+      "path": "fo_1.json.gz",
+      "git_blob": "627e0ee81c3c3f2e4f3c2bfc8018dafc0284d074",
+      "bytes": 195792
+    },
+    {
+      "path": "fo_1.summary.json",
+      "git_blob": "e8bdc19df27f1acd514d7d3a529b1071eaddb391",
+      "bytes": 6452
+    },
+    {
+      "path": "fo_2.json.gz",
+      "git_blob": "2daf1c402f628098ec7e6a070686a8c3860a1b45",
+      "bytes": 196523
+    },
+    {
+      "path": "fo_2.summary.json",
+      "git_blob": "249a3e98ea47621532a57fc3e3a5e751b29d0c69",
+      "bytes": 6462
+    },
+    {
+      "path": "index.json",
+      "git_blob": "59a55526fa96f49b423cd9f19d52b15cab01d3c9",
+      "bytes": 142454
+    },
+    {
+      "path": "primary.json.gz",
+      "git_blob": "d0e6e5f1b8467c2639594d981cf06a1a56ba0f2f",
+      "bytes": 195484
+    },
+    {
+      "path": "primary.summary.json",
+      "git_blob": "8080575824622c73eee7af88091292905ae53e5b",
+      "bytes": 6453
+    },
+    {
+      "path": "rho_1.json.gz",
+      "git_blob": "2c3818d15ee2d58c69fa2068da1efab7bd7ba77b",
+      "bytes": 195413
+    },
+    {
+      "path": "rho_1.summary.json",
+      "git_blob": "b7e4b799abe540b084ef8665ea4e042daf663235",
+      "bytes": 6458
+    },
+    {
+      "path": "rho_2.json.gz",
+      "git_blob": "f8a5dac491e9ca3ae66c8e9d5bdebbc273c811b1",
+      "bytes": 195345
+    },
+    {
+      "path": "rho_2.summary.json",
+      "git_blob": "6d5aa89412a035b5848e45fa82701b4eb55ba9ba",
+      "bytes": 6459
+    },
+    {
+      "path": "stat_1.json.gz",
+      "git_blob": "a622632e464e2685e1cec5bb1f707f6944ab16c8",
+      "bytes": 195709
+    },
+    {
+      "path": "stat_1.summary.json",
+      "git_blob": "557f0c758e5781337e05bc6c933558f32a05c832",
+      "bytes": 6466
+    },
+    {
+      "path": "stat_2.json.gz",
+      "git_blob": "cf293d72f9cb734cf424fdf4bee0cd8b93a7bde5",
+      "bytes": 195751
+    },
+    {
+      "path": "stat_2.summary.json",
+      "git_blob": "d12016e417cccca346e2d205790c658fc6e9207b",
+      "bytes": 6462
+    },
+    {
+      "path": "w_1.json.gz",
+      "git_blob": "33048c29c5278a628325fa48202978f54d06da92",
+      "bytes": 196631
+    },
+    {
+      "path": "w_1.summary.json",
+      "git_blob": "778a5e69bc679cacdba45e4d421999f25405f972",
+      "bytes": 6454
+    },
+    {
+      "path": "w_2.json.gz",
+      "git_blob": "5a50055ed1404a8a9b572550eb588945d2207ed0",
+      "bytes": 193384
+    },
+    {
+      "path": "w_2.summary.json",
+      "git_blob": "8d720d933972ea0d63fc415eb4466034081aee25",
+      "bytes": 6488
+    }
+  ],
+  "jobs": [
+    {
+      "id": 141490953672,
+      "name": "preflight",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108773,
+      "name": "fit (fb_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108784,
+      "name": "fit (fo_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108808,
+      "name": "fit (primary)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108810,
+      "name": "fit (stat_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108812,
+      "name": "fit (fo_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108816,
+      "name": "fit (rho_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108817,
+      "name": "fit (rho_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108821,
+      "name": "fit (stat_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108836,
+      "name": "fit (w_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108858,
+      "name": "fit (fb_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108863,
+      "name": "fit (Lscale_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108868,
+      "name": "fit (Lscale_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108870,
+      "name": "fit (w_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108958,
+      "name": "fit (R0_3)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108965,
+      "name": "fit (R0_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108972,
+      "name": "fit (bh_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491108981,
+      "name": "fit (H_2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491109017,
+      "name": "fit (R0_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491109030,
+      "name": "fit (H_1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141491467717,
+      "name": "archive",
+      "conclusion": "success"
+    }
+  ],
+  "scenarios": 19,
+  "scopes": 9,
+  "models": 5,
+  "attempts": 21888,
+  "inconclusive": [],
+  "secondary_solver_max_abs_nll_difference": 7.105427357601002e-13,
+  "limitations": "no external scoring; covariance assumptions; no posteriors; no independent review"
+}
