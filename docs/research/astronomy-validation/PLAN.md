@@ -1,0 +1,41 @@
+# Plan van aanpak — Melkwegvalidatie
+
+**Versie 0.1 | 29 november 2026 | onderzoeksplan, geen afgeronde wetenschappelijke validatie**
+
+## Onderzoeksvraag
+
+Welke uitspraken over de berekeningen en fysieke modellen van de Melkweg zijn aantoonbaar houdbaar, en onder welke aannames? Beoordelen van de methode en metingen van Qikang Feng et al. (2026) is een deelvraag. De twee gepubliceerde rotatiecurves van Põder en Feng zijn geen concurrerende formules. Een afwijking van de eigen voorspelling kan aan ons model, de meetmethode, systematiek of meerdere oorzaken liggen.
+
+## Werkpakketten
+
+| WP | Werk | Uitkomst / besliscriterium | Status |
+|---|---|---|---|
+| WP0 | Bevries bestaande code, brondata, softwareversies, rapporten, checksums en CI-run | Herleidbare baseline, ongewijzigde bron en volledige herkomst | Deels voltooid |
+| WP1 | Hoogprecisie-referentie uit potentialen; vaste, extreme en willekeurige testcombinaties; doelbewuste mutaties | Originele rekenfuncties voldoen aan vooraf bestaande toleranties; positieve en negatieve controles vastgelegd | Uitgevoerd; externe review ontbreekt |
+| WP2 | Herkomst constanten, eenheden, massadefinities, parameterwaarden en fysieke aannames; controleer NFW M200/r200/concentratie en impliciete kosmologie, schijf/bulge/Toomre-Q | Parameterregister met primaire bron, conventie, geldigheidsgebied en onzekerheid; analytische tegenproeven en alternatieve verklaringen | Eerste diagnostiek; volgende stap |
+| WP3 | Nieuwe meetreeksen, tracers, catalogusoverlap, geometrie, gegevenslicenties en herleidbaarheid | Afzonderlijke ontwikkel- en toetsdata vooraf vastleggen; geen dubbele telling van gedeelde waarnemingen | Gepland |
+| WP4 | Gevoeligheidsanalyse, gedeelde zonneparameters, correlaties, likelihoods, priors en onzekerheidspropagatie | Vergelijk modellen op gelijkwaardige voorwaarden; controleer parameteridentificeerbaarheid en modelmisspecificatie; behoud negatieve uitkomsten | Gepland |
+| WP5 | Reconstructie Feng et al. (2026), selectie van Cepheïden, afstandsbepaling, Jeans-correctie, binning en systematiek | Reproduceer de tabel uit brondata indien beschikbaar; registreer afwijkingen en onverklaarde verschillen; geen resultaat toeschrijven aan Feng zonder passende toets | Gepland |
+| WP6 | Toets reconstructiemethoden met synthetische stelsels / simulaties met bekende waarheid | Test herstel van een bekende rotatiecurve onder evenwicht, verstoring, geometrie en selectiefouten; bepaal waar methode faalt | Gepland |
+| WP7 | Externe reproduceerbaarheid en rapportage | Zelfstandig deelbaar pakket; onafhankelijke beoordelaar krijgt vraag, bronnen en versies zonder gewenst oordeel; beperk claims tot daadwerkelijk bewijs | Gepland |
+
+## Afspraken vóór nieuwe empirische toetsing
+
+- Behoud de oorspronkelijke technische benchmark als regressietest. Beoordeel wetenschappelijke fit los daarvan; slechtere fit op bekende data mag niet automatisch een fysiek alternatief blokkeren.
+- Leg hypothesen, toegestane modellen, parameterruimtes, priorverdelingen, foutmaten, onzekerheden, dataselectie, uitsluitcriteria en beslisregels vast vóór nieuwe toetsresultaten worden bekeken. Dit is nog geen preregistratie.
+- Toets eerst de verklaring dat ons eigen standaardmodel te lage snelheden geeft. Behoud ook de nulhypothese dat het verschil door gedeelde aannames of tracer/systematische effecten wordt verklaard.
+- Houd technische verificatie, empirische validatie, statistische inferentie en externe reproductie apart. Aantallen berekeningen zijn geen aantallen onafhankelijke astronomische waarnemingen.
+- Gebruik geen gewone willekeurige 80/20-splitsing van twaalf bekende geaggregeerde radiale punten als bewijs van generaliseerbaarheid. Bij modelafstelling: reserveer werkelijk ongeziene, zo onafhankelijk mogelijke data; behandel gedeelde systematiek/covariantie expliciet.
+- SPARC is een apart generalisatieonderzoek naar massamodellen voor andere sterrenstelsels, geen directe toets van Fengs Gaia-Melkwegmeting. MCMC en Bayes-factoren pas inzetten na inhoudelijke model- en likelihooddefinitie.
+- Registreer elke proef met commit/blob, uitvoeromgeving, fixtures, random seed, hypothese, acceptatiecriteria, ruwe uitvoer, negatieve resultaten, tijdstip en beperking. Behoud oude evidence bij reparaties; wijzig geen oorspronkelijke tolerantie om een gewenste uitkomst te krijgen.
+- Maak een zelfstandig, minimaal deelbaar onderzoekspakket zonder volledige website-repository, persoonsgegevens of private gegevens. Deel niets extern en wijzig geen publieksmodel zonder afzonderlijke beoordeling.
+
+## Primaire aanknopingspunten
+
+- Põder et al. (2023), A&A 676 A134: https://doi.org/10.1051/0004-6361/202346474
+- Feng et al. (2026), MNRAS stag011: https://doi.org/10.1093/mnras/stag011
+- Koop et al. (2024), toetsing Jeans-methodiek met simulaties: https://doi.org/10.1051/0004-6361/202450911
+- Ou et al. (2024), rotatiecurve en systematiek: https://academic.oup.com/mnras/article/528/1/693/7513209
+- Oberkampf & Roy, Verification and Validation in Scientific Computing: https://www.cambridge.org/core/books/verification-and-validation-in-scientific-computing/05CA1F8F3CCB5AE5445FDF55239A0183
+
+Dit plan gebruikt bronnen uit eerder onderzoek, niet een volledig nieuw literatuuronderzoek. De volgende uitvoeringsopdracht is WP2, nog zonder modelwijziging.
