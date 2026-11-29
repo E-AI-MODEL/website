@@ -1,4 +1,4 @@
-name: WP3 source audit
+name: WP3 source audit v2
 on:
   push:
     branches:
@@ -19,6 +19,6 @@ jobs:
       - name: Validate archived CSV identities and schema
         working-directory: docs/research/astronomy-validation/wp3
         run: python validate_wp3.py
-      - name: Fetch and validate pinned binary pulsars
+      - name: Fetch and reconcile both pinned pulsar catalogues
         working-directory: docs/research/astronomy-validation/wp3
         run: python fetch_pulsars.py "$RUNNER_TEMP/donlon-binary.csv"
