@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "version": "WP3-v0.1",
+  "version": "WP3-v0.2",
   "purpose": "Frozen data roles before WP4; not blind holdout",
   "datasets": [
     {
@@ -15,7 +15,12 @@
         "Gaia DR3",
         "solar parameters",
         "Jeans/inference assumptions"
-      ]
+      ],
+      "catalogue_doi": "https://doi.org/10.5281/zenodo.8014011",
+      "catalogue_md5": "1a6edec11f66858c66400b1a51ac9102",
+      "catalogue_rows": 665660,
+      "catalogue_unique_source_ids": 665660,
+      "download_verified": true
     },
     {
       "id": "feng2026",
@@ -30,7 +35,11 @@
         "solar parameters",
         "asymmetric drift",
         "Cepheid distances"
-      ]
+      ],
+      "final_sample_count": 903,
+      "final_source_ids_available": false,
+      "source_parent": "Gaia DR3 vari_cepheid; exact membership requires authors' list or reproducible selection including spatial masks",
+      "overlap_status": "unknown"
     },
     {
       "id": "ou2024",
@@ -60,7 +69,12 @@
         "tracer density profile",
         "Eilers methodology"
       ],
-      "publisher_table_verified": true
+      "publisher_table_verified": true,
+      "parent_sample_count": 120309,
+      "final_sample_count": 33335,
+      "supplementary_file": "spec_plx_dr17_kin_output_new_solar6d_all_AP.fits",
+      "supplement_access": "publisher returned HTTP 403 in first retrieval run",
+      "overlap_status": "unknown"
     },
     {
       "id": "bovy_rix2013",
@@ -115,7 +129,7 @@
       "git_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
       "rows": 26,
       "raw_archived": false,
-      "license": "no explicit repository license found; fetch pinned upstream",
+      "license": "Article CC BY 4.0; no explicit licence for repository CSV established. Pinned source retrieval, no redistribution. Permission/licence required before mirroring.",
       "observable": "ALOS_PB differential line-of-sight acceleration, mm/s/yr",
       "uncertainty": "reported errors; distance, Shklovskii and GR corrections; disequilibrium/local companions",
       "fit_scope": "none until freeze; binary only; no spin-derived acceleration; no duplicate fit-derived rho_DM",
@@ -126,7 +140,24 @@
         "GR",
         "solar acceleration"
       ],
-      "blocker": "Publisher abstract reports 27 binary sources; pinned v3 CSV returned 26 rows. Source-version difference unresolved; do not silently add or assume missing row. Confirm before WP4 external scoring."
+      "physical_pulsars": 27,
+      "measurement_systems": 26,
+      "full_catalog_blob": "5e15cbabd91324909e4005b967b52b435a482a68",
+      "full_catalog_rows": 53,
+      "full_catalog_finite_binary_rows": 27,
+      "count_reconciliation": "Section II and v3 full catalogue: J0737-3039A and B share one orbital acceleration measurement; count the A/B row once.",
+      "j1518_uncertainty": {
+        "primary_binary": {
+          "PBDOT_ERR": 2.2e-13,
+          "ALOS_PB_ERR": 2.79095791
+        },
+        "alternate_full": {
+          "PBDOT_ERR": 2.2e-14,
+          "ALOS_PB_ERR": 2.790869102
+        },
+        "rule": "Preselect binary-only; Ding et al. 2023 supports primary PBDOT_ERR. Sensitivity uses alternate published acceleration error, never choose by fit."
+      },
+      "source_validation_run": 46306322512
     },
     {
       "id": "licquia_newman2015",
@@ -176,5 +207,14 @@
         "joint orbital fit"
       ]
     }
-  ]
+  ],
+  "audit": {
+    "date": "2026-11-29",
+    "status": "partial; exact Gaia overlap not established",
+    "report": "audit/README.md",
+    "validation_run": 46306322512,
+    "gaia_probe_run": 46306424676,
+    "gaia_fallback_run": 46306663768,
+    "wp4_authorization": "not started; source-control gate remains; no combined Gaia likelihood without verified membership and dependence model"
+  }
 }
