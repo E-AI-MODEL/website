@@ -1,0 +1,14 @@
+original baseline=0/10800 corners=0/4608 random=0/18432 all=0/33840
+disk_scale baseline=6511/10800 corners=2779/4608 random=11069/18432 all=20359/33840
+bulge_scale baseline=5546/10800 corners=2417/4608 random=9666/18432 all=17629/33840
+halo_norm baseline=7200/10800 corners=3070/4608 random=12288/18432 all=22558/33840
+total_missing_bulge baseline=5400/10800 corners=2304/4608 random=9216/18432 all=16920/33840
+period_scale baseline=1800/10800 corners=768/4608 random=3072/18432 all=5640/33840
+q_scale baseline=1800/10800 corners=768/4608 random=3072/18432 all=5640/33840
+shared_G baseline=10800/10800 corners=4608/4608 random=18432/18432 all=33840/33840
+disk_mass_0p1pct baseline=5400/10800 corners=2304/4608 random=9216/18432 all=16920/33840
+halo_scale_0p1pct baseline=5400/10800 corners=2304/4608 random=9216/18432 all=16920/33840
+period_1ppm baseline=0/10800 corners=0/4608 random=0/18432 all=0/33840
+q_0p2pct baseline=1800/10800 corners=768/4608 random=3072/18432 all=5640/33840
+interaction baseline=0/10800 corners=766/4608 random=384/18432 all=1150/33840
+Original max {'disk': 3.190070793445028e-16, 'bulge': 4.4042817939816285e-16, 'halo': 1.141896883440655e-14, 'total': 2.481496748857331e-15, 'period_myr': 4.4681323079622754e-11, 'q': 9.322702196747141e-05}
