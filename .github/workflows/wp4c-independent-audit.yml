@@ -1,0 +1,37 @@
+name: WP4c independent archive check
+on:
+  push:
+    branches: [research/wp4c-independent-audit]
+    paths: [.github/workflows/wp4c-independent-audit.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4c/requirements.txt
+      - name: Verify posterior bytes and independent M1 integration
+        working-directory: docs/research/astronomy-validation/wp4c
+        run: python postprocess.py results
+      - name: Reproduce the paired synthetic noise diagnosis
+        if: always()
+        working-directory: docs/research/astronomy-validation/wp4c
+        run: python synthetic_audit/inspect_synthetic.py
+      - name: Preserve audit results on isolated branch
+        if: always()
+        run: |
+          git add docs/research/astronomy-validation/wp4c
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve WP4c independent numerical and noise audit'
+            git push origin HEAD:refs/heads/research/wp4c-independent-audit
+          fi
