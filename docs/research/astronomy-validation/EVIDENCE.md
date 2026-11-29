@@ -1,0 +1,26 @@
+# Bewijsregister — 29 november 2026
+
+## Oorspronkelijke baseline
+
+- Broncommit: d81def4e25261e04be6f844e0619ceb5f23029c2; later geïnspecteerde commit f678a07d5fbda145d26faeacfce9c5955b5bc4aa.
+- Oorspronkelijke geslaagde GitHub Actions-run: [45562544068](https://github.com/E-AI-MODEL/website/actions/runs/45562544068). De connector bevestigde een geslaagde numerical-validation-job en artifact 14998732037, digest sha256:1b1b7cc139b15560cf4574bf797fb94698c7e83976fc57e26d7a9bb83aafd005.
+- [Oorspronkelijke baseline](../../../tests/fixtures/astronomy-baseline.json), [fixture](../../../tests/fixtures/astronomy-rotation-curves.json), [validatiescript](../../../scripts/validate_astronomy.py), [documentatie](../../../content/science-observatory/VALIDATION.md).
+- 9 combinaties × 200 stralen × 6 grootheden = 10.800 numerieke vergelijkingen; galpy 1.11.0, Astropy 6.1.7, NumPy 1.26.4. Niet 10.800 onafhankelijke waarnemingen.
+
+## Eerste aparte tegenproef
+
+Handmatig overgenomen functies, Python mpmath met 40 cijfers werkprecisie, 10.800 vergelijkingen binnen oorspronkelijke grenzen. Zeven opzettelijke fouten ontdekt. De eerste proef is een voorlopige zelfreview, geen onafhankelijke externe validatie. Origineel lokaal pakket: astronomy-tegenproef.zip, SHA-256 fef55e5f76dbee57e51df166b0cff2579785f49ee85c6532d1a92d39a112f68a.
+
+## WP1 brongebonden proef
+
+Blob van de originele HTML: 99cdb04df4335063cb05a5055016ca986e3129d7. De 956-byte extractie heeft SHA-256 6d6ba548fc91c8211925a165d9ae1468dbf7318adcfd1ee04907b3e0a87fdaa0. Origineel lokaal pakket: astronomy-wp1-broncontrole.zip, SHA-256 559870d7f3e55077ab54ece76690bb63abde00935ac7196919e1fca2c1734018.
+
+Uitgevoerde proef: Node 22.16.0, Python 3.13.5, mpmath 1.3.0; seed 20261129. Alle 33.840 oorspronkelijke vergelijkingen binnen bestaande toleranties. 89 scenario's, 5.640 stralen over scenario's, zes afgeleide grootheden. De oude matrix mist een doelbewuste interactiefout; de uitgebreide matrix detecteert 1.150 afwijkingen. Twaalf van dertien mutaties boven de bestaande toleranties. De 1-ppm-periodevariant ontsnapt; de later gekozen diagnostische grens van 1e-8 vindt die én de 2-ppm-variant zonder de oorspronkelijke waarden af te wijzen. Geen echte fout in het model afleiden uit opzettelijke mutaties.
+
+Verkennende bekende meetreeksen, geen fit: binnen overlappend bereik 6,58–13 kpc Põder 6 punten (RMSE 7,26 km/s), Feng 7 punten (RMSE 9,77 km/s); alle 13 modelwaarden lager dan metingen. Geen bewijs voor de oorzaak. Geen geharmoniseerde zonneparameters of covariance-analyse.
+
+## Opslag en ontbrekende delen
+
+De originele ZIP-bestanden zijn in de gespreksomgeving behouden en hun hashes gecontroleerd. De GitHub-koppeling ondersteunt tekstbestanden, maar geen rechtstreekse overdracht van deze lokale grote ZIP. De ruwe WP1-bestanden results.json (49.897 bytes), original-results.json (1.917.054 bytes), observation-diagnostic.json (7.190 bytes) en volledige initial-map zijn op dit moment niet byte-identiek in deze repository gearchiveerd. De originele hashes staan in wp1/SHA256SUMS. De opgeslagen scripts kunnen de uitkomsten opnieuw genereren. Verschillende runtimes of de HTML-route kunnen afwijkende metadata/afronding opleveren; een nieuwe run is nieuwe evidence, niet het oorspronkelijke archief. Gebruik het originele ZIP-bestand om de oorspronkelijke bytes te bewaren. De volledige ZIP-overdracht blijft open onder WP0.
+
+De archiveringshandeling bewijst alleen dat de bestanden in GitHub staan; zij is geen nieuwe rekenproef of peerreview.
