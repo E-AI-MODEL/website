@@ -15,9 +15,10 @@ Dit dossier staat buiten de publicatiebron van de website. De oorspronkelijke be
 - [WP2 parameterregister](wp2/PARAMETERS.md)
 - [WP3 brondata en indeling](wp3/README.md)
 - [WP3 aanvullende bronaudit](wp3/audit/README.md)
+- [WP4a bevroren statistisch toetsprotocol](wp4a/README.md)
 
 ## Status
 
-WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3: datasetrelease, rolverdeling, uitgevoerde Python-controles en pulsartelling geverifieerd; exacte Gaia-overlap en covariantie open; oorspronkelijke pulsarbestanden worden niet herpubliceerd. WP4–WP7: gepland, niet uitgevoerd.
+WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3: datasetrelease, rolverdeling, uitgevoerde Python-controles en pulsartelling geverifieerd; exacte Gaia-overlap en covariantie open; oorspronkelijke pulsarbestanden worden niet herpubliceerd. WP4a: protocol vastgelegd, geen fit; WP4b–WP7: niet uitgevoerd.
 
 Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief de volledige ruwe resultaten en de eerste poging. De oorspronkelijke paden en inhoud zijn behouden. Zie [archiefverantwoording](wp1/ARCHIVE.md) en [volledige controlelijst](wp1/ARCHIVE-SHA256SUMS). De ZIP-container zelf staat niet in GitHub. De eerdere afzonderlijke tegenproef is nog niet volledig overgezet.

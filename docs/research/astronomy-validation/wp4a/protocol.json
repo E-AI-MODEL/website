@@ -1,0 +1,326 @@
+{
+  "version": "WP4a-v1.0",
+  "status": "frozen_design_before_any_WP4_fit",
+  "date": "2026-11-29",
+  "parent_commit": "2c41629ffa98bd36afdd13247068e0b68122f023",
+  "input_lock": {
+    "baseline": {
+      "path": "wp1/source-extract.js",
+      "git_blob": "8c5236913f99e8ce33094c30595be6bb4e565256",
+      "role": "reference_only"
+    },
+    "registry": {
+      "path": "wp3/registry.json",
+      "git_blob": "2d0371a901000713cd9facd3a3caa283674134ae",
+      "role": "provenance_only"
+    },
+    "development": [
+      {
+        "id": "ou2024",
+        "path": "wp3/data/development/ou2024_table1.csv",
+        "git_blob": "f5ea7a611ea9e7b6a1b0dfdb3c196dd2bce6c2e1",
+        "rows": 37,
+        "fit_rows": 28,
+        "columns": [
+          "R_kpc",
+          "vc_kms",
+          "err_plus_kms",
+          "err_minus_kms"
+        ],
+        "radius_min_kpc": 0.5,
+        "radius_max_kpc": 20
+      },
+      {
+        "id": "bovy_rix2013",
+        "path": "wp3/data/development/bovy_rix2013_table3.csv",
+        "git_blob": "4a20f8a857a4ca2566fe0527c0614cc026d0bff4",
+        "rows": 43,
+        "fit_rows": 43,
+        "columns": [
+          "R_native_kpc",
+          "R0_minus_R_kpc",
+          "Kz_over_2piG_Msun_pc2",
+          "Kz_err_over_2piG_Msun_pc2"
+        ],
+        "z_kpc": 1.1
+      }
+    ],
+    "diagnostic_only": [
+      "poder2023",
+      "feng2026"
+    ],
+    "reserved": [
+      "reid2019",
+      "donlon2025_binary_v3"
+    ],
+    "no_combined_gaia_likelihood": true
+  },
+  "geometry": {
+    "G": 0.00000430091,
+    "H0_rule": "1000*sqrt(G*1e12/(100*210^3))",
+    "R0_primary_kpc": 8.2,
+    "z_sun_kpc": 0.0208,
+    "R0_sensitivity_kpc": [
+      8,
+      8.178,
+      8.277
+    ],
+    "H0_sensitivity_kms_Mpc": [
+      67.4,
+      73
+    ],
+    "bh_primary_Msun": 0,
+    "bh_sensitivity_Msun": 4297000,
+    "bulge_a_kpc": 0.6,
+    "ou_radius": "native_published_no_shift",
+    "bovy_radius": "R0_minus_R_offset_preserved",
+    "domain_R_kpc": [
+      0.5,
+      20
+    ],
+    "domain_z_abs_max_kpc": 3,
+    "domain_z_note": "proposed support for future external test; not previously validated vertical domain"
+  },
+  "baseline": {
+    "Md": 6.8,
+    "Mb": 1,
+    "Mh": 1.12,
+    "c2": 10,
+    "a": 2.6,
+    "b": 0.28
+  },
+  "parameters": {
+    "Md": {
+      "unit": "1e10_Msun",
+      "bounds": [
+        2,
+        10
+      ]
+    },
+    "Mb": {
+      "unit": "1e10_Msun",
+      "bounds": [
+        0.2,
+        2.5
+      ]
+    },
+    "Mh": {
+      "unit": "1e12_Msun",
+      "bounds": [
+        0.2,
+        3
+      ]
+    },
+    "c2": {
+      "unit": "r200_over_r_minus2",
+      "bounds": [
+        4,
+        25
+      ]
+    },
+    "a": {
+      "unit": "kpc",
+      "bounds": [
+        1.5,
+        4.5
+      ]
+    },
+    "b": {
+      "unit": "kpc",
+      "bounds": [
+        0.08,
+        1
+      ]
+    }
+  },
+  "prior": {
+    "primary": "independent_log_uniform_in_positive_physical_parameters",
+    "sensitivity": "independent_uniform_linear_same_support",
+    "note": "exploratory bounds, not measured uncertainty or astrophysical posterior; fixed values from baseline, priors not sourced from slider range or known curve scores"
+  },
+  "models": [
+    {
+      "id": "M0",
+      "gamma": 1,
+      "free": []
+    },
+    {
+      "id": "M1",
+      "gamma": 1,
+      "free": [
+        "Md",
+        "Mb",
+        "Mh"
+      ]
+    },
+    {
+      "id": "M2",
+      "gamma": 1,
+      "free": [
+        "Md",
+        "Mb",
+        "Mh",
+        "c2"
+      ]
+    },
+    {
+      "id": "M3",
+      "gamma": 1,
+      "free": [
+        "Md",
+        "Mb",
+        "Mh",
+        "c2",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "M4",
+      "gamma": 0,
+      "free": [
+        "Md",
+        "Mb",
+        "Mh",
+        "c2",
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "covariance": {
+    "formula": "C_ij=delta_ij*s_i^2 + q_i*q_j*f^2*(w+(1-w)*exp(-0.5*((R_i-R_j)/L)^2))",
+    "q": "fixed_published_observed_positive_value",
+    "w": 0.5,
+    "stat_error_ou": "arithmetic_mean_of_upper_lower",
+    "stat_error_sensitivity": [
+      "lower",
+      "upper"
+    ],
+    "primary": {
+      "ou": {
+        "f": 0.03,
+        "L_kpc": 3
+      },
+      "bovy": {
+        "f": 0.1,
+        "L_kpc": 1
+      }
+    },
+    "sensitivity": {
+      "ou_f": [
+        0.02,
+        0.04
+      ],
+      "bovy_f": [
+        0.05,
+        0.15
+      ],
+      "w": [
+        0,
+        1
+      ],
+      "cross_global_rho": [
+        -0.5,
+        0.5
+      ],
+      "L_scale": [
+        0.5,
+        2
+      ]
+    },
+    "cross_primary_rho": 0,
+    "one_factor_at_a_time": true,
+    "note": "working covariance scenarios, not measured covariance or confidence intervals. Bovy f values are stress assumptions. Ou f based on paper's estimated 2–4 percent systematic scale, not validated Gaussian sd. Cross-block Cij=rho*f_ou*f_bovy*w*q_i*q_j; rho scenario only on shared global latent terms."
+  },
+  "optimizer": {
+    "method": "L-BFGS-B in log parameters; finite differences or analytic gradient verified",
+    "starts": 32,
+    "seed": 20261129,
+    "include_baseline": true,
+    "maxiter": 3000,
+    "best_objective_agreement": 0.0001,
+    "min_successful_near_best": 3,
+    "boundary_fraction_log_range": 0.01,
+    "condition_number_warning": 1000000,
+    "additional_restarts_max": 32
+  },
+  "internal_validation": {
+    "blocks": {
+      "ou": {
+        "coordinate": "R_native_kpc",
+        "edges": [
+          10,
+          15
+        ]
+      },
+      "bovy": {
+        "coordinate": "R_native_kpc",
+        "edges": [
+          6,
+          7
+        ]
+      }
+    },
+    "rule": "leave one radial block out of target family, other family remains in joint fit; target membership frozen on native radius; intervals left closed right open except final; ties same block; no random point split",
+    "metrics": [
+      "conditional_log_predictive_density_per_row",
+      "marginal_log_predictive_density_per_row",
+      "RMSE_native_units",
+      "signed_bias_native_units",
+      "whitened_residual_quadratic",
+      "boundary_and_jacobian_diagnostics"
+    ],
+    "note": "cross-validation of correlated working likelihood only, not external replication; estimate conditional on fitted parameters at WP4b, posterior predictive at WP4c"
+  },
+  "mcmc": {
+    "sampler": "NUTS",
+    "chains": 4,
+    "warmup_per_chain": 2000,
+    "draws_per_chain": 4000,
+    "seed": 20261130,
+    "target_accept": 0.95,
+    "max_treedepth": 12,
+    "max_rounds": 3,
+    "rhat_max": 1.01,
+    "bulk_ess_min": 400,
+    "tail_ess_min": 400,
+    "divergences_max": 0,
+    "treedepth_saturations_max": 0,
+    "ebfmi_min": 0.3,
+    "prior_predictive_required": true,
+    "simulation_recovery_required": true,
+    "environment_lock_before_run": true
+  },
+  "external": {
+    "phase": "WP4d only after development fits/posterior hashes and source-specific scoring protocol frozen",
+    "reid": "parallax plus proper motions and v_LSR; latent distance, fixed source selection rule independent of model residuals; verify final table and LSR conventions first",
+    "donlon": "26 binary measurements; direct pinned fetch; distance-aware Shklovskii correction and joint measurement uncertainty; alternate J1518+4904 error scenario",
+    "score": [
+      "per_family_log_predictive_density",
+      "per_observable_RMSE",
+      "signed_bias",
+      "50_and_90_percent_predictive_coverage"
+    ],
+    "no_refit_on_reserved": true,
+    "no_residual_exclusion": true,
+    "pass_claim": "no superiority claim without consistent improvement over M0 on both reserved families under prespecified scenarios; even then conditional on assumptions; if evidence conflicts report no general winner"
+  },
+  "stages": {
+    "WP4a": "protocol only; no fit or score",
+    "WP4b": "implementation, synthetic checks, bounded optimization and development block diagnostics",
+    "WP4c": "posterior inference and identifiability; freeze results",
+    "WP4d": "external scoring after separate protocol lock",
+    "WP4e": "known Põder/Feng separate diagnostics; not independent evidence"
+  },
+  "forbidden": [
+    "fit_poder_or_feng",
+    "read_reserved_measurements_for_development",
+    "combine_gaia_curves_as_independent",
+    "fit_sigma_and_Kz_from_same_MAP",
+    "select_models_using_reserved_residuals",
+    "automatic_exclusion_or_domain_expansion",
+    "claim_empirical_validation_from_synthetic_checks",
+    "change_public_model_or_existing_CI"
+  ]
+}

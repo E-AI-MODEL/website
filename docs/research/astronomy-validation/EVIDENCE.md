@@ -40,3 +40,7 @@ Zie [audit](wp3/audit/README.md), [uitvoer](wp3/audit/python-run.log) en [Gaia-b
 ## Verduidelijking bronrechten en nieuwe Gaia-proef
 
 De toestemming voor herpublicatie van de losse Donlon-CSV's is niet vastgesteld en wordt niet als voorwaarde gesteld voor de berekeningen zonder spiegel. De eerdere generieke CC BY-vermelding voor het gepubliceerde artikel is gecorrigeerd; de preprint, uitgeversversie en losse data hebben afzonderlijke voorwaarden. Geen ruwe broncatalogi in deze repository of openbare artifacts. Gaia-run 46306663768 faalde door ontbrekende numpy.in1d in de NumPy/Astropy-combinatie. Herstelde run 46307138011 was bij laatste inspectie bezig. Geen overlapwaarde afleiden uit een mislukte of lopende proef. WP4 nog niet gestart.
+
+## WP4a: protocol voorafgaand aan afstelling
+
+Gebruiker autoriseert beperkte voortgang met Ou en Bovy & Rix, zonder gecombineerde Gaia-likelihood en zonder bronbestanden te spiegelen. [Toetsprotocol](wp4a/README.md), [machineleesbare instellingen](wp4a/protocol.json), [bronnen](wp4a/SOURCES.md) en [protocolcontrole](wp4a/validate_protocol.py). Vijf modellen, vaste inputidentiteiten, brede priorgrenzen, expliciete systematische foutscenario's, radiale bloktoets, optimizer- en samplercriteria en externe-reserveringsregels. Geen fit, geen score op gereserveerde data. Historische WP3-register blijft bevroren als provenance; de latere scopebeslissing staat hier. Exacte Gaia-overlap blijft onbekend. De gerapporteerde nul-cross-correlatie is een werkmodel, geen bewijs van onafhankelijkheid. WP4b–e nog niet gestart.
