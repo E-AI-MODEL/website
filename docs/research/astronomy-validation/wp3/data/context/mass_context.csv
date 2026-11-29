@@ -1,0 +1,7 @@
+id,quantity,value,err_minus,err_plus,unit,scope,source
+LN2015_disk,stellar_disk_mass,5.17,1.11,1.11,1e10_Msun,Kroupa_IMF_exponential_disk,https://doi.org/10.1088/0004-637X/806/1/96
+LN2015_bulge,stellar_bulge_bar_mass,0.91,0.07,0.07,1e10_Msun,Kroupa_IMF,https://doi.org/10.1088/0004-637X/806/1/96
+NS2016_total,neutral_HI_H2_mass,8.0,,,1e9_Msun,within_30_kpc_kinematic_distances_helium_convention_unverified,https://arxiv.org/abs/1511.08877
+NS2016_HI_fraction,HI_fraction,0.89,,,fraction,of_HI_plus_H2_mass,https://arxiv.org/abs/1511.08877
+L2025_Kroupa,stellar_and_remnant_density,0.040,0.006,0.012,Msun_pc-3,mean_within_100pc_Kroupa_IMF,https://arxiv.org/abs/2507.06052
+L2025_Chabrier,stellar_and_remnant_density,0.037,0.006,0.012,Msun_pc-3,mean_within_100pc_Chabrier_IMF_same_data,https://arxiv.org/abs/2507.06052

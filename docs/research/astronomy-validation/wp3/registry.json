@@ -59,7 +59,8 @@
         "solar parameters",
         "tracer density profile",
         "Eilers methodology"
-      ]
+      ],
+      "publisher_table_verified": true
     },
     {
       "id": "bovy_rix2013",
@@ -124,7 +125,8 @@
         "Shklovskii",
         "GR",
         "solar acceleration"
-      ]
+      ],
+      "blocker": "Publisher abstract reports 27 binary sources; pinned v3 CSV returned 26 rows. Source-version difference unresolved; do not silently add or assume missing row. Confirm before WP4 external scoring."
     },
     {
       "id": "licquia_newman2015",

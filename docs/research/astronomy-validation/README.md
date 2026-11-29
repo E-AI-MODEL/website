@@ -13,9 +13,10 @@ Dit dossier staat buiten de publicatiebron van de website. De oorspronkelijke be
 - [Originele controlehashes](wp1/SHA256SUMS)
 - [WP2 fysische audit](wp2/README.md)
 - [WP2 parameterregister](wp2/PARAMETERS.md)
+- [WP3 brondata en indeling](wp3/README.md)
 
 ## Status
 
-WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3–WP7: gepland, niet uitgevoerd.
+WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3: eerste datasetrelease en rolverdeling uitgevoerd; bronversies, crossmatch en covariantie deels open. WP4–WP7: gepland, niet uitgevoerd.
 
 Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief de volledige ruwe resultaten en de eerste poging. De oorspronkelijke paden en inhoud zijn behouden. Zie [archiefverantwoording](wp1/ARCHIVE.md) en [volledige controlelijst](wp1/ARCHIVE-SHA256SUMS). De ZIP-container zelf staat niet in GitHub. De eerdere afzonderlijke tegenproef is nog niet volledig overgezet.

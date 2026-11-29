@@ -24,7 +24,14 @@
     "within_20_kpc": 28,
     "outside_20_kpc": 9,
     "strictly_increasing_radii": true,
-    "positive_errors": true
+    "positive_errors": true,
+    "publisher_table_comparison": {
+      "url": "https://academic.oup.com/mnras/article/528/1/693/7513209",
+      "rows": 37,
+      "numeric_fields": 185,
+      "mismatches": 0,
+      "method": "compare all five fields of all published rows numerically against archived preprint extraction"
+    }
   },
   "bovy_rix": {
     "rows": 43,
@@ -111,7 +118,8 @@
     "invalid_required_fields": [],
     "raw_file_rehosted": false,
     "license": null,
-    "source_read_by_connector": true
+    "source_read_by_connector": true,
+    "paper_count_note": "Publisher abstract reports 27 binary sources; pinned v3 CSV returned 26 rows. Source-version difference unresolved; do not silently add or assume missing row. Confirm before WP4 external scoring."
   },
   "archived_blobs": [
     {
@@ -137,5 +145,9 @@
     "No likelihood fit or model scoring",
     "No proof of statistical independence",
     "External direct download route not run in container (DNS failure)"
-  ]
+  ],
+  "archive_readback": {
+    "commit": "a1e9756fdd36c6daac0308623d2495a85f563d5c",
+    "blobs_verified": 3
+  }
 }
