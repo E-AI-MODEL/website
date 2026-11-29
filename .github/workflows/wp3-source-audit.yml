@@ -1,0 +1,24 @@
+name: WP3 source audit
+on:
+  push:
+    branches:
+      - research/wp3-source-audit-run
+    paths:
+      - .github/workflows/wp3-source-audit.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Validate archived CSV identities and schema
+        working-directory: docs/research/astronomy-validation/wp3
+        run: python validate_wp3.py
+      - name: Fetch and validate pinned binary pulsars
+        working-directory: docs/research/astronomy-validation/wp3
+        run: python fetch_pulsars.py "$RUNNER_TEMP/donlon-binary.csv"
