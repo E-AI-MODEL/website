@@ -30,7 +30,8 @@ def gate():
     need(PROTOCOL_BLOB==PLAN["protocol_blob"],"protocol changed")
     cases=[c for batch in PLAN["batches"].values() for c in batch]
     counts={k:sum(c["kind"]==k for c in cases) for k in ("block","sensitivity","synthetic")}
-    need(counts=={k:PLAN["counts"][k] for k in counts} and len(cases)==154,"case counts")
+    expected_counts={"block":PLAN["counts"]["blocks"],"sensitivity":PLAN["counts"]["sensitivity"],"synthetic":PLAN["counts"]["synthetic"]}
+    need(counts==expected_counts and len(cases)==PLAN["counts"]["total"]==154,"case counts")
     need(len(set(c["id"] for c in cases))==154,"case ids")
     expected={(m,p,b) for m in ("M1","M2","M3","M4") for p in ("log","linear") for b in ("ou_block_1","ou_block_2","ou_block_3","bovy_block_1","bovy_block_2","bovy_block_3")}
     need({(c["model"],c["prior"],c["scope"]) for c in cases if c["kind"]=="block"}==expected,"block design")
