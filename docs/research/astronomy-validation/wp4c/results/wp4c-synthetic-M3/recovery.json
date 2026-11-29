@@ -1,0 +1,23 @@
+{
+  "truth": {
+    "Md": 6.4,
+    "Mb": 0.95,
+    "Mh": 1.1,
+    "c2": 11.0,
+    "a": 2.9,
+    "b": 0.35
+  },
+  "truth_within_parameter_90pct": {
+    "Md": true,
+    "Mb": true,
+    "Mh": true,
+    "c2": true,
+    "a": true,
+    "b": true
+  },
+  "latent_truth_fraction_inside_90pct": 1.0,
+  "latent_truth_rmse_ou": 1.2869262758784057,
+  "latent_truth_rmse_bovy": 4.01508827591882,
+  "diagnostics_passed": true,
+  "interpretation": "One noisy simulated dataset per halo. Coverage is descriptive, not a calibrated coverage test or required recovery of degenerate individual parameters."
+}
