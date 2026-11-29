@@ -1,5 +1,5 @@
 {
-  "version": "WP4a-v1.0",
+  "version": "WP4a-v1.1",
   "status": "frozen_design_before_any_WP4_fit",
   "date": "2026-11-29",
   "parent_commit": "2c41629ffa98bd36afdd13247068e0b68122f023",
@@ -190,7 +190,7 @@
   ],
   "covariance": {
     "formula": "C_ij=delta_ij*s_i^2 + q_i*q_j*f^2*(w+(1-w)*exp(-0.5*((R_i-R_j)/L)^2))",
-    "q": "fixed_published_observed_positive_value",
+    "q": "fixed_M0_predictions_at_native_row_positions_under_primary_geometry_never_observed_y_or_fitted_model",
     "w": 0.5,
     "stat_error_ou": "arithmetic_mean_of_upper_lower",
     "stat_error_sensitivity": [
@@ -231,7 +231,7 @@
     },
     "cross_primary_rho": 0,
     "one_factor_at_a_time": true,
-    "note": "working covariance scenarios, not measured covariance or confidence intervals. Bovy f values are stress assumptions. Ou f based on paper's estimated 2–4 percent systematic scale, not validated Gaussian sd. Cross-block Cij=rho*f_ou*f_bovy*w*q_i*q_j; rho scenario only on shared global latent terms."
+    "note": "working covariance scenarios, not measured covariance or confidence intervals. Bovy f values are stress assumptions. Ou f based on paper's estimated 2–4 percent systematic scale, not validated Gaussian sd. Cross-block Cij=rho*f_ou*f_bovy*w*q_i*q_j; rho scenario only on shared global latent terms. Scale vector from frozen M0, not measured target values; fixed across models, folds and all sensitivity scenarios, including geometry. This avoids a held-out-target-dependent variance and supplies a conditional working likelihood."
   },
   "optimizer": {
     "method": "L-BFGS-B in log parameters; finite differences or analytic gradient verified",
@@ -271,7 +271,8 @@
       "whitened_residual_quadratic",
       "boundary_and_jacobian_diagnostics"
     ],
-    "note": "cross-validation of correlated working likelihood only, not external replication; estimate conditional on fitted parameters at WP4b, posterior predictive at WP4c"
+    "note": "cross-validation of correlated working likelihood only, not external replication; estimate conditional on fitted parameters at WP4b, posterior predictive at WP4c C is fixed without reading target observations; use only training y for conditional mean. Evaluate held-out y only in scoring.",
+    "primary_comparison": "paired differences in summed and per-row conditional log score vs M0 by family and scenario; all blocks reported; no claim of independent-fold standard errors"
   },
   "mcmc": {
     "sampler": "NUTS",
@@ -304,7 +305,7 @@
     ],
     "no_refit_on_reserved": true,
     "no_residual_exclusion": true,
-    "pass_claim": "no superiority claim without consistent improvement over M0 on both reserved families under prespecified scenarios; even then conditional on assumptions; if evidence conflicts report no general winner"
+    "pass_claim": "Report delta log predictive density vs M0 for each frozen model and each family separately. A positive difference in both families across all prespecified sensitivity scenarios is only descriptive consistent improvement. Statistical superiority requires a prespecified uncertainty estimate respecting group/cross-source dependence, not established here. No ranking-based refit or model selection using reserved data."
   },
   "stages": {
     "WP4a": "protocol only; no fit or score",

@@ -34,6 +34,7 @@ def check(cfg):
     require(cfg["status"]=="frozen_design_before_any_WP4_fit","not frozen")
     lock=cfg["input_lock"]
     require(lock["no_combined_gaia_likelihood"] is True,"Gaia pooling prohibited")
+    require(cfg["covariance"]["q"]=="fixed_M0_predictions_at_native_row_positions_under_primary_geometry_never_observed_y_or_fitted_model","target-dependent covariance scale")
     require([x["id"] for x in lock["development"]]==["ou2024","bovy_rix2013"],"wrong development roles")
     require(set(lock["diagnostic_only"])=={"poder2023","feng2026"} and set(lock["reserved"])=={"reid2019","donlon2025_binary_v3"},"wrong withheld roles")
     expected={
