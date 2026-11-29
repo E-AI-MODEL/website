@@ -1,0 +1,20 @@
+name: WP3 Gaia fallback
+on:
+  push:
+    branches:
+      - research/wp3-source-audit-run
+    paths:
+      - .github/workflows/wp3-gaia-fallback.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: pip install astropy==7.1.1
+      - run: python docs/research/astronomy-validation/wp3/probe_gaia_fallback.py
