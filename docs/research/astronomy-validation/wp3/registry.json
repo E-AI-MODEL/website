@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-29",
+  "version": "WP3-v0.1",
+  "purpose": "Frozen data roles before WP4; not blind holdout",
+  "datasets": [
+    {
+      "id": "poder2023",
+      "role": "known_diagnostic_only",
+      "source": "https://doi.org/10.1051/0004-6361/202346474",
+      "file": "../wp1/fixture.json",
+      "rows": 8,
+      "observable": "vc(R)",
+      "family": "Gaia DR3 red giants",
+      "dependencies": [
+        "Gaia DR3",
+        "solar parameters",
+        "Jeans/inference assumptions"
+      ]
+    },
+    {
+      "id": "feng2026",
+      "role": "known_diagnostic_only",
+      "source": "https://doi.org/10.1093/mnras/stag011",
+      "file": "../wp1/fixture.json",
+      "rows": 12,
+      "observable": "vc(R)",
+      "family": "Gaia DR3 classical Cepheids",
+      "dependencies": [
+        "Gaia DR3",
+        "solar parameters",
+        "asymmetric drift",
+        "Cepheid distances"
+      ]
+    },
+    {
+      "id": "ou2024",
+      "role": "development",
+      "source": "https://doi.org/10.1093/mnras/stae034",
+      "extracted_from": "https://arxiv.org/html/2303.12838v2",
+      "table": "Table 1",
+      "file": "data/development/ou2024_table1.csv",
+      "git_blob": "f5ea7a611ea9e7b6a1b0dfdb3c196dd2bce6c2e1",
+      "rows": 37,
+      "native_R0_kpc": 8.178,
+      "native_zsun_kpc": 0.0208,
+      "native_solar_vxyz_kms": [
+        5.1,
+        247.3,
+        7.8
+      ],
+      "family": "APOGEE DR17 + Gaia DR3 + 2MASS/WISE, spectrophotometric parallax",
+      "observable": "circular speed",
+      "uncertainty": "asymmetric statistical errors; systematic budget 2–4% to 22 kpc, >15% farther out; covariance not supplied here",
+      "fit_scope": "R<=20 kpc; other rows out-of-domain diagnostic; no fit with formal errors alone",
+      "dependencies": [
+        "Gaia DR3",
+        "APOGEE",
+        "Jeans",
+        "solar parameters",
+        "tracer density profile",
+        "Eilers methodology"
+      ]
+    },
+    {
+      "id": "bovy_rix2013",
+      "role": "development",
+      "source": "https://doi.org/10.1088/0004-637X/779/2/115",
+      "extracted_from": "https://arxiv.org/html/1309.0809v3",
+      "table": "Published Table 3; arXiv HTML v3 labels it 6",
+      "file": "data/development/bovy_rix2013_table3.csv",
+      "git_blob": "4a20f8a857a4ca2566fe0527c0614cc026d0bff4",
+      "rows": 43,
+      "native_R0_kpc": 8,
+      "native_z_kpc": 1.1,
+      "observable": "abs(Kz)/(2piG), not column density; both representations retained",
+      "uncertainty": "reported MAP errors, shared SEGUE distance scale and fixed fiducial potential assumptions",
+      "fit_scope": "Kz column ONLY; preserve R-R0 for new R0 as authors specify",
+      "dependencies": [
+        "SDSS/SEGUE G dwarfs",
+        "action-based DF",
+        "photometric distance scale",
+        "fiducial R0/vc/slope"
+      ]
+    },
+    {
+      "id": "reid2019",
+      "role": "reserved_external_method",
+      "source": "https://doi.org/10.3847/1538-4357/ab4a11",
+      "extracted_from": "https://arxiv.org/html/1910.03357v1",
+      "catalog": "https://doi.org/10.26093/cds/vizier.18850131",
+      "table": "Table 1 arXiv v1, VizieR catalogue confirms 199 rows; final row equality not checked",
+      "file": "data/reserved/reid2019_table1.csv",
+      "git_blob": "ea2aad93a6724dc847df6a8cd164886379e9eb0e",
+      "rows": 199,
+      "unique_source_names": 198,
+      "observable": "RA Dec, trigonometric parallax, east/north proper motions, V_LSR",
+      "family": "VLBI maser astrometry and radio velocities",
+      "uncertainty": "per measurement errors; source peculiar motions/spiral streaming; shared name group for rows 172/173",
+      "fit_scope": "none until freeze; forward model distance/solar nuisance; no naive 1/parallax or use of Reid fit-derived parameters for calibration",
+      "dependencies": [
+        "VLBA/VERA/EVN/LBA",
+        "solar motion",
+        "radio line velocities",
+        "spiral streaming"
+      ]
+    },
+    {
+      "id": "donlon2025_binary_v3",
+      "role": "reserved_external_method",
+      "source": "https://doi.org/10.1103/PhysRevD.111.103036",
+      "upstream": "https://github.com/thomasdonlon/Empirical_Model_MSP_Spindown_Accels",
+      "commit": "6cb4e31f6b2e732f5973b024634507c2e4f59988",
+      "path": "v3/binary_only.csv",
+      "git_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
+      "rows": 26,
+      "raw_archived": false,
+      "license": "no explicit repository license found; fetch pinned upstream",
+      "observable": "ALOS_PB differential line-of-sight acceleration, mm/s/yr",
+      "uncertainty": "reported errors; distance, Shklovskii and GR corrections; disequilibrium/local companions",
+      "fit_scope": "none until freeze; binary only; no spin-derived acceleration; no duplicate fit-derived rho_DM",
+      "dependencies": [
+        "pulsar timing",
+        "curated distances",
+        "Shklovskii",
+        "GR",
+        "solar acceleration"
+      ]
+    },
+    {
+      "id": "licquia_newman2015",
+      "role": "context_prior_candidate",
+      "source": "https://doi.org/10.1088/0004-637X/806/1/96",
+      "observable": "stellar disk and bulge+bar masses",
+      "dependencies": [
+        "literature meta-analysis",
+        "IMF",
+        "R0",
+        "exponential disk",
+        "local density"
+      ]
+    },
+    {
+      "id": "nakanishi_sofue2016",
+      "role": "context_prior_candidate",
+      "source": "https://arxiv.org/abs/1511.08877",
+      "observable": "H I and H2 gas budget",
+      "dependencies": [
+        "HI/CO surveys",
+        "assumed rotation curve",
+        "kinematic distances",
+        "CO-to-H2 conversion"
+      ]
+    },
+    {
+      "id": "lutsenko2025",
+      "role": "context_photometric_census",
+      "source": "https://arxiv.org/abs/2507.06052",
+      "observable": "100 pc stellar+remnant mean density",
+      "dependencies": [
+        "Gaia Catalogue of Nearby Stars",
+        "binary correction",
+        "IMF",
+        "stellar models"
+      ]
+    },
+    {
+      "id": "gravity2022",
+      "role": "solar_geometry_candidate",
+      "source": "https://doi.org/10.1051/0004-6361/202142465",
+      "observable": "S2 orbit R0 and central mass",
+      "dependencies": [
+        "GRAVITY infrared astrometry",
+        "S2 spectroscopy",
+        "joint orbital fit"
+      ]
+    }
+  ]
+}
