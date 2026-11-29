@@ -1,0 +1,1827 @@
+{
+  "status": "passed_no_external_model_scores",
+  "geometry_cases": 64,
+  "max_direction_component_error": 1.1860554496867515e-07,
+  "max_position_error_kpc": 3.404054384503752e-05,
+  "max_velocity_projection_error_kms": 0.0004043003054334804,
+  "max_force_relative_error": 1.337704741990234e-15,
+  "posterior_files_verified": 80,
+  "timing_reconstruction": {
+    "max_shk_rel": 0.004467294254309478,
+    "max_alos_abs": 0.0417119477716954,
+    "max_error_abs": 0.01172882791563623
+  },
+  "selection_counts": {
+    "reid": {
+      "included": 160,
+      "total": 199
+    },
+    "pulsar": {
+      "included": 25,
+      "total": 26
+    }
+  },
+  "selection_max_grid_difference": 0.0012354246019872228,
+  "selection": [
+    {
+      "family": "reid",
+      "id": "1",
+      "domain_probability": 0.9999896114054774,
+      "coarse_probability": 0.9999896114088661,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "2",
+      "domain_probability": 0.994463988401343,
+      "coarse_probability": 0.9944640149797676,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "3",
+      "domain_probability": 0.9701259125552344,
+      "coarse_probability": 0.9701259617640386,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "4",
+      "domain_probability": 0.9999999999965157,
+      "coarse_probability": 0.9999999999965162,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "5",
+      "domain_probability": 0.007517909656456134,
+      "coarse_probability": 0.007522928116879234,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "6",
+      "domain_probability": 0.9999999956431995,
+      "coarse_probability": 0.9999999956432919,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "7",
+      "domain_probability": 0.0040788446879847185,
+      "coarse_probability": 0.004077441404466501,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "8",
+      "domain_probability": 0.9619987902713051,
+      "coarse_probability": 0.9619988141015458,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "9",
+      "domain_probability": 0.17635769436661222,
+      "coarse_probability": 0.1764844376265406,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "10",
+      "domain_probability": 5.1382070543518e-05,
+      "coarse_probability": 5.138189181887537e-05,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "11",
+      "domain_probability": 0.3230841040671193,
+      "coarse_probability": 0.3229168364765106,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "12",
+      "domain_probability": 0.29660594121868594,
+      "coarse_probability": 0.296713291489552,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "13",
+      "domain_probability": 0.2911116787357656,
+      "coarse_probability": 0.2912552481097598,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "14",
+      "domain_probability": 0.9999822468593877,
+      "coarse_probability": 0.9999824235496269,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "15",
+      "domain_probability": 0.960778940301254,
+      "coarse_probability": 0.960779032919303,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "16",
+      "domain_probability": 0.9969874058966481,
+      "coarse_probability": 0.9969990128202256,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "17",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "18",
+      "domain_probability": 0.4102697429595419,
+      "coarse_probability": 0.4102697408451796,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "19",
+      "domain_probability": 0.008525905166520405,
+      "coarse_probability": 0.008571329987178404,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "20",
+      "domain_probability": 0.9945409939686021,
+      "coarse_probability": 0.9945410024578633,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "21",
+      "domain_probability": 2.855450512026156e-05,
+      "coarse_probability": 2.8796453053462124e-05,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "22",
+      "domain_probability": 0.7951889508690388,
+      "coarse_probability": 0.7953504842001805,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "23",
+      "domain_probability": 0.011294693655923813,
+      "coarse_probability": 0.011224999047176576,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "24",
+      "domain_probability": 0.5967373553483103,
+      "coarse_probability": 0.5979727799502975,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "25",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "26",
+      "domain_probability": 0.7371530552700568,
+      "coarse_probability": 0.736869749779587,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "27",
+      "domain_probability": 0.005656315769230064,
+      "coarse_probability": 0.005688884996907034,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "28",
+      "domain_probability": 0.99999999952334,
+      "coarse_probability": 0.9999999995233463,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "29",
+      "domain_probability": 0.9936082726476692,
+      "coarse_probability": 0.9936082808963049,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "30",
+      "domain_probability": 0.9996351070811885,
+      "coarse_probability": 0.9996351076541946,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "31",
+      "domain_probability": 0.9999999999802776,
+      "coarse_probability": 0.9999999999802772,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "32",
+      "domain_probability": 0.9999984696072032,
+      "coarse_probability": 0.9999984594183646,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "33",
+      "domain_probability": 0.9714628180933178,
+      "coarse_probability": 0.9714629742929284,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "34",
+      "domain_probability": 0.7036477094697934,
+      "coarse_probability": 0.7036477999474231,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "35",
+      "domain_probability": 0.9999999973083783,
+      "coarse_probability": 0.99999999730838,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "36",
+      "domain_probability": 0.9999999999999994,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "37",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "38",
+      "domain_probability": 0.24486784000064346,
+      "coarse_probability": 0.24486779210789295,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "39",
+      "domain_probability": 0.9753588029111048,
+      "coarse_probability": 0.975252566300576,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "40",
+      "domain_probability": 0.8978628154044297,
+      "coarse_probability": 0.8978628333705415,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "41",
+      "domain_probability": 0.9669135383384185,
+      "coarse_probability": 0.9669404343843475,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "42",
+      "domain_probability": 0.9999999999952893,
+      "coarse_probability": 0.9999999999952531,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "43",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "44",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "45",
+      "domain_probability": 0.8466215359956138,
+      "coarse_probability": 0.8466217402714346,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "46",
+      "domain_probability": 0.42004174244466386,
+      "coarse_probability": 0.4197717661951356,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "47",
+      "domain_probability": 0.8868385251386643,
+      "coarse_probability": 0.8868385368407499,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "48",
+      "domain_probability": 0.5813440045087115,
+      "coarse_probability": 0.5811802397309939,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "49",
+      "domain_probability": 0.4576569055990263,
+      "coarse_probability": 0.45789323523302833,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "50",
+      "domain_probability": 0.42169724291788735,
+      "coarse_probability": 0.4216972034470007,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "51",
+      "domain_probability": 0.7358888000541512,
+      "coarse_probability": 0.7362514857455,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "52",
+      "domain_probability": 0.26856304808514186,
+      "coarse_probability": 0.2685897330703635,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "53",
+      "domain_probability": 0.45424947563529444,
+      "coarse_probability": 0.45484778754165617,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "54",
+      "domain_probability": 0.11123241110796744,
+      "coarse_probability": 0.11127887062237324,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "55",
+      "domain_probability": 0.9922475233593872,
+      "coarse_probability": 0.9922475304431413,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "56",
+      "domain_probability": 0.036207860540579874,
+      "coarse_probability": 0.03612260685287746,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "57",
+      "domain_probability": 0.6889348045573723,
+      "coarse_probability": 0.6892153118896932,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "58",
+      "domain_probability": 0.005136021121837113,
+      "coarse_probability": 0.005143313788465033,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "59",
+      "domain_probability": 0.07174483245510135,
+      "coarse_probability": 0.07174470927907624,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "60",
+      "domain_probability": 0.6814963083975352,
+      "coarse_probability": 0.6814985642205386,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "61",
+      "domain_probability": 0.5485896038111202,
+      "coarse_probability": 0.5488314158447614,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "62",
+      "domain_probability": 0.23683279297973464,
+      "coarse_probability": 0.23683271223768468,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "63",
+      "domain_probability": 0.9723629290583174,
+      "coarse_probability": 0.9724557643291869,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "64",
+      "domain_probability": 0.9999066235170284,
+      "coarse_probability": 0.9999074142516069,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "65",
+      "domain_probability": 0.7041276278327636,
+      "coarse_probability": 0.704210212818799,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "66",
+      "domain_probability": 0.9368502338916523,
+      "coarse_probability": 0.9368503022929604,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "67",
+      "domain_probability": 0.981210384112074,
+      "coarse_probability": 0.9811365958246445,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "68",
+      "domain_probability": 0.9982449441701196,
+      "coarse_probability": 0.9982449483160114,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "69",
+      "domain_probability": 0.8717721681814009,
+      "coarse_probability": 0.8717721996715951,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "70",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 0.9999999999999994,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "71",
+      "domain_probability": 0.9999999999999938,
+      "coarse_probability": 0.9999999999999942,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "72",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "73",
+      "domain_probability": 0.9999999990398465,
+      "coarse_probability": 0.9999999990428531,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "74",
+      "domain_probability": 0.9999999424076136,
+      "coarse_probability": 0.9999999424076372,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "75",
+      "domain_probability": 0.9999167190724814,
+      "coarse_probability": 0.9999167191079974,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "76",
+      "domain_probability": 0.9999999999999887,
+      "coarse_probability": 0.9999999999999885,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "77",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "78",
+      "domain_probability": 0.9995934821175819,
+      "coarse_probability": 0.9995924387538276,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "79",
+      "domain_probability": 0.9999999994467985,
+      "coarse_probability": 0.9999999994467987,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "80",
+      "domain_probability": 0.9999999999999987,
+      "coarse_probability": 0.9999999999999991,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "81",
+      "domain_probability": 0.9999993354239044,
+      "coarse_probability": 0.9999993354242783,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "82",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "83",
+      "domain_probability": 0.9999999962738712,
+      "coarse_probability": 0.9999999962738766,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "84",
+      "domain_probability": 0.998529259316454,
+      "coarse_probability": 0.9985317699583767,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "85",
+      "domain_probability": 0.9999999997782106,
+      "coarse_probability": 0.9999999997773821,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "86",
+      "domain_probability": 0.9995162219908128,
+      "coarse_probability": 0.999515332544918,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "87",
+      "domain_probability": 0.9999996888707227,
+      "coarse_probability": 0.9999996897305117,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "88",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "89",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "90",
+      "domain_probability": 0.9999999999999994,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "91",
+      "domain_probability": 0.9999999999999994,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "92",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "93",
+      "domain_probability": 0.9999999990095271,
+      "coarse_probability": 0.9999999990095298,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "94",
+      "domain_probability": 0.9999702193056478,
+      "coarse_probability": 0.9999702690068093,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "95",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "96",
+      "domain_probability": 0.9957898700471456,
+      "coarse_probability": 0.9957966376458802,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "97",
+      "domain_probability": 0.9993657734391859,
+      "coarse_probability": 0.9993657737367265,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "98",
+      "domain_probability": 0.9999999981598667,
+      "coarse_probability": 0.9999999981598677,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "99",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "100",
+      "domain_probability": 0.9997598342992792,
+      "coarse_probability": 0.9997598345252813,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "101",
+      "domain_probability": 0.9968793246825828,
+      "coarse_probability": 0.9968735647512081,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "102",
+      "domain_probability": 0.9999997854931667,
+      "coarse_probability": 0.999999786134057,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "103",
+      "domain_probability": 0.9999351816677878,
+      "coarse_probability": 0.9999353255912282,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "104",
+      "domain_probability": 0.9992007534542725,
+      "coarse_probability": 0.9992007541686225,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "105",
+      "domain_probability": 0.9999997613522752,
+      "coarse_probability": 0.9999997613525209,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "106",
+      "domain_probability": 0.9999999999999092,
+      "coarse_probability": 0.9999999999999082,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "107",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "108",
+      "domain_probability": 0.9999999999999268,
+      "coarse_probability": 0.9999999999999267,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "109",
+      "domain_probability": 0.9999999999999994,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "110",
+      "domain_probability": 0.9999995795246039,
+      "coarse_probability": 0.9999995795250902,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "111",
+      "domain_probability": 0.9999980639076942,
+      "coarse_probability": 0.9999980685398298,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "112",
+      "domain_probability": 0.99999687914991,
+      "coarse_probability": 0.999996871606834,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "113",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "114",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "115",
+      "domain_probability": 0.9999999954674332,
+      "coarse_probability": 0.9999999954674376,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "116",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "117",
+      "domain_probability": 0.9999991369050352,
+      "coarse_probability": 0.9999991369060841,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "118",
+      "domain_probability": 0.9999999999509435,
+      "coarse_probability": 0.9999999999509432,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "119",
+      "domain_probability": 0.9996925243904093,
+      "coarse_probability": 0.9996925245057441,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "120",
+      "domain_probability": 0.9978358781813382,
+      "coarse_probability": 0.9978358786178663,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "121",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "122",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "123",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "124",
+      "domain_probability": 0.9999999995040311,
+      "coarse_probability": 0.999999999504032,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "125",
+      "domain_probability": 0.9999999998489829,
+      "coarse_probability": 0.9999999998489827,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "126",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "127",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "128",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "129",
+      "domain_probability": 0.9999999456818981,
+      "coarse_probability": 0.9999999456819889,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "130",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "131",
+      "domain_probability": 0.9999999999964079,
+      "coarse_probability": 0.9999999999964084,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "132",
+      "domain_probability": 0.9999999979661461,
+      "coarse_probability": 0.9999999979608072,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "133",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "134",
+      "domain_probability": 0.9716930840825128,
+      "coarse_probability": 0.9716930911873852,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "135",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "136",
+      "domain_probability": 0.9998682753016523,
+      "coarse_probability": 0.9998684441008973,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "137",
+      "domain_probability": 0.9999999990839407,
+      "coarse_probability": 0.9999999990839445,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "138",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "139",
+      "domain_probability": 0.999999999998073,
+      "coarse_probability": 0.9999999999980781,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "140",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "141",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "142",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "143",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "144",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "145",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "146",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "147",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "148",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "149",
+      "domain_probability": 1.0,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "150",
+      "domain_probability": 0.9999017808822795,
+      "coarse_probability": 0.9999017809234371,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "151",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "152",
+      "domain_probability": 1.0,
+      "coarse_probability": 1.0000000000000007,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "153",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "154",
+      "domain_probability": 0.9999948447163276,
+      "coarse_probability": 0.9999948447234424,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "155",
+      "domain_probability": 0.9722469491120714,
+      "coarse_probability": 0.9722469509599387,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "156",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "157",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "158",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "159",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "160",
+      "domain_probability": 0.9999871061734728,
+      "coarse_probability": 0.999987130052582,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "161",
+      "domain_probability": 0.9999999998839164,
+      "coarse_probability": 0.9999999998836843,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "162",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "163",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "164",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "165",
+      "domain_probability": 0.9992796553297852,
+      "coarse_probability": 0.9992788459878814,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "166",
+      "domain_probability": 0.9949990066670826,
+      "coarse_probability": 0.9949990071737232,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "167",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "168",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "169",
+      "domain_probability": 0.9999999999973668,
+      "coarse_probability": 0.9999999999973731,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "170",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "171",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999993,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "172",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "173",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "174",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "175",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "176",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "177",
+      "domain_probability": 0.9961493825991006,
+      "coarse_probability": 0.9961462506212054,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "178",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "179",
+      "domain_probability": 0.9999957849414876,
+      "coarse_probability": 0.9999957849479713,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "180",
+      "domain_probability": 0.9999999446252126,
+      "coarse_probability": 0.9999999445468037,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "181",
+      "domain_probability": 0.9999999999999997,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "182",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "183",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "184",
+      "domain_probability": 0.9333839102518919,
+      "coarse_probability": 0.9334475692783484,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "reid",
+      "id": "185",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000007,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "186",
+      "domain_probability": 0.9992283871975732,
+      "coarse_probability": 0.9992283872634875,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "187",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "188",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "189",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "190",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "191",
+      "domain_probability": 1.0,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "192",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "193",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "194",
+      "domain_probability": 0.9999998895716605,
+      "coarse_probability": 0.999999889572014,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "195",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "196",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "197",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "198",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "reid",
+      "id": "199",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0218+4232",
+      "domain_probability": 0.999999999999999,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0437-4715",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0613-0200",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000004,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0737-3039A/B",
+      "domain_probability": 1.0,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0740+6620",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J0751+1807",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1012+5307",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 0.9999999999999998,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1017-7156",
+      "domain_probability": 1.0000000000000009,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1022+1001",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1125-6014",
+      "domain_probability": 0.9999999999999996,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1455-3330",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1518+4904",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1600-3053",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1603-7202",
+      "domain_probability": 0.9999999999995233,
+      "coarse_probability": 0.9999999999995222,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1614-2230",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1640+2224",
+      "domain_probability": 1.0000000000000009,
+      "coarse_probability": 0.9999999999999997,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1713+0747",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 0.9999999999999994,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1738+0333",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1741+1351",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1909-3744",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 1.0,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "B1913+16",
+      "domain_probability": 0.9999999999999999,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J1933-6211",
+      "domain_probability": 0.9999999999999992,
+      "coarse_probability": 1.0000000000000002,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J2129-5721",
+      "domain_probability": 0.7077887462953507,
+      "coarse_probability": 0.707588401568591,
+      "included": false,
+      "reason": "insufficient_distance_support"
+    },
+    {
+      "family": "pulsar",
+      "id": "J2145-0750",
+      "domain_probability": 1.0000000000000004,
+      "coarse_probability": 0.9999999999999999,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J2222-0137",
+      "domain_probability": 1.0000000000000002,
+      "coarse_probability": 0.9999999999999993,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    },
+    {
+      "family": "pulsar",
+      "id": "J2234+0611",
+      "domain_probability": 0.9999999999999998,
+      "coarse_probability": 0.9999999999999996,
+      "included": true,
+      "reason": "domain_probability>=0.95"
+    }
+  ]
+}
