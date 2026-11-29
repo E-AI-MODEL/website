@@ -1,0 +1,2030 @@
+{
+  "run_scope": "WP4c extension, no reserved scoring",
+  "preflight": null,
+  "counts": {
+    "block": {
+      "planned": 48,
+      "passed": 0
+    },
+    "sensitivity": {
+      "planned": 72,
+      "passed": 0
+    },
+    "synthetic": {
+      "planned": 34,
+      "passed": 0
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_1-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_2-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-ou_block_3-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_1-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_2-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "block",
+        "id": "block-bovy_block_3-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-0-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 0,
+        "generation_seed": 2026120100,
+        "sampler_seed": 2026121000,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-0-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 0,
+        "generation_seed": 2026120100,
+        "sampler_seed": 2026121000,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-1-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 1,
+        "generation_seed": 2026120101,
+        "sampler_seed": 2026121001,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-1-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 1,
+        "generation_seed": 2026120101,
+        "sampler_seed": 2026121001,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-2-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 2,
+        "generation_seed": 2026120102,
+        "sampler_seed": 2026121002,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-2-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 2,
+        "generation_seed": 2026120102,
+        "sampler_seed": 2026121002,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-3-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 3,
+        "generation_seed": 2026120103,
+        "sampler_seed": 2026121003,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-3-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 3,
+        "generation_seed": 2026120103,
+        "sampler_seed": 2026121003,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-4-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 4,
+        "generation_seed": 2026120104,
+        "sampler_seed": 2026121004,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-4-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 4,
+        "generation_seed": 2026120104,
+        "sampler_seed": 2026121004,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-5-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 5,
+        "generation_seed": 2026120105,
+        "sampler_seed": 2026121005,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-5-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 5,
+        "generation_seed": 2026120105,
+        "sampler_seed": 2026121005,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-6-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 6,
+        "generation_seed": 2026120106,
+        "sampler_seed": 2026121006,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-6-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 6,
+        "generation_seed": 2026120106,
+        "sampler_seed": 2026121006,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-7-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 7,
+        "generation_seed": 2026120107,
+        "sampler_seed": 2026121007,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-log-7-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 7,
+        "generation_seed": 2026120107,
+        "sampler_seed": 2026121007,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-0-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 0,
+        "generation_seed": 2026120200,
+        "sampler_seed": 2026121100,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-0-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 0,
+        "generation_seed": 2026120200,
+        "sampler_seed": 2026121100,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-1-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 1,
+        "generation_seed": 2026120201,
+        "sampler_seed": 2026121101,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-1-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 1,
+        "generation_seed": 2026120201,
+        "sampler_seed": 2026121101,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-2-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 2,
+        "generation_seed": 2026120202,
+        "sampler_seed": 2026121102,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-2-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 2,
+        "generation_seed": 2026120202,
+        "sampler_seed": 2026121102,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-3-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 3,
+        "generation_seed": 2026120203,
+        "sampler_seed": 2026121103,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-3-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 3,
+        "generation_seed": 2026120203,
+        "sampler_seed": 2026121103,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-4-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 4,
+        "generation_seed": 2026120204,
+        "sampler_seed": 2026121104,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-4-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 4,
+        "generation_seed": 2026120204,
+        "sampler_seed": 2026121104,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-5-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 5,
+        "generation_seed": 2026120205,
+        "sampler_seed": 2026121105,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-5-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 5,
+        "generation_seed": 2026120205,
+        "sampler_seed": 2026121105,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-6-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 6,
+        "generation_seed": 2026120206,
+        "sampler_seed": 2026121106,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-6-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 6,
+        "generation_seed": 2026120206,
+        "sampler_seed": 2026121106,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-7-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 7,
+        "generation_seed": 2026120207,
+        "sampler_seed": 2026121107,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-linear-7-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 7,
+        "generation_seed": 2026120207,
+        "sampler_seed": 2026121107,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-fixed-swap-M3",
+        "model": "M3",
+        "prior": "log",
+        "generation_seed": 20261134,
+        "sampler_seed": 20261134,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "fixed_swapped"
+      },
+      "status": "missing"
+    },
+    {
+      "case": {
+        "kind": "synthetic",
+        "id": "synthetic-fixed-swap-M4",
+        "model": "M4",
+        "prior": "log",
+        "generation_seed": 20261133,
+        "sampler_seed": 20261133,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "fixed_swapped"
+      },
+      "status": "missing"
+    }
+  ],
+  "paired": [
+    {
+      "prior": "log",
+      "replicate": 0,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 1,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 2,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 3,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 4,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 5,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 6,
+      "complete": false
+    },
+    {
+      "prior": "log",
+      "replicate": 7,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 0,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 1,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 2,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 3,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 4,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 5,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 6,
+      "complete": false
+    },
+    {
+      "prior": "linear",
+      "replicate": 7,
+      "complete": false
+    }
+  ],
+  "block_scores": [
+    {
+      "model": "M1",
+      "prior": "log",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M1",
+      "prior": "log",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M1",
+      "prior": "linear",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M1",
+      "prior": "linear",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M2",
+      "prior": "log",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M2",
+      "prior": "log",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M2",
+      "prior": "linear",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M2",
+      "prior": "linear",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M3",
+      "prior": "log",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M3",
+      "prior": "log",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M3",
+      "prior": "linear",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M3",
+      "prior": "linear",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M4",
+      "prior": "log",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M4",
+      "prior": "log",
+      "family": "bovy",
+      "complete": false
+    },
+    {
+      "model": "M4",
+      "prior": "linear",
+      "family": "ou",
+      "complete": false
+    },
+    {
+      "model": "M4",
+      "prior": "linear",
+      "family": "bovy",
+      "complete": false
+    }
+  ],
+  "retained_draws": 0,
+  "reserved_data_read": false
+}
