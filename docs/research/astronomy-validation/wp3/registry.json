@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "version": "WP3-v0.2",
+  "version": "WP3-v0.3",
   "purpose": "Frozen data roles before WP4; not blind holdout",
   "datasets": [
     {
@@ -129,7 +129,7 @@
       "git_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
       "rows": 26,
       "raw_archived": false,
-      "license": "Article CC BY 4.0; no explicit licence for repository CSV established. Pinned source retrieval, no redistribution. Permission/licence required before mirroring.",
+      "license": "Separate rights: no explicit redistribution license for the standalone GitHub CSVs established. Published APS article and arXiv preprint have distinct publication terms. Use pinned author-provided source at runtime, cite and retain checksum; do not mirror or redistribute the source CSVs. Check applicable access/use conditions. Redistribution permission is NOT a prerequisite for this no-mirror workflow.",
       "observable": "ALOS_PB differential line-of-sight acceleration, mm/s/yr",
       "uncertainty": "reported errors; distance, Shklovskii and GR corrections; disequilibrium/local companions",
       "fit_scope": "none until freeze; binary only; no spin-derived acceleration; no duplicate fit-derived rho_DM",
@@ -157,7 +157,14 @@
         },
         "rule": "Preselect binary-only; Ding et al. 2023 supports primary PBDOT_ERR. Sensitivity uses alternate published acceleration error, never choose by fit."
       },
-      "source_validation_run": 46306322512
+      "source_validation_run": 46306322512,
+      "redistribution": {
+        "status": "not_in_scope",
+        "raw_mirroring": false,
+        "source_download_for_analysis": true,
+        "derived_results_only": true,
+        "rights_note": "No blanket licensing assertion; no original CSV bytes in our repository or public artifacts. Any later redistribution requires a separate rights review."
+      }
     },
     {
       "id": "licquia_newman2015",
@@ -215,6 +222,9 @@
     "validation_run": 46306322512,
     "gaia_probe_run": 46306424676,
     "gaia_fallback_run": 46306663768,
-    "wp4_authorization": "not started; source-control gate remains; no combined Gaia likelihood without verified membership and dependence model"
+    "wp4_authorization": "WP4 not started. Missing permission to redistribute source CSVs is not a blocker for the pinned, non-mirroring analysis workflow. Exact Gaia membership remains unknown; no combined Gaia likelihood or independence claim without an appropriate dependence model.",
+    "gaia_fallback_status": "run 46306663768 failed because of incompatible NumPy/Astropy (numpy.in1d missing); not evidence about overlap",
+    "gaia_bounded_run": 46307138011,
+    "gaia_bounded_status": "running at last inspection"
   }
 }

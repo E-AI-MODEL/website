@@ -36,3 +36,7 @@ Bronextractie en fixture zijn met de historische hashes gecontroleerd. Uitgevoer
 ## WP3 — uitgevoerde aanvullende bronaudit
 
 Zie [audit](wp3/audit/README.md), [uitvoer](wp3/audit/python-run.log) en [Gaia-bronproef](wp3/audit/gaia-probe.json). Run 46306211781: drie tabellen geslaagd, pulsarparser faalde op lege slotregel. Run 46306322512: beide scripts geslaagd, beide originele pulsar-CSV's op blobhash gecontroleerd, niet gespiegeld. 27 pulsars, 26 metingen; A/B één meting. Van 459 numerieke vergelijkingen 457 gelijk; twee onzekerheidsvelden bij J1518+4904 gedocumenteerd. Põder daadwerkelijk opgehaald, checksum bevestigd, 665.660 unieke ID's. Exacte Ou/Feng-eindlijsten en overlap niet vastgesteld. Mislukte downloads betekenen geen nul-overlap. Geen modelscoring of fit. De eerdere paragraaf en validation.json blijven historische eerste controle.
+
+## Verduidelijking bronrechten en nieuwe Gaia-proef
+
+De toestemming voor herpublicatie van de losse Donlon-CSV's is niet vastgesteld en wordt niet als voorwaarde gesteld voor de berekeningen zonder spiegel. De eerdere generieke CC BY-vermelding voor het gepubliceerde artikel is gecorrigeerd; de preprint, uitgeversversie en losse data hebben afzonderlijke voorwaarden. Geen ruwe broncatalogi in deze repository of openbare artifacts. Gaia-run 46306663768 faalde door ontbrekende numpy.in1d in de NumPy/Astropy-combinatie. Herstelde run 46307138011 was bij laatste inspectie bezig. Geen overlapwaarde afleiden uit een mislukte of lopende proef. WP4 nog niet gestart.
