@@ -1,0 +1,86 @@
+name: WP4b frozen development experiment
+on:
+  push:
+    branches: [research/wp4b-development-run]
+    paths: [.github/workflows/wp4b-development-run.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: pip install -r docs/research/astronomy-validation/wp4b/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4a/validate_protocol.py
+      - run: python docs/research/astronomy-validation/wp4b/test_physics.py
+      - run: python docs/research/astronomy-validation/wp4b/fit_development.py --test
+  fit:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        scenario: ["primary","fo_1","fo_2","fb_1","fb_2","w_1","w_2","rho_1","rho_2","Lscale_1","Lscale_2","stat_1","stat_2","R0_1","R0_2","R0_3","H_1","H_2","bh_1"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: pip install -r docs/research/astronomy-validation/wp4b/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4b/fit_development.py --scenario ${{ matrix.scenario }} --output "$RUNNER_TEMP/wp4b"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wp4b-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/wp4b/
+          retention-days: 30
+          if-no-files-found: error
+  archive:
+    needs: fit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/wp4b-development-run
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wp4b-*
+          path: docs/research/astronomy-validation/wp4b/results
+          merge-multiple: true
+      - name: Verify and preserve all scenario outputs
+        working-directory: docs/research/astronomy-validation/wp4b/results
+        run: |
+          python - <<'PY'
+          import gzip,hashlib,json
+          from pathlib import Path
+          names=["primary","fo_1","fo_2","fb_1","fb_2","w_1","w_2","rho_1","rho_2","Lscale_1","Lscale_2","stat_1","stat_2","R0_1","R0_2","R0_3","H_1","H_2","bh_1"]
+          summaries=[]
+          for name in names:
+              p=Path(name+".json.gz")
+              r=json.loads(gzip.decompress(p.read_bytes()))
+              s=json.loads(Path(name+".summary.json").read_text())
+              assert r["scenario"]==s["scenario"]==name
+              assert r["summary"]==s["summary"]
+              assert r["reserved_data_read"] is False and r["development_counts"]==[28,43]
+              assert len(r["scopes"])==9 and all(len(v)==5 for v in r["scopes"].values())
+              s["archive_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+              summaries.append(s)
+          Path("index.json").write_text(json.dumps({"scenarios":summaries,"attempts":sum(s["attempts"] for s in summaries),"completed":len(summaries),"inconclusive":[[s["scenario"],s["inconclusive"]] for s in summaries if s["inconclusive"]]},indent=2)+"\n")
+          PY
+          sha256sum *.json.gz *.summary.json index.json > SHA256SUMS
+          git add .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive all frozen WP4b development scenario results'
+          git push origin HEAD:refs/heads/research/wp4b-development-run
