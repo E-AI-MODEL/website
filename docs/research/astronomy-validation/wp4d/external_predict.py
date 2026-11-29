@@ -238,7 +238,7 @@ def score_level(s,geo,reid,puls,sel,power,seed):
         need(mr and mp,"empty external family")
         ar=aggregate(mr);ap=aggregate(mp);ad=aggregate(plug)
         arms={a:aggregate([r for r in mr if r["arm"]==a]) for a in sorted(set(r["arm"] for r in mr))}
-        models[model]={"posterior_sha256":h,"reid":ar,"pulsar":ap,"pulsar_corrected_diagnostic":ad,"reid_arm_strata":arms}
+        models[model]={"posterior_sha256":h,"reid":ar,"pulsar":ap,"pulsar_corrected_diagnostic":ad,"reid_arm_strata":arms,"source_log_scores":{f:[{k:r[k] for k in ("id","group","logscore","covered50","covered90")} for r in rows] for f,rows in (("reid",mr),("pulsar",mp),("pulsar_corrected_diagnostic",plug))}}
     for model,v in models.items():
         for f in ("reid","pulsar","pulsar_corrected_diagnostic"):
             v[f]["delta_vs_M0"]=v[f]["mean_composite_logscore"]-models["M0"][f]["mean_composite_logscore"]
