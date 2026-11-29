@@ -22,3 +22,7 @@ De uitvoering gebruikt de bestaande sample.py en de daadwerkelijk geregistreerde
 ## Preflightherstel
 
 [Run 46311082420](https://github.com/E-AI-MODEL/website/actions/runs/46311082420) stopte met KeyError: 'block' in gate(): de cases gebruiken de enkelvoudige soortnaam block, het bevroren plan de telling blocks. De afhankelijkheden zijn succesvol geïnstalleerd; de afsteljobs zijn overgeslagen. Expliciete koppeling van de drie soortnamen aan de bestaande telvelden, inclusief totaalcontrole, toegevoegd. De bevroren configuratie, sampler en brondata zijn ongewijzigd. De regressietest accepteert het oorspronkelijke plan en weigert elk van vier foutieve tellingen. De test en volledige preflight moeten slagen vóór afstelling. De mislukte run blijft behouden; nieuwe uitvoering gebruikt een afzonderlijke schone branch.
+
+## Uitvoering afgerond
+
+[Resultaten en beperkingen](EXTENSION-RESULTS.md). Run 46311446160: 35/35 jobs geslaagd, 154/154 cases voldoen aan de samplercriteria. Niet gelijkstellen aan 154 geslaagde wetenschappelijke herstelproeven. De oorspronkelijke foutieve run blijft bewaard.

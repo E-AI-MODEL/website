@@ -24,3 +24,7 @@ Dit dossier staat buiten de publicatiebron van de website. De oorspronkelijke be
 WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3: datasetrelease, rolverdeling, uitgevoerde Python-controles en pulsartelling geverifieerd; exacte Gaia-overlap en covariantie open; oorspronkelijke pulsarbestanden worden niet herpubliceerd. WP4a: protocol vastgelegd en gecontroleerd (243 synthetische matrices, negen tegenproeven); geen fit; WP4b: 19 scenario's, 21.888 optimalisatiepogingen; geen consistent beter model op beide ontwikkelfamilies. WP4c: primaire posterior uitgevoerd; bloktoets, gevoeligheid en bredere synthetische proef open. WP4d–WP7: niet uitgevoerd.
 
 Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief de volledige ruwe resultaten en de eerste poging. De oorspronkelijke paden en inhoud zijn behouden. Zie [archiefverantwoording](wp1/ARCHIVE.md) en [volledige controlelijst](wp1/ARCHIVE-SHA256SUMS). De ZIP-container zelf staat niet in GitHub. De eerdere afzonderlijke tegenproef is nog niet volledig overgezet.
+
+## Actuele voortgang
+
+[WP4c vervolgresultaten](wp4c/EXTENSION-RESULTS.md): 154 aanvullende NUTS-afstellingen uitgevoerd. WP4c afgerond binnen de afgesproken scope. WP4d begint met bron-specifiek protocol, geen gereserveerde scores.

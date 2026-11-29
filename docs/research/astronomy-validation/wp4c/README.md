@@ -51,3 +51,7 @@ De sterke gecorreleerde ruis is een aantoonbare verklaring voor het verschuiving
 ## Vervolg
 
 [Vooraf vastgelegde vervolgproef](EXTENSION.md): 48 posterior-bloktoetsen, 72 een-factor gevoeligheidsafstellingen en 34 synthetische herstelproeven. Uitvoering en nieuwe resultaten worden afzonderlijk geregistreerd.
+
+## Afsluiting WP4c
+
+De vervolgproef is uitgevoerd: [resultaten en beperkingen](EXTENSION-RESULTS.md). 154 afstellingen voldoen aan de samplercriteria. WP4c is afgerond binnen de afgesproken scope; geen volledige dekkingkalibratie geclaimd. WP4d: eerst bron-specifiek protocol bevriezen en numeriek verifiëren; externe metingen nog niet gescoord. Eerdere open-statusregels in dit verslag beschrijven de toestand van de oorspronkelijke primaire proef, niet de huidige stand.

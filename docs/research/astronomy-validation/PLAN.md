@@ -39,3 +39,7 @@ Welke uitspraken over de berekeningen en fysieke modellen van de Melkweg zijn aa
 - Oberkampf & Roy, Verification and Validation in Scientific Computing: https://www.cambridge.org/core/books/verification-and-validation-in-scientific-computing/05CA1F8F3CCB5AE5445FDF55239A0183
 
 Dit plan gebruikt bronnen uit eerder onderzoek, niet een volledig nieuw literatuuronderzoek. WP2 bevat een uitgevoerde eerste fysische audit. Zie [WP2](wp2/README.md). Zie [WP3](wp3/README.md) voor de gegevens en vastgelegde indeling. Zie [WP3-bronaudit](wp3/audit/README.md). WP4a is gestart na expliciete scopekeuze: geen gecombineerde Gaia-likelihood. Zie [WP4a](wp4a/README.md). WP4b uitgevoerd, zie [resultaten](wp4b/README.md); Zie [WP4c](wp4c/README.md): primaire posterior uitgevoerd, bloktoets en gevoeligheid open; WP4d–e nog niet uitgevoerd. Het publieksmodel blijft ongewijzigd.
+
+## Actuele stand WP4
+
+WP4a, WP4b en WP4c uitgevoerd binnen vastgelegde scope. Zie [WP4c vervolgresultaten](wp4c/EXTENSION-RESULTS.md). WP4d nog niet begonnen; bron-specifiek protocol en numerieke toetsen vóór externe scoring. WP4e–WP7 open. Geen wijziging publieksmodel.
