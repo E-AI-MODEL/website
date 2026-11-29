@@ -42,8 +42,12 @@ De sterke gecorreleerde ruis is een aantoonbare verklaring voor het verschuiving
 
 ## Tweede methode
 
-[Gauss-Legendre-kwadratuur](quadrature/README.md): M1 posterior onafhankelijk numeriek geïntegreerd op drie resoluties, maximaal 512.000 integratieknopen per prior. MCMC-kwantielen sluiten zichtbaar aan op de integratie. De formele vergelijking van gemiddelden en sd tegen Monte Carlo-standaardfouten is apart vastgelegd in postprocess.py en moet nog uitgevoerd en gelogd worden. Geen onafhankelijk empirisch bewijs.
+[Gauss-Legendre-kwadratuur](quadrature/README.md): M1 posterior onafhankelijk numeriek geïntegreerd op drie resoluties, maximaal 512.000 integratieknopen per prior. MCMC-kwantielen sluiten zichtbaar aan op de integratie. De formele vergelijking is uitgevoerd in run 46310378355: alle zes parameter/prior-vergelijkingen geslaagd. Zie audit/independent-check.json. De verwisselde ruisproef is opnieuw uitgevoerd; zie audit/synthetic_audit.json. Geen onafhankelijk empirisch bewijs.
 
 ## Bewijs en vervolg
 
 [Resultatenindex](results/index.json), volledige ruwe trekkingen, samplerdiagnostiek, synthetische uitkomsten en per-job versieoverzichten. Oorspronkelijke resultaatboom 40d217440408bda6c11dd8f12d8aaade1ff5fb5a, archive commit 6ccef757ded6d7f9ccb3879887d1d4b562dca7f8; hashes in results/SHA256SUMS. Workflowkopie is documentatie. Exacte Gaia-overlap en gemeten covariantie onbekend. De primaire posterior is uitgevoerd; WP4c nog niet volledig afgerond: radiale posteriorpredictieve bloktoets, overige covariantiegevoeligheid en ruimere synthetische herstelproef staan open. Pas daarna externe bron-specifieke bevriezing en WP4d. Geen gereserveerde score, geen modelwijziging en geen merge.
+
+## Vervolg
+
+[Vooraf vastgelegde vervolgproef](EXTENSION.md): 48 posterior-bloktoetsen, 72 een-factor gevoeligheidsafstellingen en 34 synthetische herstelproeven. Uitvoering en nieuwe resultaten worden afzonderlijk geregistreerd.
