@@ -1,4 +1,4 @@
-name: WP4d archive-only recovery
+name: WP4d archive-only recovery with boundary roundoff
 on:
   push:
     branches: [research/wp4d-archive-recovery]

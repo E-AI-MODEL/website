@@ -17,7 +17,7 @@ def selection_map(rows):
         need(k not in result,"duplicate selection identity")
         need(r["family"] in ("reid","pulsar"),"unexpected family")
         for field in ("domain_probability","coarse_probability"):
-            need(math.isfinite(r[field]) and 0<=r[field]<=1,"invalid probability")
+            need(math.isfinite(r[field]) and -TOL<=r[field]<=1+TOL,f"invalid probability: {k}, {field}={r[field]!r}; allowed only 1e-12 boundary roundoff")
         t=CFG["geometry"]["min_support_mass"]
         need(type(r["included"]) is bool and r["included"]==(r["domain_probability"]>=t)==(r["coarse_probability"]>=t),"selection threshold mismatch")
         need(abs(r["domain_probability"]-r["coarse_probability"])<.002,"selection grid tolerance")
@@ -39,6 +39,9 @@ def compare(ref,rows):
     largest=max(diffs,default=(0,("",""),""))
     need(largest[0]<=TOL,f"selection probability difference exceeds roundoff tolerance: {largest}")
     return {"changed_probability_fields":changed,"max_abs_probability_difference":largest[0],"list_order_identical":[(x["family"],x["id"]) for x in ref]==[(x["family"],x["id"]) for x in rows]}
+def probability_audit(rows):
+    values=[r[f] for r in rows for f in ("domain_probability","coarse_probability")]
+    return {"minimum":min(values),"maximum":max(values),"outside_unit_interval_fields":sum(not 0<=v<=1 for v in values),"max_boundary_excess":max(0.,-min(values),max(values)-1.)}
 def counts(rows):
     return {f:{"included":sum(r["included"] for r in rows if r["family"]==f),"total":sum(r["family"]==f for r in rows)} for f in ("reid","pulsar")}
 def digest(p):
@@ -57,7 +60,23 @@ def tests():
     try: compare([row],[row,row])
     except ValueError: pass
     else: raise ValueError("duplicate accepted")
-    print("Archive comparison: two positive and five negative synthetic controls passed.")
+    full={**row,"domain_probability":1.,"coarse_probability":1.}
+    above={**full,"domain_probability":math.nextafter(1.,math.inf)}
+    need(compare([full],[above])["changed_probability_fields"]==1,"one ULP above 1")
+    need(probability_audit([above])["outside_unit_interval_fields"]==1,"record boundary excess")
+    zero={**row,"domain_probability":0.,"coarse_probability":0.,"included":False,"reason":"insufficient_distance_support"}
+    below={**zero,"domain_probability":math.nextafter(0.,-math.inf)}
+    need(compare([zero],[below])["changed_probability_fields"]==1,"one ULP below 0")
+    for base,value in [(full,1+2*TOL),(zero,-2*TOL),(full,math.nan),(full,math.inf),(zero,-math.inf)]:
+        try:selection_map([{**base,"domain_probability":value}])
+        except ValueError:pass
+        else:raise ValueError("out-of-range control accepted")
+    left={**zero,"domain_probability":math.nextafter(.95,0.),"coarse_probability":math.nextafter(.95,0.)}
+    right={**row,"domain_probability":.95,"coarse_probability":.95}
+    try:compare([left],[right])
+    except ValueError:pass
+    else:raise ValueError("changed membership at threshold accepted")
+    print("Archive comparison: four positive and eleven negative synthetic controls passed.",flush=True)
 def main():
     tests()
     p=(HERE/"protocol.json").read_bytes()
@@ -81,6 +100,7 @@ def main():
     pre=json.loads((ROOT/"wp4d-preflight/preflight.json").read_text())
     need(pre["status"]=="passed_no_external_model_scores","original preflight status")
     need(counts(pre["selection"])==pre["selection_counts"],"preflight counts")
+    print("PREFLIGHT PROBABILITY RANGE "+json.dumps(probability_audit(pre["selection"]),allow_nan=False),flush=True)
     selection_map(pre["selection"])
     scores=[];comparisons=[]
     for name in CFG["scenarios"]:
@@ -90,10 +110,10 @@ def main():
         need(set(d["levels"][-1]["models"])==set(CFG["models"]),"model membership")
         need(d["selection_counts"]==pre["selection_counts"]==counts(d["selection"]),"changed selection counts: "+name)
         c=compare(pre["selection"],d["selection"])
-        comparisons.append({"scenario":name,**c})
+        comparisons.append({"scenario":name,**c,"probability_range":probability_audit(d["selection"])})
         need(d["status"] in ("integration_stable","integration_inconclusive"),"unexpected status")
         scores.append({"scenario":name,"status":d["status"],"counts":d["selection_counts"],"integration_tests":d["integration_tests"],"power":d["levels"][-1]["power"],"selected_distance_support":d["levels"][-1]["selected_distance_support"],"models":{m:{k:v[k] for k in ("posterior_sha256","reid","pulsar","pulsar_corrected_diagnostic")} for m,v in d["levels"][-1]["models"].items()},"sha256":digest(f)})
-    audit={"source_run":MAN["source_run"],"original_artifact_digests_verified":len(MAN["artifacts"]),"original_json_files_preserved":36,"selection_probability_abs_tolerance":TOL,"all_selection_identities_memberships_reasons_match":True,"comparisons":comparisons,"max_abs_probability_difference":max(c["max_abs_probability_difference"] for c in comparisons),"changed_probability_fields":sum(c["changed_probability_fields"] for c in comparisons),"recomputed_predictions":False}
+    audit={"source_run":MAN["source_run"],"original_artifact_digests_verified":len(MAN["artifacts"]),"original_json_files_preserved":36,"selection_probability_abs_tolerance":TOL,"all_selection_identities_memberships_reasons_match":True,"comparisons":comparisons,"max_abs_probability_difference":max(c["max_abs_probability_difference"] for c in comparisons),"changed_probability_fields":sum(c["changed_probability_fields"] for c in comparisons),"recomputed_predictions":False,"preflight_probability_range":probability_audit(pre["selection"]),"probability_values_clamped":False,"max_boundary_excess":max([probability_audit(pre["selection"])["max_boundary_excess"]]+[c["probability_range"]["max_boundary_excess"] for c in comparisons])}
     (ROOT/"archive-recovery.json").write_text(json.dumps(audit,indent=2,allow_nan=False)+"\n")
     result={"preflight":{k:v for k,v in pre.items() if k!="selection"},"scenarios":scores,"completed":len(scores),"integration_stable":sum(x["status"]=="integration_stable" for x in scores),"refit":False,"raw_pulsar_data_archived":False,"archive_recovery":audit}
     (ROOT/"index.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
