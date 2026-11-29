@@ -1,0 +1,28 @@
+name: WP4d archive-only recovery
+on:
+  push:
+    branches: [research/wp4d-archive-recovery]
+    paths: [.github/workflows/wp4d-archive-recovery.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Recover and verify original 36 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python docs/research/astronomy-validation/wp4d/recover_archive.py
+      - name: Preserve original output files and verified summary
+        run: |
+          git add docs/research/astronomy-validation/wp4d/results
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Recover original WP4d artifacts without rerunning predictions'
+          git push origin HEAD:refs/heads/research/wp4d-archive-recovery
