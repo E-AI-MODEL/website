@@ -1,0 +1,52 @@
+name: WP5a split catalogue acquisition and distance comparison
+on:
+  push:
+    branches: [research/wp5a-catalogue-recovery]
+    paths: [.github/workflows/wp5a-catalogue-recovery.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  retrieve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements-recovery.txt
+      - name: Retrieve and compare official catalogues
+        run: |
+          test "$(git hash-object docs/research/astronomy-validation/wp5a/reconstruct.py)" = 526d8e35279bf0ef6c4319668719512027927558
+          python docs/research/astronomy-validation/wp5a/acquire_votable.py --out docs/research/astronomy-validation/wp5a/recovery-results
+      - name: Validate and archive derived outputs
+        working-directory: docs/research/astronomy-validation/wp5a/recovery-results
+        run: |
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("summary.json").read_text())
+          a=json.loads(Path("source-access.json").read_text())
+          assert s["exact_Feng_reproduction"] is False
+          assert a["raw_catalogue_archived"] is False
+          if s["status"]=="candidate_reconstruction_completed":
+              assert s["gaia_join_complete"] and len(s["cases"])==20
+          else:
+              assert s["status"]=="source_access_blocked"
+          print("Scientific status:",s["status"])
+          PY
+          git add .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP5a catalogue access and derived comparison evidence'
+          git push origin HEAD:refs/heads/research/wp5a-catalogue-recovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp5a-catalogue-recovery
+          path: docs/research/astronomy-validation/wp5a/recovery-results/
+          if-no-files-found: warn
