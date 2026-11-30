@@ -17,6 +17,7 @@ SHELLS=np.array([150.,300.,600.])
 G=4.30091727003628e-6 # kpc (km/s)^2/Msun
 MAX_SHARD=4*1024**3
 MAX_TOTAL=16*1024**3
+PRIOR_SHARD_HASHES=("d3ec5e9af84dba7d3682856977e1ff135393d151cb47c010fd344fbd705476a9","094efd2e0f4daaa04a21c44930074893bbb0c038665cc280bfc2ff75b8dd8f70","2e4742edfc781d8eb87e118964309481d614bb6d2a5196fc0d6c19469c024bbb","4a29043f9bc4c0e67244edd77f3a8d79092541dbf3126273b50e573b87b71fe0")
 CHUNK=200000
 MIN_N=5
 def need(ok,msg):
@@ -129,7 +130,8 @@ def shard_preflight(urls):
                     if "Masses" in group:need(group["Masses"].shape==(n,),"preflight mass shape")
                     else:need(h["MassTable"][typ]>0,"preflight missing mass")
                     if typ==4:
-                        need(group["Velocities"].shape==(n,3) and group["ParticleIDs"].shape==(n,) and group["StellarFormationTime"].shape==(n,),"preflight stellar fields")
+                        need(group["Velocities"].shape==(n,3) and group["StellarFormationTime"].shape==(n,),"preflight stellar fields")
+                        validate_id_fields(group,n)
                 rec={"index":i,"url":url,"header":h,"size":rf.size,"etag":rf.info["etag"],"last_modified":rf.info["last_modified"],"metadata_bytes":rf.bytes,"range_requests":rf.requests}
                 total+=np.asarray(h["NumPart_ThisFile"],np.uint64);nbytes+=rf.size
                 need(rf.size<=MAX_SHARD and nbytes<=MAX_TOTAL,"preflight transfer budget")
@@ -246,6 +248,49 @@ def group_curve(a,ref):
         return contrast([b["R"] for b in good],[b[key] for b in good])
     c=ct("vc");r=ct("reference")
     return {"n":len(a),"bins":bins,"contrast":c,"reference_contrast_same_bin_interpolation":r,"contrast_bias":c-r if c is not None and r is not None else None,"rmse_kms":float(np.sqrt(np.mean([b["residual"]**2 for b in good]))) if good else None}
+ID_FIELDS=("ParticleIDs","ParticleChildIDsNumber","ParticleIDGenerationNumber")
+def validate_id_fields(group,n):
+    for k in ID_FIELDS:
+        need(k in group and group[k].shape==(n,) and group[k].dtype.kind in "iu" and group[k].dtype.itemsize<=8,"particle identity field missing or invalid: "+k)
+def particle_keys(group,sl):
+    values=[]
+    for k in ID_FIELDS:
+        a=np.asarray(group[k][sl])
+        need(a.ndim==1 and a.dtype.kind in "iu" and (a.dtype.kind=="u" or np.all(a>=0)),"invalid particle ID values: "+k)
+        values.append(a.astype(np.uint64))
+    return np.column_stack(values)
+def canonical_keys(keys):
+    need(keys.ndim==2 and keys.shape[1]==3 and keys.dtype==np.uint64,"composite identity shape/type")
+    return keys[np.lexsort((keys[:,2],keys[:,1],keys[:,0]))]
+def key_stats(keys):
+    q=canonical_keys(keys)
+    n=len(q)
+    base=int(np.unique(q[:,0]).size)
+    pair=int(np.unique(q[:,:2],axis=0).shape[0])
+    triple=int(np.unique(q,axis=0).shape[0])
+    return {"fields":list(ID_FIELDS),"rows":n,"unique_base_ids":base,"unique_base_child_pairs":pair,"unique_full_triples":triple,"repeated_base_rows":n-base,"repeated_full_triple_rows":n-triple,"canonical_sha256":sha(q.astype("<u8").tobytes())}
+def rank_keys(keys):
+    # Deterministic ordering based on all identity fields, with exact
+    # lexicographic tie-break rather than a potentially colliding hash alone.
+    h=(keys[:,0]*np.uint64(11400714819323198485)) ^ (keys[:,1]*np.uint64(14029467366897019727)) ^ (keys[:,2]*np.uint64(1609587929392839161))
+    return np.lexsort((keys[:,2],keys[:,1],keys[:,0],h))
+def identity_tests():
+    k=np.array([[2**60+1,0,0],[2**60+1,1,1],[2**60+1,1,2],[2**60+2,0,0]],dtype=np.uint64)
+    a=key_stats(k);b=key_stats(k[::-1]);d=key_stats(np.concatenate((k,k[:1])))
+    need(a["unique_base_ids"]==2 and a["unique_base_child_pairs"]==3 and a["unique_full_triples"]==4,"lineage key fixture")
+    need(a["canonical_sha256"]==b["canonical_sha256"],"canonical membership hash order")
+    need(d["repeated_full_triple_rows"]==1,"duplicate triple fixture")
+    need(np.array_equal(k[rank_keys(k)],k[::-1][rank_keys(k[::-1])]),"deterministic lineage priority")
+    with h5py.File("identity-fixture.h5","w",driver="core",backing_store=False) as f:
+        for i,name in enumerate(ID_FIELDS):f[name]=k[:,i]
+        validate_id_fields(f,len(k))
+        need(np.array_equal(particle_keys(f,slice(None)),k),"HDF5 lineage field fixture")
+        del f[ID_FIELDS[2]]
+        try:validate_id_fields(f,len(k))
+        except ValueError:pass
+        else:raise ValueError("missing generation field accepted")
+    return {"lineage_splits_distinguished":True,"duplicate_triple_detected":True,"canonical_order_invariant":True,"priority_order_invariant":True,"uint64_hdf5_roundtrip":True,"missing_field_rejected":True,"cases":6}
+
 def tracer_groups(a,ids,ref):
     out={"all_azimuth":group_curve(a,ref)}
     # deterministic ID ordering, not a data-dependent fit
@@ -257,8 +302,7 @@ def tracer_groups(a,ids,ref):
             rb=(a[:,0]>=lo)&(a[:,0]<lo+1)
             i=np.flatnonzero(neg&rb);j=np.flatnonzero(pos&rb);n=min(len(i),len(j))
             # stable pseudorandom order from multiplicative uint64 hash, same IDs across cases
-            ii=ids[i]*np.uint64(11400714819323198485);jj=ids[j]*np.uint64(11400714819323198485)
-            bal[i[np.argsort(ii)[:n]]]=True;bal[j[np.argsort(jj)[:n]]]=True
+            bal[i[rank_keys(ids[i])[:n]]]=True;bal[j[rank_keys(ids[j])[:n]]]=True
         groups={"wedge":neg|pos,"negative":neg,"nonnegative":pos,"balanced_radial":bal}
         for k,mask in groups.items():out[str(obs)+"/"+k]=group_curve(a[mask],ref)
         x=out[str(obs)+"/negative"]["contrast"];y=out[str(obs)+"/nonnegative"]["contrast"]
@@ -269,12 +313,12 @@ def main():
     out=args.out;out.mkdir(parents=True,exist_ok=False)
     result={"status":"execution_error","source":BASE,"scope":"same raw cosmological snapshot, independent axisymmetrized softened particle-force calculation; not exact simulation solver or Cepheid mock","raw_catalogue_archived":False,"published_force_model_checked":False,"shards":[]}
     try:
-        R.tests();result["preflight"]=preflight();result["preflight"]["host_layout_tests"]=host_tests()
+        R.tests();result["preflight"]=preflight();result["preflight"]["host_layout_tests"]=host_tests();result["preflight"]["identity_tests"]=identity_tests()
         center,bulk,T,host=host_frame();result["host"]=host
         listing=P.listing(BASE+"output/snapdir_600/")
         urls=[x for x in listing["links"] if re.search(r"/snapshot_600\.\d+\.hdf5$",x)]
         urls.sort(key=lambda x:int(re.search(r"\.(\d+)\.hdf5$",x).group(1)))
-        need(1<=len(urls)<=16 and [int(re.search(r"\.(\d+)\.hdf5$",x).group(1)) for x in urls]==list(range(len(urls))),"snapshot shard listing incomplete")
+        need(len(urls)==len(PRIOR_SHARD_HASHES) and [int(re.search(r"\.(\d+)\.hdf5$",x).group(1)) for x in urls]==list(range(len(urls))),"snapshot shard listing incomplete")
         result["listing"]={"sha256":listing["sha256"],"urls":urls}
         result["shard_preflight"]=shard_preflight(urls)
         save(out/"progress.json",result)
@@ -287,6 +331,7 @@ def main():
                 rec={"index":i,"url":url,"status":"started"};result["shards"].append(rec)
                 meta=download(url,path,result["shard_preflight"]["files"][i])
                 rec.update(meta);total_bytes+=meta["download_bytes"];need(total_bytes<=MAX_TOTAL,"total transfer budget")
+                need(meta["download_sha256"]==PRIOR_SHARD_HASHES[i],"full source SHA256 changed since previous run")
                 with h5py.File(path,"r") as f:
                     hh=local_header(f);rec["header"]=hh
                     need(hh==result["shard_preflight"]["files"][i]["header"],"downloaded header differs from preflight")
@@ -313,7 +358,8 @@ def main():
                         if "Masses" in grp:need(grp["Masses"].shape==(n,),"mass count")
                         else:need(hh["MassTable"][typ]>0,"missing masses")
                         if typ==4:
-                            need(grp["Velocities"].shape==(n,3) and grp["ParticleIDs"].shape==(n,) and grp["StellarFormationTime"].shape==(n,),"star field count")
+                            need(grp["Velocities"].shape==(n,3) and grp["StellarFormationTime"].shape==(n,),"star field count")
+                            validate_id_fields(grp,n)
                         for start in range(0,n,CHUNK):
                             sl=slice(start,min(n,start+CHUNK))
                             x=np.asarray(grp["Coordinates"][sl],float)/h-center
@@ -328,7 +374,7 @@ def main():
                             if typ==4:
                                 v=(np.asarray(grp["Velocities"][sl],float)*np.sqrt(a)-bulk)@T.T
                                 form=np.asarray(grp["StellarFormationTime"][sl],float)
-                                pid=np.asarray(grp["ParticleIDs"][sl],np.uint64)
+                                pid=particle_keys(grp,sl)
                                 need(np.isfinite(v).all() and np.isfinite(form).all() and np.all((form>0)&(form<=a+1e-5)),"invalid star age/velocity")
                                 age=np.maximum(0,now-cosmic(form))
                                 inner=(dist<10)&(age<1)
@@ -352,7 +398,9 @@ def main():
         alignment=abs(float(L[2]/np.linalg.norm(L)))
         need(alignment>=np.cos(np.deg2rad(15)),"published host rotation not aligned with young angular momentum")
         arr=np.concatenate(tracers);pid=np.concatenate(ids);age=np.concatenate(ages)
-        need(len(arr)==len(pid)==len(age)>0 and len(np.unique(pid))==len(pid),"young particle identity")
+        need(len(arr)==len(pid)==len(age)>0,"young particle arrays missing or mismatched")
+        identity=key_stats(pid);result["young_particle_identity"]=identity
+        print("PARTICLE_IDENTITY",json.dumps(identity),flush=True)
         flipped=bool(L[2]<0)
         if flipped:arr[:,[1,2,5,6]]*=-1
         need(float(np.median(arr[:,5]))>0,"prograde orientation")
@@ -366,13 +414,15 @@ def main():
             comp[k]={"max_abs_speed_delta_kms":float(np.max(np.abs(vc-primary))),"contrast_delta_kms":float(v["contrast"]-refs["fine_600_e01"]["contrast"])}
         gate=comp["coarse_600_e01"]["max_abs_speed_delta_kms"]<=1 and comp["fine_300_e01"]["max_abs_speed_delta_kms"]<=1
         result["force"]={"radii_kpc":GRID.tolist(),"curves":refs,"sensitivity":comp,"resolution_cutoff_gate":gate,"tolerance_kms":1.}
+        save(out/"progress.json",result)
+        need(identity["repeated_full_triple_rows"]==0,"young particle composite identity not unique; force-only evidence retained")
         cases={}
         for name,lo,hi in (("primary_20_300Myr",.02,.3),("age_0_100Myr",0,.1),("age_0_500Myr",0,.5)):
             use=(age>=lo)&(age<=hi);x=arr[use].copy();j=pid[use]
             need(len(j)>0,"no stars in age selection")
             # physical relative velocities include Hubble flow; its effect is radial/vertical only
             x[:,4]+=.1*h*x[:,0];x[:,6]+=.1*h*x[:,1]
-            cases[name]={"n":len(j),"selected_id_sha256":sha(np.sort(j).astype("<u8").tobytes()),"groups":tracer_groups(x,j,primary)}
+            cases[name]={"n":len(j),"selected_id_sha256":key_stats(j)["canonical_sha256"],"identity_fields":list(ID_FIELDS),"groups":tracer_groups(x,j,primary)}
             if name=="primary_20_300Myr":cases[name]["without_Hubble"]=tracer_groups(arr[use],j,primary)
         result["tracer_cases"]=cases
         need(cases["primary_20_300Myr"]["groups"]["all_azimuth"]["contrast"] is not None,"primary radial contrast unsupported")
