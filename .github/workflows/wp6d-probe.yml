@@ -1,0 +1,58 @@
+name: WP6d external cosmological source probe
+on:
+  push:
+    branches: [research/wp6d-source-probe]
+    paths: [.github/workflows/wp6d-probe.yml]
+permissions:
+  contents: write
+jobs:
+  source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/requirements.txt
+      - name: Verify preserved WP6c evidence and compile source probe
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp6c/run-results/results.json")" = 82f7eb55bde1768b79706612819f562be2373441
+          (cd "$p/wp6c/run-results" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/wp6d/probe_sources.py"
+      - name: Bounded public source and HDF5 schema probes
+        run: python docs/research/astronomy-validation/wp6d/probe_sources.py --out docs/research/astronomy-validation/wp6d/access-results
+      - name: Preserve source probe evidence including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/access-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP6d bounded external source probe'
+          git push origin HEAD:refs/heads/research/wp6d-source-probe
+      - name: Check access probe scope, not scientific completion
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/access-results/access.json").read_text())
+          assert s["status"]=="access_probe_completed"
+          assert s["scientific_external_comparison_completed"] is False
+          assert s["paired_stars_force_verified"] is False and s["raw_catalogue_archived"] is False
+          assert s["successful_probes"]+s["failed_probes"]==len(s["probes"])
+          for p in s["probes"]:
+              assert p["status"] in ("success","failed")
+              assert p.get("range_bytes",0)<=s["limits"]["max_HDF5_bytes"]
+              assert p.get("range_requests",0)<=s["limits"]["max_HDF5_requests"]
+          print("ACCESS", s["successful_probes"],"FAIL",s["failed_probes"],"HDF5",s["hdf5_metadata_probes"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp6d-external-source-access
+          path: docs/research/astronomy-validation/wp6d/access-results/
+          if-no-files-found: warn
