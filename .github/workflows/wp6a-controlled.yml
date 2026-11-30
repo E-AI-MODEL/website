@@ -1,0 +1,55 @@
+name: WP6a controlled mock kinematics
+on:
+  push:
+    branches: [research/wp6a-controlled-run]
+    paths: [.github/workflows/wp6a-controlled.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  controlled-mocks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements-recovery.txt
+      - name: Verify frozen estimator and compile mock experiment
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          python -m py_compile "$p/wp6a/controlled_mocks.py"
+      - name: Run 15 fixed controlled experiments
+        run: python docs/research/astronomy-validation/wp6a/controlled_mocks.py --out docs/research/astronomy-validation/wp6a/run-results
+      - name: Preserve results
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6a/run-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP6a controlled mock execution evidence'
+          git push origin HEAD:refs/heads/research/wp6a-controlled-run
+      - name: Scientific scope and completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6a/run-results/results.json").read_text())
+          assert s["status"]=="controlled_mock_experiments_completed"
+          assert len(s["scenarios"])==15
+          assert len(s["checks"]["known_truth_controls"])==6
+          assert s["checks"]["streaming_sign_reversal"] and s["checks"]["asymmetric_sampling_null"] and s["checks"]["no_extrapolation"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp6a-controlled-results
+          path: docs/research/astronomy-validation/wp6a/run-results/
+          if-no-files-found: warn
