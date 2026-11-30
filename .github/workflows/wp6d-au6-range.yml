@@ -1,0 +1,74 @@
+name: WP6d Au6 mock transport recovery
+on:
+  push:
+    branches: [research/wp6d-au6-range-recovery]
+    paths: [.github/workflows/wp6d-au6-range.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  au6-transport-science:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify unchanged scientific implementation and prior results
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp6d/fire_particle_pilot.py")" = 28fc8443816600f8bb0b2551bdf6fff236aff72f
+          test "$(git hash-object "$p/wp6d/auriga_pilot.py")" = 8d6b66f5ba376da65d8ba607d17167163515b22a
+          test "$(git rev-parse HEAD:$p/wp6d/au6-first-attempt)" = cc1341fe910047019c40dce84dd0b3d56110bab2
+          (cd "$p/wp6d/au6-first-attempt" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/wp6d/auriga_transport_recovery.py"
+      - name: Inspect exact archive response and attempt full-field scientific recovery
+        run: python docs/research/astronomy-validation/wp6d/auriga_transport_recovery.py --out docs/research/astronomy-validation/wp6d/au6-recovery-results
+      - name: Preserve derived evidence including failure
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/au6-recovery-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve Au6 transport recovery evidence'
+          git push origin HEAD:refs/heads/research/wp6d-au6-range-recovery
+      - name: Scientific completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/au6-recovery-results/results.json").read_text())
+          assert s["status"]=="auriga_mock_pilot_completed"
+          assert s["scientific_external_comparison_completed"] is True
+          assert s["raw_catalogue_archived"] is False
+          assert s["force_archive_blob"]=="2ef14be9eb02c7d4dbe766a0e743061d88c1e574"
+          assert s["force"]["passed"] and len(s["force"]["rows"])==121
+          m=s["mock"]
+          assert m["processed_shards"]==96
+          assert sorted(x["index"] for x in m["members"])==list(range(96))
+          assert all(x["status"]=="processed" for x in m["members"])
+          if m.get("mode")=="selective_byte_ranges_complete_required_fields":
+              assert m["full_archive_sha256_verified"] is False
+              assert all(x["range_transcript_sha256"] for x in m["members"])
+              assert len(m["tar_index"])==96 and m["download_bytes"]<=m["range_budget_bytes"]
+          else:
+              assert all(x["sha256"] for x in m["members"])
+              assert m["stream_sha256"]
+          assert m["total_rows"]==m["header"]["total"]==sum(x["counts"]["rows"] for x in m["members"])
+          assert len(s["tracer_cases"])==3
+          assert s["tracer_cases"]["primary_20_300Myr"]["groups"]["all_azimuth"]["contrast"] is not None
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-recovery-derived-results
+          path: docs/research/astronomy-validation/wp6d/au6-recovery-results/
+          if-no-files-found: warn
