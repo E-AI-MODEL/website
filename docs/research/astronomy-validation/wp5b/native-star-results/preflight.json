@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "frozen WP5a preflight",
+    "64-bit upload",
+    "known linear cold contrast",
+    "no extrapolation",
+    "radial bin migration",
+    "paired identity",
+    "seed reproducibility",
+    "empty strata quantiles"
+  ]
+}
