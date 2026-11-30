@@ -1,6 +1,6 @@
 """WP5b frozen star-level diagnostics; no source rows or individual IDs archived."""
 import argparse, json, math, sys, platform, hashlib
-import irsa_recovery as Recovery
+import native_recovery as Recovery
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
@@ -106,7 +106,7 @@ def source_checks():
     logs=I.LOG+U.LOG+A.LOG
     result={}
     for kind,(n,want) in SOURCE_HASHES.items():
-        matches=[r for r in logs if (r.get("kind")==kind or (kind=="irsa_exact_id_upload" and r.get("kind")=="irsa_exact_predicate_join")) and r.get("rows")==n and r.get("status")=="success"]
+        matches=[r for r in logs if (r.get("kind")==kind or (kind=="irsa_exact_id_upload" and r.get("kind") in ("irsa_exact_predicate_join","native_astrometry_join"))) and r.get("rows")==n and r.get("status")=="success"]
         seen=[r.get("canonical_rows_sha256") for r in matches]
         result[kind]={"rows":n,"expected":want,"observed":seen,"match":bool(seen) and all(v==want for v in seen)}
     return result
@@ -176,7 +176,7 @@ def main():
             summary["status"]="source_access_blocked";return
         sk,stats=A.match_s(skrows);need(stats["usable_unique_positive_distances"]==3424,"Skowron row count")
         ids=sorted(A.index(dcep),key=int)
-        actual=Recovery.acquire(ids,I,A)
+        actual=Recovery.acquire(ids,I,A,U)
         if actual is None:
             summary["status"]="source_access_blocked";return
         checks=source_checks()
