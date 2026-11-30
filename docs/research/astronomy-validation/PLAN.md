@@ -52,3 +52,5 @@ WP4e uitgevoerd: 59 scenario's en 295 modelvergelijkingen. [Resultaten en beperk
 
 
 WP5a uitgevoerd binnen de bevroren kandidaat-scope: [resultaten](wp5a/RESULTS.md), 13077/13077 Gaia-ID's gekoppeld, 3424 Skowron-afstanden, twintig scenario's, 899 geselecteerde sterren (Feng 903), interpolatie-RMSE 0,626 km/s op tien punten. Exacte selectie, volledige reproductie en externe review niet vastgesteld. WP5b, WP6 en WP7 open.
+
+WP5b AIP-kandidaat uitgevoerd: [resultaten](wp5b/RESULTS.md), 20/20 gelijke selecties, maximale bin-snelheidsafwijking tegenover IRSA 0,00629 km/s, 2.000 gepaarde bootstrap-trekkingen (1.972 gezamenlijk evalueerbaar), sectorcontrastverschil 6,525 km/s beschrijvend. Exacte IRSA-sterreplay, veldvergelijking, sectoronzekerheid en externe review blijven open. WP6 kan onafhankelijk beginnen; publieksmodel ongewijzigd.
