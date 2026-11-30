@@ -1,0 +1,57 @@
+name: WP5a independent IRSA catalogue acquisition
+on:
+  push:
+    branches: [research/wp5a-irsa-run]
+    paths: [.github/workflows/wp5a-irsa.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  retrieve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements-recovery.txt
+      - name: Verify frozen scientific implementation
+        run: |
+          p=docs/research/astronomy-validation/wp5a
+          test "$(git hash-object "$p/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          python -m py_compile "$p/acquire_irsa.py"
+      - name: Retrieve exact source IDs and compare
+        run: python docs/research/astronomy-validation/wp5a/acquire_irsa.py --out docs/research/astronomy-validation/wp5a/irsa-results
+      - name: Verify and archive derived outputs
+        run: |
+          p=docs/research/astronomy-validation/wp5a/irsa-results
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/research/astronomy-validation/wp5a/irsa-results")
+          s=json.loads((p/"summary.json").read_text())
+          a=json.loads((p/"source-access.json").read_text())
+          assert s["exact_Feng_reproduction"] is False and a["raw_catalogue_archived"] is False
+          if s["status"]=="candidate_reconstruction_completed":
+              assert s["gaia_join_complete"] and s["parent_DCEP_rows"]==13077 and len(s["cases"])==20
+          else:
+              assert s["status"]=="source_access_blocked" and not s["gaia_join_complete"]
+          if s["IR_status"]=="candidate_comparison_completed":
+              assert s["skowron_parent"]["catalogue_rows"]==3424 and "skowron_comparison" in s
+          print("Scientific status:",s["status"],"IR:",s["IR_status"])
+          PY
+          git add "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP5a IRSA catalogue acquisition evidence'
+          git push origin HEAD:refs/heads/research/wp5a-irsa-run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp5a-irsa
+          path: docs/research/astronomy-validation/wp5a/irsa-results/
+          if-no-files-found: warn
