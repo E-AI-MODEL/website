@@ -49,3 +49,6 @@ WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS
 
 
 WP4e uitgevoerd: 59 scenario's en 295 modelvergelijkingen. [Resultaten en beperkingen](wp4e/RESULTS.md). Geen van de vijf bevroren modellen reproduceert de positieve Feng-contrastmaat bij primaire aannames; oorzaak niet vastgesteld. WP4a–e uitgevoerd binnen vastgelegde scope. WP5–7 open. Geen publiekswijziging.
+
+
+WP5a uitgevoerd binnen de bevroren kandidaat-scope: [resultaten](wp5a/RESULTS.md), 13077/13077 Gaia-ID's gekoppeld, 3424 Skowron-afstanden, twintig scenario's, 899 geselecteerde sterren (Feng 903), interpolatie-RMSE 0,626 km/s op tien punten. Exacte selectie, volledige reproductie en externe review niet vastgesteld. WP5b, WP6 en WP7 open.
