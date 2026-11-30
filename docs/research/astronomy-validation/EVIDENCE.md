@@ -63,3 +63,6 @@ WP4c vervolg: run 46311446160, 35/35 jobs groen, 154/154 cases voldoen aan sampl
 
 
 WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS.md). Alle 35 externe scenario's voldoen aan de numerieke integratietolerantie. M2 heeft in de eindresolutie 35/35 positieve scores op beide families, maar in dev_w_1 wisselt de kleine pulsardelta tussen resoluties van teken; geen robuuste tekenclaim, modelkeuze of publicatiewijziging. WP4e blijft open.
+
+
+WP4e uitgevoerd: 59 scenario's en 295 modelvergelijkingen. [Resultaten en beperkingen](wp4e/RESULTS.md). Geen van de vijf bevroren modellen reproduceert de positieve Feng-contrastmaat bij primaire aannames; oorzaak niet vastgesteld. WP4a–e uitgevoerd binnen vastgelegde scope. WP5–7 open. Geen publiekswijziging.
