@@ -22,7 +22,7 @@ def save(path,value):
 def lock():
     files={"wp4e/protocol.json":"dc28c557a88fa4c5d3dd489092a696374b94de10","wp1/fixture.json":P["locks"]["fixture_blob"],"wp4a/protocol.json":P["locks"]["protocol_blob"],"wp4d/external_predict.py":P["locks"]["predict_blob"],"wp4b/physics.py":"1e0323f01d7ef6e75a878b44b1569bdc3c2c9173","wp4b/fit_development.py":"a5e937f8e6cb3eb051001f6614f7cf410b25e4ed","wp4c/results/SHA256SUMS":"1e7c4f7fc410fa3e7829d6bdfbfce1cdb5987f86","wp4c/extension-results/SHA256SUMS":"5c07d93c029cf5c0cc4a5e3d0e15610946795967"}
     for f,h in files.items():need(blob(ROOT/f)==h,"changed locked input: "+f)
-    need(P["no_selection"] and P["no_bayes_factor_between_datasets"] and P["covariance"]["no_pooled_families"],"diagnostic scope")
+    need(P["metrics"]["no_selection"] is True and P["metrics"]["no_bayes_factor_between_datasets"] is True and P["covariance"]["no_pooled_families"] is True,"diagnostic scope")
 def curves(p,model,r,geo):
     g=0 if model=="M4" else 1
     return np.column_stack([circspeed(v,p,g,geo["H"],geo["bh"]) for v in r])
