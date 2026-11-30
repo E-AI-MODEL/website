@@ -28,3 +28,6 @@ Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief d
 ## Actuele voortgang
 
 [WP4c vervolgresultaten](wp4c/EXTENSION-RESULTS.md): 154 aanvullende NUTS-afstellingen uitgevoerd. WP4c afgerond binnen de afgesproken scope. WP4d begint met bron-specifiek protocol, geen gereserveerde scores.
+
+
+WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS.md). Alle 35 externe scenario's voldoen aan de numerieke integratietolerantie. M2 heeft in de eindresolutie 35/35 positieve scores op beide families, maar in dev_w_1 wisselt de kleine pulsardelta tussen resoluties van teken; geen robuuste tekenclaim, modelkeuze of publicatiewijziging. WP4e blijft open.

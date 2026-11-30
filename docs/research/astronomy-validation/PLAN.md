@@ -43,3 +43,6 @@ Dit plan gebruikt bronnen uit eerder onderzoek, niet een volledig nieuw literatu
 ## Actuele stand WP4
 
 WP4a, WP4b en WP4c uitgevoerd binnen vastgelegde scope. Zie [WP4c vervolgresultaten](wp4c/EXTENSION-RESULTS.md). WP4d nog niet begonnen; bron-specifiek protocol en numerieke toetsen vóór externe scoring. WP4e–WP7 open. Geen wijziging publieksmodel.
+
+
+WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS.md). Alle 35 externe scenario's voldoen aan de numerieke integratietolerantie. M2 heeft in de eindresolutie 35/35 positieve scores op beide families, maar in dev_w_1 wisselt de kleine pulsardelta tussen resoluties van teken; geen robuuste tekenclaim, modelkeuze of publicatiewijziging. WP4e blijft open.

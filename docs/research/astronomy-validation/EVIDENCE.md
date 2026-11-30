@@ -60,3 +60,6 @@ WP4c: archiefcontrole 46310378355 geslaagd, zes vergelijkingen met onafhankelijk
 WP4c-uitbreiding: run 46311082420 preflight gefaald op KeyError 'block' door naamverschil met counts.blocks. Installatie geslaagd, cases overgeslagen. Tellerkoppeling hersteld, negatieve tellercontroles toegevoegd, geen wijzigingen aan bevroren ontwerp of sampler. Nieuwe uitvoering vereist geslaagde regressie en preflight.
 
 WP4c vervolg: run 46311446160, 35/35 jobs groen, 154/154 cases voldoen aan samplercriteria, 2.464.000 nieuwe bewaarde trekkingen, nul divergenties en tree-depth saturaties. [Resultaten](wp4c/EXTENSION-RESULTS.md). M3/M4 betere Ou posterior-blokscore, slechtere Bovy-score; geen algemene winnaar. Gepaarde synthetische proeven en omgewisselde ruissleutels bevestigen sterke ruisgevoeligheid; geen dekkingkalibratie. Volledige resultaatboom 823eb665b4a5a31449131e5798bc0cca2c282409 behouden. WP4c uitgevoerd binnen afgesproken scope. WP4d externe score niet uitgevoerd.
+
+
+WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS.md). Alle 35 externe scenario's voldoen aan de numerieke integratietolerantie. M2 heeft in de eindresolutie 35/35 positieve scores op beide families, maar in dev_w_1 wisselt de kleine pulsardelta tussen resoluties van teken; geen robuuste tekenclaim, modelkeuze of publicatiewijziging. WP4e blijft open.

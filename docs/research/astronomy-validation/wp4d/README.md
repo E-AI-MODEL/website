@@ -40,3 +40,8 @@ Primaire log-uniforme posterior; lineaire prior als eerste gevoeligheid. Alle 18
 - Geen gemeten volledige covariantie, geen bewezen onafhankelijkheid, geen dichtheids-/tracerselectiemodel voor de masers, geen claim van empirische kalibratie. Geen algemene superioriteitsclaim. Een positieve score in beide families over de relevante vooraf vastgelegde varianten zou hoogstens beschrijvende verbetering tonen. Het huidige model blijft intact. WP4e (Poder/Feng) blijft apart.
 
 Uitvoering begint met onafhankelijke geometrie-, teken-, eenheden-, afstands-, posterior- en likelihoodcontroles. Geen externe modelscore zolang die niet slagen.
+
+
+## Actuele stand
+
+[Resultaten en beperkingen](RESULTS.md). De 35 scenario's zijn uitgevoerd, alle originele uitvoer is hersteld zonder nieuwe berekeningen. WP4e open.
