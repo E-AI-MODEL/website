@@ -1,0 +1,60 @@
+name: WP6b prescribed-potential tracer dynamics
+on:
+  push:
+    branches: [research/wp6b-dynamical-run]
+    paths: [.github/workflows/wp6b-dynamical.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  dynamics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6b/requirements.txt
+      - name: Verify frozen estimator and compile experiment
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          python -m py_compile "$p/wp6b/dynamical_tracers.py"
+      - name: Integrate tracers and compare numerical resolutions
+        run: python docs/research/astronomy-validation/wp6b/dynamical_tracers.py --out docs/research/astronomy-validation/wp6b/run-results
+      - name: Preserve exact outputs including numerical failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6b/run-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP6b dynamical tracer execution evidence'
+          git push origin HEAD:refs/heads/research/wp6b-dynamical-run
+      - name: Check numerical and scientific scope
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6b/run-results/results.json").read_text())
+          assert s["status"]=="prescribed_potential_experiments_completed"
+          assert s["all_numerical_gates_passed"]
+          assert s["parameters"]["n"]==16384 and len(s["runs"])==3
+          assert s["preflight"]["galpy_axisymmetric"]["passed"] and s["preflight"]["scipy_perturbed"]["passed"]
+          for run in s["runs"].values():
+              assert len(run["snapshots"])==2
+              for snap in run["snapshots"].values():
+                  assert snap["numerical_convergence"]["passed"] and snap["invariants"]["passed"]
+                  assert len(snap["fine"]["orientations"])==4
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp6b-dynamical-results
+          path: docs/research/astronomy-validation/wp6b/run-results/
+          if-no-files-found: warn
