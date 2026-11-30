@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,7 +16,7 @@ N = 13077
 DCEP_HASH = "364ff6354a511032fe0cf58d25a3bf1f250b84b26044f52bef6ea37f68c93970"
 PARENT_HASH = "5907e427f86df77fb6bb618a37a371b95a84e26186ff89b90e55ea272df5d5bb"
 PUBLISHER = "https://content.cld.iop.org/journals/0067-0049/278/2/57/revision1/apjsadc3f3t1_mrt.txt"
-ASYNC = ["https://gea.esac.esa.int/tap-server/tap/async", "https://gaia.ari.uni-heidelberg.de/tap/async"]
+ASYNC = ["https://gea.esac.esa.int/tap-server/tap/async", "https://gaia.aip.de/tap/async", "https://gaia.ari.uni-heidelberg.de/tap/async"]
 DATALAB = "https://datalab.noirlab.edu/tap/sync"
 LOG = []
 
@@ -49,7 +50,7 @@ def parse_mrt(raw, expected=3424):
         q=s[211:219].strip()
         for v in (d,e):
             A.need(not v or re.fullmatch(r"[0-9]+",v), "invalid publisher distance field")
-        A.need(not q or re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?",q), "invalid publisher Q")
+        A.need(not q or re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]*)?",q), "invalid publisher Q")
         rows.append({"source_id":k,"dist_pc":d,"dist_err_pc":e,"quality":q})
     return rows
 
@@ -59,7 +60,7 @@ def publisher():
         raw,url,status=read_url(PUBLISHER,limit=2_000_000)
         rec.update(http_status=status,final_url=url,response_bytes=len(raw),response_sha256=A.sha(raw))
         rows=parse_mrt(raw)
-        rec.update(status="success",rows=len(rows),units={"dist_pc":"pc","dist_err_pc":"pc"},canonical_rows_sha256=A.sha(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()))
+        rec.update(status="success",rows=len(rows),missing_quality_sentinel=sum(bool(r["quality"]) and float(r["quality"])==9999 for r in rows),units={"dist_pc":"pc","dist_err_pc":"pc"},canonical_rows_sha256=A.sha(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()))
         return rows
     except Exception as exc:
         rec.update(status="failed",error=type(exc).__name__+": "+str(exc)[:400])
@@ -79,6 +80,23 @@ def same_host(url,base):
     A.need(u.scheme=="https" and u.netloc==b.netloc,"unexpected UWS origin")
     return url
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def submit_job(endpoint,params):
+    # Capture the UWS creation redirect instead of downloading the redirected job page.
+    request=urllib.request.Request(endpoint,data=urllib.parse.urlencode(params).encode(),headers={"User-Agent":"EAI astronomy research; UWS submission"})
+    try:
+        response=urllib.request.build_opener(NoRedirect()).open(request,timeout=40)
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (302,303):raise
+        response=exc
+    with response as res:
+        location=res.headers.get("Location")
+        A.need(res.code in (201,302,303) and location,"unexpected UWS creation status: "+str(res.code))
+        return same_host(urllib.parse.urljoin(endpoint+"/",location),endpoint),res.code
+
 def job_phase(job):
     raw,_,_=read_url(job+"/phase",limit=4096)
     return raw.decode("ascii").strip().upper()
@@ -89,7 +107,7 @@ def async_join(endpoint):
     phase=None
     try:
         params={"REQUEST":"doQuery","LANG":"ADQL","FORMAT":"votable","MAXREC":str(N+1),"QUERY":R.QUERY}
-        raw,job,status=read_url(endpoint,params,limit=1_000_000)
+        job,status=submit_job(endpoint,params)
         job=same_host(job.rstrip("/"),endpoint)
         A.need(job.startswith(endpoint+"/") and "/" not in job[len(endpoint)+1:],"unexpected UWS job URL")
         rec.update(job_url=job,submit_http=status)
@@ -173,6 +191,10 @@ def tests():
     raw=(h+"".join(line)+"\n").encode()
     x=parse_mrt(raw,1)
     A.need(x==[{"source_id":"1234567890123456789","dist_pc":"3174","dist_err_pc":"131","quality":"1.528"}],"MRT exact parse")
+    sentinel=list("".join(line))
+    sentinel[211:219]=list("9999.   ")
+    sentinel_row=parse_mrt((h+"".join(sentinel)+"\n").encode(),1)[0]
+    A.need(float(sentinel_row["quality"])==9999,"documented missing-Q sentinel")
     for bad,n in [(raw,2),(raw.replace(b"pc d-av",b"km d-av"),1)]:
         try:parse_mrt(bad,n)
         except ValueError:pass
@@ -180,7 +202,7 @@ def tests():
     try:gate([{"source_id":"1","type_best_classification":"DCEP"}])
     except ValueError:pass
     else:raise ValueError("partial membership accepted")
-    return {"prior_preflight":A.tests(),"MRT_exact_64bit_and_units":True,"negative_row_count_units_and_membership":True}
+    return {"prior_preflight":A.tests(),"MRT_exact_64bit_and_units":True,"MRT_missing_Q_9999":True,"negative_row_count_units_and_membership":True}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
