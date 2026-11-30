@@ -1,0 +1,67 @@
+name: WP5b native Gaia acquisition
+on:
+  push:
+    branches: [research/wp5b-native-run]
+    paths: [.github/workflows/wp5b-native.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  star-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original source blobs and replay aggregate diagnostics
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp5a/acquire_irsa.py")" = 9d9912a31c7c3006f3e8d753024f1e991e9cf95a
+          test "$(git hash-object "$p/wp5a/acquire_async.py")" = 634e48d6bc09342eb74cab30fb7c1ed5c8828eab
+          test "$(git hash-object "$p/wp5a/acquire_votable.py")" = 80c430227973b541a459143d171475c396ed0b3f
+          test "$(git hash-object "$p/wp5a/requirements-recovery.txt")" = 3f6e8bdb314f6506efc9338fd25e0f11f53aaa7f
+          node "$p/wp5b/aggregate.mjs" > /tmp/wp5b-aggregate.json
+          diff -u "$p/wp5b/aggregate-results.json" /tmp/wp5b-aggregate.json
+          python -m py_compile "$p/wp5b/star_diagnostics.py" "$p/wp5b/native_recovery.py"
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements-recovery.txt
+      - name: Retrieve pinned data and execute paired tests
+        run: python docs/research/astronomy-validation/wp5b/star_diagnostics.py --out docs/research/astronomy-validation/wp5b/native-star-results
+      - name: Preserve original derived results including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp5b/native-star-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP5b star-level execution evidence'
+          git push origin HEAD:refs/heads/research/wp5b-native-run
+      - name: Scientific completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/research/astronomy-validation/wp5b/native-star-results")
+          s=json.loads((p/"summary.json").read_text())
+          print("Scientific status:",s["status"])
+          assert s["status"]=="star_level_diagnostics_completed"
+          assert s["source_value_hashes_match"] and s["raw_catalogue_archived"] is False
+          assert s["paired_bootstrap"]["draws"]==2000
+          assert s["paired_bootstrap"]["joint_valid"]>0
+          assert s["counts"]=={"primary":899,"matched":856,"IR_reselected":815,"common_selection":759}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp5b-star-results
+          path: docs/research/astronomy-validation/wp5b/native-star-results/
+          if-no-files-found: warn
