@@ -1,0 +1,67 @@
+name: WP6d Au6 external published force and mock pilot
+on:
+  push:
+    branches: [research/wp6d-au6-mock-run]
+    paths: [.github/workflows/wp6d-au6-mock.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  au6-published-force-mock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify frozen estimator and all three FIRE evidence trees
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp6d/fire_particle_pilot.py")" = 28fc8443816600f8bb0b2551bdf6fff236aff72f
+          test "$(git rev-parse HEAD:$p/wp6d/lineage-science-results)" = 361bb8cc686e921065914010fb93bda0a94ab6b3
+          test "$(git rev-parse HEAD:$p/wp6d/m12i-science-results)" = de182f2ff2abfdf66429fc898e287e32f8d5d942
+          test "$(git rev-parse HEAD:$p/wp6d/m12m-science-results)" = cc4dca56b9ccf23a47140297f5949351fba3b220
+          python -m py_compile "$p/wp6d/auriga_pilot.py"
+          df -h "$RUNNER_TEMP"
+      - name: Validate published force grids and stream complete Au6 HITS mock
+        run: python docs/research/astronomy-validation/wp6d/auriga_pilot.py --out docs/research/astronomy-validation/wp6d/au6-science-results
+      - name: Preserve derived evidence including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/au6-science-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve Au6 external force and mock pilot evidence'
+          git push origin HEAD:refs/heads/research/wp6d-au6-mock-run
+      - name: Scientific completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/au6-science-results/results.json").read_text())
+          assert s["status"]=="auriga_mock_pilot_completed"
+          assert s["scientific_external_comparison_completed"] is True
+          assert s["raw_catalogue_archived"] is False
+          assert s["force"]["passed"] and len(s["force"]["rows"])==121
+          m=s["mock"]
+          assert m["processed_shards"]==96
+          assert sorted(x["index"] for x in m["members"])==list(range(96))
+          assert all(x["status"]=="processed" and x["sha256"] for x in m["members"])
+          assert m["total_rows"]==m["header"]["total"]==sum(x["counts"]["rows"] for x in m["members"])
+          assert len(s["tracer_cases"])==3
+          assert s["tracer_cases"]["primary_20_300Myr"]["groups"]["all_azimuth"]["contrast"] is not None
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-external-scientific-results
+          path: docs/research/astronomy-validation/wp6d/au6-science-results/
+          if-no-files-found: warn
