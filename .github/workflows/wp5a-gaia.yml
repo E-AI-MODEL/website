@@ -1,0 +1,56 @@
+name: WP5a Gaia reconstruction candidate
+on:
+  push:
+    branches: [research/wp5a-gaia-reconstruction]
+    paths: [.github/workflows/wp5a-gaia.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements.txt
+      - name: Execute frozen source query and candidate reconstruction
+        run: |
+          test "$(git hash-object docs/research/astronomy-validation/wp5a/reconstruct.py)" = 526d8e35279bf0ef6c4319668719512027927558
+          python docs/research/astronomy-validation/wp5a/reconstruct.py --out docs/research/astronomy-validation/wp5a/results
+      - name: Preserve derived outputs or source-access blocker
+        working-directory: docs/research/astronomy-validation/wp5a/results
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("preflight.json").read_text())
+          r=json.loads(Path("summary.json").read_text())
+          a=json.loads(Path("source-access.json").read_text())
+          assert p["status"]=="passed"
+          assert r["exact_Feng_reproduction"] is False
+          assert a["raw_catalogue_archived"] is False
+          if r["status"]=="candidate_reconstruction_completed":
+              assert len(r["cases"])==20
+              assert r["parent_rows"]==a["attempts"][-1]["rows"]
+              assert a["status"]=="acquired_candidate_parent"
+          else:
+              assert r["status"]=="source_access_blocked" and a["status"]=="blocked"
+          print("Scientific status:",r["status"])
+          PY
+          sha256sum preflight.json source-access.json summary.json > SHA256SUMS
+          git add preflight.json source-access.json summary.json SHA256SUMS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive WP5a candidate reconstruction or source-access evidence'
+          git push origin HEAD:refs/heads/research/wp5a-gaia-reconstruction
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp5a-derived-evidence
+          path: docs/research/astronomy-validation/wp5a/results/
+          if-no-files-found: warn
