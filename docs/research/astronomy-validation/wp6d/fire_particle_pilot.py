@@ -35,40 +35,113 @@ def local_header(f):
     need(abs(d["Omega0"]+d["OmegaLambda"]-1)<1e-4 and d["cosmological"]==1,"unsupported cosmology")
     need(len(d["total64"])==len(d["MassTable"])==len(d["NumPart_ThisFile"])==6,"particle dimensions")
     return d
+def select_host(f,table,target=600):
+    pos=f["host.position"];vel=f["host.velocity"];rot=f["host.rotation"]
+    need(pos.shape==vel.shape and pos.shape[-1:]==(3,),"host position/velocity shapes")
+    indexes={}
+    for key in ("snapshot.index","snapshot.indices","snapshot_index"):
+        if key in f:
+            # HDF5 scalar fields must use [()], not [:].
+            ix=np.asarray(f[key][()])
+            need(ix.size>0 and ix.size<=len(table) and ix.dtype.kind in "iu","invalid snapshot index data")
+            indexes[key]={"shape":list(ix.shape),"values":ix.reshape(-1).tolist()}
+    n=pos.shape[0]
+    # The FIRE host tracker may record a scalar reference snapshot even
+    # when host coordinates are indexed over the entire simulation history.
+    # Require explicit target/reference metadata; never guess a partial index.
+    vectors=[np.asarray(x["values"]) for x in indexes.values() if len(x["values"])>1]
+    scalars=[x["values"][0] for x in indexes.values() if len(x["values"])==1]
+    need(all(x==target for x in scalars),"scalar reference snapshot does not match target")
+    if vectors:
+        need(all(np.array_equal(v,vectors[0]) for v in vectors),"conflicting explicit snapshot indices")
+        ix=vectors[0];need(len(ix)==n and len(np.unique(ix))==n,"snapshot index shape/duplicates")
+        hit=np.flatnonzero(ix==target);need(len(hit)==1,"target snapshot missing or ambiguous")
+        row=int(hit[0]);route="explicit_vector"
+    elif n==len(table)==601:
+        need(int(table[target,0])==target,"snapshot time row mismatch")
+        row=target;route="full_history_row_index"
+    elif scalars and n==1:
+        row=0;route="explicit_single_snapshot"
+    else:
+        raise ValueError("unverified host snapshot layout: "+str((pos.shape,vel.shape,rot.shape,indexes)))
+    if pos.ndim==3 and pos.shape[1:]==(1,3) and rot.shape==(n,1,3,3):
+        x=np.asarray(pos[row,0],float);v=np.asarray(vel[row,0],float);T=np.asarray(rot[row,0],float)
+    elif pos.ndim==2 and pos.shape==(n,3) and rot.shape==(n,3,3):
+        x=np.asarray(pos[row],float);v=np.asarray(vel[row],float);T=np.asarray(rot[row],float)
+    elif scalars and route=="explicit_single_snapshot" and pos.shape==(1,3) and rot.shape==(1,3,3):
+        x=np.asarray(pos[0],float);v=np.asarray(vel[0],float);T=np.asarray(rot[0],float)
+    else:
+        raise ValueError("unsupported single-host axes: "+str((pos.shape,vel.shape,rot.shape)))
+    need(np.isfinite(x).all() and np.isfinite(v).all() and np.isfinite(T).all(),"invalid host coordinates")
+    need(np.max(np.abs(T@T.T-np.eye(3)))<1e-4 and abs(abs(np.linalg.det(T))-1)<1e-4,"host rotation not orthonormal")
+    det=float(np.linalg.det(T))
+    if det<0:T[0]*=-1
+    return x,v,T,{"row":row,"n_snapshots":n,"selection_route":route,"host_shapes":{"position":list(pos.shape),"velocity":list(vel.shape),"rotation":list(rot.shape)},"snapshot_index_fields":indexes,"original_determinant":det}
+def host_tests():
+    table=np.column_stack((np.arange(601),np.linspace(.01,1,601)))
+    cases=0
+    for ix,ns,axes,want in [(np.int32(600),601,True,600),(np.arange(601),601,True,600),(np.array([500,600]),2,False,1),(np.int32(600),1,False,0)]:
+        with h5py.File("host-fixture.h5","w",driver="core",backing_store=False) as f:
+            p=np.zeros((ns,3));p[:,0]=np.arange(ns)
+            v=np.zeros_like(p);rot=np.broadcast_to(np.eye(3),(ns,3,3)).copy()
+            f["host.position"]=p[:,None] if axes else p
+            f["host.velocity"]=v[:,None] if axes else v
+            f["host.rotation"]=rot[:,None] if axes else rot
+            f["snapshot.index"]=ix
+            x,_,T,e=select_host(f,table)
+            need(e["row"]==want and x[0]==want and np.array_equal(T,np.eye(3)),"host fixture selection")
+            cases+=1
+    for ix in (np.int32(599),np.array([600,600])):
+        with h5py.File("host-negative.h5","w",driver="core",backing_store=False) as f:
+            f["host.position"]=np.zeros((2,1,3));f["host.velocity"]=np.zeros((2,1,3));f["host.rotation"]=np.broadcast_to(np.eye(3),(2,1,3,3));f["snapshot.index"]=ix
+            try:select_host(f,table)
+            except ValueError:cases+=1
+            else:raise ValueError("invalid host fixture accepted")
+    return {"valid_layouts":4,"invalid_layouts_rejected":2,"cases":cases}
 def host_frame():
     raw,meta=P.get(BASE+"snapshot_times.txt",1024*1024)
     table=np.loadtxt(io.BytesIO(raw))
     need(table.ndim==2 and table.shape[0]>=601 and np.array_equal(table[:,0].astype(int),np.arange(len(table))),"snapshot-times index")
     need(int(table[600,0])==600,"snapshot 600 missing")
     url=BASE+"track/host_coordinates.hdf5"
-    # RangeFile accesses only the small host arrays; huge formation arrays untouched.
     with P.RangeFile(url) as rf:
         with h5py.File(rf,"r",driver="fileobj") as f:
             names=list(f.keys())
-            pos=f["host.position"];vel=f["host.velocity"];rot=f["host.rotation"]
-            n=pos.shape[0]
-            idx=None
-            for key in ("snapshot.index","snapshot.indices","snapshot_index"):
-                if key in f:
-                    ix=np.asarray(f[key][:]).reshape(-1)
-                    if len(ix)==n:
-                        hit=np.flatnonzero(ix==600);need(len(hit)==1,"host index 600 not unique");idx=int(hit[0]);break
-            if idx is None:
-                need(n==len(table)==601,"no explicit index and host row count not 601")
-                idx=600
-            need(pos.shape==(n,1,3) and vel.shape==(n,1,3) and rot.shape==(n,1,3,3),"unexpected host array shapes")
-            x=np.asarray(pos[idx,0],float);v=np.asarray(vel[idx,0],float);T=np.asarray(rot[idx,0],float)
-            need(np.isfinite(x).all() and np.isfinite(v).all() and np.isfinite(T).all(),"invalid host coordinates")
-            need(np.max(np.abs(T@T.T-np.eye(3)))<1e-4 and abs(abs(np.linalg.det(T))-1)<1e-4,"host rotation not orthonormal")
-            det=float(np.linalg.det(T))
-            if det<0:T[0]*=-1
-            evidence={"url":url,"metadata":rf.info,"keys":names,"row":idx,"n_snapshots":n,"position_comoving_kpc":x.tolist(),"velocity_kms":v.tolist(),"rotation_rows":T.tolist(),"original_determinant":det,"snapshot_times_sha256":meta["sha256"],"snapshot_times_row":table[600].tolist()}
+            print("HOST_SCHEMA",json.dumps({k:{"shape":list(f[k].shape),"dtype":str(f[k].dtype)} for k in ("host.position","host.velocity","host.rotation","snapshot.index","snapshot.indices","snapshot_index") if k in f}),flush=True)
+            x,v,T,selection=select_host(f,table)
+            evidence={"url":url,"metadata":rf.info,"keys":names,**selection,"position_comoving_kpc":x.tolist(),"velocity_kms":v.tolist(),"rotation_rows":T.tolist(),"snapshot_times_sha256":meta["sha256"],"snapshot_times_row":table[600].tolist()}
         evidence.update(range_bytes=rf.bytes,range_requests=rf.requests)
+    print("HOST_SELECTION",json.dumps({k:evidence[k] for k in ("row","n_snapshots","selection_route","host_shapes","snapshot_times_row")}),flush=True)
     return x,v,T,evidence
+def shard_preflight(urls):
+    records=[];total=np.zeros(6,np.uint64);nbytes=0;first=None
+    for i,url in enumerate(urls):
+        with P.RangeFile(url) as rf:
+            with h5py.File(rf,"r",driver="fileobj") as f:
+                h=local_header(f)
+                if first is None:first=h
+                need(h["NumFilesPerSnapshot"]==len(urls),"preflight file count")
+                need(all(h[k]==first[k] for k in h if k!="NumPart_ThisFile"),"preflight shard header mismatch")
+                for typ,n in enumerate(h["NumPart_ThisFile"]):
+                    if not n:continue
+                    group=f["PartType"+str(typ)]
+                    need(group["Coordinates"].shape==(n,3),"preflight coordinate count")
+                    if "Masses" in group:need(group["Masses"].shape==(n,),"preflight mass shape")
+                    else:need(h["MassTable"][typ]>0,"preflight missing mass")
+                    if typ==4:
+                        need(group["Velocities"].shape==(n,3) and group["ParticleIDs"].shape==(n,) and group["StellarFormationTime"].shape==(n,),"preflight stellar fields")
+                rec={"index":i,"url":url,"header":h,"size":rf.size,"etag":rf.info["etag"],"last_modified":rf.info["last_modified"],"metadata_bytes":rf.bytes,"range_requests":rf.requests}
+                total+=np.asarray(h["NumPart_ThisFile"],np.uint64);nbytes+=rf.size
+                need(rf.size<=MAX_SHARD and nbytes<=MAX_TOTAL,"preflight transfer budget")
+                records.append(rec)
+        print("SHARD_HEADER",i,json.dumps({"size":rec["size"],"counts":h["NumPart_ThisFile"],"epoch":h["Time"],"redshift":h["Redshift"],"metadata_bytes":rec["metadata_bytes"]}),flush=True)
+    need(np.array_equal(total,np.asarray(first["total64"],np.uint64)),"preflight summed particle counts")
+    need(records[0]["size"]==2132747007 and records[0]["etag"]=='"5b238b18-7f1f22ff"',"original first shard identity changed")
+    return {"files":records,"total_counts":total.tolist(),"total_download_bytes":nbytes}
 def download(url,path,prior=None):
     raw,meta=P.get(url,4096,(0,4095))
     size=meta["total_bytes"];need(size<=MAX_SHARD and size>4096,"shard byte limit")
-    if prior:need(size==prior["size"] and meta["etag"]==prior["etag"],"original shard0 identity changed")
+    if prior:need(size==prior["size"] and meta["etag"]==prior["etag"] and meta["last_modified"]==prior["last_modified"],"preflight shard identity changed")
     need(shutil.disk_usage(path.parent).free>size+1024**3,"insufficient temporary disk")
     # Full shard is temporary. Verify status, length and identity before use.
     req=P.urllib.request.Request(url,headers={"User-Agent":P.UA,"Accept-Encoding":"identity"})
@@ -196,13 +269,15 @@ def main():
     out=args.out;out.mkdir(parents=True,exist_ok=False)
     result={"status":"execution_error","source":BASE,"scope":"same raw cosmological snapshot, independent axisymmetrized softened particle-force calculation; not exact simulation solver or Cepheid mock","raw_catalogue_archived":False,"published_force_model_checked":False,"shards":[]}
     try:
-        R.tests();result["preflight"]=preflight()
+        R.tests();result["preflight"]=preflight();result["preflight"]["host_layout_tests"]=host_tests()
         center,bulk,T,host=host_frame();result["host"]=host
         listing=P.listing(BASE+"output/snapdir_600/")
         urls=[x for x in listing["links"] if re.search(r"/snapshot_600\.\d+\.hdf5$",x)]
         urls.sort(key=lambda x:int(re.search(r"\.(\d+)\.hdf5$",x).group(1)))
         need(1<=len(urls)<=16 and [int(re.search(r"\.(\d+)\.hdf5$",x).group(1)) for x in urls]==list(range(len(urls))),"snapshot shard listing incomplete")
         result["listing"]={"sha256":listing["sha256"],"urls":urls}
+        result["shard_preflight"]=shard_preflight(urls)
+        save(out/"progress.json",result)
         fine=RingGrid(.025,256);coarse=RingGrid(.05,128)
         allcounts=np.zeros(6,np.uint64);masses=np.zeros((6,3));mass15=np.zeros(6)
         total_bytes=0;tracers=[];ids=[];ages=[];L=np.zeros(3);inner_count=0;header=None
@@ -210,10 +285,11 @@ def main():
             for i,url in enumerate(urls):
                 path=Path(tmp)/"snapshot.hdf5"
                 rec={"index":i,"url":url,"status":"started"};result["shards"].append(rec)
-                meta=download(url,path,{"size":2132747007,"etag":"\"5b238b18-7f1f22ff\""} if i==0 else None)
+                meta=download(url,path,result["shard_preflight"]["files"][i])
                 rec.update(meta);total_bytes+=meta["download_bytes"];need(total_bytes<=MAX_TOTAL,"total transfer budget")
                 with h5py.File(path,"r") as f:
                     hh=local_header(f);rec["header"]=hh
+                    need(hh==result["shard_preflight"]["files"][i]["header"],"downloaded header differs from preflight")
                     need(hh["NumFilesPerSnapshot"]==len(urls),"header shard count differs")
                     if header is None:
                         header=hh;result["header_reference"]=hh
