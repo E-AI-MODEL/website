@@ -1,0 +1,15 @@
+{
+  "status": "execution_error",
+  "source": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/",
+  "scope": "same raw cosmological snapshot, independent axisymmetrized softened particle-force calculation; not exact simulation solver or Cepheid mock",
+  "raw_catalogue_archived": false,
+  "published_force_model_checked": false,
+  "shards": [],
+  "preflight": {
+    "analytic_force": -189.96553067935548,
+    "direct_angular_force": -189.965530679348,
+    "finite_difference_force": -189.96552617181806,
+    "shell_mass_check": true
+  },
+  "error": "ValueError: Illegal slicing argument for scalar dataspace"
+}
