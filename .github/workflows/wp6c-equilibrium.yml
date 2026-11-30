@@ -1,0 +1,63 @@
+name: WP6c equilibrium and numerical audit
+on:
+  push:
+    branches: [research/wp6c-equilibrium-run]
+    paths: [.github/workflows/wp6c-equilibrium.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  equilibrium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 astropy==7.1.1
+      - name: Verify frozen estimator and archive
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp6b/run-results/results.json")" = 1e6444fb3e1734a83a62848748d782fe61afdf8d
+          (cd "$p/wp6b/run-results" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/wp6c/equilibrium_audit.py"
+      - name: Audit 150 archived contrasts and exact equilibrium distribution
+        run: python docs/research/astronomy-validation/wp6c/equilibrium_audit.py --out docs/research/astronomy-validation/wp6c/run-results
+      - name: Preserve exact outputs including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6c/run-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP6c equilibrium and audit evidence'
+          git push origin HEAD:refs/heads/research/wp6c-equilibrium-run
+      - name: Check scientific scope
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6c/run-results/results.json").read_text())
+          assert s["status"]=="equilibrium_and_archive_audit_completed"
+          a=s["wp6b_archive_audit"]
+          assert a["total_contrasts"]==150 and len(a["bin_records"])==1512
+          assert a["jointly_supported"]+a["missing"]==150
+          assert len(s["equilibrium_quadrature"])==3
+          for q in s["equilibrium_quadrature"].values():
+              assert len(q["rings"])==12 and q["max_abs_correct_residual_kms"]<.005
+          for draws in s["monte_carlo"].values():
+              assert [d["seed"] for d in draws]==[20261130,20261201,20261202,20261203]
+              assert all(len(d["rings"])==12 and all(r["n"]==2000 for r in d["rings"]) for d in draws)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp6c-equilibrium-results
+          path: docs/research/astronomy-validation/wp6c/run-results/
+          if-no-files-found: warn
