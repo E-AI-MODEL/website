@@ -1,0 +1,52 @@
+name: WP4e frozen rotation diagnostics
+on:
+  push:
+    branches: [research/wp4e-diagnostic-run]
+    paths: [.github/workflows/wp4e-diagnostic.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: pip install -r docs/research/astronomy-validation/wp4e/requirements.txt
+      - name: Run all frozen diagnostic comparisons
+        run: python docs/research/astronomy-validation/wp4e/diagnostic.py --out docs/research/astronomy-validation/wp4e/results
+      - name: Verify and preserve outputs
+        working-directory: docs/research/astronomy-validation/wp4e/results
+        run: |
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("results.json").read_text())
+          s=json.loads(Path("summary.json").read_text())
+          assert r["completed"]==s["completed"]==59
+          assert r["model_evaluations"]==s["model_evaluations"]==295
+          assert r["refit"] is False and r["pooled_likelihood"] is False
+          assert r["preflight"]["posterior_files_verified"]==80
+          assert len({(d["dataset"],d["scenario"]) for d in r["records"]})==59
+          print("Verified 59 dataset scenarios and 295 frozen model comparisons.")
+          PY
+          git add .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive WP4e frozen rotation diagnostics'
+          git push origin HEAD:refs/heads/research/wp4e-diagnostic-run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4e-diagnostics
+          path: docs/research/astronomy-validation/wp4e/results/
+          if-no-files-found: warn
