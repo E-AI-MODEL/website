@@ -1,0 +1,74 @@
+name: WP6d m12i external scientific replication
+on:
+  push:
+    branches: [research/wp6d-m12i-replication]
+    paths: [.github/workflows/wp6d-m12i-replication.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  m12i-particle-force:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify preserved source and estimator evidence
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp6d/access-results/access.json")" = 5f92c3a05c2f637271b435a87b3ad49ffa9b9988
+          (cd "$p/wp6d/access-results" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/wp6d/fire_particle_pilot.py" "$p/wp6d/fire_multi_pilot.py"
+          python "$p/wp6d/verify_multi_adapter.py"
+          test "$(git hash-object "$p/wp6d/lineage-science-results/results.json")" = 5d023c9db5967dbade33cab9c6d1a7001e530af9
+          (cd "$p/wp6d/lineage-science-results" && sha256sum -c SHA256SUMS)
+          df -h "$RUNNER_TEMP"
+      - name: Calculate external force curve and tracer reconstruction from all snapshot shards
+        run: python docs/research/astronomy-validation/wp6d/fire_multi_pilot.py --model m12i_res7100 --out docs/research/astronomy-validation/wp6d/m12i-science-results
+      - name: Preserve exact derived evidence including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/m12i-science-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP6d m12i external scientific pilot evidence'
+          git push origin HEAD:refs/heads/research/wp6d-m12i-replication
+      - name: Scientific completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/m12i-science-results/results.json").read_text())
+          assert s["status"]=="external_particle_force_pilot_completed"
+          assert s["model"]=="m12i_res7100" and len(s["shards"])==4
+          assert s["source_manifest"]["shards"]==4
+          assert s["raw_catalogue_archived"] is False
+          assert s["published_force_model_checked"] is False
+          assert s["preflight"]["host_layout_tests"]["cases"]==6
+          assert s["preflight"]["identity_tests"]["cases"]==6
+          assert s["young_particle_identity"]["repeated_full_triple_rows"]==0
+          assert s["young_particle_identity"]["rows"]==s["population"]["selected_young_particles"]
+          assert s["young_particle_identity"]["fields"]==["ParticleIDs","ParticleChildIDsNumber","ParticleIDGenerationNumber"]
+          assert s["population"]["total_counts"]==s["header_reference"]["total64"]==s["shard_preflight"]["total_counts"]
+          assert len(s["shards"])==s["header_reference"]["NumFilesPerSnapshot"]
+          assert all(x["status"]=="processed" and x["download_sha256"] for x in s["shards"])
+          assert s["force"]["resolution_cutoff_gate"]
+          assert len(s["force"]["curves"])==6 and len(s["force"]["radii_kpc"])==121
+          assert len(s["tracer_cases"])==3
+          assert s["tracer_cases"]["primary_20_300Myr"]["groups"]["all_azimuth"]["contrast"] is not None
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp6d-m12i-replication-derived-results
+          path: docs/research/astronomy-validation/wp6d/m12i-science-results/
+          if-no-files-found: warn
