@@ -1,0 +1,123 @@
+{
+  "evidence_commit": "efc1a66ecb525714018ab1e21262d0d93c7b56d0",
+  "figures": {
+    "figures/baseline.pdf": {
+      "data": [],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp1/source-extract.js"
+      ],
+      "description": "Analytical M0 evaluation, no new fit",
+      "generator": "figures.py"
+    },
+    "figures/q_profiles.pdf": {
+      "data": [
+        "data/q_profiles.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp2/README.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp2/results.json.gz"
+      ],
+      "description": "Original and consistent surface-density sensitivity",
+      "generator": "figures.py"
+    },
+    "figures/cepheid.pdf": {
+      "data": [
+        "data/aip_primary.csv",
+        "data/aip_publication_residual.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp5b/aip-candidate-results/aip-reconstruction.json",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp1/source-extract.js"
+      ],
+      "description": "Candidate curve, M0, ten residuals",
+      "generator": "figures.py"
+    },
+    "figures/contrast.pdf": {
+      "data": [
+        "data/diagnostic_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp4e/RESULTS.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp5a/RESULTS.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp5b/RESULTS.md"
+      ],
+      "description": "Original raw contrast, retained for optional use",
+      "generator": "figures.py"
+    },
+    "figures/observational_contrast.pdf": {
+      "data": [
+        "data/trend_observational_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/review-followup/trend/results.json"
+      ],
+      "description": "Raw, affine and quadratic point contrasts; main-text figure 2",
+      "generator": "figures.py"
+    },
+    "figures/spatial_contrast.pdf": {
+      "data": [
+        "data/spatial_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/review-followup/spatial/runner-results/46682345827/summary.json"
+      ],
+      "description": "Conditional percentiles and valid-draw fractions; main-text figure 3",
+      "generator": "figures.py"
+    },
+    "figures/simulation_contrast.pdf": {
+      "data": [
+        "data/trend_simulation_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/review-followup/trend/results.json",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/AU6-PARENT-RESULTS.md"
+      ],
+      "description": "Raw, affine and quadratic reconstruction-minus-force contrasts; main-text figure 4",
+      "generator": "figures.py"
+    },
+    "figures/simulations.pdf": {
+      "data": [
+        "data/simulation_primary.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/comparison.json",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/au6-science-summary.json"
+      ],
+      "description": "Full matched primary curves; supplement figure 3",
+      "generator": "figures.py"
+    },
+    "figures/ages.pdf": {
+      "data": [
+        "data/age_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/FIRE-REPLICATION-RESULTS.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/AU6-SCIENCE-RESULTS.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/AU6-PARENT-RESULTS.md"
+      ],
+      "description": "Age sensitivity, retained for optional use",
+      "generator": "figures.py"
+    },
+    "figures/wedges.pdf": {
+      "data": [
+        "data/wedge_contrasts.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/FIRE-REPLICATION-RESULTS.md",
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6d/AU6-SCIENCE-RESULTS.md"
+      ],
+      "description": "Wedge sensitivity, retained for optional use",
+      "generator": "figures.py"
+    },
+    "figures/orbit_wedges.pdf": {
+      "data": [
+        "data/orbit_wedges_1gyr.csv"
+      ],
+      "archive_sources": [
+        "https://github.com/E-AI-MODEL/website/blob/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/wp6b/RESULTS.md"
+      ],
+      "description": "Prescribed orbit controls, retained for optional use",
+      "generator": "figures.py"
+    }
+  }
+}

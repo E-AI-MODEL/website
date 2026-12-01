@@ -7,6 +7,7 @@ Onderzoeksdossier, gestart 29 november 2026. Doel: toetsing van de Melkweg-berek
 ## Begin hier
 
 - [Research overview](OVERVIEW.md): hoofdvraag, wetenschappelijk belang, resultaten en artikelrichting.
+- [Manuscript v0.3](manuscript/README.md): artikel, technisch supplement, bewerkbare bronnen, figuurherkomst en metadata.
 - [Actuele stand](CURRENT-STATUS.md)
 - [Plan van aanpak en uitvoeringshistorie](PLAN.md)
 - [Oorspronkelijk bewijsregister](EVIDENCE.md)
@@ -20,6 +21,6 @@ Onderzoeksdossier, gestart 29 november 2026. Doel: toetsing van de Melkweg-berek
 - [Ruimtelijke bootstrap](review-followup/spatial/PROTOCOL.md), [uitgevoerde resultaten](review-followup/spatial/runner-results/46682345827/).
 - [WP7 beoordelingsprotocol](wp7/PROTOCOL.md), [uitgevoerde resultaten en ZIP-pakketten](wp7/RESULTS.md) (vastgelegd vóór de aanvullende analyses).
 
-De volledige externe broncatalogi worden niet gespiegeld. De oorspronkelijke benchmark, website en publieksmodel zijn niet gewijzigd door de onderzoeksmerge. Het herziene Engelstalige manuscript bestaat als concept buiten deze map; het wordt pas als afzonderlijke versie toegevoegd nadat de artikelrichting is vastgesteld. De merge van het onderzoeksarchief is geen peer review of toestemming voor externe herpublicatie van bronmaterialen.
+De volledige externe broncatalogi worden niet gespiegeld. De oorspronkelijke benchmark, website en publieksmodel zijn niet gewijzigd door de onderzoeksmerge. Het herziene Engelstalige manuscript v0.3 is opgenomen in [manuscript/v0.3/](manuscript/v0.3/). Het betreft een onderzoeksconcept, niet een ingediend of peer-reviewed artikel. De merge van het onderzoeksarchief is geen peer review of toestemming voor externe herpublicatie van bronmaterialen.
 
 [Historische README vóór actualisering](README-HISTORY-20261201.md).

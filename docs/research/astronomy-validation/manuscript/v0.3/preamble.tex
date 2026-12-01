@@ -1,0 +1,38 @@
+\usepackage{newtxtext,newtxmath}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,booktabs,array,hyperref,url}
+\usepackage{placeins}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdfauthor={Hans Visser (draft attribution)}}
+\graphicspath{{figures/}}
+\newcommand{\kms}{\ensuremath{\mathrm{km\,s^{-1}}}}
+\newcommand{\kpc}{\ensuremath{\mathrm{kpc}}}
+\newcommand{\msun}{\ensuremath{\mathrm{M}_{\odot}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\mzero}{\mathrm{M0}}
+\newcommand{\mone}{\mathrm{M1}}
+\newcommand{\mtwo}{\mathrm{M2}}
+\newcommand{\mthree}{\mathrm{M3}}
+\newcommand{\mfour}{\mathrm{M4}}
+\journal{Research draft, 1 December 2026 \hfill Typeset with the MNRAS LaTeX class}
+\pubyear{2026}
+% Avoid suggesting journal publication or assigned volume/page numbers.
+\makeatletter
+\def\ps@headings{\let\@mkboth\markboth
+ \def\@oddhead{\small\hfill\it\@shorttitle\hspace{1.5em}\rm\thepage}
+ \def\@evenhead{\small\thepage\hspace{1.5em}\it\@shortauthor\hfill}
+ \def\@oddfoot{\hfill\footnotesize Research draft / not submitted}
+ \def\@evenfoot{\footnotesize Research draft / not submitted\hfill}}
+\def\ps@titlepage{\def\@oddhead{\footnotesize\@journal}\def\@evenhead{\footnotesize\@journal}\def\@oddfoot{\footnotesize Research draft / not submitted\hfill\thepage}\def\@evenfoot{\footnotesize Research draft / not submitted\hfill\thepage}}
+\makeatother
+\setlength{\emergencystretch}{1.2em}
+
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dbltopfraction}{0.93}
+\renewcommand{\floatpagefraction}{0.73}
+\renewcommand{\dblfloatpagefraction}{0.73}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{3}

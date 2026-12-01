@@ -1,0 +1,546 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\input{preamble}
+\title[Technical supplement: Local Galactic rotation-curve structure]{Technical supplement: Local structure in the Galactic rotation curve}
+\author[H. Visser]{Hans Visser\thanks{Draft attribution; author and affiliation details pending confirmation.}\\\textit{Research project, The Netherlands}}
+\date{Research draft v0.3, 1 December 2026. For verification; not submitted.}
+\hypersetup{pdftitle={Technical supplement: Local structure in the Galactic rotation curve},pdfsubject={Research draft v0.3; methods, evidence identities, numerical controls and figure data},pdfkeywords={Milky Way, Cepheids, numerical verification, reproducibility, Gaia DR3, Jeans equation, FIRE-2, Auriga, spatial bootstrap}}
+\begin{document}
+\maketitle
+\pagestyle{headings}
+\begin{abstract}
+This supplement maps the manuscript's comparisons to the frozen research dossier, defines the key numerical and statistical settings, records negative and unsupported outcomes, and explains exactly which calculations were re-executed in the offline replay. It is an evidence index and technical description, not a certificate of independent scientific review. The underlying dossier and candidate reviewer package are distinct from this manuscript source archive.
+\end{abstract}
+\section{Evidence identity and boundaries}
+The original analytical model is retained. The research branches were consolidated and merged into main on 1 December 2026; the final merge preserves the source tree of the consolidated research head. The manuscript and the additions below use that pinned archive. The earlier WP7 packages refer to the pre-follow-up snapshot and have not been rebuilt for this revision. The SHA identifiers refer to original Git objects and executed result trees; they are not hashes of the new PDF. Paths in this supplement are relative to the astronomy-validation research dossier. A reviewer does not need the original website in order to understand the experimental questions. The frozen dossier, or its hydrated reviewer package, is necessary for the recorded offline checks.
+\begin{table*}
+\caption{Frozen identities for the original implementation, WP7 input snapshot and final recorded evidence. These versions are fixed references, not claims of independent validation.}
+\label{tab:identity}
+\centering\small
+\begin{tabular}{@{}p{0.29\textwidth}p{0.68\textwidth}@{}}
+\toprule
+Object & Identifier / location \\
+\midrule
+Original model source commit & \texttt{f678a07d5fbda145d26faeacfce9c5955b5bc4aa} \\
+Original HTML blob & \texttt{99cdb04df4335063cb05a5055016ca986e3129d7} \\
+Frozen WP1 extract SHA-256 & \texttt{6d6ba548fc91c8211925a165d9ae1468dbf7318adcfd1ee04907b3e0a87fdaa0} \\
+Frozen WP7 input commit & \texttt{e1571938e8e8191457eab63a0508a020c53f25b4} \\
+Frozen research tree & \texttt{e74845beeca4f35b8835eb5ee36d5fc4e1c37866} \\
+Pre-follow-up dossier & \texttt{40473f26ffc0609b7c04854fc4cb3acdf5b037f5} \\
+Consolidated main merge & \texttt{efc1a66ecb525714018ab1e21262d0d93c7b56d0} \\
+Executed WP7 result tree & \texttt{0526b5b06238b76c0050a883a4c5343abf0cc580} \\
+Full index & \path{wp7/FROZEN-INVENTORY.json}; generated \texttt{SOURCE-INDEX.json} in reviewer archive \\
+Original status and WP7 & \texttt{CURRENT-STATUS.md}; \path{wp7/RESULTS.md}; see Sect.~\ref{sec:followup} for subsequent results \\
+\bottomrule
+\end{tabular}
+\end{table*}
+The complete WP7 frozen snapshot contains 1,227 original files, 319,805,703 bytes. Of these, 1,175 were designated reviewer files, 46 author context, and six source-input references excluded from both archives. The reviewer package is not wholly blinded: historical protocols refer to earlier experiments. Its neutral review brief is separate from the author's synthesis. The source manifest establishes exactly which files were included; neither public visibility nor exclusion of the six input copies is a general redistribution permission.
+
+\subsection{Verification of the baseline functions}
+\begin{table}
+\caption{WP1 numerical verification. Tolerances and maxima are relative differences in the recorded comparison.}
+\label{tab:wp1}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Tolerance & Max. difference \\
+\midrule
+Disc speed & $10^{-9}$ & $3.1901\times10^{-16}$ \\
+Bulge speed & $10^{-9}$ & $4.4043\times10^{-16}$ \\
+Halo speed & $10^{-9}$ & $1.1419\times10^{-14}$ \\
+Total speed & $10^{-9}$ & $2.4815\times10^{-15}$ \\
+Period & $10^{-6}$ & $4.4681\times10^{-11}$ \\
+Illustrative $Q$ & $10^{-3}$ & $9.3227\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+WP1 uses Node 22.16.0, Python 3.13.5 and mpmath 1.3.0 with 40-digit working precision. Test families: 9 original cases at 200 radii; 16 corner and 64 seeded random cases at 48 radii (seed 20261129), six outputs per radius, $0.5\leq R\leq20$ kpc. The original implementation is extracted, retaining its constants and numerical conventions. See \path{wp1/source-extract.js}, \path{wp1/audit.py}, \path{wp1/probe.mjs}, \path{wp1/summary.json} and \path{wp1/original-results.json}. Baseline/extended results and the first attempt are archived. The extended interaction mutation yields 1,150 failures but was not detected in the original matrix. The 1-ppm period mutation was not rejected by the original threshold. The later exploratory $10^{-8}$ period threshold detects it but is not retroactively made an original acceptance criterion.
+
+\section{Analytical baseline and physical quantities}
+\label{sec:model}
+\subsection{The original gravitational construct}
+In cylindrical coordinates $(R,\phi,z)$, the baseline model M0 adopts a superposition of a flattened Miyamoto--Nagai disc \citep{mn1975}, a spherical Hernquist bulge \citep{hernquist1990} and a Navarro--Frenk--White (NFW) halo \citep{nfw1997}. These are analytic descriptions of mass distributions; the disc is an effective component rather than an independently measured stellar or gaseous disc. Defining $r=(R^2+z^2)^{1/2}$ and $B=(z^2+b^2)^{1/2}$,
+\begin{equation}
+ \Phi_{\rm d}(R,z)=-\frac{GM_{\rm d}}{[R^2+(a+B)^2]^{1/2}},
+ \label{eq:mn}
+\end{equation}
+\begin{equation}
+ \Phi_{\rm b}(r)=-\frac{GM_{\rm b}}{r+a_{\rm b}}.
+ \label{eq:hern}
+\end{equation}
+For the NFW halo let $F(x)=\ln(1+x)-x/(1+x)$, $c=r_{200}/r_s$, and
+\begin{equation}
+ M_{\rm h}(<r)=M_{200}\frac{F(r/r_s)}{F(c)},\qquad
+ \Phi_{\rm h}(r)=-\frac{GM_{200}}{F(c)}\frac{\ln(1+r/r_s)}{r}.
+ \label{eq:nfw}
+\end{equation}
+The halo mass parameter is its mass inside $r_{200}$, not the total finite mass of an untruncated NFW profile. The original implementation specifies $r_{200}=210(M_{200}/10^{12}\,\msun)^{1/3}\,\kpc$. If interpreted relative to 200 times the critical density, $r_{200}^3=GM_{200}/(100H_0^2)$ with consistent units; the fixed coefficient implies $H_0=68.148\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. This is an inferred convention, not a recovered historical source of the constant. The distinction matters when comparing model masses to cosmological constraints.
+
+The combined potential is $\Phi=\Phi_{\rm d}+\Phi_{\rm b}+\Phi_{\rm h}$. We use $a_R=-\partial_R\Phi$, $a_z=-\partial_z\Phi$ and define the model circular speed in the midplane as
+\begin{equation}
+ v_c^2(R)=R\left.\frac{\partial\Phi}{\partial R}\right|_{z=0}
+            =-Ra_R(R,0).
+ \label{eq:vc}
+\end{equation}
+The contribution of each component to $v_c^2$ is additive; its speed is not additive. In M0 these contributions reduce to
+\begin{align}
+ v_{\rm d}^2&=\frac{GM_{\rm d} R^2}{[R^2+(a+b)^2]^{3/2}},\\
+ v_{\rm b}^2&=\frac{GM_{\rm b}R}{(R+a_{\rm b})^2},\\
+ v_{\rm h}^2&=\frac{GM_{200}F(R/r_s)}{RF(c)}.
+\end{align}
+The circular period is $T=2\pi R/v_c$ after conversion to consistent time units. The central black hole is absent from the baseline rotation calculation. Its possible contribution was tested separately; on $5$--$20\,\kpc$ the maximum speed change for a $4.297\times10^6\,\msun$ point mass was only $0.0077\,\kms$. This does not justify omitting it near the Galactic centre.
+
+\begin{table}
+\caption{Frozen M0 parameters. Defaults are the implemented choices, not estimates obtained by fitting this investigation's data.}
+\label{tab:m0}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Value & Units \\
+\midrule
+$M_{\rm d}$ & $6.8\times10^{10}$ & $\msun$ \\
+$M_{\rm b}$ & $1.0\times10^{10}$ & $\msun$ \\
+$M_{200}$ & $1.12\times10^{12}$ & $\msun$ \\
+$c$ & 10 & -- \\
+$a,b$ & 2.6, 0.28 & kpc \\
+$a_{\rm b}$ & 0.6 & kpc \\
+$R_0$ (model) & 8.2 & kpc \\
+$\sigma_R$ (illustrative $Q$) & 35 & $\kms$ \\
+$G$ & $4.30091\times10^{-6}$ & $\kpc(\kms)^2\msun^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{baseline.pdf}
+\caption{Analytical M0 speed contributions evaluated from equations (\ref{eq:mn})--(\ref{eq:vc}) with the frozen defaults. The grey vertical line marks the model's $R_0=8.2\,\kpc$. This is a new rendering of the fixed analytical functions, not an observational fit.}
+\label{fig:m0}
+\end{figure}
+At the model's solar radius the total circular speed is $229.413714\,\kms$; the disc, bulge and halo speed contributions are $173.0772$, $67.4846$ and $134.6134\,\kms$, respectively. The model's rotation curve is shown in Fig.~\ref{fig:m0}. These precise numbers describe the specified model; the number of digits does not represent uncertainty in the physical Milky Way.
+
+\subsection{Stability diagnostic and identifiability}
+The original application also evaluates the illustrative stellar-disc stability parameter \citep{toomre1964}
+\begin{equation}
+ Q=\frac{\sigma_R\kappa}{3.36G\Sigma},\qquad
+ \kappa^2=2\left(\frac{v_c}{R}\right)^2\left(1+\frac{R}{v_c}\frac{\dd v_c}{\dd R}\right).
+ \label{eq:q}
+\end{equation}
+However, the surface density in this diagnostic is $\Sigma_{\rm exp}=M_{\rm d}\exp(-R/a)/(2\pi a^2)$, whereas the disc force comes from equation~(\ref{eq:mn}). The density associated with that potential is obtained from Poisson's equation:
+\begin{equation}
+ \rho_{\rm MN}(R,z)=\frac{b^2 M_{\rm d}}{4\pi}\frac{aR^2+(a+3B)(a+B)^2}{[R^2+(a+B)^2]^{5/2}B^3}.
+ \label{eq:rho}
+\end{equation}
+Integrating it over $z$ yields a different $\Sigma(R)$. The WP2 experiment retains the original $\kappa$ and $\sigma_R$ and changes only the surface density in equation~(\ref{eq:q}). It is a controlled comparison of two diagnostic conventions, not a thickness-corrected multi-component stability analysis.
+
+A second property follows analytically from the midplane disc-speed expression above: $v_{\rm d}(R,0)$ depends on $a+b$, not on $a$ and $b$ separately. At fixed disc mass, changing the partition of $a+b$ leaves the complete midplane curve invariant. The midplane rotation curve therefore cannot identify both scale parameters in this family, even with arbitrarily dense, noise-free speed samples. Vertical forces add information that does not appear in the midplane curve. This is a model-specific identifiability result and motivates using an additional observable rather than interpreting a small rotation residual as confirmation of all physical parameters.
+
+\subsection{Inconsistent density convention and disc degeneracy}
+Vertical quadrature of equation~(\ref{eq:rho}), checked against analytic limiting cases, gives $\Sigma_{\rm MN}=44.844\,\msun\,\mathrm{pc}^{-2}$ at $8.2\,\kpc$, compared with $68.341\,\msun\,\mathrm{pc}^{-2}$ from the original exponential expression. Holding $\kappa$ and $\sigma_R$ fixed changes $Q$ from 1.315 to 2.004. At $5\,\kpc$ the two values are 0.687 and 1.006, on opposite sides of the nominal threshold $Q=1$ (Fig.~\ref{fig:q}). This is a demonstrated inconsistency of the diagnostic's surface-density law relative to the force model. Neither value establishes the stability of the real Milky Way; the thin, one-component approximation itself is restrictive.
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{q_profiles.pdf}
+\caption{Illustrative $Q$ using the two surface-density prescriptions at archived radii. Only the denominator's surface density changes. The dashed horizontal reference marks $Q=1$. Connected points guide the eye; no continuous stability boundary is inferred.}
+\label{fig:q}
+\end{figure}
+An explicit disc-geometry counterexample uses $(a,b)=(2.8,0.08),(2.6,0.28),(2.0,0.88)\,\kpc$, so that $a+b=2.88\,\kpc$ in all three cases. Each gives the same midplane rotation curve, but the model disc-only vertical oscillation frequency at $R_0$ is 126.642, 67.693 and $38.184\,\kms\,\kpc^{-1}$, respectively. Their projected surface densities differ as well. This result identifies why a multi-probe model comparison is necessary, independently of numerical precision.
+
+\section{Model-comparison settings}
+\subsection{Working covariance and inference}
+For a source family with statistical errors $s_i$, radial locations $R_i$ and positive fixed reference quantities $q_i$ from M0, the working covariance is
+\begin{align}
+ C_{ij}={}&\delta_{ij}s_i^2+q_iq_j f^2\left[w+(1-w)\right.\nonumber\\
+ &\left.\times\exp\left(-\frac{(R_i-R_j)^2}{2L^2}\right)\right].
+ \label{eq:cov}
+\end{align}
+Here $f$ represents an assumed systematic scale, $L$ a correlation length and $w$ a common offset fraction. The primary $(f,L,w)$ are $(0.03,3\,\kpc,0.5)$ for the rotation family and $(0.10,1\,\kpc,0.5)$ for the vertical-force family. These are working assumptions, not empirically measured covariance matrices. The $q_i$ are held fixed across models and radial-block evaluations so that a withheld target value cannot alter its uncertainty through the covariance construction. We use a Gaussian log likelihood with its determinant term retained:
+\begin{equation}
+ \log\mathcal{L}=-\tfrac12\left[(\boldsymbol y-\boldsymbol\mu)^TC^{-1}(\boldsymbol y-\boldsymbol\mu)+\ln|C|+n\ln(2\pi)\right].
+ \label{eq:likelihood}
+\end{equation}
+Bounded optimization and posterior inference are separate exercises. The primary prior is independent log-uniform in each free parameter over the frozen finite ranges; the alternative prior is uniform in linear coordinates. Radial blocks are withheld within a development family while the other family remains in training. In the conditional prediction the shared noise of withheld and training blocks is propagated using the Gaussian conditional distribution; the marginal prediction omits that conditional correction. For a fitted parameter value, conditional mean and covariance are
+\begin{align}
+ \boldsymbol\mu_{B|A}&=\boldsymbol\mu_B+C_{BA}C_{AA}^{-1}(\boldsymbol y_A-\boldsymbol\mu_A),\\
+ C_{B|A}&=C_{BB}-C_{BA}C_{AA}^{-1}C_{AB}.
+\end{align}
+Posterior predictions integrate parameter uncertainty over retained draws. Alternative covariance factors, cross-family shared terms, solar geometry, priors and synthetic data sets provide sensitivity checks. The frozen bounds and numerical controls are given below.
+
+For the reserved data, predictions use source-specific astrometric and radial-velocity quantities (masers) and relative line-of-sight acceleration including the timing terms (binary pulsars). Distance and nuisance uncertainty are integrated; the score is a composite marginal log prediction score rather than a full joint likelihood of independent rows. The derived diagnostic values are not fed back into parameter fitting. We distinguish score differences from their numerical integration uncertainty and make no significance claim based on the number of sensitivity scenarios.
+
+
+\begin{table}
+\caption{Frozen WP4a parameter bounds. The primary prior is log-uniform within the interval; the alternative prior is uniform in linear coordinates. These are exploratory parameter bounds, not prior measurements.}
+\label{tab:bounds}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Parameter & Lower & Upper & Unit \\
+\midrule
+$M_{\rm d}$ & 2 & 10 & $10^{10}\,\msun$ \\
+$M_{\rm b}$ & 0.2 & 2.5 & $10^{10}\,\msun$ \\
+$M_{200}$ & 0.2 & 3 & $10^{12}\,\msun$ \\
+$c_2$ & 4 & 25 & dimensionless \\
+$a$ & 1.5 & 4.5 & kpc \\
+$b$ & 0.08 & 1 & kpc \\
+\bottomrule
+\end{tabular}
+\end{table}
+All fits are conditional on the specified models and error assumptions. The primary covariance uses fixed $q_i$ from M0 and a Gaussian working likelihood. The systematic factors of the Ou family are 2, 3 and 4 per cent; the Bovy--Rix working factors are 5, 10 and 15 per cent. Common fraction $w$ is varied between 0 and 1, length scales halved/doubled, error symmetry changed, cross-family shared terms varied by $\rho=\pm0.5$, and solar/halo normalization settings varied. The primary cross-family covariance is zero by working assumption. The target values are not used in generating $q_i$. The sensitivity trials are not a full factorial design and cannot be interpreted as measured independent confidence intervals.
+
+The optimizer uses log-parameters, L-BFGS-B, 32 starts (one baseline plus 31 seed-20261129 starts), up to 3,000 iterations. The protocol requires at least three successful starts within absolute $10^{-4}$ of the best negative log likelihood; a single pre-specified retry with 32 seed-20261130 starts is allowed. Boundary optima and singular Jacobians are diagnostic outcomes, not permission to extend the bounds. The fitted families have separate primary posterior and extension studies. The extension records 48 posterior block cases, 72 sensitivity fits and 34 synthetic fits, totaling 154 fits and 2,464,000 retained draws. Maximum $\widehat R=1.003555$, minimum bulk/tail ESS 2025.3/1215.9, minimum E-BFMI 0.6996, zero divergences and zero saturated tree depths. The archived results remain the original runs, not a newly executed MCMC analysis in this manuscript task.
+
+\subsection{Reserved data and numerical sign sensitivity}
+For VLBI, the source table is the 199-row Reid et al. (2019) compilation. Rows 172 and 173 share a source name; both rows are retained and grouped appropriately in source-level scoring. The primary selection excludes 39 rows on distance support, not residuals. For binary pulsars, the pinned Donlon et al. (2025) v3 binary table is read from the author-provided source at runtime. Twenty-six measured systems correspond to 27 physical pulsars; one measurement is excluded on support. An alternate published J1518 uncertainty is examined without selecting by fit. No spin-derived accelerations or secondary density estimates are added to the reserved score. The source registry and prediction protocol retain the exact upstream identities and selection logic.
+\begin{table}
+\caption{WP4d final-resolution composite log-score difference ranges across 35 scenarios. Units are nat per source name (VLBI) or per pulsar measurement. They are sensitivity ranges, not confidence intervals.}
+\label{tab:reserved}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & VLBI range & Pulsar range \\
+\midrule
+M1 & $[-.232154,.078703]$ & $[-.056147,.014836]$ \\
+M2 & $[.016390,.234633]$ & $[.000782,.057195]$ \\
+M3 & $[-.012182,.322534]$ & $[-.047592,.031517]$ \\
+M4 & $[-.015650,.325143]$ & $[-.052590,.019084]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The M2 pulsar difference in \texttt{dev\_w\_1} changes from $-0.001550477$ to $+0.000781880$ nat per measurement between the $2^{13}$ and $2^{14}$ integration levels. Neither threshold is changed. Positive final-resolution counts are therefore retained but not interpreted as uniformly positive, sign-stable effects. The recovery of the original WP4d archive preserves the prediction bytes; a first recovery used bit-exact selection comparisons and a second stopped at a strict probability bound; the final recovery compared floating-point selection values within their declared numerical domain. This was archive verification, not a fresh prediction.
+
+\begin{table}
+\caption{Conditional and marginal log-predictive score changes per row relative to M0, primary log prior, aggregated over three radial blocks in each development family. Positive is better under the specified working covariance.}
+\label{tab:block}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Conditional} & \multicolumn{2}{c}{Marginal}\\
+Model & Ou & Bovy--Rix & Ou & Bovy--Rix \\
+\midrule
+M1 & $-0.069$ & $-0.004$ & $-0.106$ & $-0.006$ \\
+M2 & $+0.004$ & $-0.003$ & $-0.042$ & $-0.036$ \\
+M3 & $+0.159$ & $-0.064$ & $+0.044$ & $-0.041$ \\
+M4 & $+0.185$ & $-0.064$ & $+0.063$ & $-0.042$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:block} shows the log-prior radial-block predictions. M3 and M4 improve the rotation-family score at the cost of the vertical-force score, for both conditional and marginal predictions. The same trade-off holds under the linear prior. No alternative improves both development families consistently across both priors. Within the log-prior sensitivity scenarios, M2 median halo masses range from $0.669$ to $0.839\times10^{12}\,\msun$, while its median concentration ranges from 13.667 to 24.695. These ranges describe sensitivity across working likelihoods, not an uncertainty interval for the Galaxy. The envelope of the M3/M4 marginal 90 per cent intervals for the disc thickness spans 0.094--0.970 kpc, close to the allowed range of 0.08--1 kpc.
+
+\begin{table}
+\caption{Known rotation-curve diagnostics. The model velocities are posterior-mean predictions (M0 fixed); RMSE and $C$ are in $\kms$. These curves are not blind reserved measurements.}
+\label{tab:diagnostic}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & P\~{o}der RMSE & Feng RMSE & $C$ \\
+\midrule
+M0 & 9.031 & 14.422 & $-5.506$ \\
+M1 & 8.692 & 14.849 & $-4.647$ \\
+M2 & 7.084 & 11.752 & $-5.634$ \\
+M3 & 5.393 & 13.497 & $-6.272$ \\
+M4 & 4.961 & 13.186 & $-6.344$ \\
+\midrule
+Feng published & -- & -- & $+5.310$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The primary diagnostics use the earlier known P\~oder and Feng data. M4 has the smallest P\~oder RMSE and M2 the smallest Feng RMSE. The original raw contrast includes the overall slope. The revised manuscript reports the new trend-adjusted comparisons separately; no new model fit or posterior contrast distribution was generated.
+\section{Candidate reconstruction settings and source roles}
+WP5a freezes the selection before retrieving the complete joined data. The primary selection uses the DCEP classification, RUWE $<1.4$, a finite combined radial velocity, at least eight combined RV transits, supported single-mode PW distance and finite astrometry. The approximate ICRS exclusion caps $(\alpha,\delta,\mathrm{radius})$ in degrees are (80.894,$-69.756$,12), (13.187,$-72.829$,6), (10.685,41.269,3) and (23.462,30.660,2), corresponding to the Magellanic Clouds, M31 and M33. These are explicit approximations, not recovered author-defined masks. The remaining selection is applied in the transformed phase space. Twelve primary bins between 6 and 18 kpc contain 893 rows; 899 refers to the final geometric selection before restriction to the bin interval.
+\begin{table*}
+\caption{WP5a single-change scenarios, recorded IRSA candidate outcomes. All settings not listed are those of the primary candidate. The interpolation RMSE does not always compare the same publication radii.}
+\label{tab:variants}
+\centering\small
+\begin{tabular}{@{}lp{0.33\textwidth}rrr@{}}
+\toprule
+Variant & Change & Selected & Comparison radii & $C$ ($\kms$) \\
+\midrule
+Primary & Frozen baseline & 899 & 10 & 5.488 \\
+mask\_1 / 2 / 3 & Mask scale 0, 0.5, 1.5 & 899 each & 10 each & 5.488 each \\
+epoch\_1 / 2 & Minimum RV transits 7 / 10 & 919 / 854 & 10 / 10 & 5.530 / 6.018 \\
+mode\_1 & Alternate multimode handling & 925 & 10 & 5.448 \\
+distance\_scale\_1 / 2 & Multiply by 0.93 / 1.07 & 978 / 843 & 10 / 11 & 4.833 / 5.613 \\
+wedge\_1 / 2 / 3 & Half-width 20 / 45 / 180 deg & 607 / 1192 / 1441 & 10 / 10 / 10 & 5.397 / 5.739 / 1.046 \\
+wedge\_frame\_1 & Heliocentric wedge & 126 & 8 & 6.028 \\
+solar\_v\_1 / 2 & Total solar $V=240.2$ / 260.2 $\kms$ & 899 / 899 & 10 / 10 & 5.120 / 5.850 \\
+rd\_1 / 2 & $R_d=3$ / 5 kpc & 899 / 899 & 10 / 10 & 5.231 / 5.642 \\
+rsigma\_1 & $R_\sigma=8$ kpc & 899 & 10 & 4.945 \\
+drift\_1 & Omit radial correction & 899 & 10 & 6.120 \\
+tilt\_1 & Additional solar-plane tilt & 903 & 10 & 5.336 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+The AIP primary selected-ID SHA-256 is \texttt{e70cf110544a58cb06ab5187fb2947f1}\newline\texttt{8341162fbadd13787522dffceb89f0a4}. The AIP and IRSA scenario membership hashes match; their astrometric input hashes differ. The exact original published IDs are not recovered. Source-to-source agreement is computational sensitivity evidence on common Gaia data. Table~\ref{tab:variants} records the original scenario set. Distance-paired bootstrap: 2,000 stratified replacement draws, 1,972 jointly evaluable; 28 lack the required support in the fixed-group IR mean-radius stage. The per-bin bootstrap and this paired diagnostic use different sampling designs. The follow-up spatial bootstrap is described below; neither a calibrated sector significance nor full propagated observational covariance is available.
+
+\section{Simulation and force-reference checks}
+\begin{figure*}
+\centering\includegraphics[width=0.78\textwidth]{simulations.pdf}
+\caption{Primary young-tracer Jeans curves and their force references, evaluated at matched mean radii. FIRE cases use the full azimuth selection; Au6 uses the available mock footprint. The thin vertical lines mark the four contrast targets. Each panel has its own velocity scale; the figure compares local shape rather than absolute galaxy mass.}
+\label{fig:sim}
+\end{figure*}
+The matched curves for the external systems are shown in Fig.~\ref{fig:sim}.
+\subsection{Controlled numerical experiments}
+The second experiment integrates planar collisionless test-particle orbits in a logarithmic potential with and without a rotating spiral perturbation:
+\begin{align}
+ \Phi(R,\phi,t)/V_0^2={}&\ln(R/R_*)+\epsilon\,g(t)\nonumber\\
+ &\times\cos\{2(\phi-\Omega t)+k\ln(R/R_*)\},
+ \label{eq:spiral}
+\end{align}
+where $R_*=8\,\kpc$, $V_0=230\,\kms$, $k=2/\tan(15^\circ)$, $\Omega=20\,\kms\,\kpc^{-1}$, and $g(t)$ is a smooth cubic ramp over the first 0.4 Gyr. Three choices $\epsilon=0,0.0025,0.005$ are used. The same 16,384 tracers, initially drawn from a simple non-equilibrium distribution, are evolved to 0.5 and 1 Gyr. They are not a self-gravitating disc. The axisymmetric background force remains fixed; its azimuthally averaged contrast is zero. A non-axisymmetric force need not admit a unique local circular orbit. The comparison thus measures the estimator relative to the background force, not an exact local circular velocity of every tracer. We compare four fixed wedges and the all-azimuth sample, and retain the zero-perturbation control. The time integration is tested against separate solver implementations and a two-resolution contrast audit.
+
+The third experiment removes the uncertainty about initial equilibrium. In the planar logarithmic potential we construct three stationary functions of the integrals of motion $E$ and $L_z$, with $L_z>0$,
+\begin{align}
+ f(E,L_z)&\propto(L_z/L_*)^q\exp(-E/\sigma^2)h(R_g),\\
+ q&=(V_0/\sigma)^2-1,\quad R_g=L_z/V_0,\quad L_*=R_*V_0,
+\end{align}
+where $\sigma=20\,\kms$. The three functions $h$ are 1, $\exp(-R_g/4\,\kpc)$, and the latter multiplied by $\exp[-(R_g/16\,\kpc)^4]$. The power-law control is locally defined over the test domain rather than a globally normalizable disc. We calculate the true local density gradient and velocity moments by numerical quadrature and compare the estimator using those gradients with the fixed Jeans estimator in the main manuscript. This isolates gradient mismatch in stationary distributions. Finite-sample realizations are retained as illustrative outcomes, not confidence limits for the Galaxy.
+
+
+The prescribed-potential orbit experiment uses the same 16,384 tracers per potential, PCG64 seed 20261130, radius uniform in 5--20 kpc, azimuth uniform, independent normal radial velocity (mean 0, SD 15 $\kms$) and tangential velocity (mean 230, SD 10 $\kms$). The integrator is Cartesian kick--drift--kick with timesteps 0.25 and 0.5 Myr. Four axisymmetric orbits are compared against \textsc{galpy} and four perturbed trajectories against SciPy DOP853. Endpoint thresholds are 0.03 kpc and 1 $\kms$; the dimensionless energy and post-ramp Jacobi drift limit is $2\times10^{-4}$ and the unperturbed angular momentum drift limit $2\times10^{-8}$. The recorded maximum fine/coarse endpoint displacement is 0.010022 kpc and speed difference 0.484180 $\kms$. Maximum unperturbed $L_z$ drift is $5.728751\times10^{-14}$; energy drift $9.446364\times10^{-6}$ and Jacobi drift $1.047725\times10^{-5}$. The contrast-level check separately compares 150 contrasts and 1,512 bins, including one near-zero sign reversal and 125 bin count changes.
+
+For the stationary planar functions, quadrature compares 512 versus 1,024 Gauss--Legendre nodes and the $v_\phi/V_0$ range [0,3] versus [0,4]. Gradients are checked with two log-radius steps (0.001 and 0.0005) and an analytic integral derivative. The specified residual limit is 0.005 $\kms$ at each radius with correct gradients. The full 36-ring comparison gives maximum residual $1.768\times10^{-11}\,\kms$. Four finite samples of 2,000 tracers per radius per DF use seeds 20261130--20261203. Across the 12 realizations there are 288,000 generated samples, with common seeds across DF families. These are constructed samples, not independent galaxies. Finite-sample contrasts span $-0.570$ to $+0.126\,\kms$ with correct gradients and $-1.492$ to $+0.957\,\kms$ using frozen assumptions; neither range is a confidence interval.
+\subsection{External force calculations}
+A mass element at cylindrical radius $r'$ and height $z'$ is azimuthally represented by a ring. For a Plummer-regularized ring of mass $m$ its potential at $R$ is
+\begin{align}
+ \Phi_{\rm ring}(R)&=-\frac{2Gm}{\pi\sqrt{A}}K(\mu),\\
+ A&=(R+r')^2+z'^2+e^2,\qquad \mu=4Rr'/A,
+ \label{eq:ring}
+\end{align}
+where $K$ is the complete elliptic integral of the first kind in parameter convention. Mass-weighted cells preserve all included mass. The primary calculation uses a 600-kpc spherical cut and softening $e=0.1\,\kpc$. The fine/coarse inner grid spacing is 0.025/0.05 kpc, with logarithmic cells outside 30 kpc. Cutoff and softening variations are recorded. We differentiate the potential and check analytic ring-force fixtures against direct angular quadrature and finite differences. The reference is
+\begin{equation}
+ v_{\rm ref}(R)=\sqrt{-R\langle a_R(R,0,\phi)\rangle_\phi}.
+ \label{eq:ref}
+\end{equation}
+
+The FIRE-2 force comparison uses all nonempty particle species in the manifested snapshot, mass-weighted cylindrical ring cells, spherical cuts 150/300/600 kpc, primary 600 kpc, softening 0.05/0.1/0.2 kpc, primary 0.1. The radial grid extends from 6 to 18 kpc in 0.1-kpc steps. Fine versus coarse resolution and the 300/600-kpc cutoff comparison each have predeclared maximum speed difference 1 $\kms$. No acceptance threshold was imposed on the softening diagnostic. The mass cells, source counts, identities, frame and checksums are recorded by galaxy. The exact particle gravity solver and matched published potential are not independently compared.
+\begin{table}
+\caption{FIRE force sensitivity, maximum absolute speed differences ($\kms$). Softening columns compare 0.05 and 0.2 kpc to the primary 0.1-kpc regularization.}
+\label{tab:forces}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Galaxy & Grid & Cutoff & $e=0.05$ & $e=0.2$ \\
+\midrule
+m12f & 0.003 & 0.002 & 0.301 & 0.808 \\
+m12i & 0.005 & 0.002 & 0.460 & 1.181 \\
+m12m & 0.006 & 0.001 & 0.493 & 1.280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Au6 published grids comprise a fine Cartesian grid and a coarse polar grid. Their original binary ordering, counts and units are checked; the fine spacing from the reader is $21/160=0.13125$ kpc. The potential is in $(\kms)^2$ and the acceleration interpretation $(\kms)^2\,\mathrm{Mpc}^{-1}$ is confirmed by the potential-gradient consistency experiment. The thresholds are 15 $\kms$ maximum and 5 $\kms$ RMS gradient-derived speed differences, 5 $\kms$ overlap difference, and 0.5 $\kms$ azimuth-resolution difference. Observed maxima are 0.625431, 0.022236 and 0.004664 $\kms$, with RMS gradient discrepancy 0.165342 $\kms$. These tests check the source-grid interpretation, not the exact simulated gravity.
+
+The original streaming attempt was stopped before catalogue access by the transport guard. The second stopped at a new faint-file member because the assumed member count was obsolete. The subsequent manifest enumerated 277 files (99 bright, 178 faint), divided into 35 disjoint groups. Actual header row counts and independent sums agree: 804,707,820 rows. Bounded range reads retained source metadata and range transcript hashes, not full-file hashes. All selected checkpoint hashes and group identities matched on assembly. Source transfer during the completed production scan was 27,401,388,032 bytes, compared to the 167,388,712,960-byte source archive. Derived arrays occupied 378,451,784 bytes within the 805,306,368-byte cap. The exact source remains external and the selected checkpoints were temporary. Source URLs and versions are listed in the frozen protocol files, not substituted with a newer catalogue.
+\begin{table*}
+\caption{External simulation primary wedge reconstruction contrasts. Missing support is recorded as ``n/a'', not zero. All $C$ values are in $\kms$ and are reconstruction contrasts rather than differences to the force reference.}
+\label{tab:wedges}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Galaxy & $0^\circ$ & $90^\circ$ & $180^\circ$ & $270^\circ$ \\
+\midrule
+m12f & 6.052 & $-3.943$ & $-26.750$ & 13.313 \\
+m12i & $-21.618$ & $-2.390$ & $-20.325$ & 7.704 \\
+m12m & $-12.358$ & $-18.017$ & $-0.378$ & 13.796 \\
+Au6 & $-9.497$ & n/a & n/a & $-5.577$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+The Au6 paired observation subset does not support a contrast; it must not be completed by interpolation across missing bins. The alternate weighting experiment verifies all 35 original selected checkpoints and exactly replays 15/15 group curves before applying equal parent weights, with four fixtures. The 270-degree primary and youngest groups lose support under the five-parent requirement. The primary zero-degree wedge bias becomes more negative although the all-available-azimuth bias decreases in magnitude. No change to the original estimator or output is made.
+
+\section{Executed evidence index}
+The following table is a map to the original evidence, not a description of tests executed during manuscript typesetting. Paths resolve from the frozen dossier. Numeric run IDs identify the original execution records; the code and result trees record complete identifiers and hashes. The tables and figures in the manuscript are derived from the indicated aggregates. Missing results and unsuccessful attempts remain in the archive.
+\begin{table*}
+\caption{Evidence-to-result map. Exact run/commit metadata are retained in the indicated result summaries and index files. WP1 and WP2 were originally executed locally and therefore do not have a new source-run identifier in this table.}
+\label{tab:evidence}
+\centering\small
+\begin{tabular}{@{}lp{0.43\textwidth}p{0.25\textwidth}r@{}}
+\toprule
+WP & Evidence files / code & Executed scope & Run ID \\
+\midrule
+1 & \path{wp1/audit.py}; \path{wp1/summary.json}; \path{wp1/original-results.json} & 33,840 comparisons & local \\
+2 & \path{wp2/physical_audit.py}; \path{wp2/results.json.gz}; \path{wp2/README.md} & 21 physical scenarios & local \\
+3 & \path{wp3/registry.json}; \path{wp3/audit/README.md} & Data identities and roles & 46306322512 \\
+4a & \path{wp4a/protocol.json}; \path{wp4a/README.md} & Frozen model/likelihood & -- \\
+4b & \path{wp4b/run-manifest.json}; \path{wp4b/score-summary.csv} & Force checks and optimization & in manifest \\
+4c & \path{wp4c/EXTENSION-RESULTS.md}; \path{wp4c/extension-results/index.json} & 154 extension fits & 46311446160 \\
+4d & \path{wp4d/protocol.json}; \path{wp4d/results/index.json}; \path{wp4d/results/archive-recovery.json} & 35 prediction cases; archive & 46313285875 \\
+ & & archive recovery & 46314876205 \\
+4e & \path{wp4e/RESULTS.md}; \path{wp4e/results/summary.json} & 59 scenarios, 295 comparisons & 46366551212 \\
+5a & \path{wp5a/reconstruct.py}; \path{wp5a/irsa-results/summary.json} & IRSA reconstruction & 46396123210 \\
+5b & \path{wp5b/aip-candidate-results/aip-reconstruction.json}; \path{wp5b/RESULTS.md} & AIP, paired bootstrap & 46443460880 \\
+6a & \path{wp6a/RESULTS.md}; \path{wp6a/run-results/results.json} & 15 kinematic controls & 46445140967 \\
+6b & \path{wp6b/PROTOCOL.md}; \path{wp6b/run-results/results.json} & Integrated tracer orbits & 46459827297 \\
+6c & \path{wp6c/PROTOCOL.md}; \path{wp6c/run-results/results.json} & Contrast audit, exact DF & 46460687559 \\
+6d & \path{wp6d/lineage-science-results/results.json}; \path{wp6d/comparison.json} & FIRE m12f & 46496747246 \\
+ & \path{wp6d/m12i-science-results/results.json} & FIRE m12i & 46508346645 \\
+ & \path{wp6d/m12m-science-results/results.json} & FIRE m12m & 46508366616 \\
+ & \path{wp6d/au6-production-results/results.json}; \path{wp6d/au6-science-summary.json} & Full Au6 mock, force & 46613535101 \\
+ & \path{wp6d/au6-parent-results/results.json} & Au6 weighting sensitivity & 46636630240 \\
+7 & \path{wp7/RESULTS.md}; \path{wp7/run-results/} & Packages, bounded replay & 46641124923 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproduction scope and archive status}
+\subsection{Original package verification}
+The reviewer archive and author-context archive contain distinct subsets of the frozen snapshot. Both were built and then extracted into separate directories for verification against the complete inventories. The original builder verified 1,227 source Git blobs and 1,141 historical checksum records across 69 manifests with zero discrepancies. Archive sizes and checksums refer to the inner ZIPs, not the outer GitHub artifact wrapper. Artifact retention was requested for 30 days. The two candidate artifacts are not substitutes for a long-term approved release. The evidence includes the checksum file and build report.
+\begin{table*}
+\caption{Original WP7 candidate archive identities, 1 December 2026. This is the archived verification status, not a claim that the files have been cleared for external redistribution.}
+\label{tab:packages}
+\centering\small
+\begin{tabular}{@{}lrrp{0.48\textwidth}@{}}
+\toprule
+Archive & Dossier files & Bytes & SHA-256 \\
+\midrule
+Reviewer & 1175 & 272264211 & \texttt{c47b9e5660a3db83a88a415fa31e7796}\newline\texttt{162ed884a36946866ecbfa28b88c5011} \\
+Author context & 46 & 193748 & \texttt{9f63eabd923a441c735b52c317352ed0}\newline\texttt{a468fba93e40115a9e8c5b36c69844a9} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+The candidate reviewer archive excludes six original source-input copies (two copies of the original fixture and four context/development/reserved numerical tables). The exact inputs and blob references are in the frozen inventory; the offline replay hydrated the scratch directory from the pinned source snapshot. It would be inaccurate to describe this as a completely self-contained public download with no external input dependency. The archive's neutral questions are under \path{wp7/review-questions.md}. The authored interpretation is held separately.
+
+\subsection{Nine actual offline replay checks}
+The original execution used Python 3.13.5/Node 22.16.0 and Python 3.12.10 in the extracted, hydrated scratch directory without repository history. The builder, verifier, source-restoration tool and runner are recorded in \path{wp7/build_bundle.py}, \path{wp7/verify_bundle.py}, \path{wp7/restore_inputs.py} and \path{wp7/run_checks.py}. Consult the corresponding README for the pinned invocation and dependencies. Table~\ref{tab:replay} states exactly what was performed. The large source-catalogue runs and full posteriors are archived computations rather than repeated by this replay.
+\begin{table*}
+\caption{Executed WP7 offline checks and limits. These are the nine successful self-reproduction checks recorded in run 46641124923.}
+\label{tab:replay}
+\centering\small
+\begin{tabular}{@{}p{0.22\textwidth}p{0.44\textwidth}p{0.27\textwidth}@{}}
+\toprule
+Check & Observed result & Not established \\
+\midrule
+WP1 functions & 33,840 comparisons pass; original results and result JSON byte-identical; mutation counts preserved & Full application/browser \\
+WP4a protocol & Frozen input and protocol checks pass & Correct empirical covariance \\
+WP4a negative controls & Nine negative cases rejected & Complete error coverage \\
+WP4b numerical physics & Original assertions pass & Full optimization/posterior rerun \\
+WP5a fixtures & Reconstruction fixtures pass & Complete Gaia catalogue replay \\
+WP6a mocks & 15 scenarios; 60 contrast comparisons within $10^{-8}\,\kms$ & Real-Galaxy frequency \\
+WP6c and WP6b audit & 39 contrast comparisons within $10^{-8}\,\kms$; 150 archived WP6b contrasts audited & Fresh WP6b orbit run \\
+WP6d checkpoint fixtures & 11 fixtures; exact JSON equality & Full catalogue reread \\
+WP6d parent fixtures & Four fixtures pass & New full Au6 checkpoint replay \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Post-review local-contrast analysis}
+\label{sec:followup}
+\begin{table}
+\caption{Observed and model contrasts ($\kms$). Models are the primary log-prior mean predictions (M0 fixed); the two catalogue deliveries are dependent. The affine and quadratic trends use the same five sidebands.}
+\label{tab:contrast}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Curve & Raw $C$ & $C_{\rm lin}$ & $C_{\rm quad}$\\\midrule
+Feng & 5.31 & 6.59 & 5.62\\
+AIP & 5.49 & 7.19 & 6.08\\
+IRSA & 5.49 & 7.19 & 6.08\\\midrule
+M0 & -5.51 & 0.78 & 0.18\\
+M1 & -4.65 & 0.68 & 0.16\\
+M2 & -5.63 & 0.32 & 0.06\\
+M3 & -6.27 & -0.38 & -0.15\\
+M4 & -6.34 & -0.50 & -0.18\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Contrast differences $\Delta C=C[\widehat v_J]-C[v_{\rm ref}]$ in $\kms$ for the primary 20--300 Myr selections. Au6 parent weighting is a sensitivity of the same mock, not a fifth system.}
+\label{tab:sim}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+System & Raw & Affine & Quadratic\\\midrule
+m12f & -14.53 & -11.66 & -7.21\\
+m12i & -2.07 & 1.46 & 2.14\\
+m12m & -2.53 & 0.19 & 2.29\\
+Au6 (rows) & -4.79 & -5.42 & -3.87\\
+Au6 (parents) & -2.75 & -2.70 & -1.78\\\bottomrule
+\end{tabular}
+\end{table}
+
+The fixed analysis is defined in \path{review-followup/trend/PROTOCOL.md} and \path{review-followup/spatial/PROTOCOL.md}. It operates on the original curves, not a refit of the five models. The sideband radii are 7.49, 8.48, 9.50, 15.21 and 15.88 kpc; the original contrast uses 10.52, 11.42, 13.50 and 14.46 kpc. The all-ten-radius affine alternative adds 12.50 kpc. With $C$ the raw contrast, affine detrending is $C_{\rm lin}=C-3.01\,\kpc\, b_1$. The quadratic alternative uses the same sidebands. The comparison requires every target and anchor to be supported, without crossing gaps or extrapolating. The 611 archived curves include variants on the same samples. Of these, 580 support the affine and quadratic contrasts. The code reproduces 550 original contrasts within $2.503\times10^{-12}\,\kms$ (absolute maximum); affine and quadratic null residuals are $1.42\times10^{-14}\,\kms$. The later spatial run executes the standalone Node replay and verifies the archived results to an absolute tolerance of $10^{-8}$. Tables~\ref{tab:contrast} and~\ref{tab:sim} give the numerical values for the two main-text contrast figures.
+
+\begin{table}
+\centering\small
+\caption{Conditional trend contrast uncertainty from the original marginal bin dispersions at fixed mean radii ($\kms$). These are assumed correlation structures, not measured covariance. The Feng intervals are used as working marginal SDs for this sensitivity only.}
+\label{tab:covfollow}
+\begin{tabular}{@{}lrr@{}}\toprule
+Assumed covariance & AIP SD & Feng SD\\\midrule
+Independent & 1.398 & 1.506\\
+Radial correlation $L=1$ kpc & 1.442 & 1.518\\
+$L=3$ kpc & 1.093 & 1.119\\
+$L=5$ kpc & 0.885 & 0.905\\
+Common $\rho=0.5$ & 0.992 & 1.076\\
+Arbitrary PSD upper bound & 3.623 & 4.014\\\bottomrule
+\end{tabular}
+\end{table}
+For a fixed mean-radius grid the interpolated contrast after an affine fit is a linear functional $\boldsymbol w^T\boldsymbol v$. The archived sensitivity uses $\mathrm{SD}=\sqrt{\boldsymbol w^T\mathsf{C}\boldsymbol w}$ and the bound $\sum_i |w_i|s_i$ for any positive semidefinite covariance with the supplied marginal standard deviations $s_i$. Correlation length scenarios use an exponential radial correlation. These calculations are distinct from the source-level resampling below and do not quantify the total uncertainty. The earlier paired distance replicates contain contrast values rather than full curves, and cannot be retrospectively converted into detrended draws.
+
+\subsection{Source-level spatial bootstrap}
+The successful run \href{https://github.com/E-AI-MODEL/website/actions/runs/46682345827}{46682345827} used execution commit \texttt{6f09c0ca97c64353797f1341176fa213197cc43c}. It preserves both failed runs (46678833085, Python runner incompatibility; 46678993497, catalogue-access failure). The final run retrieved the parent via asynchronous AIP TAP and the original pinned AIP astrometry result. Heidelberg and ESA attempts did not complete successfully. All hashes matched, all 899 selected sources and 893 bin members were recovered, and 36 archived bins were replayed. The runner used Python 3.12.10 and NumPy 2.2.6. Source-level values are not stored in the manuscript package.
+
+\begin{table*}
+\centering\small
+\caption{Complete support accounting for the raw and affine full-selection contrasts. Each scheme has 2,000 attempted draws. Ranges give conditional 2.5/50/97.5 percentiles in $\kms$. An asterisk marks affine schemes meeting the original 90 per cent support rule. All raw schemes meet it.}
+\label{tab:spfollow}
+\begin{tabular}{@{}lrrrrll@{}}\toprule
+Scheme & Units & Raw valid & Affine valid & Affine $\leq0$ & Raw percentiles & Affine percentiles\\\midrule
+Individual stars & 899 & 2000 & 1873 & 0 & 2.61 / 5.48 / 8.11 & 4.14 / 7.15 / 9.90$^*$\\
+0.5 kpc, origin 0 & 347 & 2000 & 1794 & 0 & 2.90 / 5.46 / 7.96 & 4.39 / 7.14 / 9.87\\
+0.5 kpc, shifted & 351 & 2000 & 1814 & 0 & 2.47 / 5.42 / 8.31 & 3.93 / 7.09 / 10.13$^*$\\
+1 kpc, origin 0 & 136 & 2000 & 1763 & 0 & 2.31 / 5.32 / 8.40 & 4.00 / 7.09 / 10.20\\
+1 kpc, shifted & 142 & 2000 & 1797 & 0 & 2.75 / 5.43 / 8.13 & 4.11 / 7.04 / 9.97\\
+2 kpc, origin 0 & 48 & 1982 & 1712 & 1 & 1.33 / 5.59 / 9.31 & 2.91 / 7.29 / 11.13\\
+2 kpc, shifted & 45 & 1980 & 1440 & 0 & 1.44 / 5.36 / 9.21 & 3.08 / 7.01 / 10.86\\\bottomrule
+\end{tabular}
+\end{table*}
+The PCG64 seeds are 20261201 through 20261207 in the order of Table~\ref{tab:spfollow}. Whole occupied cells are sampled, with the shifted grids offset by half the side in both planar coordinates. Each draw uses the original occupied-cell count; total weighted row counts vary. The five-distinct-original-stars rule is applied in addition to the five-weighted-rows rule. The original full-sample affine estimate is 7.1875953945 $\kms$. Of the 12,193 supported affine draws across seven dependent schemes, one is non-positive (unshifted 2-kpc scheme). This count must not be interpreted as a $p$-value or independent repeated detection. The 1,069 leave-one-cell-out calculations all support a positive contrast. The exact results, including the quadratic and all-radius affine alternatives, per-scheme support counts, occupancy distributions, all sector results, leverage ranges and the 14,000 attempted draw records, are retained in the archive.
+
+\begin{table}
+\centering\small
+\caption{Raw sector difference (non-negative minus negative azimuth): valid draw count and conditional central percentiles ($\kms$). Asterisk indicates eligible support. The affine sector difference is unsupported in every scheme.}
+\label{tab:sectorfollow}
+\begin{tabular}{@{}lrl@{}}\toprule
+Scheme & Valid & Percentiles\\\midrule
+Individual & 1948 & 0.91 / 6.49 / 11.80$^*$\\
+0.5, origin 0 & 1914 & 0.67 / 6.53 / 11.80$^*$\\
+0.5, shifted & 1861 & 0.29 / 6.28 / 11.77$^*$\\
+1, origin 0 & 1715 & $-0.65$ / 6.34 / 12.39\\
+1, shifted & 1712 & 0.34 / 6.31 / 11.41\\
+2, origin 0 & 959 & $-4.00$ / 6.07 / 13.91\\
+2, shifted & 969 & $-0.72$ / 6.04 / 12.14\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fixed source and result identities}
+The following hashes are copied from the original source-access and runner manifests. Canonical catalogue hashes are SHA-256 of normalized rows, not raw downloaded bytes. Git blob hashes identify committed JSON, not the catalogue data.\par
+{\footnotesize\setlength{\parskip}{3pt}
+\noindent\textbf{AIP astrometry, canonical SHA-256:}\par\noindent\texttt{91ec00ba850c0246ec3c1e885716d908}\newline\texttt{764849f67246f471b46cb96c704310ea}
+
+\noindent\textbf{Variability parent, canonical SHA-256:}\par\noindent\texttt{97330b90fd13362787413d3e1e4869f4}\newline\texttt{8bd6e24ba6ffe1a975f787480abf24f6}
+
+\noindent\textbf{Selected IDs, SHA-256:}\par\noindent\texttt{e70cf110544a58cb06ab5187fb2947f1}\newline\texttt{8341162fbadd13787522dffceb89f0a4}
+
+\noindent\textbf{Trend results, Git blob:}\par\noindent\path{e3a2e33f6771caa54a5ad39ed6c6a1160cc02b6f}
+
+\noindent\textbf{Spatial summary, Git blob:}\par\noindent\path{ed5627f3b7905866eb13f3fcacf78defa92f31ce}
+
+\noindent\textbf{Spatial summary, SHA-256:}\par\noindent\texttt{64071b1bed725296a13a75a74ce32a06}\newline\texttt{35473ecce380a59e031011f416aee85f}
+
+\noindent\textbf{Draws, SHA-256:}\par\noindent\texttt{b6364136f629987a1986c89449bde6e0}\newline\texttt{cbe3fc6691b9824a0ff642633fe50234}
+
+\noindent\textbf{Archive paths:} \path{review-followup/trend/results.json}; \path{review-followup/spatial/runner-results/46682345827/} (summary, draws, source-access, preflight, checksums and execution commit).\par}
+
+\subsection{Reproduction after consolidation}
+The final research merge (\texttt{efc1a66}, full SHA in Table~\ref{tab:identity}) has no file differences from its consolidated research head \texttt{faf5939}. The spatial summary blob was rechecked on main. The final PR website CI run 46699418727 passed all 30 jobs, including the existing astronomy numerical-validation job. This is separate from WP7's nine bounded replay checks and the source-level bootstrap run. The temporary spatial workflow remains in the historical execution commit, not the resulting main tree. The independent scientific review and the external redistribution check remain unresolved; the automated Codex review was not completed because of a usage limit. This revision typesets and checks aggregate data; it does not re-execute the large scientific simulations or posteriors.
+
+\FloatBarrier
+\section{Data sources and review conditions}
+The primary external publications are identified by their DOI or preprint identifier in the main manuscript. Source access details and role assignments are retained in \path{wp3/registry.json} and the WP5/WP6 protocols. Key public source locations include the ESA Gaia Archive (\url{https://gea.esac.esa.int/archive/}), AIP Gaia (\url{https://gaia.aip.de/}), NASA/IPAC IRSA (\url{https://irsa.ipac.caltech.edu/}), FIRE-2 simulation data (\url{https://astrosims.flatironinstitute.org/fire}), and the AuriGaia mock documentation and force-grid products (\url{https://wwwmpa.mpa-garching.mpg.de/auriga/gaiamock.html}). The Donlon binary catalogue is accessed from the pinned author repository rather than mirrored. Catalogue use and permission to redistribute source data, derived row-level outputs and third-party material are separate questions. External dissemination requires an explicit rights review, including the underlying publicly accessible research archive.
+
+\subsection{Decision record for the independent assessment}
+The author and reviewer must distinguish (a) verified numerical execution, (b) physical adequacy of the assumptions, (c) reproduction of the published measurement procedure, and (d) a novel scientific contribution. For each material finding, the reviewer should record inspected files, version, method, observed result, competing interpretation and what would change the judgment. In particular:
+\begin{itemize}
+\item Does the density/potential inconsistency warrant a change to the public model, or a more explicit hybrid illustrative convention? The difference itself is demonstrated; the replacement model is not yet selected.
+\item Does the retrospective fixed-radius contrast, including the affine and quadratic follow-up, add useful information beyond existing Jeans-systematics studies? Is the spatial support criterion appropriate, and which remaining uncertainties could change the interpretation?
+\item Do the external force definitions and source frames support the comparison made, and which remaining physical approximations could change the size or sign of the measured contrast difference?
+\item What additional evidence would distinguish tracer dynamics, selection, gradient mismatch and true mass structure for the actual Cepheid population? Do not treat unsupported trend-adjusted sector differences, missing paired Au6 contrasts or unresolved source overlap as zero effects.
+\end{itemize}
+The frozen draft must not be presented as independently approved. Review and final author verification, complete bibliographic and facility acknowledgement checks, author details, and redistribution clearance remain open. The repository merge consolidates the research files; it does not constitute a journal submission or scientific approval.
+\input{references_supplement}
+\label{lastpage}
+\end{document}
