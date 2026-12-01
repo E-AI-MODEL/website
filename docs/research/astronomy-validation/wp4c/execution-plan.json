@@ -1,0 +1,15 @@
+{
+  "phase": "WP4c first tranche",
+  "parent": "e2587f5d72354c0064fb5b40c5397ad5a9edb1ec",
+  "protocol_blob": "70b3a0278d54a45587766ea08610f2570c2bb1a8",
+  "python": "3.12.10",
+  "primary": "M1-M4 joint development, both frozen priors; M0 fixed no NUTS",
+  "planned_synthetic": "analytic Gaussian and nonlinear M3/M4 interior truths, synthetic data only",
+  "sampler": "NumPyro NUTS, x64 JAX, dense adapted mass, vectorized four independent RNG chains",
+  "warmup": 2000,
+  "draws": 4000,
+  "chains": 4,
+  "max_rounds": 3,
+  "scope_note": "Initial primary joint fits; radial block posterior predictions and non-primary covariance posterior sensitivity remain separate work. No change to model or prior bounds. No reserved scoring.",
+  "seed": 20261130
+}

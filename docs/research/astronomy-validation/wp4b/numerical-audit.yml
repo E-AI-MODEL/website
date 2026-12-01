@@ -1,0 +1,22 @@
+name: WP4b numerical verification
+on:
+  push:
+    branches: [research/wp4b-numerical-audit]
+    paths: [.github/workflows/wp4b-numerical-audit.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: pip install -r docs/research/astronomy-validation/wp4b/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4a/validate_protocol.py
+      - run: python docs/research/astronomy-validation/wp4b/test_physics.py

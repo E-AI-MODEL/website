@@ -1,0 +1,31 @@
+{
+  "status": "source_value_hash_mismatch",
+  "raw_catalogue_archived": false,
+  "exact_Feng_reproduction": false,
+  "source_checks": {
+    "cepheid_parent_native": {
+      "rows": 15021,
+      "expected": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6",
+      "observed": [
+        "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6"
+      ],
+      "match": true
+    },
+    "irsa_exact_id_upload": {
+      "rows": 13077,
+      "expected": "04421e7360b9c68d77844526343363063abae108410c24f908b15da5bc2ff41c",
+      "observed": [
+        "91ec00ba850c0246ec3c1e885716d908764849f67246f471b46cb96c704310ea"
+      ],
+      "match": false
+    },
+    "skowron_publisher": {
+      "rows": 3424,
+      "expected": "227114bf6bb605479bd4cd9ce9bb45a16f80ed646bd7985a67438273e49182a8",
+      "observed": [
+        "227114bf6bb605479bd4cd9ce9bb45a16f80ed646bd7985a67438273e49182a8"
+      ],
+      "match": true
+    }
+  }
+}

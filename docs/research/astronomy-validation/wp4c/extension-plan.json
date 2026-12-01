@@ -1,0 +1,1464 @@
+{
+  "version": "WP4c-extension-v1.0",
+  "status": "frozen_before_extension_results",
+  "date": "2026-11-29",
+  "source_commit": "dc2606212ed594eca050a383ca4d15981f1a53ad",
+  "protocol_blob": "70b3a0278d54a45587766ea08610f2570c2bb1a8",
+  "sampler_blob": "61e4f4bbf2823032e796f3275344b0cf623de631",
+  "env_lock_blob": "ba436761cecc62fcabebc3756a95de522ab006e5",
+  "primary_archive_audit": {
+    "run": 46310378355,
+    "commit": "eefbfb17751fa60528d61892ac1feb8bc9bd6808",
+    "independent_check_blob": "f4377e1b21e89ae2acfa53c20ffcc76337e8547c",
+    "noise_audit_blob": "e0dcf3b07f9debdc6559cecd5b11c7a91f853651"
+  },
+  "batches": {
+    "block-ou_block_1": [
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_1-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_1"
+      }
+    ],
+    "block-ou_block_2": [
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_2-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_2"
+      }
+    ],
+    "block-ou_block_3": [
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-ou_block_3-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "ou_block_3"
+      }
+    ],
+    "block-bovy_block_1": [
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_1-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_1"
+      }
+    ],
+    "block-bovy_block_2": [
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_2-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_2"
+      }
+    ],
+    "block-bovy_block_3": [
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M1-linear",
+        "model": "M1",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M2-linear",
+        "model": "M2",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M3-linear",
+        "model": "M3",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      },
+      {
+        "kind": "block",
+        "id": "block-bovy_block_3-M4-linear",
+        "model": "M4",
+        "prior": "linear",
+        "scenario": "primary",
+        "scope": "bovy_block_3"
+      }
+    ],
+    "sensitivity-fo_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fo_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-fo_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fo_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fo_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-fb_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fb_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-fb_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-fb_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "fb_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-w_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "w_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-w_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-w_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "w_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-rho_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "rho_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-rho_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-rho_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "rho_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-Lscale_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "Lscale_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-Lscale_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-Lscale_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "Lscale_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-stat_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "stat_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-stat_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-stat_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "stat_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-R0_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-R0_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-R0_3": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-R0_3-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "R0_3",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-H_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "H_1",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-H_2": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-H_2-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "H_2",
+        "scope": "joint"
+      }
+    ],
+    "sensitivity-bh_1": [
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M1-log",
+        "model": "M1",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M2-log",
+        "model": "M2",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M3-log",
+        "model": "M3",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      },
+      {
+        "kind": "sensitivity",
+        "id": "sensitivity-bh_1-M4-log",
+        "model": "M4",
+        "prior": "log",
+        "scenario": "bh_1",
+        "scope": "joint"
+      }
+    ],
+    "synthetic-log-0": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-0-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 0,
+        "generation_seed": 2026120100,
+        "sampler_seed": 2026121000,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-0-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 0,
+        "generation_seed": 2026120100,
+        "sampler_seed": 2026121000,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-1-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 1,
+        "generation_seed": 2026120101,
+        "sampler_seed": 2026121001,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-1-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 1,
+        "generation_seed": 2026120101,
+        "sampler_seed": 2026121001,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-log-1": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-2-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 2,
+        "generation_seed": 2026120102,
+        "sampler_seed": 2026121002,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-2-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 2,
+        "generation_seed": 2026120102,
+        "sampler_seed": 2026121002,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-3-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 3,
+        "generation_seed": 2026120103,
+        "sampler_seed": 2026121003,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-3-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 3,
+        "generation_seed": 2026120103,
+        "sampler_seed": 2026121003,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-log-2": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-4-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 4,
+        "generation_seed": 2026120104,
+        "sampler_seed": 2026121004,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-4-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 4,
+        "generation_seed": 2026120104,
+        "sampler_seed": 2026121004,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-5-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 5,
+        "generation_seed": 2026120105,
+        "sampler_seed": 2026121005,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-5-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 5,
+        "generation_seed": 2026120105,
+        "sampler_seed": 2026121005,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-log-3": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-6-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 6,
+        "generation_seed": 2026120106,
+        "sampler_seed": 2026121006,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-6-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 6,
+        "generation_seed": 2026120106,
+        "sampler_seed": 2026121006,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-7-M3",
+        "model": "M3",
+        "prior": "log",
+        "replicate": 7,
+        "generation_seed": 2026120107,
+        "sampler_seed": 2026121007,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-log-7-M4",
+        "model": "M4",
+        "prior": "log",
+        "replicate": 7,
+        "generation_seed": 2026120107,
+        "sampler_seed": 2026121007,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-linear-0": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-0-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 0,
+        "generation_seed": 2026120200,
+        "sampler_seed": 2026121100,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-0-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 0,
+        "generation_seed": 2026120200,
+        "sampler_seed": 2026121100,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-1-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 1,
+        "generation_seed": 2026120201,
+        "sampler_seed": 2026121101,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-1-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 1,
+        "generation_seed": 2026120201,
+        "sampler_seed": 2026121101,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-linear-1": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-2-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 2,
+        "generation_seed": 2026120202,
+        "sampler_seed": 2026121102,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-2-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 2,
+        "generation_seed": 2026120202,
+        "sampler_seed": 2026121102,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-3-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 3,
+        "generation_seed": 2026120203,
+        "sampler_seed": 2026121103,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-3-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 3,
+        "generation_seed": 2026120203,
+        "sampler_seed": 2026121103,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-linear-2": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-4-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 4,
+        "generation_seed": 2026120204,
+        "sampler_seed": 2026121104,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-4-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 4,
+        "generation_seed": 2026120204,
+        "sampler_seed": 2026121104,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-5-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 5,
+        "generation_seed": 2026120205,
+        "sampler_seed": 2026121105,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-5-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 5,
+        "generation_seed": 2026120205,
+        "sampler_seed": 2026121105,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-linear-3": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-6-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 6,
+        "generation_seed": 2026120206,
+        "sampler_seed": 2026121106,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-6-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 6,
+        "generation_seed": 2026120206,
+        "sampler_seed": 2026121106,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-7-M3",
+        "model": "M3",
+        "prior": "linear",
+        "replicate": 7,
+        "generation_seed": 2026120207,
+        "sampler_seed": 2026121107,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-linear-7-M4",
+        "model": "M4",
+        "prior": "linear",
+        "replicate": 7,
+        "generation_seed": 2026120207,
+        "sampler_seed": 2026121107,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "prior_generated"
+      }
+    ],
+    "synthetic-swapped": [
+      {
+        "kind": "synthetic",
+        "id": "synthetic-fixed-swap-M3",
+        "model": "M3",
+        "prior": "log",
+        "generation_seed": 20261134,
+        "sampler_seed": 20261134,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "fixed_swapped"
+      },
+      {
+        "kind": "synthetic",
+        "id": "synthetic-fixed-swap-M4",
+        "model": "M4",
+        "prior": "log",
+        "generation_seed": 20261133,
+        "sampler_seed": 20261133,
+        "scenario": "primary",
+        "scope": "joint",
+        "truth_mode": "fixed_swapped"
+      }
+    ]
+  },
+  "counts": {
+    "blocks": 48,
+    "sensitivity": 72,
+    "synthetic": 34,
+    "total": 154
+  },
+  "design": {
+    "blocks": "primary C; all six prespecified blocks, both priors, M1–M4; M0 analytic fixed Gaussian reference; report conditional and marginal log predictive densities and per-chain Monte Carlo variation",
+    "sensitivity": "all 18 non-primary scenarios, joint fit, log-uniform prior; existing primary both-prior results supply one-factor prior sensitivity; no Cartesian crossing of all priors, geometry, covariance scenarios and folds",
+    "synthetic": "8 independent prior-generated truth/noise pairs per prior, common truth and noise within each pair of halos; 2 swapped fixed-truth MCMC replications in addition to previous 2 original runs; report per-realization and per-family parameter/latent/predictive coverage; do not treat correlated rows as independent trials",
+    "stop_rule": "unchanged WP4a diagnostic thresholds, max three rounds; failed/inconclusive runs retained; no model selection from scores; no external scoring; no calibration claim from small simulation ensemble",
+    "score": "block-integrated log predictive density difference vs M0 (conditional and marginal), per family aggregate and individual block scores; no naive independent-fold significance",
+    "storage": "all per-run draws, summaries and diagnostic outputs preserved in isolated execution branch with a SHA256 manifest, and summaries and provenance added to PR after observation of results; no original upstream catalogue mirrors"
+  },
+  "seed_note": "All generation seeds and batch membership frozen before execution; same physical truth and artificial standardized noise for M3 and M4 in each pair. Synthetic replicate predictive checks use fresh independent artificial noise from a separate RNG."
+}

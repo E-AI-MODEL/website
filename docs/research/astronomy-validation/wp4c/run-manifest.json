@@ -1,0 +1,71 @@
+{
+  "run_id": 46309910360,
+  "run_commit": "849cb41f2b6ed15c5eada10707581d2a295fa4b7",
+  "archive_commit": "6ccef757ded6d7f9ccb3879887d1d4b562dca7f8",
+  "result_tree": "40d217440408bda6c11dd8f12d8aaade1ff5fb5a",
+  "index_blob": "1dcb837355f93b50b16716c18f00981612370d50",
+  "metrics": {
+    "draws": 128000,
+    "max_rhat": 1.0013824819838053,
+    "min_bulk_ess": 3095.0264728218913,
+    "min_tail_ess": 2681.2883113042776,
+    "min_ebfmi": 0.7651597052961552,
+    "divergences": 0,
+    "treedepth_saturations": 0
+  },
+  "scope": "primary joint only",
+  "synthetic": {
+    "M3": {
+      "truth": {
+        "Md": 6.4,
+        "Mb": 0.95,
+        "Mh": 1.1,
+        "c2": 11,
+        "a": 2.9,
+        "b": 0.35
+      },
+      "truth_within_parameter_90pct": {
+        "Md": true,
+        "Mb": true,
+        "Mh": true,
+        "c2": true,
+        "a": true,
+        "b": true
+      },
+      "latent_truth_fraction_inside_90pct": 1,
+      "latent_truth_rmse_ou": 1.2869262758784057,
+      "latent_truth_rmse_bovy": 4.01508827591882,
+      "diagnostics_passed": true,
+      "interpretation": "One noisy simulated dataset per halo. Coverage is descriptive, not a calibrated coverage test or required recovery of degenerate individual parameters."
+    },
+    "M4": {
+      "truth": {
+        "Md": 6.4,
+        "Mb": 0.95,
+        "Mh": 1.1,
+        "c2": 11,
+        "a": 2.9,
+        "b": 0.35
+      },
+      "truth_within_parameter_90pct": {
+        "Md": false,
+        "Mb": true,
+        "Mh": true,
+        "c2": false,
+        "a": true,
+        "b": true
+      },
+      "latent_truth_fraction_inside_90pct": 0,
+      "latent_truth_rmse_ou": 16.57868587388572,
+      "latent_truth_rmse_bovy": 21.91651032238254,
+      "diagnostics_passed": true,
+      "interpretation": "One noisy simulated dataset per halo. Coverage is descriptive, not a calibrated coverage test or required recovery of degenerate individual parameters."
+    }
+  },
+  "limitations": [
+    "not calibrated coverage",
+    "no radial posterior block tests yet",
+    "no non-primary covariance posterior inference",
+    "no external score"
+  ]
+}
