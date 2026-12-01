@@ -1,0 +1,87 @@
+name: Astronomy review spatial bootstrap
+on:
+  pull_request:
+    branches: [research/astronomy-validation-review-followup]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  spatial:
+    if: github.event.pull_request.head.ref == 'research/review-spatial-run' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Replay archived trend calculation
+        run: |
+          set -euo pipefail
+          P=docs/research/astronomy-validation/review-followup/trend
+          node "$P/analysis.mjs" > /tmp/contrast.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          a=json.loads(Path('/tmp/contrast.json').read_text())
+          b=json.loads(Path('docs/research/astronomy-validation/review-followup/trend/results.json').read_text())
+          def eq(x,y):
+              if isinstance(x,bool) or isinstance(y,bool): return x is y
+              if isinstance(x,(float,int)) and isinstance(y,(float,int)): return math.isclose(x,y,rel_tol=0,abs_tol=1e-8)
+              if isinstance(x,list) and isinstance(y,list): return len(x)==len(y) and all(eq(u,v) for u,v in zip(x,y))
+              if isinstance(x,dict) and isinstance(y,dict): return x.keys()==y.keys() and all(eq(x[k],y[k]) for k in x)
+              return x==y
+          assert eq(a,b),'trend archived result differs'
+          print('TREND_REPLAY',len(a['rows']),a['tests'])
+          PY
+      - run: pip install -r docs/research/astronomy-validation/wp5a/requirements-recovery.txt
+      - name: Synthetic preflight
+        run: python docs/research/astronomy-validation/review-followup/spatial/spatial.py --test-only --out /tmp/spatial-preflight
+      - name: Retrieve pinned Gaia sources and resample
+        run: python docs/research/astronomy-validation/review-followup/spatial/spatial.py --out spatial-output
+      - name: Archive derived outputs and failures
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -d spatial-output ] || mkdir spatial-output
+          if [ -f /tmp/spatial-preflight/summary.json ]; then cp /tmp/spatial-preflight/summary.json spatial-output/preflight.json; fi
+          printf '%s\n' "$(git rev-parse HEAD)" > spatial-output/EXECUTION_COMMIT
+          printf '%s\n' "$GITHUB_RUN_ID" > spatial-output/RUN_ID
+          (cd spatial-output && sha256sum $(find . -maxdepth 1 -type f ! -name ARCHIVE_SHA256SUMS -printf '%f\n' | sort) > ARCHIVE_SHA256SUMS && sha256sum -c ARCHIVE_SHA256SUMS)
+          dest=docs/research/astronomy-validation/review-followup/spatial/runner-results/$GITHUB_RUN_ID
+          mkdir -p "$dest"
+          cp spatial-output/* "$dest/"
+          git add "$dest"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive spatial bootstrap run $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/research/review-spatial-run
+          echo "RESULT_COMMIT $(git rev-parse HEAD)"
+      - name: Scientific completion gate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('spatial-output/summary.json')
+          assert p.exists(),'missing scientific output'
+          a=json.loads(p.read_text())
+          assert a['status']=='spatial_resampling_completed',a
+          assert a['source']['selected']==899 and a['archived_bins_replayed']==36
+          assert len(a['schemes'])==7
+          for s in a['schemes'].values():
+              assert all(r['total']==2000 for g in s['results'].values() for r in g.values())
+          print('SCIENTIFIC_SCOPE_COMPLETED: seven resampling schemes; support may be insufficient')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatial-bootstrap-evidence
+          path: spatial-output/
+          if-no-files-found: error
+          retention-days: 30
