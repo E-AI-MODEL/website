@@ -1,0 +1,17 @@
+0be2c83306a184f365c1a558fca328fb78585827b5171cba9db142ab9945c2a0  ./ZIP-SHA256SUMS
+20d2755c377330f055452ec40239f75946b50dafaa005612e18a2a6683212469  ./build-report.json
+29876bae5442a9a248ff1cd6217f7747d55037530a2768f4cebb1ca182f5e13f  ./legacy/report.json
+388c899667c60411f6a309cedb5aee24e3a9bd254011fc2825c5917c49d0d777  ./legacy/wp1.log
+22ea97ec11944c1f451a283980c6d611dd0b2a6bfbe89c3b24ca559c34aee642  ./legacy/wp4a-negative.log
+3238d8d88e7a28804b7078736005ff89d23e14e1e3f693974d1405d058a6bf1e  ./legacy/wp4a-protocol.log
+f83b98946023da4dea7c56151cac8ab70c8e63fee9d8797608bae568c31aa2fe  ./legacy/wp4b-physics.log
+dda4afa7cb853684b84fb1674bd7bb80e262cab82602546041ceb36972ee4d02  ./science/report.json
+2369ab9bb2df33189ab5d9b88946cfd081f6197fd7e751356d0647d50e8323d5  ./science/wp5a-preflight.log
+dab6f1c01f40bc92f9fdcff3dc97f3bb132d7ed0a57a4433fab5b47705c8a114  ./science/wp5a/preflight.json
+83726c2549e402e65539a8b5e964e2f554bb4068b7914068f6456eb546bc1f1c  ./science/wp6a-mocks.log
+32d272399b34a21cb257568d50928111db25b990ab13f4fbb3bdffc616c83fbf  ./science/wp6a/results.json
+b7a86165ee85ff1e91bc0107f498fbf02fa9f2cf5bab3c43baf236f1e5d9d3b2  ./science/wp6c-equilibrium.log
+89c6bf6a430cc4c25dc075e92e2086727c529fcb6ab493cb76a86d4d5e41520d  ./science/wp6c/results.json
+2e91e9872350ac4fdfeed077a926e6f15cf115a690e66d5ccaab6592e7ebfbe7  ./science/wp6d-checkpoint.log
+2e3c5364b738bfd4ab0dd8f60326e6da7eeb43f801fbc27bc4aea6cfd37abf88  ./science/wp6d-checkpoint/results.json
+8b8e31e174d0cf5ce3a00f5de364a199adf84ac5dfda59693ec58beeafb354aa  ./science/wp6d-parent-fixtures.log
