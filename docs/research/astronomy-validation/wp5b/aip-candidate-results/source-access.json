@@ -1,0 +1,92 @@
+{
+  "attempts": [
+    {
+      "kind": "skowron_publisher",
+      "endpoint": "https://content.cld.iop.org/journals/0067-0049/278/2/57/revision1/apjsadc3f3t1_mrt.txt",
+      "expected_rows": 3424,
+      "http_status": 200,
+      "final_url": "https://content.cld.iop.org/journals/0067-0049/278/2/57/revision1/apjsadc3f3t1_mrt.txt",
+      "response_bytes": 759250,
+      "response_sha256": "fd5c9e3b4b5acabe88e6b89ddb652ac9eac4c9b8c414299f1eebaeeffeb03c92",
+      "status": "success",
+      "rows": 3424,
+      "missing_quality_sentinel": 4,
+      "units": {
+        "dist_pc": "pc",
+        "dist_err_pc": "pc"
+      },
+      "canonical_rows_sha256": "227114bf6bb605479bd4cd9ce9bb45a16f80ed646bd7985a67438273e49182a8"
+    },
+    {
+      "kind": "aip_pinned_result_reuse",
+      "url": "https://gaia.aip.de/tap/async/7650fd2e-ba06-4e4f-8279-435fe23b3be9/results/result",
+      "expected_rows": 13077,
+      "status": "success",
+      "http_status": 200,
+      "response_sha256": "74b2a6d57605e46096ebaadb6174fef4a03a3b7e1ac704355c1ca78d5d6a8da2",
+      "bytes": 4755841,
+      "rows": 13077,
+      "units": {
+        "source_id": "",
+        "ra": "deg",
+        "dec": "deg",
+        "l": "deg",
+        "b": "deg",
+        "ruwe": "",
+        "parallax": "mas",
+        "parallax_error": "mas",
+        "pmra": "mas.yr**-1",
+        "pmdec": "mas.yr**-1",
+        "pmra_error": "mas.yr**-1",
+        "pmdec_error": "mas.yr**-1",
+        "pmra_pmdec_corr": "",
+        "radial_velocity": "km.s**-1",
+        "radial_velocity_error": "km.s**-1",
+        "rv_nb_transits": "",
+        "rv_method_used": ""
+      },
+      "canonical_rows_sha256": "91ec00ba850c0246ec3c1e885716d908764849f67246f471b46cb96c704310ea"
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "2547f5916586795d39c504874af8b835060ef7b87315a7024ad3e3d001feb502",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "votable",
+        "MAXREC": "15022",
+        "QUERY": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid"
+      },
+      "http_status": 200,
+      "content_type": "application/xml",
+      "response_bytes": 4478131,
+      "response_sha256": "cec760fc201bb12b7c586a9d70498de6275c36e635dde6ee8c0a4d9e4725c6fc",
+      "rows": 15021,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km.s**-1",
+        "average_rv_error": "km.s**-1",
+        "num_clean_epochs_rv": ""
+      },
+      "status": "success",
+      "canonical_rows_sha256": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6"
+    }
+  ],
+  "raw_catalogue_archived": false
+}

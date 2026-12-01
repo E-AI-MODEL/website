@@ -1,0 +1,15 @@
+{
+  "status": "synthetic_preflight_passed",
+  "raw_catalogue_archived": false,
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.2.6"
+  },
+  "preflight": {
+    "trend_null_degree_1": 0.0,
+    "trend_null_degree_2": 0.0,
+    "gap_and_extrapolation": true,
+    "cluster_weights": true,
+    "distinct_star_gate": true
+  }
+}
