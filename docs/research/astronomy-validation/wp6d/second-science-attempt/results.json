@@ -1,0 +1,623 @@
+{
+  "status": "execution_error",
+  "source": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/",
+  "scope": "same raw cosmological snapshot, independent axisymmetrized softened particle-force calculation; not exact simulation solver or Cepheid mock",
+  "raw_catalogue_archived": false,
+  "published_force_model_checked": false,
+  "shards": [
+    {
+      "index": 0,
+      "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.0.hdf5",
+      "status": "processed",
+      "final_url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.0.hdf5",
+      "http_status": 206,
+      "content_type": "application/octet-stream",
+      "content_length": "4096",
+      "content_range": "bytes 0-4095/2132747007",
+      "etag": "\"5b238b18-7f1f22ff\"",
+      "last_modified": "Fri, 15 Jun 2018 09:47:04 GMT",
+      "total_bytes": 2132747007,
+      "bytes": 4096,
+      "sha256": "2cd16626b5cefe8f5efa21b3cec761b38232f4bfff14b2415e66bc80f7465271",
+      "download_sha256": "d3ec5e9af84dba7d3682856977e1ff135393d151cb47c010fd344fbd705476a9",
+      "download_bytes": 2132747007,
+      "attempt": 1,
+      "header": {
+        "Time": 1.0,
+        "Redshift": 0.0,
+        "HubbleParam": 0.702,
+        "Omega0": 0.272,
+        "OmegaLambda": 0.728,
+        "BoxSize": 60000.0,
+        "NumFilesPerSnapshot": 4,
+        "NumPart_Total": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "NumPart_ThisFile": [
+          17469196,
+          22580726,
+          1143988,
+          0,
+          3530159,
+          0
+        ],
+        "MassTable": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total64": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "cosmological": 1
+      }
+    },
+    {
+      "index": 1,
+      "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.1.hdf5",
+      "status": "processed",
+      "final_url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.1.hdf5",
+      "http_status": 206,
+      "content_type": "application/octet-stream",
+      "content_length": "4096",
+      "content_range": "bytes 0-4095/2460753960",
+      "etag": "\"5b238b71-92ac2028\"",
+      "last_modified": "Fri, 15 Jun 2018 09:48:33 GMT",
+      "total_bytes": 2460753960,
+      "bytes": 4096,
+      "sha256": "f466efdbb0306fa189eb3bc6fcb1d3d14515d312cecae023ce706919051826d3",
+      "download_sha256": "094efd2e0f4daaa04a21c44930074893bbb0c038665cc280bfc2ff75b8dd8f70",
+      "download_bytes": 2460753960,
+      "attempt": 1,
+      "header": {
+        "Time": 1.0,
+        "Redshift": 0.0,
+        "HubbleParam": 0.702,
+        "Omega0": 0.272,
+        "OmegaLambda": 0.728,
+        "BoxSize": 60000.0,
+        "NumFilesPerSnapshot": 4,
+        "NumPart_Total": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "NumPart_ThisFile": [
+          21381813,
+          22631801,
+          1436690,
+          0,
+          4142995,
+          0
+        ],
+        "MassTable": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total64": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "cosmological": 1
+      }
+    },
+    {
+      "index": 2,
+      "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.2.hdf5",
+      "status": "processed",
+      "final_url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.2.hdf5",
+      "http_status": 206,
+      "content_type": "application/octet-stream",
+      "content_length": "4096",
+      "content_range": "bytes 0-4095/2602953780",
+      "etag": "\"5b238c7a-9b25ec34\"",
+      "last_modified": "Fri, 15 Jun 2018 09:52:58 GMT",
+      "total_bytes": 2602953780,
+      "bytes": 4096,
+      "sha256": "dfb835d386c43de6178ac2bb9628c47a09cee4a9c20d2390972254d2e117739e",
+      "download_sha256": "2e4742edfc781d8eb87e118964309481d614bb6d2a5196fc0d6c19469c024bbb",
+      "download_bytes": 2602953780,
+      "attempt": 1,
+      "header": {
+        "Time": 1.0,
+        "Redshift": 0.0,
+        "HubbleParam": 0.702,
+        "Omega0": 0.272,
+        "OmegaLambda": 0.728,
+        "BoxSize": 60000.0,
+        "NumFilesPerSnapshot": 4,
+        "NumPart_Total": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "NumPart_ThisFile": [
+          21598966,
+          26240512,
+          1116114,
+          0,
+          4446105,
+          0
+        ],
+        "MassTable": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total64": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "cosmological": 1
+      }
+    },
+    {
+      "index": 3,
+      "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.3.hdf5",
+      "status": "processed",
+      "final_url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.3.hdf5",
+      "http_status": 206,
+      "content_type": "application/octet-stream",
+      "content_length": "4096",
+      "content_range": "bytes 0-4095/2489309981",
+      "etag": "\"5b238cdb-945fdb1d\"",
+      "last_modified": "Fri, 15 Jun 2018 09:54:35 GMT",
+      "total_bytes": 2489309981,
+      "bytes": 4096,
+      "sha256": "c7818e587863e5cb3b2b44d75371ff63fa9e51b7b264dba688786d363182c7f9",
+      "download_sha256": "4a29043f9bc4c0e67244edd77f3a8d79092541dbf3126273b50e573b87b71fe0",
+      "download_bytes": 2489309981,
+      "attempt": 1,
+      "header": {
+        "Time": 1.0,
+        "Redshift": 0.0,
+        "HubbleParam": 0.702,
+        "Omega0": 0.272,
+        "OmegaLambda": 0.728,
+        "BoxSize": 60000.0,
+        "NumFilesPerSnapshot": 4,
+        "NumPart_Total": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "NumPart_ThisFile": [
+          19857850,
+          24786017,
+          3894411,
+          0,
+          3947230,
+          0
+        ],
+        "MassTable": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total64": [
+          80307825,
+          96239056,
+          7591203,
+          0,
+          16066489,
+          0
+        ],
+        "cosmological": 1
+      }
+    }
+  ],
+  "preflight": {
+    "analytic_force": -189.96553067935548,
+    "direct_angular_force": -189.965530679348,
+    "finite_difference_force": -189.96552617181806,
+    "shell_mass_check": true,
+    "host_layout_tests": {
+      "valid_layouts": 4,
+      "invalid_layouts_rejected": 2,
+      "cases": 6
+    }
+  },
+  "host": {
+    "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/track/host_coordinates.hdf5",
+    "metadata": {
+      "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/track/host_coordinates.hdf5",
+      "final_url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/track/host_coordinates.hdf5",
+      "http_status": 206,
+      "content_type": "application/octet-stream",
+      "content_length": "65536",
+      "content_range": "bytes 0-65535/449909068",
+      "etag": "\"5efb2d6d-1ad1114c\"",
+      "last_modified": "Tue, 30 Jun 2020 12:17:49 GMT",
+      "total_bytes": 449909068,
+      "bytes": 65536,
+      "sha256": "c62609d5e277ccff2829428c90b7474462c811ced6174ec4152778c47096060a"
+    },
+    "keys": [
+      "host.axis.ratios",
+      "host.position",
+      "host.rotation",
+      "host.velocity",
+      "snapshot.index",
+      "star.form.host.distance",
+      "star.form.host.velocity",
+      "star.id"
+    ],
+    "row": 600,
+    "n_snapshots": 601,
+    "selection_route": "full_history_row_index",
+    "host_shapes": {
+      "position": [
+        601,
+        1,
+        3
+      ],
+      "velocity": [
+        601,
+        1,
+        3
+      ],
+      "rotation": [
+        601,
+        1,
+        3,
+        3
+      ]
+    },
+    "snapshot_index_fields": {
+      "snapshot.index": {
+        "shape": [],
+        "values": [
+          600
+        ]
+      }
+    },
+    "original_determinant": 0.9999999513802339,
+    "position_comoving_kpc": [
+      38711.76171875,
+      47665.0703125,
+      46817.26953125
+    ],
+    "velocity_kms": [
+      -156.3001708984375,
+      161.6786651611328,
+      106.15525817871094
+    ],
+    "rotation_rows": [
+      [
+        -0.5768013000488281,
+        0.3620457649230957,
+        0.7322725653648376
+      ],
+      [
+        -0.6199485063552856,
+        0.3897269070148468,
+        -0.6810115575790405
+      ],
+      [
+        -0.531943678855896,
+        -0.8467796444892883,
+        -0.0003452561504673213
+      ]
+    ],
+    "snapshot_times_sha256": "b2232f6b1c125b3546aaf4f3c53ec75b16644e2d591c53b26d3fb15d47a7e1b9",
+    "snapshot_times_row": [
+      600.0,
+      1.0,
+      0.0,
+      13.798746883,
+      0.0,
+      2.2176
+    ],
+    "range_bytes": 196608,
+    "range_requests": 3
+  },
+  "listing": {
+    "sha256": "8d5dbfb3a303f8ea32ab8aa1c99966da5d97e6857c5d9801f0e0358bd69bbd87",
+    "urls": [
+      "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.0.hdf5",
+      "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.1.hdf5",
+      "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.2.hdf5",
+      "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.3.hdf5"
+    ]
+  },
+  "shard_preflight": {
+    "files": [
+      {
+        "index": 0,
+        "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.0.hdf5",
+        "header": {
+          "Time": 1.0,
+          "Redshift": 0.0,
+          "HubbleParam": 0.702,
+          "Omega0": 0.272,
+          "OmegaLambda": 0.728,
+          "BoxSize": 60000.0,
+          "NumFilesPerSnapshot": 4,
+          "NumPart_Total": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "NumPart_ThisFile": [
+            17469196,
+            22580726,
+            1143988,
+            0,
+            3530159,
+            0
+          ],
+          "MassTable": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total64": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "cosmological": 1
+        },
+        "size": 2132747007,
+        "etag": "\"5b238b18-7f1f22ff\"",
+        "last_modified": "Fri, 15 Jun 2018 09:47:04 GMT",
+        "metadata_bytes": 991999,
+        "range_requests": 16
+      },
+      {
+        "index": 1,
+        "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.1.hdf5",
+        "header": {
+          "Time": 1.0,
+          "Redshift": 0.0,
+          "HubbleParam": 0.702,
+          "Omega0": 0.272,
+          "OmegaLambda": 0.728,
+          "BoxSize": 60000.0,
+          "NumFilesPerSnapshot": 4,
+          "NumPart_Total": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "NumPart_ThisFile": [
+            21381813,
+            22631801,
+            1436690,
+            0,
+            4142995,
+            0
+          ],
+          "MassTable": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total64": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "cosmological": 1
+        },
+        "size": 2460753960,
+        "etag": "\"5b238b71-92ac2028\"",
+        "last_modified": "Fri, 15 Jun 2018 09:48:33 GMT",
+        "metadata_bytes": 991272,
+        "range_requests": 16
+      },
+      {
+        "index": 2,
+        "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.2.hdf5",
+        "header": {
+          "Time": 1.0,
+          "Redshift": 0.0,
+          "HubbleParam": 0.702,
+          "Omega0": 0.272,
+          "OmegaLambda": 0.728,
+          "BoxSize": 60000.0,
+          "NumFilesPerSnapshot": 4,
+          "NumPart_Total": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "NumPart_ThisFile": [
+            21598966,
+            26240512,
+            1116114,
+            0,
+            4446105,
+            0
+          ],
+          "MassTable": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total64": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "cosmological": 1
+        },
+        "size": 2602953780,
+        "etag": "\"5b238c7a-9b25ec34\"",
+        "last_modified": "Fri, 15 Jun 2018 09:52:58 GMT",
+        "metadata_bytes": 1043508,
+        "range_requests": 16
+      },
+      {
+        "index": 3,
+        "url": "https://users.flatironinstitute.org/~mgrudic/fire2_public_release/core/m12f_res7100/output/snapdir_600/snapshot_600.3.hdf5",
+        "header": {
+          "Time": 1.0,
+          "Redshift": 0.0,
+          "HubbleParam": 0.702,
+          "Omega0": 0.272,
+          "OmegaLambda": 0.728,
+          "BoxSize": 60000.0,
+          "NumFilesPerSnapshot": 4,
+          "NumPart_Total": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "NumPart_ThisFile": [
+            19857850,
+            24786017,
+            3894411,
+            0,
+            3947230,
+            0
+          ],
+          "MassTable": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total64": [
+            80307825,
+            96239056,
+            7591203,
+            0,
+            16066489,
+            0
+          ],
+          "cosmological": 1
+        },
+        "size": 2489309981,
+        "etag": "\"5b238cdb-945fdb1d\"",
+        "last_modified": "Fri, 15 Jun 2018 09:54:35 GMT",
+        "metadata_bytes": 1039133,
+        "range_requests": 16
+      }
+    ],
+    "total_counts": [
+      80307825,
+      96239056,
+      7591203,
+      0,
+      16066489,
+      0
+    ],
+    "total_download_bytes": 9685764728
+  },
+  "header_reference": {
+    "Time": 1.0,
+    "Redshift": 0.0,
+    "HubbleParam": 0.702,
+    "Omega0": 0.272,
+    "OmegaLambda": 0.728,
+    "BoxSize": 60000.0,
+    "NumFilesPerSnapshot": 4,
+    "NumPart_Total": [
+      80307825,
+      96239056,
+      7591203,
+      0,
+      16066489,
+      0
+    ],
+    "NumPart_ThisFile": [
+      17469196,
+      22580726,
+      1143988,
+      0,
+      3530159,
+      0
+    ],
+    "MassTable": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "total64": [
+      80307825,
+      96239056,
+      7591203,
+      0,
+      16066489,
+      0
+    ],
+    "cosmological": 1
+  },
+  "error": "ValueError: young particle identity"
+}
