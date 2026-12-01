@@ -1,0 +1,85 @@
+{
+  "attempts": [
+    {
+      "kind": "skowron_publisher",
+      "endpoint": "https://content.cld.iop.org/journals/0067-0049/278/2/57/revision1/apjsadc3f3t1_mrt.txt",
+      "expected_rows": 3424,
+      "http_status": 200,
+      "final_url": "https://content.cld.iop.org/journals/0067-0049/278/2/57/revision1/apjsadc3f3t1_mrt.txt",
+      "response_bytes": 759250,
+      "response_sha256": "fd5c9e3b4b5acabe88e6b89ddb652ac9eac4c9b8c414299f1eebaeeffeb03c92",
+      "status": "failed",
+      "error": "ValueError: invalid publisher Q"
+    },
+    {
+      "kind": "native_async_join",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/async",
+      "query": "SELECT c.source_id AS source_id, c.type_best_classification AS type_best_classification, c.mode_best_classification AS mode_best_classification, c.multi_mode_best_classification AS multi_mode_best_classification, c.pf AS pf, c.pf_error AS pf_error, c.p1_o AS p1_o, c.p1_o_error AS p1_o_error, c.p2_o AS p2_o, c.int_average_g AS int_average_g, c.int_average_bp AS int_average_bp, c.int_average_rp AS int_average_rp, c.int_average_g_error AS int_average_g_error, c.int_average_bp_error AS int_average_bp_error, c.int_average_rp_error AS int_average_rp_error, c.average_rv AS average_rv, c.average_rv_error AS average_rv_error, c.num_clean_epochs_rv AS num_clean_epochs_rv, g.ra AS ra, g.dec AS dec, g.l AS l, g.b AS b, g.ruwe AS ruwe, g.parallax AS parallax, g.parallax_error AS parallax_error, g.pmra AS pmra, g.pmdec AS pmdec, g.pmra_error AS pmra_error, g.pmdec_error AS pmdec_error, g.pmra_pmdec_corr AS pmra_pmdec_corr, g.radial_velocity AS radial_velocity, g.radial_velocity_error AS radial_velocity_error, g.rv_nb_transits AS rv_nb_transits, g.rv_method_used AS rv_method_used FROM gaiadr3.vari_cepheid AS c JOIN gaiadr3.gaia_source AS g ON c.source_id=g.source_id WHERE c.type_best_classification='DCEP' ORDER BY c.source_id",
+      "expected_rows": 13077,
+      "status": "failed",
+      "error": "ValueError: response exceeds bound"
+    },
+    {
+      "kind": "native_async_join",
+      "endpoint": "https://gaia.ari.uni-heidelberg.de/tap/async",
+      "query": "SELECT c.source_id AS source_id, c.type_best_classification AS type_best_classification, c.mode_best_classification AS mode_best_classification, c.multi_mode_best_classification AS multi_mode_best_classification, c.pf AS pf, c.pf_error AS pf_error, c.p1_o AS p1_o, c.p1_o_error AS p1_o_error, c.p2_o AS p2_o, c.int_average_g AS int_average_g, c.int_average_bp AS int_average_bp, c.int_average_rp AS int_average_rp, c.int_average_g_error AS int_average_g_error, c.int_average_bp_error AS int_average_bp_error, c.int_average_rp_error AS int_average_rp_error, c.average_rv AS average_rv, c.average_rv_error AS average_rv_error, c.num_clean_epochs_rv AS num_clean_epochs_rv, g.ra AS ra, g.dec AS dec, g.l AS l, g.b AS b, g.ruwe AS ruwe, g.parallax AS parallax, g.parallax_error AS parallax_error, g.pmra AS pmra, g.pmdec AS pmdec, g.pmra_error AS pmra_error, g.pmdec_error AS pmdec_error, g.pmra_pmdec_corr AS pmra_pmdec_corr, g.radial_velocity AS radial_velocity, g.radial_velocity_error AS radial_velocity_error, g.rv_nb_transits AS rv_nb_transits, g.rv_method_used AS rv_method_used FROM gaiadr3.vari_cepheid AS c JOIN gaiadr3.gaia_source AS g ON c.source_id=g.source_id WHERE c.type_best_classification='DCEP' ORDER BY c.source_id",
+      "expected_rows": 13077,
+      "job_url": "https://gaia.ari.uni-heidelberg.de/tap/async/1796030166477",
+      "submit_http": 200,
+      "phase": "QUEUED",
+      "status": "failed",
+      "error": "ValueError: UWS not completed: QUEUED",
+      "abort_requested": true
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "2547f5916586795d39c504874af8b835060ef7b87315a7024ad3e3d001feb502",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "votable",
+        "MAXREC": "15022",
+        "QUERY": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid"
+      },
+      "http_status": 200,
+      "content_type": "application/xml",
+      "response_bytes": 4478131,
+      "response_sha256": "579339fb5018fa6fd7df5648b838c7039c4329a3778be0c1de5878138e4a2032",
+      "rows": 15021,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km.s**-1",
+        "average_rv_error": "km.s**-1",
+        "num_clean_epochs_rv": ""
+      },
+      "status": "success",
+      "canonical_rows_sha256": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6"
+    },
+    {
+      "kind": "datalab_source_batch",
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "request_sha256": "bf13889788bda994a999dd83c80348593e515ffd2ea855e2ea17f7436a93bd68",
+      "expected_rows": 8,
+      "requested_ids_sha256": "23cfc44490cbf1ba3abc69cb262d5b8da94f26d03c6ea09352b1e7886a3e187b",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    }
+  ],
+  "raw_catalogue_archived": false
+}

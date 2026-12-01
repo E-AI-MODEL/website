@@ -1,0 +1,566 @@
+{
+  "source": {
+    "baseline": "f89c58f61d1fd9cc50093f95788755b15e97c216",
+    "blobs": {
+      "wp5a/irsa-results/summary.json": "e0636a63ef61d819399c63caa1f0d9ed29dd5171",
+      "wp4e/results/summary.json": "14e789447b8fe41d63fbf064a6cdd0538becfc85",
+      "wp5a/contrast-diagnostic.json": "74d4cb4ee3370ddbf9e394e630d04c9c5ecdb54f"
+    }
+  },
+  "status": "aggregate_diagnostic_executed",
+  "preflight": [
+    "linear",
+    "constant_offset_invariance",
+    "no_extrapolation",
+    "membership_counts",
+    "fixed_bin_alignment",
+    "20_scenario_replay",
+    "prior_contrast_replay"
+  ],
+  "targets_kpc": [
+    10.52,
+    11.42,
+    13.5,
+    14.46
+  ],
+  "stages": [
+    {
+      "stage": "primary_optical",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853,
+      "change_from_previous": null
+    },
+    {
+      "stage": "matched_optical",
+      "values": [
+        230.1044354777651,
+        233.96995036620186,
+        237.74224392942577,
+        237.8276859932523
+      ],
+      "contrast": 5.747772039355539,
+      "change_from_previous": 0.26016437667368564
+    },
+    {
+      "stage": "IR_same_stars_same_optical_bins_optical_R",
+      "values": [
+        227.96951928512235,
+        231.76847373411846,
+        236.7388821949109,
+        235.86116518371875
+      ],
+      "contrast": 6.431027179694439,
+      "change_from_previous": 0.6832551403389004
+    },
+    {
+      "stage": "IR_same_stars_same_optical_bins_IR_mean_R",
+      "values": [
+        228.46682376975514,
+        231.96433196510324,
+        236.36320760421597,
+        234.40331459790366
+      ],
+      "contrast": 5.167683233630612,
+      "change_from_previous": -1.2633439460638272
+    },
+    {
+      "stage": "IR_same_stars_rebinned",
+      "values": [
+        227.64315561263575,
+        231.91338022103065,
+        236.71192837104294,
+        234.2603032191511
+      ],
+      "contrast": 5.707847878263806,
+      "change_from_previous": 0.5401646446331938
+    },
+    {
+      "stage": "IR_reselected",
+      "values": [
+        227.798722862732,
+        231.97755620224805,
+        235.97161835008103,
+        233.84910276251708
+      ],
+      "contrast": 5.022221023809038,
+      "change_from_previous": -0.6856268544547675
+    }
+  ],
+  "net_change": -0.46538663887281473,
+  "mean_and_Jeans": [
+    {
+      "field": "mean_vphi",
+      "values": [
+        228.09635445972793,
+        231.42072728223815,
+        235.75821757151215,
+        236.23286077288867
+      ],
+      "contrast": 6.236998301217369
+    },
+    {
+      "field": "rms_vphi",
+      "values": [
+        228.3973103763528,
+        231.83841200202752,
+        236.09361892150488,
+        236.3823789524241
+      ],
+      "contrast": 6.120137747774322
+    },
+    {
+      "field": "vc",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853
+    }
+  ],
+  "scenario_count": 20,
+  "unique_selected_membership_hashes": 11,
+  "scenario_range": [
+    1.04555001152346,
+    6.120137747774322
+  ],
+  "scenarios": [
+    {
+      "scenario": "primary",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853
+    },
+    {
+      "scenario": "mask_1",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853
+    },
+    {
+      "scenario": "mask_2",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853
+    },
+    {
+      "scenario": "mask_3",
+      "values": [
+        229.9570852147559,
+        233.91186702609326,
+        237.43512082095626,
+        237.40904674525655
+      ],
+      "contrast": 5.487607662681853
+    },
+    {
+      "scenario": "epoch_1",
+      "values": [
+        229.99354847728375,
+        233.33493454921003,
+        237.42673928941946,
+        236.96093165983416
+      ],
+      "contrast": 5.529593961379902
+    },
+    {
+      "scenario": "epoch_2",
+      "values": [
+        229.6490671372076,
+        233.8600354858297,
+        238.39627181823508,
+        237.14831605226598
+      ],
+      "contrast": 6.017742623731891
+    },
+    {
+      "scenario": "mode_1",
+      "values": [
+        229.6889973203764,
+        234.10815322836314,
+        237.2835571616861,
+        237.40904674525655
+      ],
+      "contrast": 5.4477266791015495
+    },
+    {
+      "scenario": "distance_scale_1",
+      "values": [
+        228.04669492687938,
+        232.6160992967521,
+        235.54371753035437,
+        234.78494115106457
+      ],
+      "contrast": 4.8329322288936964
+    },
+    {
+      "scenario": "distance_scale_2",
+      "values": [
+        231.47947749943955,
+        234.7704923134782,
+        238.66593112811552,
+        238.8096995204642
+      ],
+      "contrast": 5.612830417830963
+    },
+    {
+      "scenario": "wedge_1",
+      "values": [
+        230.38229074306926,
+        231.35426765887448,
+        236.2732482676565,
+        236.25712961899248
+      ],
+      "contrast": 5.396909742352619
+    },
+    {
+      "scenario": "wedge_2",
+      "values": [
+        230.0331438049518,
+        234.29361306712693,
+        237.51860872057125,
+        238.2861612376328
+      ],
+      "contrast": 5.739006543062658
+    },
+    {
+      "scenario": "wedge_3",
+      "values": [
+        232.0051239622969,
+        245.62300746190166,
+        240.2137310541454,
+        239.50550039310008
+      ],
+      "contrast": 1.04555001152346
+    },
+    {
+      "scenario": "wedge_frame_1",
+      "values": [
+        228.46554708027844,
+        230.36402604795344,
+        238.56814665066454,
+        232.31810997411566
+      ],
+      "contrast": 6.028341748274158
+    },
+    {
+      "scenario": "solar_v_1",
+      "values": [
+        220.85698125712554,
+        224.67109255048874,
+        227.7982798524956,
+        227.97012087809358
+      ],
+      "contrast": 5.1201634614874365
+    },
+    {
+      "scenario": "solar_v_2",
+      "values": [
+        239.18368823887448,
+        243.2776747593041,
+        247.17495613387317,
+        246.98540759424074
+      ],
+      "contrast": 5.849500364967668
+    },
+    {
+      "scenario": "rd_1",
+      "values": [
+        230.52406923938517,
+        234.64059838779798,
+        237.88211152109045,
+        237.7446988677196
+      ],
+      "contrast": 5.231071380813461
+    },
+    {
+      "scenario": "rd_2",
+      "values": [
+        229.61622275974423,
+        233.473536270459,
+        237.16652152603237,
+        237.20742506125487
+      ],
+      "contrast": 5.642093778542005
+    },
+    {
+      "scenario": "rsigma_1",
+      "values": [
+        231.15793672400753,
+        235.45473695353115,
+        238.38213659688304,
+        238.1203560098307
+      ],
+      "contrast": 4.944909464587539
+    },
+    {
+      "scenario": "drift_1",
+      "values": [
+        228.3973103763528,
+        231.83841200202752,
+        236.09361892150488,
+        236.3823789524241
+      ],
+      "contrast": 6.120137747774322
+    },
+    {
+      "scenario": "tilt_1",
+      "values": [
+        229.9560041616208,
+        233.91129443962967,
+        237.2995029906732,
+        237.24048259226683
+      ],
+      "contrast": 5.336343490844797
+    }
+  ],
+  "model_contrast": [
+    {
+      "prior": "primary_log",
+      "model": "M0",
+      "contrast": -5.506166320769864,
+      "model_minus_reconstruction": -10.993773983451717
+    },
+    {
+      "prior": "primary_log",
+      "model": "M1",
+      "contrast": -4.646635722295558,
+      "model_minus_reconstruction": -10.134243384977411
+    },
+    {
+      "prior": "primary_log",
+      "model": "M2",
+      "contrast": -5.633759678055829,
+      "model_minus_reconstruction": -11.121367340737681
+    },
+    {
+      "prior": "primary_log",
+      "model": "M3",
+      "contrast": -6.271883706183484,
+      "model_minus_reconstruction": -11.759491368865337
+    },
+    {
+      "prior": "primary_log",
+      "model": "M4",
+      "contrast": -6.343594754566398,
+      "model_minus_reconstruction": -11.831202417248251
+    },
+    {
+      "prior": "primary_linear",
+      "model": "M0",
+      "contrast": -5.506166320769864,
+      "model_minus_reconstruction": -10.993773983451717
+    },
+    {
+      "prior": "primary_linear",
+      "model": "M1",
+      "contrast": -4.589932850571582,
+      "model_minus_reconstruction": -10.077540513253435
+    },
+    {
+      "prior": "primary_linear",
+      "model": "M2",
+      "contrast": -5.5889375894989985,
+      "model_minus_reconstruction": -11.076545252180852
+    },
+    {
+      "prior": "primary_linear",
+      "model": "M3",
+      "contrast": -6.39407658558535,
+      "model_minus_reconstruction": -11.881684248267202
+    },
+    {
+      "prior": "primary_linear",
+      "model": "M4",
+      "contrast": -6.49075087027001,
+      "model_minus_reconstruction": -11.978358532951862
+    }
+  ],
+  "model_gap_range": [
+    10.077540513253435,
+    11.978358532951862
+  ],
+  "coverage": [
+    {
+      "stage": "primary",
+      "total": 899,
+      "in_6_18": 893,
+      "outside_6_18": 6,
+      "bins_with_at_least_5": 12
+    },
+    {
+      "stage": "matched_optical",
+      "total": 856,
+      "in_6_18": 851,
+      "outside_6_18": 5,
+      "bins_with_at_least_5": 12
+    },
+    {
+      "stage": "matched_IR",
+      "total": 856,
+      "in_6_18": 810,
+      "outside_6_18": 46,
+      "bins_with_at_least_5": 11
+    },
+    {
+      "stage": "reselected_IR",
+      "total": 815,
+      "in_6_18": 813,
+      "outside_6_18": 2,
+      "bins_with_at_least_5": 12
+    }
+  ],
+  "ratio": {
+    "median": 0.9634885010748326,
+    "q05_q95": [
+      0.8601087524113032,
+      1.7289489649262313
+    ]
+  },
+  "bin_deltas": [
+    {
+      "edges": [
+        6,
+        7
+      ],
+      "n": 138,
+      "delta_mean_R": -0.47338373648868093,
+      "delta_mean_vphi": -8.538067444161987,
+      "delta_vc": -8.700427443906932
+    },
+    {
+      "edges": [
+        7,
+        8
+      ],
+      "n": 125,
+      "delta_mean_R": -0.11303729658320087,
+      "delta_mean_vphi": -2.1695839473049356,
+      "delta_vc": -2.21827854325943
+    },
+    {
+      "edges": [
+        8,
+        9
+      ],
+      "n": 122,
+      "delta_mean_R": 0.040411503060499676,
+      "delta_mean_vphi": 0.9802246864316938,
+      "delta_vc": 0.9243875164381734
+    },
+    {
+      "edges": [
+        9,
+        10
+      ],
+      "n": 78,
+      "delta_mean_R": -0.001952359644737802,
+      "delta_mean_vphi": -0.13796219603252105,
+      "delta_vc": -0.24443269969160042
+    },
+    {
+      "edges": [
+        10,
+        11
+      ],
+      "n": 106,
+      "delta_mean_R": -0.1346506773390902,
+      "delta_mean_vphi": -2.1526324469603653,
+      "delta_vc": -2.1677347653349273
+    },
+    {
+      "edges": [
+        11,
+        12
+      ],
+      "n": 69,
+      "delta_mean_R": -0.19918384883024184,
+      "delta_mean_vphi": -1.996982765142653,
+      "delta_vc": -2.2015804797968883
+    },
+    {
+      "edges": [
+        12,
+        13
+      ],
+      "n": 59,
+      "delta_mean_R": -0.23778296007090866,
+      "delta_mean_vphi": -0.5672434541407143,
+      "delta_vc": -0.6172409865328916
+    },
+    {
+      "edges": [
+        13,
+        14
+      ],
+      "n": 70,
+      "delta_mean_R": -0.3724380418087097,
+      "delta_mean_vphi": -0.8029409578099912,
+      "delta_vc": -0.9885850505318956
+    },
+    {
+      "edges": [
+        14,
+        15
+      ],
+      "n": 42,
+      "delta_mean_R": -0.49833839691930865,
+      "delta_mean_vphi": -1.8736726157612271,
+      "delta_vc": -1.981611511521919
+    },
+    {
+      "edges": [
+        15,
+        16
+      ],
+      "n": 26,
+      "delta_mean_R": -0.5608771827658736,
+      "delta_mean_vphi": -1.4874342959603684,
+      "delta_vc": -1.3232630097576816
+    },
+    {
+      "edges": [
+        16,
+        17
+      ],
+      "n": 9,
+      "delta_mean_R": -0.9395768160165497,
+      "delta_mean_vphi": 1.7158770786316653,
+      "delta_vc": 1.745095965500468
+    },
+    {
+      "edges": [
+        17,
+        18
+      ],
+      "n": 7,
+      "delta_mean_R": -1.31405165191463,
+      "delta_mean_vphi": -0.3054420561636765,
+      "delta_vc": -0.8598412335107923
+    }
+  ],
+  "limitations": [
+    "All contrasts are post-hoc diagnostics on reused data, not independent confirmations.",
+    "Fixed-bin stage at optical R is a counterfactual diagnostic, not a physical rotation curve.",
+    "Path-dependent bookkeeping, not a causal or variance decomposition; the IR mean R stage changes interpolation weights.",
+    "No star-level uncertainty, paired bootstrap, or quality-tail audit in archived aggregates; no model refit."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "source_access_blocked",
+  "exact_Feng_reproduction": false,
+  "raw_catalogue_archived": false,
+  "cepheid_parent": {
+    "rows": 15021,
+    "classification_counts": {
+      "DCEP": 13077,
+      "T2CEP": 1551,
+      "ACEP": 393
+    },
+    "DCEP_rows": 13077,
+    "all_ids_sha256": "5907e427f86df77fb6bb618a37a371b95a84e26186ff89b90e55ea272df5d5bb",
+    "DCEP_ids_sha256": "364ff6354a511032fe0cf58d25a3bf1f250b84b26044f52bef6ea37f68c93970"
+  },
+  "skowron_parent": null,
+  "gaia_join_complete": false
+}

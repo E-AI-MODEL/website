@@ -1,0 +1,3 @@
+2026-11-29T20:53:54.9811189Z {"development_rows": [28, 43], "locked_input_files": 4, "models": 5, "status": "passed_no_fit_no_reserved_scoring", "synthetic_covariance_matrices_positive_definite": 243}
+2026-11-29T20:53:55.6168340Z {"status": "passed", "comparisons": 1297, "max_relative_error": {"mass_integral": 1.456175068867895e-13, "force": 4.048357878441257e-09, "baseline": 6.112299382416745e-16}, "no_observation_fit": true}
+2026-11-29T20:53:56.1044231Z {"checks": 8960, "max_field_relative_error": 2.6441914211523753e-15, "max_scaled_jacobian_error": 2.8180897782004166e-08, "target_invariance_scenarios": 19}
