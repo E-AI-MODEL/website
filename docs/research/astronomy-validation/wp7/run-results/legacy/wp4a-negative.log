@@ -1,0 +1,10 @@
+Rejected ['input_lock', 'no_combined_gaia_likelihood'] Gaia pooling prohibited
+Rejected ['input_lock', 'development', 0, 'id'] wrong development roles
+Rejected ['input_lock', 'development', 1, 'columns'] Bovy double use
+Rejected ['input_lock', 'development', 0, 'git_blob'] input allowlist or identity changed
+Rejected ['covariance', 'q'] target-dependent covariance scale
+Rejected ['external', 'no_refit_on_reserved'] holdout leakage
+Rejected ['models', 4, 'gamma'] model set changed
+Rejected ['parameters', 'b', 'bounds'] invalid bounds for b
+Rejected indefinite covariance: not positive definite
+9/9 negative controls rejected; no fits or reserved-data scores executed.
