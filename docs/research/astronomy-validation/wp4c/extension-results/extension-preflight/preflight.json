@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "block": 48,
+    "sensitivity": 72,
+    "synthetic": 34
+  },
+  "paired_prior_generated_cases": 16,
+  "covariance_target_invariance": 19,
+  "M0_block_reference": {
+    "ou_block_1": {
+      "rows": 8,
+      "conditional_logscore": -19.69651738114523,
+      "marginal_logscore": -18.843368077463115
+    },
+    "ou_block_2": {
+      "rows": 10,
+      "conditional_logscore": -17.660480679818797,
+      "marginal_logscore": -14.80282357797782
+    },
+    "ou_block_3": {
+      "rows": 10,
+      "conditional_logscore": -27.113967028435383,
+      "marginal_logscore": -25.063720542464015
+    },
+    "bovy_block_1": {
+      "rows": 11,
+      "conditional_logscore": -49.07596118191735,
+      "marginal_logscore": -49.99423842882393
+    },
+    "bovy_block_2": {
+      "rows": 16,
+      "conditional_logscore": -65.69394264296612,
+      "marginal_logscore": -66.6931245650963
+    },
+    "bovy_block_3": {
+      "rows": 16,
+      "conditional_logscore": -56.31000519542249,
+      "marginal_logscore": -56.795590815025186
+    }
+  },
+  "status": "passed",
+  "reserved_data_read": false
+}

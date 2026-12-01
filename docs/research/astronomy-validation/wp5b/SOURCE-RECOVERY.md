@@ -1,0 +1,7 @@
+# WP5b source recovery
+
+Run [46441574393](https://github.com/E-AI-MODEL/website/actions/runs/46441574393), commit e064724e6810c5fdf3cb7a272351a8342cbecbc6: original source hashes and Node aggregate byte-for-byte replay passed; all eight synthetic preflight checks passed. The full AIP variability parent (15021 rows) and publisher Skowron catalogue (3424 rows) reproduced the prior canonical hashes. IRSA eight-ID upload returned HTTP 502, curl exit 0. No full Gaia astrometry acquisition or real-star bootstrap was attempted. Scientific gate correctly failed. The complete original derived-output tree 0f3288ac2762657c37e7988dbf10e04be7722fd3 is preserved unchanged in first-star-attempt/.
+
+Retry only transport: up to three bounded eight-ID upload probes (0/5/15 seconds backoff); successful probe followed by one complete upload. If transport fails, try one IRSA ADQL IN predicate pilot followed by disjoint 1000-ID batches, at most two concurrent requests. No mixing incomplete routes, no incomplete joins, no individual source rows or IDs archived. The canonical full result hash must equal the original successful IRSA full-response hash exactly, even when obtained by predicate. All old membership gates, numerical tolerances, fixed contrasts, scientific tests, draw count and seed remain unchanged. No altered distance/quality thresholds, no model refit. This is not a new independent service comparison.
+
+Recovery code and actual real-star execution are separate statuses. No scientific completion claimed before verified output.

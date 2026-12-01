@@ -1,3 +1,5 @@
+> **Actuele stand:** [CURRENT-STATUS.md](CURRENT-STATUS.md). Dit oorspronkelijke bewijsregister blijft als historische bron behouden; latere werkpakketten en actuele conclusies staan in het overzicht.
+
 # Bewijsregister — 29 november 2026
 
 ## Oorspronkelijke baseline
@@ -50,3 +52,19 @@ WP4a-v1.1 corrigeert vóór afstelling de covariance-schaal: vaste M0-voorspelli
 ## WP4b: uitgevoerde 3D-rekenproef en ontwikkelvergelijking
 
 344/344 Bovy-velden gecontroleerd tegen definitieve publicatietabel. Numerieke run 46308892497: 1.297 controles geslaagd. Hoofdproef 46309034024: 21 jobs groen, 8.960 synthetische fitter-/Jacobian-elementen, 19 scenario's, 855 model-scope-evaluaties, 21.888 optimalisatiepogingen, nul volgens criterium inconclusieve fits. Alle 40 resultaatbestanden behouden; aparte lokale solvercontrole. Bij primaire foutaannames verbeteren alle afgestelde modellen de gezamenlijke trainings-NLL maar niet de conditionele radiale blokscore op beide families. Geen algemene winnaar, alle 76 vrije joint fits met minstens één parameter bij grens. [Rapport](wp4b/README.md), [runmanifest](wp4b/run-manifest.json), [resultaten](wp4b/results/index.json). Geen gereserveerde metingen gescoord; WP4c–e open. De daadwerkelijke empirische covariantie is onbekend, exacte Gaia-overlap open. Geen wijziging publieksmodel.
+
+## WP4c: primaire posterior
+
+Run 46309910360: 12 jobs geslaagd, alle acht MCMC-combinaties voldoen aan afgesproken numerieke diagnostiek; 128.000 bewaarde trekkingen. Beide synthetische herstelproeven numeriek geconvergeerd, maar 71/71 versus 0/71 latente waarden binnen marginale 90%-intervallen bij verschillende ruisrealisaties. Negatieve uitkomst behouden; onafhankelijke deterministische ruiswissel toont vergelijkbare verschuiving voor beide halovormen. Geen dekking gekalibreerd. M1 ook onafhankelijk met kwadratuur geïntegreerd. [Rapport](wp4c/README.md), [manifest](wp4c/run-manifest.json), [resultaten](wp4c/results/index.json). Primaire posterior uitgevoerd; radiale posteriorbloktoets en overige covariantiegevoeligheid nog open. Geen gereserveerde score, geen publiekswijziging.
+
+WP4c: archiefcontrole 46310378355 geslaagd, zes vergelijkingen met onafhankelijke M1-integratie en ruisreproductie. Bewijs overgenomen uit auditcommit eefbfb17751fa60528d61892ac1feb8bc9bd6808. Vervolgprotocol en 154 cases vooraf vastgelegd in [EXTENSION.md](wp4c/EXTENSION.md); resultaten nog niet beschikbaar. Geen externe score.
+
+WP4c-uitbreiding: run 46311082420 preflight gefaald op KeyError 'block' door naamverschil met counts.blocks. Installatie geslaagd, cases overgeslagen. Tellerkoppeling hersteld, negatieve tellercontroles toegevoegd, geen wijzigingen aan bevroren ontwerp of sampler. Nieuwe uitvoering vereist geslaagde regressie en preflight.
+
+WP4c vervolg: run 46311446160, 35/35 jobs groen, 154/154 cases voldoen aan samplercriteria, 2.464.000 nieuwe bewaarde trekkingen, nul divergenties en tree-depth saturaties. [Resultaten](wp4c/EXTENSION-RESULTS.md). M3/M4 betere Ou posterior-blokscore, slechtere Bovy-score; geen algemene winnaar. Gepaarde synthetische proeven en omgewisselde ruissleutels bevestigen sterke ruisgevoeligheid; geen dekkingkalibratie. Volledige resultaatboom 823eb665b4a5a31449131e5798bc0cca2c282409 behouden. WP4c uitgevoerd binnen afgesproken scope. WP4d externe score niet uitgevoerd.
+
+
+WP4d afgerond binnen afgesproken scope: [resultaten en beperkingen](wp4d/RESULTS.md). Alle 35 externe scenario's voldoen aan de numerieke integratietolerantie. M2 heeft in de eindresolutie 35/35 positieve scores op beide families, maar in dev_w_1 wisselt de kleine pulsardelta tussen resoluties van teken; geen robuuste tekenclaim, modelkeuze of publicatiewijziging. WP4e blijft open.
+
+
+WP4e uitgevoerd: 59 scenario's en 295 modelvergelijkingen. [Resultaten en beperkingen](wp4e/RESULTS.md). Geen van de vijf bevroren modellen reproduceert de positieve Feng-contrastmaat bij primaire aannames; oorzaak niet vastgesteld. WP4a–e uitgevoerd binnen vastgelegde scope. WP5–7 open. Geen publiekswijziging.

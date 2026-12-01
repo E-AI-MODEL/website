@@ -1,0 +1,440 @@
+{
+  "source_run": 46313285875,
+  "original_artifact_digests_verified": 36,
+  "original_json_files_preserved": 36,
+  "selection_probability_abs_tolerance": 1e-12,
+  "all_selection_identities_memberships_reasons_match": true,
+  "comparisons": [
+    {
+      "scenario": "primary_log",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "primary_linear",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_fo_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_fo_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_fb_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_fb_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_w_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_w_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_rho_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_rho_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_Lscale_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_Lscale_2",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_stat_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_stat_2",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_R0_1",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_R0_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_R0_3",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_H_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_H_2",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "dev_bh_1",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_disp_low",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_disp_high",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_arm_low",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_arm_high",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_dist_low",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_dist_high",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_lag",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "reid_solar_sgra",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_extra_low",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_extra_high",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_dpm_neg",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_dpm_pos",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_gr_neg",
+      "changed_probability_fields": 0,
+      "max_abs_probability_difference": 0,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.855450512026156e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 90,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_gr_pos",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    },
+    {
+      "scenario": "pulsar_alt_J1518",
+      "changed_probability_fields": 150,
+      "max_abs_probability_difference": 1.887379141862766e-15,
+      "list_order_identical": true,
+      "probability_range": {
+        "minimum": 2.8554505120261565e-05,
+        "maximum": 1.0000000000000009,
+        "outside_unit_interval_fields": 78,
+        "max_boundary_excess": 8.881784197001252e-16
+      }
+    }
+  ],
+  "max_abs_probability_difference": 1.887379141862766e-15,
+  "changed_probability_fields": 4200,
+  "recomputed_predictions": false,
+  "preflight_probability_range": {
+    "minimum": 2.855450512026156e-05,
+    "maximum": 1.0000000000000009,
+    "outside_unit_interval_fields": 90,
+    "max_boundary_excess": 8.881784197001252e-16
+  },
+  "probability_values_clamped": false,
+  "max_boundary_excess": 8.881784197001252e-16
+}

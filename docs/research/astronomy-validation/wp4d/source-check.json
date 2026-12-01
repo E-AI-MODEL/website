@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "reid": {
+    "doi": "https://doi.org/10.3847/1538-4357/ab4a11",
+    "mrt": "https://content.cld.iop.org/journals/0004-637X/885/2/131/revision1/apjab4a11t1_mrt.txt",
+    "archive_blob": "ea2aad93a6724dc847df6a8cd164886379e9eb0e",
+    "rows": 199,
+    "compared_grouped_fields": 2786,
+    "non_alias_mismatches": 0,
+    "alias_prefix_differences": 14,
+    "alias_rows": [
+      132,
+      135,
+      136,
+      141,
+      143,
+      144,
+      149,
+      158,
+      161,
+      165,
+      171,
+      179,
+      180,
+      186
+    ],
+    "comparison": "Firecrawl plain text fixed byte fields per publisher MRT specification; compared row order, names, RA/Dec components incl sign, all eight measured numeric fields, arm and references; preserve archived alias and record publisher truncation; aliases not used for scoring.",
+    "status": "numeric_and_identity_fields_match"
+  },
+  "donlon": {
+    "doi": "https://doi.org/10.1103/PhysRevD.111.103036",
+    "commit": "6cb4e31f6b2e732f5973b024634507c2e4f59988",
+    "binary_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
+    "rows": 26,
+    "fields": 19,
+    "positive_required_inputs": true,
+    "max_shk_relative_difference": 0.00446729425430953,
+    "max_alos_reconstruction_abs_difference_mm_s_yr": 0.0417119477716954,
+    "max_alos_error_reconstruction_abs_difference_mm_s_yr": 0.011728827915632678,
+    "max_shk_error_relative_difference": 0.0045876912103900895,
+    "note": "Numerical reconstruction from rounded published raw fields (independent quadrature errors). Small discrepancies observed; no assertion of exact equality, no model evaluated. Forward score raw PBDOT conditioned on ancillary measurements, corrected ALOS score separate. No raw CSV mirror."
+  }
+}

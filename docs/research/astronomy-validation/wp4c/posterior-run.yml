@@ -1,0 +1,110 @@
+name: WP4c posterior inference
+on:
+  push:
+    branches: [research/wp4c-posterior-run]
+    paths: [.github/workflows/wp4c-posterior-run.yml]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  JAX_PLATFORMS: cpu
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4c/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4a/validate_protocol.py
+      - run: python docs/research/astronomy-validation/wp4c/sample.py --mode preflight --out "$RUNNER_TEMP/wp4c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4c-preflight
+          path: ${{ runner.temp }}/wp4c/
+          if-no-files-found: warn
+  synthetic:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [M3, M4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4c/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4c/sample.py --mode synthetic --model ${{ matrix.model }} --out "$RUNNER_TEMP/wp4c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4c-synthetic-${{ matrix.model }}
+          path: ${{ runner.temp }}/wp4c/
+          if-no-files-found: warn
+  posterior:
+    needs: synthetic
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        model: [M1, M2, M3, M4]
+        prior: [log, linear]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4c/requirements.txt
+      - run: python docs/research/astronomy-validation/wp4c/sample.py --mode real --model ${{ matrix.model }} --prior ${{ matrix.prior }} --out "$RUNNER_TEMP/wp4c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4c-posterior-${{ matrix.model }}-${{ matrix.prior }}
+          path: ${{ runner.temp }}/wp4c/
+          if-no-files-found: warn
+  archive:
+    needs: [preflight, synthetic, posterior]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/wp4c-posterior-run
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wp4c-*
+          path: docs/research/astronomy-validation/wp4c/results
+      - name: Preserve outputs including failed diagnostics
+        working-directory: docs/research/astronomy-validation/wp4c/results
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          expected=[f"wp4c-posterior-{m}-{p}" for m in ["M1","M2","M3","M4"] for p in ["log","linear"]]
+          entries={}
+          for name in expected:
+              p=Path(name)/"summary.json"
+              entries[name]=json.loads(p.read_text()) if p.exists() else None
+          manifest={"preflight":json.loads(Path("wp4c-preflight/preflight.json").read_text()) if Path("wp4c-preflight/preflight.json").exists() else None,"synthetic":{m:json.loads((Path("wp4c-synthetic-"+m)/"recovery.json").read_text()) if (Path("wp4c-synthetic-"+m)/"recovery.json").exists() else None for m in ["M3","M4"]},"posterior":{k:None if v is None else {s:v[s] for s in ["status","n_draws","intervals","a_plus_b","boundary_probability","log_parameter_correlation","free_parameters","rounds","versions"]} for k,v in entries.items()},"scope":"primary joint development only","completed":sum(v is not None for v in entries.values()),"diagnostic_passed":sum(v is not None and v["status"]=="diagnostics_passed" for v in entries.values()),"reserved_data_read":False}
+          Path("index.json").write_text(json.dumps(manifest,indent=2,allow_nan=False)+"\n")
+          paths=sorted(p for p in Path(".").rglob("*") if p.is_file() and p.name!="SHA256SUMS")
+          Path("SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p)+"\n" for p in paths))
+          print(json.dumps({"completed":manifest["completed"],"diagnostic_passed":manifest["diagnostic_passed"],"files":len(paths)}))
+          PY
+          git add .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP4c posterior draws and diagnostic evidence'
+          git push origin HEAD:refs/heads/research/wp4c-posterior-run

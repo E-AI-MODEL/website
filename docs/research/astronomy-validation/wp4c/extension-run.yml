@@ -1,0 +1,131 @@
+name: WP4c posterior block and recovery extension retry 1
+on:
+  push:
+    branches: [research/wp4c-extension-retry-1]
+    paths: [.github/workflows/wp4c-extension.yml]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  JAX_PLATFORMS: cpu
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          cache: pip
+          cache-dependency-path: docs/research/astronomy-validation/wp4c/extension-requirements.txt
+      - run: pip install -r docs/research/astronomy-validation/wp4c/extension-requirements.txt
+      - run: python docs/research/astronomy-validation/wp4c/test_extension_gate.py
+      - run: python docs/research/astronomy-validation/wp4c/extension.py --preflight --out "$RUNNER_TEMP/wp4c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extension-preflight
+          path: ${{ runner.temp }}/wp4c/
+          if-no-files-found: warn
+          retention-days: 30
+  cases:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        batch: ["block-ou_block_1","block-ou_block_2","block-ou_block_3","block-bovy_block_1","block-bovy_block_2","block-bovy_block_3","sensitivity-fo_1","sensitivity-fo_2","sensitivity-fb_1","sensitivity-fb_2","sensitivity-w_1","sensitivity-w_2","sensitivity-rho_1","sensitivity-rho_2","sensitivity-Lscale_1","sensitivity-Lscale_2","sensitivity-stat_1","sensitivity-stat_2","sensitivity-R0_1","sensitivity-R0_2","sensitivity-R0_3","sensitivity-H_1","sensitivity-H_2","sensitivity-bh_1","synthetic-log-0","synthetic-log-1","synthetic-log-2","synthetic-log-3","synthetic-linear-0","synthetic-linear-1","synthetic-linear-2","synthetic-linear-3","synthetic-swapped"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          cache: pip
+          cache-dependency-path: docs/research/astronomy-validation/wp4c/extension-requirements.txt
+      - run: pip install -r docs/research/astronomy-validation/wp4c/extension-requirements.txt
+      - run: python docs/research/astronomy-validation/wp4c/extension.py --batch "${{ matrix.batch }}" --out "$RUNNER_TEMP/wp4c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extension-${{ matrix.batch }}
+          path: ${{ runner.temp }}/wp4c/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 1
+  archive:
+    needs: [preflight, cases]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/wp4c-extension-retry-1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: extension-*
+          path: docs/research/astronomy-validation/wp4c/extension-results
+      - name: Summarize all planned cases, including missing and failed ones
+        working-directory: docs/research/astronomy-validation/wp4c
+        run: |
+          python - <<'PY'
+          import json, hashlib, math
+          from pathlib import Path
+          root=Path("extension-results")
+          root.mkdir(exist_ok=True)
+          plan=json.loads(Path("extension-plan.json").read_text())
+          pre=root/"extension-preflight"/"preflight.json"
+          records=[]
+          for batch,cases in plan["batches"].items():
+              for case in cases:
+                  p=root/("extension-"+batch)/case["id"]
+                  f=p/"extension-summary.json"
+                  rec=json.loads(f.read_text()) if f.exists() else {"case":case,"status":"failed" if (p/"failure.txt").exists() else "missing"}
+                  assert rec["case"]==case
+                  if f.exists():
+                      assert rec["reserved_data_read"] is False
+                      assert rec["draws"] in (16000,32000,64000)
+                  records.append(rec)
+          assert len(records)==154
+          paired=[]
+          for prior in ("log","linear"):
+              for i in range(8):
+                  v=[r for r in records if r["case"].get("truth_mode")=="prior_generated" and r["case"]["prior"]==prior and r["case"]["replicate"]==i]
+                  assert len(v)==2
+                  complete=all(r["status"]=="diagnostics_passed" for r in v)
+                  if complete:
+                      assert all(v[0][k]==v[1][k] for k in ("truth_hash","white_noise_hash","covariance_hash"))
+                  paired.append({"prior":prior,"replicate":i,"complete":complete})
+          scores=[]
+          for m in ("M1","M2","M3","M4"):
+              for p in ("log","linear"):
+                  for fam in ("ou","bovy"):
+                      v=[r for r in records if r["case"]["kind"]=="block" and r["case"]["model"]==m and r["case"]["prior"]==p and r["case"]["scope"].startswith(fam+"_")]
+                      assert len(v)==3
+                      ok=all(r["status"]=="diagnostics_passed" for r in v)
+                      row={"model":m,"prior":p,"family":fam,"complete":ok}
+                      if ok:
+                          for label in ("conditional","marginal"):
+                              row[label+"_delta_per_row"]=sum(r[label]["delta"] for r in v)/sum(r[label]["n"] for r in v)
+                      scores.append(row)
+          counts={k:{"planned":sum(r["case"]["kind"]==k for r in records),"passed":sum(r["case"]["kind"]==k and r["status"]=="diagnostics_passed" for r in records)} for k in ("block","sensitivity","synthetic")}
+          result={"run_scope":"WP4c extension, no reserved scoring","preflight":json.loads(pre.read_text()) if pre.exists() else None,"counts":counts,"cases":records,"paired":paired,"block_scores":scores,"retained_draws":sum(r.get("draws",0) for r in records),"reserved_data_read":False}
+          (root/"index.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+          files=sorted(p for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS")
+          (root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p.relative_to(root))+"\n" for p in files))
+          print(json.dumps({"counts":counts,"retained_draws":result["retained_draws"],"files":len(files)}))
+          PY
+      - name: Preserve full execution output on isolated branch
+        run: |
+          git add docs/research/astronomy-validation/wp4c/extension-results
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve WP4c block, sensitivity and synthetic recovery outputs'
+          git push origin HEAD:refs/heads/research/wp4c-extension-retry-1
