@@ -8,6 +8,7 @@ import aip_diagnostics as D
 from star_diagnostics import R,A,U,I,SOURCE_HASHES,need,curve,labels
 
 LOCKS={
+  "wp5b/aip-candidate-results/summary.json": "1cb216f2161ad490ac7171fdbc61c974b78a353e",
   "wp5a/acquire_irsa.py": "9d9912a31c7c3006f3e8d753024f1e991e9cf95a",
   "wp5a/acquire_votable.py": "80c430227973b541a459143d171475c396ed0b3f",
   "wp5a/acquire_async.py": "634e48d6bc09342eb74cab30fb7c1ed5c8828eab",
@@ -113,14 +114,175 @@ def preflight():
     need("vc" not in weighted_bins(a[:1],np.array([10]))[2],"distinct-star gate")
     checks.update(gap_and_extrapolation=True,cluster_weights=True,distinct_star_gate=True)
     return checks
+# Transport recovery, 1 Dec 2026. All scientific functions below remain unchanged.
+# Prefer another official archive for the small variability table, but require
+# byte-normalized equality to the original parent. AIP remains the only
+# astrometry provider for the pinned AIP candidate. Never retry a throttled
+# origin in this execution; retain HTTP status and Retry-After where supplied.
+import time
+import urllib.parse
+import urllib.error
+from astropy import units as physical_units
+
+BLOCKED_ORIGINS=set()
+PARENT_ENDPOINTS=("https://gaia.ari.uni-heidelberg.de/tap/async",
+                  "https://gea.esac.esa.int/tap-server/tap/async",
+                  D.AIP_ENDPOINT)
+def origin(url):
+    return urllib.parse.urlsplit(url).netloc
+
+def record_error(rec, exc, endpoint):
+    rec.update(status="failed",error=type(exc).__name__+": "+str(exc)[:500])
+    if isinstance(exc,urllib.error.HTTPError):
+        rec["http_status"]=exc.code
+        if exc.headers and exc.headers.get("Retry-After"):
+            rec["retry_after"]=exc.headers["Retry-After"]
+        if exc.code==429:
+            BLOCKED_ORIGINS.add(origin(endpoint))
+            rec["throttled_origin_not_retried"]=True
+
+def native_table(endpoint,query,fields,expected,kind,validator):
+    rec={"kind":kind,"endpoint":endpoint,"query":query,"expected_rows":expected,"status":"failed","result_attempts":[]}
+    if origin(endpoint) in BLOCKED_ORIGINS:
+        rec.update(status="skipped_throttled_origin")
+        U.LOG.append(rec)
+        return None
+    job=None;phase=None
+    try:
+        params={"REQUEST":"doQuery","LANG":"ADQL","FORMAT":"votable","MAXREC":str(expected+1),"QUERY":query,"RUNID":"EAI_review_spatial"}
+        if endpoint==D.AIP_ENDPOINT:params["QUEUE"]="5m"
+        job,code=U.submit_job(endpoint,params)
+        job=U.same_host(job.rstrip("/"),endpoint)
+        need(job.startswith(endpoint+"/") and "/" not in job[len(endpoint)+1:],"unexpected UWS job URL")
+        rec.update(job_url=job,submit_http=code)
+        phase=U.job_phase(job)
+        if phase=="PENDING":
+            U.read_url(job+"/phase",{"PHASE":"RUN"},limit=1000000)
+        deadline=time.monotonic()+360
+        while time.monotonic()<deadline:
+            phase=U.job_phase(job)
+            if phase in ("COMPLETED","ERROR","ABORTED","UNKNOWN","HELD","SUSPENDED"):break
+            time.sleep(30)
+        rec["phase"]=phase
+        need(phase=="COMPLETED","UWS did not complete: "+phase)
+        urls=[job+"/results/result"]
+        # The standard result URL is normally sufficient; only query
+        # metadata on a missing/invalid transport response.
+        for stage in range(2):
+            for url in list(dict.fromkeys(urls)):
+                if origin(endpoint) in BLOCKED_ORIGINS:return None
+                if any(x["url"]==url for x in rec["result_attempts"]):continue
+                detail={"url":url}
+                rec["result_attempts"].append(detail)
+                try:
+                    raw,final,code=U.read_url(url,limit=20_000_000,timeout=60)
+                    U.same_host(final,endpoint)
+                    detail.update(http_status=code,bytes=len(raw),response_sha256=A.sha(raw))
+                    rows,units=A.decode(raw,{k:k for k in fields})
+                except Exception as exc:
+                    record_error(detail,exc,endpoint)
+                    if origin(endpoint) in BLOCKED_ORIGINS:
+                        rec["status"]="throttled";return None
+                    continue
+                # A decoded complete candidate must satisfy the original
+                # value, membership and unit checks before acceptance.
+                try:
+                    need(len(rows)==expected,"native result row count mismatch")
+                    info=validator(rows,units)
+                except Exception as exc:
+                    record_error(detail,exc,endpoint)
+                    rec.update(status="source_mismatch",error=detail["error"])
+                    return None
+                detail.update(status="success",rows=len(rows),units=units)
+                rec.update(status="success",rows=len(rows),units=units,result_url=url,**info)
+                return rows
+            if stage==0:
+                for location in (job,job+"/results"):
+                    try:
+                        raw,final,_=U.read_url(location,limit=1000000)
+                        U.same_host(final,endpoint)
+                        urls.extend(D.Recovery.result_urls(raw,job,U))
+                        need(len(set(urls))<=12,"unexpected UWS result count")
+                    except Exception as exc:
+                        record_error(rec,exc,endpoint)
+                        if origin(endpoint) in BLOCKED_ORIGINS:return None
+        raise ValueError("no valid VOTable result")
+    except Exception as exc:
+        record_error(rec,exc,endpoint)
+        if job and phase in ("PENDING","QUEUED","EXECUTING") and origin(endpoint) not in BLOCKED_ORIGINS:
+            try:U.read_url(job+"/phase",{"PHASE":"ABORT"},limit=1000000)
+            except Exception as abort:rec["abort_error"]=str(abort)[:200]
+        return None
+    finally:
+        U.LOG.append(rec)
+        print("SPATIAL_SOURCE",kind,endpoint,rec["status"],rec.get("error",""),flush=True)
+
+def validate_parent(rows,units):
+    n,h=SOURCE_HASHES["cepheid_parent_native"]
+    idx=A.index(rows)
+    need(len(idx)==n and A.ih(idx)==U.PARENT_HASH,"parent membership differs")
+    dcep=[r for r in rows if r["type_best_classification"]=="DCEP"]
+    need(len(dcep)==U.N and A.ih(A.index(dcep))==U.DCEP_HASH,"DCEP membership differs")
+    canonical=A.sha(json.dumps(sorted(rows,key=lambda x:x["source_id"]),sort_keys=True,separators=(",",":")).encode())
+    need(canonical==h,"original parent value hash mismatch")
+    expected={k:"" for k in R.C_FIELDS}
+    for k in ("pf","pf_error","p1_o","p1_o_error","p2_o"):expected[k]="d"
+    for k in ("int_average_g","int_average_bp","int_average_rp","int_average_g_error","int_average_bp_error","int_average_rp_error"):expected[k]="mag"
+    for k in ("average_rv","average_rv_error"):expected[k]="km/s"
+    for k,v in expected.items():
+        a,b=physical_units.Unit(units[k]),physical_units.Unit(v)
+        need(a.is_equivalent(b) and a.to(b)==1,"parent unit scale differs: "+k)
+    return {"canonical_rows_sha256":canonical}
+
+def recover_parent():
+    q="SELECT "+",".join(R.C_FIELDS)+" FROM gaiadr3.vari_cepheid"
+    for endpoint in PARENT_ENDPOINTS:
+        rows=native_table(endpoint,q,R.C_FIELDS,15021,"cepheid_parent_native",validate_parent)
+        if rows is not None:return [r for r in rows if r["type_best_classification"]=="DCEP"]
+    return None
+
+def recover_astrometry(ids):
+    def validate(rows,units):
+        actual=A.index(rows)
+        need(set(actual)==set(ids),"AIP astrometry ID membership")
+        D.verify_units(units)
+        canonical=D.canonical(actual)
+        need(canonical==D.AIP_HASH,"original AIP astrometry value hash mismatch")
+        return {"canonical_rows_sha256":canonical}
+    if origin(D.AIP_ENDPOINT) in BLOCKED_ORIGINS:
+        U.LOG.append({"kind":"aip_pinned_result_reuse","status":"skipped_throttled_origin"})
+        return None
+    rec={"kind":"aip_pinned_result_reuse","url":D.AIP_RESULT,"expected_rows":len(ids),"status":"failed"}
+    try:
+        raw,final,code=U.read_url(D.AIP_RESULT,limit=20_000_000,timeout=60)
+        U.same_host(final,D.AIP_ENDPOINT)
+        rec.update(http_status=code,bytes=len(raw),response_sha256=A.sha(raw))
+        rows,units=A.decode(raw,{k:k for k in I.FIELDS})
+    except Exception as exc:
+        record_error(rec,exc,D.AIP_ENDPOINT)
+        U.LOG.append(rec)
+    else:
+        try:
+            need(len(rows)==len(ids),"pinned result row count")
+            rec.update(status="success",rows=len(rows),units=units,**validate(rows,units))
+            return A.index(rows)
+        except Exception as exc:
+            record_error(rec,exc,D.AIP_ENDPOINT)
+            raise
+        finally:U.LOG.append(rec)
+    if origin(D.AIP_ENDPOINT) in BLOCKED_ORIGINS:return None
+    q="SELECT "+", ".join("g."+f+" AS "+f for f in I.FIELDS)+" FROM gaiadr3.vari_cepheid AS c JOIN gaiadr3.gaia_source AS g ON c.source_id=g.source_id WHERE c.type_best_classification='DCEP' ORDER BY g.source_id"
+    rows=native_table(D.AIP_ENDPOINT,q,I.FIELDS,len(ids),"native_astrometry_join",validate)
+    return A.index(rows) if rows is not None else None
+
 def retrieve():
-    dcep=I.parent()
+    dcep=recover_parent()
     need(dcep is not None,"variability parent access failed")
     n,h=SOURCE_HASHES["cepheid_parent_native"]
     logs=[r for r in A.LOG+U.LOG if r.get("kind")=="cepheid_parent_native" and r.get("status")=="success"]
     need(bool(logs) and all(r.get("rows")==n and r.get("canonical_rows_sha256")==h for r in logs),"changed variability values")
     ids=sorted(A.index(dcep),key=int)
-    actual=D.retrieve(ids)
+    actual=recover_astrometry(ids)
     need(actual is not None,"pinned AIP access failed")
     need(set(actual)==set(ids) and D.canonical(actual)==D.AIP_HASH,"changed AIP astrometry values")
     rows=U.gate([{**r,**actual[r["source_id"]]} for r in dcep])
