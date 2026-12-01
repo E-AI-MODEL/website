@@ -1,0 +1,87 @@
+name: WP6d Au6 parent multiplicity diagnostic
+on:
+  push:
+    branches: [research/wp6d-au6-parent-diagnostic]
+    paths: [.github/workflows/wp6d-au6-parent-diagnostic.yml]
+permissions:
+  contents: write
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  parent-sensitivity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify unchanged completed scientific archive
+        run: |
+          p=docs/research/astronomy-validation/wp6d
+          test "$(git rev-parse HEAD:$p/au6-production-results)" = 242bf4a89cc0e9306659e4c01edfdf18d7171106
+          (cd "$p/au6-production-results" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/auriga_parent_diagnostic.py"
+      - name: Retrieve existing production checkpoints only
+        uses: actions/download-artifact@v4
+        with:
+          pattern: au6-selected-group-*-attempt-1
+          path: ${{ runner.temp }}/au6-checkpoints
+          github-token: ${{ github.token }}
+          run-id: '46613535101'
+          merge-multiple: false
+      - name: Reuse original group 0 checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15464949108'
+          github-token: ${{ github.token }}
+          run-id: '46604626502'
+          path: ${{ runner.temp }}/au6-checkpoints/pilot-0
+          merge-multiple: true
+      - name: Reuse original group 6 checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15466335234'
+          github-token: ${{ github.token }}
+          run-id: '46604645285'
+          path: ${{ runner.temp }}/au6-checkpoints/pilot-6
+          merge-multiple: true
+      - name: Replay original curves and compare equal-parent weighting
+        run: |
+          p=docs/research/astronomy-validation/wp6d
+          python "$p/auriga_parent_diagnostic.py" --checkpoints "$RUNNER_TEMP/au6-checkpoints" --out "$p/au6-parent-results"
+      - name: Preserve diagnostic evidence including failures
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/au6-parent-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve Au6 parent multiplicity sensitivity evidence'
+          git push origin HEAD:refs/heads/research/wp6d-au6-parent-diagnostic
+      - name: Diagnostic completion gate (not an independent review)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/au6-parent-results/results.json").read_text())
+          assert s["status"]=="parent_multiplicity_diagnostic_completed"
+          assert not s["new_source_reads"] and not s["original_scientific_result_changed"]
+          assert s["checkpoint_groups"]==35 and s["original_source_rows"]==804707820
+          assert s["replayed_original_group_curves"]==15
+          assert len(s["fixtures"])==4 and all(s["fixtures"].values())
+          assert len(s["cases"])==3 and all(len(v["groups"])==5 for v in s["cases"].values())
+          assert s["paired_radial_support"]["truth"]["contrast"] is None
+          assert s["paired_radial_support"]["observed"]["contrast"] is None
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-parent-diagnostic-evidence
+          path: docs/research/astronomy-validation/wp6d/au6-parent-results/
+          if-no-files-found: warn
