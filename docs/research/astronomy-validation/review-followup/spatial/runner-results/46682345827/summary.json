@@ -1,0 +1,2313 @@
+{
+  "status": "spatial_resampling_completed",
+  "raw_catalogue_archived": false,
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.2.6"
+  },
+  "preflight": {
+    "trend_null_degree_1": 0.0,
+    "trend_null_degree_2": 0.0,
+    "gap_and_extrapolation": true,
+    "cluster_weights": true,
+    "distinct_star_gate": true
+  },
+  "source": {
+    "astrometry_canonical_hash": "91ec00ba850c0246ec3c1e885716d908764849f67246f471b46cb96c704310ea",
+    "parent_canonical_hash": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6",
+    "selected_id_sha256": "e70cf110544a58cb06ab5187fb2947f18341162fbadd13787522dffceb89f0a4",
+    "joined": 13077,
+    "selected": 899,
+    "within_6_to_18": 893
+  },
+  "baseline": {
+    "all": {
+      "raw": 5.486569942370636,
+      "linear": 7.1875953945098985,
+      "quadratic": 6.077809815307958,
+      "all_linear": 6.196649315092742
+    },
+    "negative_30_to_0": {
+      "raw": 1.5301756851732478,
+      "linear": null,
+      "quadratic": null,
+      "all_linear": null
+    },
+    "nonnegative_0_to_30": {
+      "raw": 8.055549946767144,
+      "linear": 9.022614149298889,
+      "quadratic": 7.98420679788606,
+      "all_linear": 7.742343453004949
+    },
+    "sector_difference": {
+      "raw": 6.525374261593896,
+      "linear": null,
+      "quadratic": null,
+      "all_linear": null
+    }
+  },
+  "archived_bins_replayed": 36,
+  "schemes": {
+    "iid": {
+      "side_kpc": null,
+      "origin_shift_kpc": 0,
+      "seed": 20261201,
+      "occupied_cells": 899,
+      "occupancy_min_median_max": [
+        1,
+        1.0,
+        1
+      ],
+      "draw_star_count_quantiles": [
+        899.0,
+        899.0,
+        899.0
+      ],
+      "draw_distinct_star_quantiles": [
+        535.0,
+        569.0,
+        596.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        535.0,
+        569.0,
+        596.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 2000,
+            "total": 2000,
+            "support_fraction": 1.0,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.608600428756658,
+              5.481799960411379,
+              8.110070311841072
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1873,
+            "total": 2000,
+            "support_fraction": 0.9365,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              4.143720134520268,
+              7.150479646357198,
+              9.90343553424526
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1873,
+            "total": 2000,
+            "support_fraction": 0.9365,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.9958209470473776,
+              6.019535802844473,
+              8.98320240143562
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1873,
+            "total": 2000,
+            "support_fraction": 0.9365,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              3.529927039763828,
+              6.153442616656278,
+              8.598375090838093
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1957,
+            "total": 2000,
+            "support_fraction": 0.9785,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              -2.7087867529399774,
+              1.5188020390066868,
+              5.923355120246281
+            ],
+            "conditional_fraction_le_zero": 0.24731732243229432
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1991,
+            "total": 2000,
+            "support_fraction": 0.9955,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              4.582802116069068,
+              8.039919759583285,
+              11.281569715831232
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 1367,
+            "total": 2000,
+            "support_fraction": 0.6835,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              5.452946373311298,
+              9.047911563050477,
+              12.444635438256439
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 1367,
+            "total": 2000,
+            "support_fraction": 0.6835,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.149986052490663,
+              7.969585743834813,
+              11.64587133590488
+            ],
+            "conditional_fraction_le_zero": 0.000731528895391368
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 1367,
+            "total": 2000,
+            "support_fraction": 0.6835,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.644917867504139,
+              7.733234358953979,
+              10.830167515231409
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 1948,
+            "total": 2000,
+            "support_fraction": 0.974,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              0.914880402878302,
+              6.489807909658708,
+              11.797175980648426
+            ],
+            "conditional_fraction_le_zero": 0.008213552361396304
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {}
+    },
+    "block_0.5_shift_0": {
+      "side_kpc": 0.5,
+      "origin_shift_kpc": 0.0,
+      "seed": 20261202,
+      "occupied_cells": 347,
+      "occupancy_min_median_max": [
+        1,
+        2.0,
+        12
+      ],
+      "draw_star_count_quantiles": [
+        777.0,
+        900.0,
+        1031.0
+      ],
+      "draw_distinct_star_quantiles": [
+        485.0,
+        569.0,
+        643.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        200.0,
+        219.0,
+        239.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 2000,
+            "total": 2000,
+            "support_fraction": 1.0,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.898361457046009,
+              5.455575448474107,
+              7.964466564106058
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1794,
+            "total": 2000,
+            "support_fraction": 0.897,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.385152595262261,
+              7.1402759034657635,
+              9.865012284950254
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1794,
+            "total": 2000,
+            "support_fraction": 0.897,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.266040805741177,
+              5.998329251154203,
+              8.993042982839013
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1794,
+            "total": 2000,
+            "support_fraction": 0.897,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.72639879389694,
+              6.1526972666545205,
+              8.550540458019592
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1932,
+            "total": 2000,
+            "support_fraction": 0.966,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              -2.592451241581853,
+              1.555359116331104,
+              6.364054233299047
+            ],
+            "conditional_fraction_le_zero": 0.2370600414078675
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1982,
+            "total": 2000,
+            "support_fraction": 0.991,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              4.910267459981365,
+              8.093500241504657,
+              11.449422888762063
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 1236,
+            "total": 2000,
+            "support_fraction": 0.618,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              5.705385132793861,
+              9.051553208853989,
+              12.792509022382575
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 1236,
+            "total": 2000,
+            "support_fraction": 0.618,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.529833982840234,
+              8.043745748440067,
+              11.76395131926412
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 1236,
+            "total": 2000,
+            "support_fraction": 0.618,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.881240070418951,
+              7.763135646783049,
+              11.064843755505716
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 1914,
+            "total": 2000,
+            "support_fraction": 0.957,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              0.6736616152665194,
+              6.534262800807809,
+              11.799619661984186
+            ],
+            "conditional_fraction_le_zero": 0.01671891327063741
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              5.13306652238316,
+              5.842831244113654
+            ]
+          },
+          "linear": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              6.834091974522423,
+              7.543856696252888
+            ]
+          },
+          "quadratic": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              5.7243063953204825,
+              6.434071117050948
+            ]
+          },
+          "all_linear": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              5.856596716279938,
+              6.539354858135013
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              0.8192119907572533,
+              2.4632135765193084
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              7.5098476568805665,
+              8.768176173969493
+            ]
+          },
+          "linear": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              8.476911859412311,
+              9.735240376501238
+            ]
+          },
+          "quadratic": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              7.4385045079994825,
+              8.69683302508841
+            ]
+          },
+          "all_linear": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              7.218263566372542,
+              8.376585492482718
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 347,
+            "total": 347,
+            "range": [
+              5.5923363702478355,
+              7.238000488796246
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 347,
+            "range": null
+          }
+        }
+      }
+    },
+    "block_0.5_shift_0.5": {
+      "side_kpc": 0.5,
+      "origin_shift_kpc": 0.25,
+      "seed": 20261203,
+      "occupied_cells": 351,
+      "occupancy_min_median_max": [
+        1,
+        2.0,
+        13
+      ],
+      "draw_star_count_quantiles": [
+        786.0,
+        900.0,
+        1034.0
+      ],
+      "draw_distinct_star_quantiles": [
+        496.0,
+        568.0,
+        661.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        202.0,
+        222.0,
+        241.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 2000,
+            "total": 2000,
+            "support_fraction": 1.0,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.469781163289806,
+              5.419856042815454,
+              8.309306551353078
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1814,
+            "total": 2000,
+            "support_fraction": 0.907,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              3.9302720680841743,
+              7.088522049823752,
+              10.127690853040907
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1814,
+            "total": 2000,
+            "support_fraction": 0.907,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.7031303765211643,
+              5.918651690824298,
+              9.113174000169362
+            ],
+            "conditional_fraction_le_zero": 0.0005512679162072767
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1814,
+            "total": 2000,
+            "support_fraction": 0.907,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              3.366095708259164,
+              6.12116448203345,
+              8.841721510584605
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1915,
+            "total": 2000,
+            "support_fraction": 0.9575,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              -2.708932511108442,
+              1.571116495187141,
+              5.880964605622889
+            ],
+            "conditional_fraction_le_zero": 0.22872062663185377
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1944,
+            "total": 2000,
+            "support_fraction": 0.972,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              3.892579574782058,
+              7.933598348742976,
+              11.592387982504032
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 1208,
+            "total": 2000,
+            "support_fraction": 0.604,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.930693497142217,
+              8.926387852127313,
+              12.57703276591352
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 1208,
+            "total": 2000,
+            "support_fraction": 0.604,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.462740458843922,
+              7.782930798449421,
+              11.788966859118059
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 1208,
+            "total": 2000,
+            "support_fraction": 0.604,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.122672294956601,
+              7.6515094355484194,
+              10.91666473844684
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 1861,
+            "total": 2000,
+            "support_fraction": 0.9305,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              0.2871738390646641,
+              6.278189835429686,
+              11.773354025406533
+            ],
+            "conditional_fraction_le_zero": 0.016657710908113917
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              5.066876751029838,
+              5.86847671310187
+            ]
+          },
+          "linear": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              6.767902203169086,
+              7.5695021652411185
+            ]
+          },
+          "quadratic": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              5.658116623967146,
+              6.459716586039178
+            ]
+          },
+          "all_linear": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              5.792925468730687,
+              6.564024515864375
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              0.8302048740507075,
+              2.354180412983453
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              7.384755665331539,
+              8.716039752162914
+            ]
+          },
+          "linear": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              8.351819867863284,
+              9.683103954694644
+            ]
+          },
+          "quadratic": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              7.313412516450455,
+              8.644696603281815
+            ]
+          },
+          "all_linear": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              7.09790786602521,
+              8.376719536553722
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 351,
+            "total": 351,
+            "range": [
+              5.701369533783691,
+              7.225345072716436
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 351,
+            "range": null
+          }
+        }
+      }
+    },
+    "block_1_shift_0": {
+      "side_kpc": 1,
+      "origin_shift_kpc": 0,
+      "seed": 20261204,
+      "occupied_cells": 136,
+      "occupancy_min_median_max": [
+        1,
+        4.0,
+        32
+      ],
+      "draw_star_count_quantiles": [
+        657.0,
+        893.5,
+        1159.0
+      ],
+      "draw_distinct_star_quantiles": [
+        425.0,
+        569.0,
+        714.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        72.0,
+        86.0,
+        97.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 2000,
+            "total": 2000,
+            "support_fraction": 1.0,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.310621654510738,
+              5.321137991478594,
+              8.397010396372686
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1763,
+            "total": 2000,
+            "support_fraction": 0.8815,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.9990825055578867,
+              7.0871394955295415,
+              10.195788476941319
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1763,
+            "total": 2000,
+            "support_fraction": 0.8815,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.8062184961068213,
+              5.985889190384881,
+              9.208901100714474
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1763,
+            "total": 2000,
+            "support_fraction": 0.8815,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.3520577084817385,
+              6.1242747238157165,
+              8.856265572669699
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1805,
+            "total": 2000,
+            "support_fraction": 0.9025,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              -2.808744759024947,
+              1.584957181710763,
+              7.40871895712859
+            ],
+            "conditional_fraction_le_zero": 0.2476454293628809
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1898,
+            "total": 2000,
+            "support_fraction": 0.949,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              3.8272785820282755,
+              7.953705557053382,
+              11.739118059726003
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 1196,
+            "total": 2000,
+            "support_fraction": 0.598,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.851698802755248,
+              9.114601925156698,
+              12.917544315108767
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 1196,
+            "total": 2000,
+            "support_fraction": 0.598,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.811755829720834,
+              8.020521388369168,
+              11.937861132920695
+            ],
+            "conditional_fraction_le_zero": 0.0008361204013377926
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 1196,
+            "total": 2000,
+            "support_fraction": 0.598,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.124966462020545,
+              7.84836815237643,
+              11.181801952450678
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 1715,
+            "total": 2000,
+            "support_fraction": 0.8575,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              -0.6505099777189116,
+              6.342348455686476,
+              12.390927608344326
+            ],
+            "conditional_fraction_le_zero": 0.037317784256559766
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              4.949752030309298,
+              5.948505410515992
+            ]
+          },
+          "linear": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              6.679101717535758,
+              7.64953086265524
+            ]
+          },
+          "quadratic": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              5.561206742352184,
+              6.5397452834533
+            ]
+          },
+          "all_linear": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              5.775209048917432,
+              6.621823826972488
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              0.23430343157565403,
+              2.744928897061925
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              7.042936149803467,
+              8.802393928497906
+            ]
+          },
+          "linear": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              8.06305537732598,
+              9.763815937518743
+            ]
+          },
+          "quadratic": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              7.0094580585533635,
+              8.710677939421757
+            ]
+          },
+          "all_linear": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              6.948517757172667,
+              8.40092177594039
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 136,
+            "total": 136,
+            "range": [
+              5.310621049705219,
+              7.82124651519149
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 136,
+            "range": null
+          }
+        }
+      }
+    },
+    "block_1_shift_0.5": {
+      "side_kpc": 1,
+      "origin_shift_kpc": 0.5,
+      "seed": 20261205,
+      "occupied_cells": 142,
+      "occupancy_min_median_max": [
+        1,
+        4.0,
+        31
+      ],
+      "draw_star_count_quantiles": [
+        678.0,
+        893.0,
+        1123.0
+      ],
+      "draw_distinct_star_quantiles": [
+        434.0,
+        570.0,
+        698.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        79.0,
+        90.0,
+        102.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 2000,
+            "total": 2000,
+            "support_fraction": 1.0,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              2.7533808574787764,
+              5.43490931538787,
+              8.126561195936139
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1797,
+            "total": 2000,
+            "support_fraction": 0.8985,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.106732084217251,
+              7.038195367604104,
+              9.97112457698881
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1797,
+            "total": 2000,
+            "support_fraction": 0.8985,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.102934794105971,
+              5.913123159571384,
+              8.97476941108093
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1797,
+            "total": 2000,
+            "support_fraction": 0.8985,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.52216316251363,
+              6.083624557806218,
+              8.621339476159047
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1870,
+            "total": 2000,
+            "support_fraction": 0.935,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              -2.6249713831741843,
+              1.5956693814426046,
+              6.555305215882127
+            ],
+            "conditional_fraction_le_zero": 0.22941176470588234
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1836,
+            "total": 2000,
+            "support_fraction": 0.918,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              4.609457038556471,
+              7.996191481234078,
+              10.776028426966239
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 1127,
+            "total": 2000,
+            "support_fraction": 0.5635,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              5.267457224995039,
+              8.863925281380489,
+              12.129017293139015
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 1127,
+            "total": 2000,
+            "support_fraction": 0.5635,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.233033157362724,
+              7.8784867410251,
+              11.246906732341387
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 1126,
+            "total": 2000,
+            "support_fraction": 0.563,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.340399847542201,
+              7.606415550091029,
+              10.520184221549936
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 1712,
+            "total": 2000,
+            "support_fraction": 0.856,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              0.3402399984012121,
+              6.306382248016064,
+              11.407829498561654
+            ],
+            "conditional_fraction_le_zero": 0.0227803738317757
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              5.101559958423309,
+              5.864531926398342
+            ]
+          },
+          "linear": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              6.7545500014311415,
+              7.5655573785375765
+            ]
+          },
+          "quadratic": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              5.621064973275622,
+              6.455771799335636
+            ]
+          },
+          "all_linear": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              5.83252817868339,
+              6.5554711222906406
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              0.6663151876100528,
+              2.446056226857081
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              7.503189988097091,
+              8.57233068982137
+            ]
+          },
+          "linear": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              8.47025419062885,
+              9.568643768439713
+            ]
+          },
+          "quadratic": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              7.431846839216021,
+              8.606889264841541
+            ]
+          },
+          "all_linear": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              7.2128255013265345,
+              8.234007266430737
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 142,
+            "total": 142,
+            "range": [
+              5.609493719910063,
+              7.389234759157091
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 142,
+            "range": null
+          }
+        }
+      }
+    },
+    "block_2_shift_0": {
+      "side_kpc": 2,
+      "origin_shift_kpc": 0,
+      "seed": 20261206,
+      "occupied_cells": 48,
+      "occupancy_min_median_max": [
+        1,
+        10.5,
+        96
+      ],
+      "draw_star_count_quantiles": [
+        440.0,
+        883.0,
+        1635.0
+      ],
+      "draw_distinct_star_quantiles": [
+        280.0,
+        575.0,
+        802.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        24.0,
+        31.0,
+        39.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 1982,
+            "total": 2000,
+            "support_fraction": 0.991,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              1.3308230993922665,
+              5.585991389708198,
+              9.312642768184222
+            ],
+            "conditional_fraction_le_zero": 0.008072653884964682
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1712,
+            "total": 2000,
+            "support_fraction": 0.856,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.9145671278031626,
+              7.286205340598443,
+              11.125037060251367
+            ],
+            "conditional_fraction_le_zero": 0.0005841121495327102
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1712,
+            "total": 2000,
+            "support_fraction": 0.856,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              1.9043743730579745,
+              6.165596439846048,
+              10.100190598137253
+            ],
+            "conditional_fraction_le_zero": 0.0040887850467289715
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1712,
+            "total": 2000,
+            "support_fraction": 0.856,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.4199767157120853,
+              6.288807918657774,
+              9.718080173748046
+            ],
+            "conditional_fraction_le_zero": 0.0011682242990654205
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1414,
+            "total": 2000,
+            "support_fraction": 0.707,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              -4.730999680813795,
+              1.864566222061967,
+              11.53319469966747
+            ],
+            "conditional_fraction_le_zero": 0.2758132956152758
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1382,
+            "total": 2000,
+            "support_fraction": 0.691,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.6195894429927136,
+              8.18066015378318,
+              12.36302530806782
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 732,
+            "total": 2000,
+            "support_fraction": 0.366,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.540240810492307,
+              8.933642256965676,
+              13.211816567553809
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 732,
+            "total": 2000,
+            "support_fraction": 0.366,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.5698658879561544,
+              7.92866517736195,
+              12.442518324922721
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 729,
+            "total": 2000,
+            "support_fraction": 0.3645,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.7561084082686618,
+              7.647590412694726,
+              11.296998522928142
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 959,
+            "total": 2000,
+            "support_fraction": 0.4795,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              -4.004122278721657,
+              6.069012860799518,
+              13.914499836784652
+            ],
+            "conditional_fraction_le_zero": 0.11783107403545359
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              4.309075348223303,
+              6.359349921442316
+            ]
+          },
+          "linear": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              6.010100800362565,
+              8.051647091293319
+            ]
+          },
+          "quadratic": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              4.900315221160625,
+              6.9436642570667
+            ]
+          },
+          "all_linear": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              5.101109123884555,
+              7.028285829532422
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              -1.348771731004092,
+              4.415982328991731
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              6.273356943306425,
+              8.952179837626545
+            ]
+          },
+          "linear": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              7.240421145838155,
+              9.878021758182882
+            ]
+          },
+          "quadratic": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              6.202013794425326,
+              8.85141658983963
+            ]
+          },
+          "all_linear": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              6.077898334866433,
+              8.471476519353445
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 48,
+            "total": 48,
+            "range": [
+              3.6395676177754126,
+              9.404321677771236
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 48,
+            "range": null
+          }
+        }
+      }
+    },
+    "block_2_shift_0.5": {
+      "side_kpc": 2,
+      "origin_shift_kpc": 1.0,
+      "seed": 20261207,
+      "occupied_cells": 45,
+      "occupancy_min_median_max": [
+        1,
+        14.0,
+        64
+      ],
+      "draw_star_count_quantiles": [
+        506.0,
+        894.5,
+        1340.0
+      ],
+      "draw_distinct_star_quantiles": [
+        332.0,
+        574.0,
+        822.0
+      ],
+      "draw_distinct_cell_quantiles": [
+        22.0,
+        29.0,
+        36.0
+      ],
+      "results": {
+        "all": {
+          "raw": {
+            "estimate": 5.486569942370636,
+            "valid": 1980,
+            "total": 2000,
+            "support_fraction": 0.99,
+            "interval_eligible": true,
+            "conditional_percentiles": [
+              1.4352695972003773,
+              5.35991477155271,
+              9.205190337602058
+            ],
+            "conditional_fraction_le_zero": 0.0035353535353535356
+          },
+          "linear": {
+            "estimate": 7.1875953945098985,
+            "valid": 1440,
+            "total": 2000,
+            "support_fraction": 0.72,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.078660909558928,
+              7.013549028685375,
+              10.858069143227988
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 6.077809815307958,
+            "valid": 1440,
+            "total": 2000,
+            "support_fraction": 0.72,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.298088601779706,
+              5.970601368283461,
+              9.605924317388554
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 6.196649315092742,
+            "valid": 1440,
+            "total": 2000,
+            "support_fraction": 0.72,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.6310730449571214,
+              6.093499056638343,
+              9.342745880097507
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "estimate": 1.5301756851732478,
+            "valid": 1425,
+            "total": 2000,
+            "support_fraction": 0.7125,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              -2.063396785375107,
+              1.7557151333019192,
+              7.006794459050924
+            ],
+            "conditional_fraction_le_zero": 0.23298245614035087
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "estimate": 8.055549946767144,
+            "valid": 1392,
+            "total": 2000,
+            "support_fraction": 0.696,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.1825554438296217,
+              8.22976864609204,
+              12.000521714668459
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "linear": {
+            "estimate": 9.022614149298889,
+            "valid": 812,
+            "total": 2000,
+            "support_fraction": 0.406,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              4.113924366534562,
+              8.878549499950623,
+              12.549880007444674
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "quadratic": {
+            "estimate": 7.98420679788606,
+            "valid": 812,
+            "total": 2000,
+            "support_fraction": 0.406,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              2.777554691282087,
+              7.939539124293482,
+              11.718773061141883
+            ],
+            "conditional_fraction_le_zero": 0.0
+          },
+          "all_linear": {
+            "estimate": 7.742343453004949,
+            "valid": 812,
+            "total": 2000,
+            "support_fraction": 0.406,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              3.6004012136390604,
+              7.653008338805876,
+              10.800343364755683
+            ],
+            "conditional_fraction_le_zero": 0.0
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "estimate": 6.525374261593896,
+            "valid": 969,
+            "total": 2000,
+            "support_fraction": 0.4845,
+            "interval_eligible": false,
+            "conditional_percentiles": [
+              -0.7190853917584885,
+              6.03869441430561,
+              12.141127422669795
+            ],
+            "conditional_fraction_le_zero": 0.04231166150670795
+          },
+          "linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "quadratic": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          },
+          "all_linear": {
+            "estimate": null,
+            "valid": 0,
+            "total": 2000,
+            "support_fraction": 0.0,
+            "interval_eligible": false,
+            "conditional_percentiles": null,
+            "conditional_fraction_le_zero": null
+          }
+        }
+      },
+      "leave_one_cell_out": {
+        "all": {
+          "raw": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              4.492055355775278,
+              6.647217361992432
+            ]
+          },
+          "linear": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              6.215999806780999,
+              8.300530605203633
+            ]
+          },
+          "quadratic": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              5.072335224966579,
+              7.063031080095669
+            ]
+          },
+          "all_linear": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              5.401695341875467,
+              7.203272602248333
+            ]
+          }
+        },
+        "negative_30_to_0": {
+          "raw": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              -0.1656503990419651,
+              4.2045466453267295
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          }
+        },
+        "nonnegative_0_to_30": {
+          "raw": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              5.711254998536788,
+              10.46604894581722
+            ]
+          },
+          "linear": {
+            "valid": 44,
+            "total": 45,
+            "range": [
+              6.715674270009188,
+              10.9001354572204
+            ]
+          },
+          "quadratic": {
+            "valid": 44,
+            "total": 45,
+            "range": [
+              5.585230211660601,
+              9.866377818235733
+            ]
+          },
+          "all_linear": {
+            "valid": 44,
+            "total": 45,
+            "range": [
+              5.861317969683142,
+              9.316804838163478
+            ]
+          }
+        },
+        "sector_difference": {
+          "raw": {
+            "valid": 45,
+            "total": 45,
+            "range": [
+              3.8510033014404144,
+              8.935873260643973
+            ]
+          },
+          "linear": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          },
+          "quadratic": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          },
+          "all_linear": {
+            "valid": 0,
+            "total": 45,
+            "range": null
+          }
+        }
+      }
+    }
+  }
+}
