@@ -71,3 +71,6 @@ WP6d Au6 volledige externe krachtveld/mock-proef geslaagd: [resultaten](wp6d/AU6
 
 
 WP6d parentweging uitgevoerd: [resultaten](wp6d/AU6-PARENT-RESULTS.md). 35 checkpoints, 15 oorspronkelijke curves exact gereproduceerd, vier fixtures geslaagd. Primair contrastverschil -4,789 naar -2,752 km/s; jongste leeftijd -0,908 naar +2,074 km/s. De alternatieve weging is een gevoeligheidsproef, geen bewezen correctie. De uitgevoerde WP6d-scope is afgerond; WP7 overdracht en onafhankelijke beoordeling nog open. Zie [actuele synthese](CURRENT-STATUS.md) en [WP7 protocol](wp7/PROTOCOL.md).
+
+
+WP7 pakketbouw en afgebakende offline reproductie uitgevoerd: [resultaten](wp7/RESULTS.md). Run 46641124923 geslaagd. 1.227 oorspronkelijke bestanden, 69 historische checksumlijsten met 1.141 regels zonder afwijking; 9/9 tests opnieuw uitgevoerd, WP1 oorspronkelijke resultaten byte-identiek. Onafhankelijke beoordeling en herpublicatierechten blijven open; geen nieuwe grootschalige catalogusberekening, merge of publieke modelwijziging.

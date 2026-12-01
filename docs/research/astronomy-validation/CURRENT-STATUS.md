@@ -13,7 +13,7 @@ Dit overzicht geeft de actuele stand. Het oorspronkelijke plan, de eerdere statu
 | WP4a–e | Vijf bevroren modellen, optimalisatie/posterior, bloktoets, gevoeligheid, externe VLBI/pulsartoets en vergelijking met Põder/Feng | Geen modelwinnaar bewezen; werkcovariantie, prior- en modelafhankelijkheid, kleine niet-tekenstabiele scoreverschillen |
 | WP5a–b | Kandidaat-reconstructie van Feng, twee Gaia-leveringen, afstands- en geometriegevoeligheid | Exact lidmaatschap 903 publicatiesterren, veld-voor-veld IRSA-replay, ruimtelijke onzekerheid |
 | WP6a–d | Bekende waarheid, dynamische tegenproeven, exacte stationaire DF's, drie FIRE-2-stelsels en volledige Au6-mock, parentweging | Geen exacte GIZMO-kracht, representatieve Cepheïden-mock of causale verklaring; andere observers open |
-| WP7 | Voorbereiding brongebonden synthese en afzonderlijke beoordeling | Zelfstandig overdrachtspakket en werkelijk onafhankelijke reproductie/beoordeling nog niet voltooid |
+| WP7 | Twee gecontroleerde overdrachtspakketten; 1.227 bronbestanden, 1.141 historische checksumregels zonder afwijking en 9/9 afgebakende offline reproductietests geslaagd | Onafhankelijke beoordeling, externe herpublicatierechten en beslissingen over modelwijziging/publicatie nog open |
 
 ## Wat kunnen we nu zeggen?
 
@@ -41,7 +41,7 @@ FIRE: 16 volledige snapshotdelen, 640.306.812 simulatiedeeltjes en 476.114 gesel
 
 ## Besluit voor vervolg
 
-Stop het toevoegen van nieuwe grootschalige catalogi als standaardroute. Rond WP7 af op een vastgelegde versie: controleer herkomst, maak een zelfstandig reproduceerbaar pakket, houd echte uitvoerreproductie apart van archiefcontrole en geef een afzonderlijke beoordelaar de onderzoeksvraag zonder gewenste conclusie. Maak drie beslissingen expliciet: welke correcties aan het huidige model zijn aantoonbaar nodig, welke fysische varianten verdienen een nieuwe vooraf vastgelegde toets, en welke uitspraken over Feng zijn houdbaar. De aangetoonde Q-profielinconsistentie kan afzonderlijk worden hersteld na beoordeling; geen massamodel kiezen of fit aanpassen op de reeds bekende Feng-contrastmaat.
+Stop het toevoegen van nieuwe grootschalige catalogi als standaardroute. De gecontroleerde WP7-pakketten en afgebakende offline herberekeningen zijn voltooid; zie [uitgevoerde resultaten](wp7/RESULTS.md). Geef nu een afzonderlijke beoordelaar de onderzoeksvraag zonder gewenste conclusie. Maak drie beslissingen expliciet: welke correcties aan het huidige model zijn aantoonbaar nodig, welke fysische varianten verdienen een nieuwe vooraf vastgelegde toets, en welke uitspraken over Feng zijn houdbaar. De aangetoonde Q-profielinconsistentie kan afzonderlijk worden hersteld na beoordeling; geen massamodel kiezen of fit aanpassen op de reeds bekende Feng-contrastmaat.
 
 Nog uit te voeren mogelijke studies zijn geen opdracht om eindeloos door te rekenen. Geef voor ieder vervolg de beslisvraag, verwachte informatiewinst, noodzakelijke data, vaste stopcriteria en de uitkomst die een bestaande conclusie kan veranderen. De oorspronkelijke publicatie en het publieksmodel blijven ongewijzigd. Externe review en merge zijn niet uitgevoerd.
 
@@ -51,6 +51,6 @@ Nog uit te voeren mogelijke studies zijn geen opdracht om eindeloos door te reke
 - [WP4a protocol](wp4a/README.md), [WP4c vervolg](wp4c/EXTENSION-RESULTS.md), [WP4d](wp4d/RESULTS.md), [WP4e](wp4e/RESULTS.md).
 - [WP5a](wp5a/RESULTS.md), [WP5b](wp5b/RESULTS.md).
 - [WP6a](wp6a/RESULTS.md), [WP6b](wp6b/RESULTS.md), [WP6c](wp6c/RESULTS.md), [FIRE-replicatie](wp6d/FIRE-REPLICATION-RESULTS.md), [Au6 volledig](wp6d/AU6-SCIENCE-RESULTS.md), [Au6 parentweging](wp6d/AU6-PARENT-RESULTS.md).
-- [WP7 beoordelingsprotocol](wp7/PROTOCOL.md).
+- [WP7 beoordelingsprotocol](wp7/PROTOCOL.md), [uitgevoerde pakket- en reproductietoetsen](wp7/RESULTS.md).
 
 Deze synthese is een brongebonden zelfreview op de aangehaalde uitgevoerde resultaten, geen nieuw experiment of onafhankelijke beoordeling. De oorspronkelijke bronversies en archieven zijn leidend.

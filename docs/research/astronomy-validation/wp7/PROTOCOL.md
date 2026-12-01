@@ -18,4 +18,4 @@ Welke uitspraken over de oorspronkelijke analytische Melkweg-rekenfuncties, de v
 
 Beslis afzonderlijk over (a) correctie van aantoonbare interne modelinconsistenties, (b) nieuwe bevroren fysische modeltoetsen, (c) publicatie van onderzoeksbevindingen en (d) eventuele extra Cepheïden-/observerstudies. Niet automatisch afstellen op de reeds bekende contrastmaat. Aanvullende externe data alleen gebruiken wanneer ze een concrete open vraag kunnen beantwoorden.
 
-Status: **voorbereid, nog niet extern gereproduceerd of beoordeeld**. Dit protocol is geen uitgevoerde review en geen verklaring van volledige oplevering.
+Status: **pakketbouw en afgebakende offline reproductie uitgevoerd**, zie [RESULTS.md](RESULTS.md). Nog niet extern gereproduceerd of beoordeeld. Dit protocol is geen uitgevoerde onafhankelijke review of verklaring van volledige oplevering.
