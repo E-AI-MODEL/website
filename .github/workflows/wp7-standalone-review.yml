@@ -1,0 +1,124 @@
+name: WP7 standalone research package and bounded replays
+on:
+  push:
+    branches: [research/wp7-standalone-review]
+    paths: [.github/workflows/wp7-standalone-review.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  package-and-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Extract exact frozen research tree without website or history
+        run: |
+          p=docs/research/astronomy-validation
+          frozen=e1571938e8e8191457eab63a0508a020c53f25b4
+          test "$(git rev-parse "$frozen:$p")" = e74845beeca4f35b8835eb5ee36d5fc4e1c37866
+          mkdir "$RUNNER_TEMP/wp7-frozen"
+          git archive "$frozen:$p" | tar -xf - -C "$RUNNER_TEMP/wp7-frozen"
+      - name: Build and verify both standalone candidate packages and historical checksums
+        id: build
+        run: |
+          p=docs/research/astronomy-validation/wp7
+          python "$p/build_bundle.py" --source "$RUNNER_TEMP/wp7-frozen" --out "$RUNNER_TEMP/wp7-packages"
+      - name: Upload verified reviewer candidate (without author narrative or copied publisher input extracts)
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp7-review-candidate
+          path: |
+            ${{ runner.temp }}/wp7-packages/wp7-review.zip
+            ${{ runner.temp }}/wp7-packages/ZIP-SHA256SUMS
+            ${{ runner.temp }}/wp7-packages/build-report.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload separate author-context candidate
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp7-author-context-candidate
+          path: |
+            ${{ runner.temp }}/wp7-packages/wp7-author-context.zip
+            ${{ runner.temp }}/wp7-packages/ZIP-SHA256SUMS
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Prepare disposable working copy with exact pinned input extracts
+        run: |
+          q="$RUNNER_TEMP/wp7-packages"
+          cp -a "$q/verified-review" "$RUNNER_TEMP/wp7-work"
+          python "$RUNNER_TEMP/wp7-work/wp7/restore_inputs.py" "$RUNNER_TEMP/wp7-work" --local-source "$RUNNER_TEMP/wp7-frozen"
+          test ! -e "$RUNNER_TEMP/wp7-work/.git"
+          pip install -r "$RUNNER_TEMP/wp7-work/wp1/requirements.txt" -r "$RUNNER_TEMP/wp7-work/wp4b/requirements.txt"
+      - name: Reproduce bounded legacy numerical checks from extracted package
+        id: legacy
+        run: |
+          python "$RUNNER_TEMP/wp7-work/wp7/run_checks.py" --bundle "$RUNNER_TEMP/wp7-packages/verified-review" --work "$RUNNER_TEMP/wp7-work" --out "$RUNNER_TEMP/wp7-legacy" --suite legacy
+      - uses: actions/setup-python@v5
+        if: steps.build.outcome == 'success' && !cancelled()
+        with:
+          python-version: '3.12.10'
+      - name: Install original science replay dependencies
+        if: steps.build.outcome == 'success' && !cancelled()
+        run: pip install -r "$RUNNER_TEMP/wp7-work/wp6d/science-requirements.txt"
+      - name: Reproduce bounded science checks from extracted package
+        id: science
+        if: steps.build.outcome == 'success' && !cancelled()
+        run: |
+          python "$RUNNER_TEMP/wp7-work/wp7/run_checks.py" --bundle "$RUNNER_TEMP/wp7-packages/verified-review" --work "$RUNNER_TEMP/wp7-work" --out "$RUNNER_TEMP/wp7-science" --suite science
+      - name: Preserve build and replay evidence even on failure
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp7/run-results
+          mkdir -p "$p"
+          for f in build-report.json ZIP-SHA256SUMS; do
+            if test -f "$RUNNER_TEMP/wp7-packages/$f"; then cp "$RUNNER_TEMP/wp7-packages/$f" "$p/"; fi
+          done
+          for suite in legacy science; do
+            if test -d "$RUNNER_TEMP/wp7-$suite"; then cp -a "$RUNNER_TEMP/wp7-$suite" "$p/$suite"; fi
+          done
+          (cd "$p" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Preserve WP7 standalone candidate and bounded replay evidence run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/research/wp7-review-results-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Bounded package and replay completion (not independent review)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/research/astronomy-validation/wp7/run-results")
+          b=json.loads((p/"build-report.json").read_text())
+          assert b["status"]=="review_candidate_built_and_verified"
+          assert b["original_files"]==1227 and b["original_bytes"]==319805703
+          assert b["roles"]=={"review":1175,"author_context":46,"source_input_reference":6}
+          assert not b["historical_checksums"]["issues"]
+          assert len(b["packages"])==2 and all(x["verified_source_files"]==b["roles"][x["role"]] for x in b["packages"])
+          assert not b["external_review_completed"] and not b["external_distribution_authorized"]
+          for suite,n in (("legacy",4),("science",5)):
+              r=json.loads((p/suite/"report.json").read_text())
+              assert r["status"]=="bounded_offline_replay_passed" and r["passed"]==r["expected"]==n
+              assert not r["full_source_rerun"] and not r["independent_review_completed"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp7-build-and-replay-evidence
+          path: docs/research/astronomy-validation/wp7/run-results/
+          if-no-files-found: warn
