@@ -1,0 +1,223 @@
+{
+  "source_run": 46313285875,
+  "source_commit": "117da3dda856957b909c372028711bd3ad704dda",
+  "protocol_blob": "f6845b946f61ef5594f78bbe4a2312858782a8ea",
+  "artifacts": [
+    {
+      "id": 15330713424,
+      "name": "wp4d-dev_bh_1",
+      "digest": "sha256:2265b9854ba34d16c4c25209b3d20b5acbd9b6a8204cce80dbe3a0d5b402b474",
+      "size": 76920
+    },
+    {
+      "id": 15330364865,
+      "name": "wp4d-dev_fb_1",
+      "digest": "sha256:cc6a7461ab62418bc94d84156bdf94e512f2ddaf29698e1e10b063dc2574a78c",
+      "size": 76872
+    },
+    {
+      "id": 15331330043,
+      "name": "wp4d-dev_fb_2",
+      "digest": "sha256:4a5f83a4e486fb788c3007cc9e67c91aa02d3ae24b9cdf9be3820622840bcada",
+      "size": 76939
+    },
+    {
+      "id": 15330912036,
+      "name": "wp4d-dev_fo_1",
+      "digest": "sha256:7cdaec0e926b5fd4885943b5ac8ca171fd676b2b4bb167b46ca18cb395c190ba",
+      "size": 77011
+    },
+    {
+      "id": 15330369782,
+      "name": "wp4d-dev_fo_2",
+      "digest": "sha256:ab0fe603dfdd3c08d4a04a2822738fcc6cfbb62de3c5b5f1db49eaf573c48fa0",
+      "size": 76923
+    },
+    {
+      "id": 15330218923,
+      "name": "wp4d-dev_H_1",
+      "digest": "sha256:2f51f6032da9c01d802c59e6f3387fdae9bde1d33ca4584b6802016df6b4e6f1",
+      "size": 76986
+    },
+    {
+      "id": 15330927109,
+      "name": "wp4d-dev_H_2",
+      "digest": "sha256:f5296fc211e3521f4efede3cd34ac3b1818950532456fc7f992cfd7c0d5a1979",
+      "size": 77162
+    },
+    {
+      "id": 15330708385,
+      "name": "wp4d-dev_Lscale_1",
+      "digest": "sha256:dd1d5af1ff4c66bead56a50b814fb8590bdd847d96c602891d8b3f15778daa7d",
+      "size": 76982
+    },
+    {
+      "id": 15330688495,
+      "name": "wp4d-dev_Lscale_2",
+      "digest": "sha256:e39449e27f3fa1c793c357904d6fec76b361a2b8ff0abd180f4ee382b940cf2f",
+      "size": 76991
+    },
+    {
+      "id": 15330753084,
+      "name": "wp4d-dev_R0_1",
+      "digest": "sha256:f8869e2e53b363a67d250a01945ca7c8d18a7adf67f59bc9f967c1c954a8a030",
+      "size": 76598
+    },
+    {
+      "id": 15330857507,
+      "name": "wp4d-dev_R0_2",
+      "digest": "sha256:8bcf990222757b930725ce30a74e23e7b8878edecac5c7ec10b2c413407a1cc8",
+      "size": 76883
+    },
+    {
+      "id": 15330966730,
+      "name": "wp4d-dev_R0_3",
+      "digest": "sha256:fe5a9c009ef3944bd61b5a5b191857e5897f93394aada713e0faa2f34265e7de",
+      "size": 77081
+    },
+    {
+      "id": 15331055485,
+      "name": "wp4d-dev_rho_1",
+      "digest": "sha256:6d58f93b9a331dd792f12c48ec86da4d36507fbf628ee248a301af0773b77aad",
+      "size": 76822
+    },
+    {
+      "id": 15330514017,
+      "name": "wp4d-dev_rho_2",
+      "digest": "sha256:9f5ba5598ce7e4870fa2950c5147636c1bd1f989a596fca7cca86c67b1cb1306",
+      "size": 76994
+    },
+    {
+      "id": 15330986611,
+      "name": "wp4d-dev_stat_1",
+      "digest": "sha256:bd7dc37dca9b0a7dbb1060502cb0755e9d7983c33fbf707d91303a7d41d45d2a",
+      "size": 77041
+    },
+    {
+      "id": 15330961913,
+      "name": "wp4d-dev_stat_2",
+      "digest": "sha256:2d3126506d826d3970130b235b30da8acbb5b02624cff9b740cca3b4a57d8350",
+      "size": 76900
+    },
+    {
+      "id": 15330149062,
+      "name": "wp4d-dev_w_1",
+      "digest": "sha256:cb53c7535fc26e265435d697ea7921f2fb31b15c39e01d5c5e8f4bf7bd6cdfbd",
+      "size": 77020
+    },
+    {
+      "id": 15330479189,
+      "name": "wp4d-dev_w_2",
+      "digest": "sha256:e9cbc7572034660e81a2d9b6774cf193d9611714fc8db2844b73f759b4cf4b94",
+      "size": 76901
+    },
+    {
+      "id": 15330024432,
+      "name": "wp4d-preflight",
+      "digest": "sha256:abb5e440ac49bf084b80889256154a9bdd5d65160904d3a0accc87606c958ea2",
+      "size": 4146
+    },
+    {
+      "id": 15330638417,
+      "name": "wp4d-primary_linear",
+      "digest": "sha256:4ba0395d76b8c5896f7891a23c204c42b12df3cf81125de4c62cc124d26216c3",
+      "size": 76889
+    },
+    {
+      "id": 15330509138,
+      "name": "wp4d-primary_log",
+      "digest": "sha256:568f8754c9aadaae17472985f303e460c41df294abb31eb86022e639f42b4f99",
+      "size": 76818
+    },
+    {
+      "id": 15331320092,
+      "name": "wp4d-pulsar_alt_J1518",
+      "digest": "sha256:f216b657fb5ca4c67527aebbd9826a3adedf0aa26793ffdc5ed37569eb3f38ed",
+      "size": 76909
+    },
+    {
+      "id": 15330229208,
+      "name": "wp4d-pulsar_dpm_neg",
+      "digest": "sha256:c04ee65af841d4f80afb2c4b5a4d28b10857c41db7a777069e4e80f4bfbd780e",
+      "size": 76832
+    },
+    {
+      "id": 15330049743,
+      "name": "wp4d-pulsar_dpm_pos",
+      "digest": "sha256:bb259d9f07845e7a9338f5eaf6e4dce0f88de4fb75e0055f12a248952170b433",
+      "size": 76911
+    },
+    {
+      "id": 15331066299,
+      "name": "wp4d-pulsar_extra_high",
+      "digest": "sha256:67c224f31232a0467d13e748b65ab6dda972fe995d48a4c3aa2c43fb14149106",
+      "size": 76835
+    },
+    {
+      "id": 15331410059,
+      "name": "wp4d-pulsar_extra_low",
+      "digest": "sha256:6860140b7e3c9548ed352077462fc0367180e0b1a857c16b38d2f965f241cc94",
+      "size": 76775
+    },
+    {
+      "id": 15330877768,
+      "name": "wp4d-pulsar_gr_neg",
+      "digest": "sha256:7a1928f21d03af5f38ec0c16feb9bbaf7807fbd2ce60d7bfc8dfc1cef91023a3",
+      "size": 76886
+    },
+    {
+      "id": 15331255683,
+      "name": "wp4d-pulsar_gr_pos",
+      "digest": "sha256:76ee8fb264f3c76c9fc726fa885553160837a5a1df6b55cd21c716d680dec267",
+      "size": 76842
+    },
+    {
+      "id": 15330658639,
+      "name": "wp4d-reid_arm_high",
+      "digest": "sha256:623676d460e7df63aa58297bd6dba205f2ef83873c24438813f0bb74d5fa3bfd",
+      "size": 76440
+    },
+    {
+      "id": 15331370048,
+      "name": "wp4d-reid_arm_low",
+      "digest": "sha256:eb9b67d96b546a49660a4af9321ba1d04f5424b3e1f60faab06e2fcb16964650",
+      "size": 77193
+    },
+    {
+      "id": 15330529321,
+      "name": "wp4d-reid_disp_high",
+      "digest": "sha256:0c12047e576583300af9d6ef4f9f015b4fbe1dd7240ecd5db447222e1195b551",
+      "size": 75783
+    },
+    {
+      "id": 15330917286,
+      "name": "wp4d-reid_disp_low",
+      "digest": "sha256:4ead53c5344816ad371be4c77e2c59d06c441e1417031d0222bca75215276ec0",
+      "size": 77534
+    },
+    {
+      "id": 15330434732,
+      "name": "wp4d-reid_dist_high",
+      "digest": "sha256:3911eb4b06288a1ec7217e5c8f0fe306e3f72efff0397b0000926cb788ece4fc",
+      "size": 76854
+    },
+    {
+      "id": 15330867497,
+      "name": "wp4d-reid_dist_low",
+      "digest": "sha256:4e96bcb39255b8232fd6f76a01227d19ddf1a0a8358219d8b09b0b1c7bb4db91",
+      "size": 77081
+    },
+    {
+      "id": 15331106075,
+      "name": "wp4d-reid_lag",
+      "digest": "sha256:844893d0a946c1d77fb0b3544a25e7ecc3a7aa83cf5918454d1bda7b495e071f",
+      "size": 76804
+    },
+    {
+      "id": 15331095496,
+      "name": "wp4d-reid_solar_sgra",
+      "digest": "sha256:c2223f0a17f1a80d17c19f6b1a7660cf35aad902448c1027d0133b280520f64b",
+      "size": 76770
+    }
+  ]
+}

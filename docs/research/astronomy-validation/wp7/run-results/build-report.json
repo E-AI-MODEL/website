@@ -1,0 +1,318 @@
+{
+  "external_distribution_authorized": false,
+  "external_review_completed": false,
+  "historical_checksums": {
+    "entries": 1141,
+    "issues": [],
+    "manifests": [
+      {
+        "entries": 18,
+        "path": "wp1/ARCHIVE-SHA256SUMS"
+      },
+      {
+        "entries": 7,
+        "path": "wp1/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp2/SHA256SUMS"
+      },
+      {
+        "entries": 39,
+        "path": "wp4b/results/SHA256SUMS"
+      },
+      {
+        "entries": 685,
+        "path": "wp4c/extension-results/SHA256SUMS"
+      },
+      {
+        "entries": 46,
+        "path": "wp4c/results/SHA256SUMS"
+      },
+      {
+        "entries": 38,
+        "path": "wp4d/results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp4e/results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5a/async-results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5a/first-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5a/irsa-results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5a/recovery-results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5a/retry-results/SHA256SUMS"
+      },
+      {
+        "entries": 6,
+        "path": "wp5b/aip-candidate-results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5b/first-star-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5b/second-star-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp5b/third-star-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6a/run-results/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6b/run-results/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6c/run-results/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/access-results/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/au6-checkpoint-fixtures/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/au6-first-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-group-0-audit/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-group-6-audit/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp6d/au6-manifest-results/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/au6-parent-results/SHA256SUMS"
+      },
+      {
+        "entries": 143,
+        "path": "wp6d/au6-production-results/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-00-attempt-000/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-01-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-02-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-03-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-04-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-05-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-06-attempt-000/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-07-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-08-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-09-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-10-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-11-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-12-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-13-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-14-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-15-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-16-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-17-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-18-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-19-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-20-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-21-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-22-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-23-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-24-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-25-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-26-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-27-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-28-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-29-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-30-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-31-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-32-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-33-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 3,
+        "path": "wp6d/au6-production-results/audits/group-34-attempt-001/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/au6-second-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 1,
+        "path": "wp6d/first-science-attempt/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp6d/lineage-science-results/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp6d/m12i-science-results/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp6d/m12m-science-results/SHA256SUMS"
+      },
+      {
+        "entries": 2,
+        "path": "wp6d/second-science-attempt/SHA256SUMS"
+      }
+    ]
+  },
+  "original_bytes": 319805703,
+  "original_files": 1227,
+  "packages": [
+    {
+      "role": "review",
+      "source_commit": "e1571938e8e8191457eab63a0508a020c53f25b4",
+      "source_inputs_not_bundled": 6,
+      "verified_package_files": 1182,
+      "verified_source_files": 1175,
+      "zip": "wp7-review.zip",
+      "zip_bytes": 272264211,
+      "zip_sha256": "c47b9e5660a3db83a88a415fa31e7796162ed884a36946866ecbfa28b88c5011"
+    },
+    {
+      "role": "author_context",
+      "source_commit": "e1571938e8e8191457eab63a0508a020c53f25b4",
+      "source_inputs_not_bundled": 6,
+      "verified_package_files": 48,
+      "verified_source_files": 46,
+      "zip": "wp7-author-context.zip",
+      "zip_bytes": 193748,
+      "zip_sha256": "9f63eabd923a441c735b52c317352ed0a468fba93e40115a9e8c5b36c69844a9"
+    }
+  ],
+  "roles": {
+    "author_context": 46,
+    "review": 1175,
+    "source_input_reference": 6
+  },
+  "source_commit": "e1571938e8e8191457eab63a0508a020c53f25b4",
+  "source_tree": "e74845beeca4f35b8835eb5ee36d5fc4e1c37866",
+  "status": "review_candidate_built_and_verified"
+}

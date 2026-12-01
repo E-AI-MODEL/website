@@ -1,0 +1,78 @@
+{
+  "source_run": 46313285875,
+  "recovery_run": 46314876205,
+  "archive_commit": "cbe24bb84d3f0434e93d43d2ac0e4adaa282c348",
+  "archive_tree": "2552bd13a95ea157947616992b01942dba160572",
+  "index_blob": "01c764de9bccdf5bdb35e76add46724e386de2e5",
+  "completed": 35,
+  "integration_stable": 35,
+  "stats": {
+    "M1": {
+      "reid_positive": 31,
+      "pulsar_positive": 1,
+      "both_positive": 1,
+      "reid_range": [
+        -0.2321543073621788,
+        0.0787031166979073
+      ],
+      "pulsar_range": [
+        -0.05614736054553404,
+        0.014836483109018861
+      ]
+    },
+    "M2": {
+      "reid_positive": 35,
+      "pulsar_positive": 35,
+      "both_positive": 35,
+      "reid_range": [
+        0.016390127791676257,
+        0.23463276763012253
+      ],
+      "pulsar_range": [
+        0.0007818798932857085,
+        0.05719543686860851
+      ]
+    },
+    "M3": {
+      "reid_positive": 34,
+      "pulsar_positive": 2,
+      "both_positive": 2,
+      "reid_range": [
+        -0.012182059567372505,
+        0.322534115287878
+      ],
+      "pulsar_range": [
+        -0.04759207471453042,
+        0.03151689903694921
+      ]
+    },
+    "M4": {
+      "reid_positive": 34,
+      "pulsar_positive": 1,
+      "both_positive": 1,
+      "reid_range": [
+        -0.015649809385433144,
+        0.3251425575454885
+      ],
+      "pulsar_range": [
+        -0.052590205515338884,
+        0.01908437819689013
+      ]
+    }
+  },
+  "near_zero_M2_pulsar": {
+    "scenario": "dev_w_1",
+    "levels": [
+      {
+        "power": 13,
+        "delta": -0.001550477076807777
+      },
+      {
+        "power": 14,
+        "delta": 0.0007818798932857085
+      }
+    ],
+    "sign_stable": false
+  },
+  "refit": false
+}

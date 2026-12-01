@@ -1,0 +1,85 @@
+{
+  "expected": 5,
+  "full_source_rerun": false,
+  "independent_review_completed": false,
+  "passed": 5,
+  "python": "3.12.10",
+  "status": "bounded_offline_replay_passed",
+  "suite": "science",
+  "tests": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python",
+        "/home/runner/work/_temp/wp7-work/wp5a/reconstruct.py",
+        "--test-only",
+        "--out",
+        "/home/runner/work/_temp/wp7-science/wp5a"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2369ab9bb2df33189ab5d9b88946cfd081f6197fd7e751356d0647d50e8323d5",
+      "name": "wp5a-preflight",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python",
+        "/home/runner/work/_temp/wp7-work/wp6a/controlled_mocks.py",
+        "--out",
+        "/home/runner/work/_temp/wp7-science/wp6a"
+      ],
+      "comparison": {
+        "contrast_comparisons": 60,
+        "max_abs_allowed_kms": 1e-08,
+        "scenario_count": 15
+      },
+      "exit_code": 0,
+      "log_sha256": "83726c2549e402e65539a8b5e964e2f554bb4068b7914068f6456eb546bc1f1c",
+      "name": "wp6a-mocks",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python",
+        "/home/runner/work/_temp/wp7-work/wp6c/equilibrium_audit.py",
+        "--out",
+        "/home/runner/work/_temp/wp7-science/wp6c"
+      ],
+      "comparison": {
+        "archived_WP6b_contrasts": 150,
+        "contrast_comparisons": 39,
+        "max_abs_allowed_kms": 1e-08
+      },
+      "exit_code": 0,
+      "log_sha256": "b7a86165ee85ff1e91bc0107f498fbf02fa9f2cf5bab3c43baf236f1e5d9d3b2",
+      "name": "wp6c-equilibrium",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python",
+        "/home/runner/work/_temp/wp7-work/wp6d/auriga_checkpoints.py",
+        "--out",
+        "/home/runner/work/_temp/wp7-science/wp6d-checkpoint"
+      ],
+      "comparison": {
+        "exact_JSON_equality": true,
+        "fixture_count": 11
+      },
+      "exit_code": 0,
+      "log_sha256": "2e91e9872350ac4fdfeed077a926e6f15cf115a690e66d5ccaab6592e7ebfbe7",
+      "name": "wp6d-checkpoint",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python",
+        "-c",
+        "import json; import auriga_parent_diagnostic as d; x=d.fixtures(); assert len(x)==4 and all(x.values()); print(json.dumps(x))"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8b8e31e174d0cf5ce3a00f5de364a199adf84ac5dfda59693ec58beeafb354aa",
+      "name": "wp6d-parent-fixtures",
+      "status": "passed"
+    }
+  ]
+}

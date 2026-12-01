@@ -1,0 +1,23 @@
+{
+  "status": "blocked",
+  "query": "SELECT c.source_id AS source_id, c.type_best_classification AS type_best_classification, c.mode_best_classification AS mode_best_classification, c.multi_mode_best_classification AS multi_mode_best_classification, c.pf AS pf, c.pf_error AS pf_error, c.p1_o AS p1_o, c.p1_o_error AS p1_o_error, c.p2_o AS p2_o, c.int_average_g AS int_average_g, c.int_average_bp AS int_average_bp, c.int_average_rp AS int_average_rp, c.int_average_g_error AS int_average_g_error, c.int_average_bp_error AS int_average_bp_error, c.int_average_rp_error AS int_average_rp_error, c.average_rv AS average_rv, c.average_rv_error AS average_rv_error, c.num_clean_epochs_rv AS num_clean_epochs_rv, g.ra AS ra, g.dec AS dec, g.l AS l, g.b AS b, g.ruwe AS ruwe, g.parallax AS parallax, g.parallax_error AS parallax_error, g.pmra AS pmra, g.pmdec AS pmdec, g.pmra_error AS pmra_error, g.pmdec_error AS pmdec_error, g.pmra_pmdec_corr AS pmra_pmdec_corr, g.radial_velocity AS radial_velocity, g.radial_velocity_error AS radial_velocity_error, g.rv_nb_transits AS rv_nb_transits, g.rv_method_used AS rv_method_used FROM gaiadr3.vari_cepheid AS c JOIN gaiadr3.gaia_source AS g ON c.source_id=g.source_id WHERE c.type_best_classification='DCEP' ORDER BY c.source_id",
+  "count_query": "SELECT COUNT(*) AS n FROM gaiadr3.vari_cepheid AS c JOIN gaiadr3.gaia_source AS g ON c.source_id=g.source_id WHERE c.type_best_classification='DCEP'",
+  "attempts": [
+    {
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "status": "failed",
+      "error": "ValueError: wrong TAP CSV header"
+    },
+    {
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "status": "failed",
+      "error": "ValueError: wrong TAP CSV header"
+    },
+    {
+      "endpoint": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    }
+  ],
+  "raw_catalogue_archived": false
+}
