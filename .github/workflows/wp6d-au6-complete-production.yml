@@ -1,0 +1,176 @@
+name: WP6d Au6 complete source-resident production
+on:
+  push:
+    branches: [research/wp6d-au6-complete-production]
+    paths: [.github/workflows/wp6d-au6-complete-production.yml]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  scan:
+    name: Au6 group ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify unchanged production code and evidence
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(sha256sum "$p/wp6d/auriga_batch_scan.py" | cut -d' ' -f1)" = 94c8a913f666a3d15795069a9968914e7eb5e7be196f89c2ef329673583904c8
+          test "$(git rev-parse HEAD:$p/wp6d/au6-manifest-results)" = 2bf2ea8f22ce4c41afa21ab76deb5338d124b518
+          test "$(git rev-parse HEAD:$p/wp6d/au6-checkpoint-fixtures)" = 2388ae2427fe45518096f834d9ca5ad2f52ff05e
+          test "$(git rev-parse HEAD:$p/wp6d/au6-group-0-audit)" = 20a177fbbe1ef0b9cf13f4b0c4d2d0dcd8288fb7
+          test "$(git rev-parse HEAD:$p/wp6d/au6-group-6-audit)" = bd5963b7264ea7a1e26d026e76c9beaa7bf293db
+          (cd "$p/wp6d/au6-manifest-results" && sha256sum -c SHA256SUMS)
+          python -m py_compile "$p/wp6d/auriga_batch_scan.py"
+      - name: Process all required fields of assigned source files
+        run: |
+          python docs/research/astronomy-validation/wp6d/auriga_batch_scan.py --group "$GROUP" --out "$RUNNER_TEMP/au6-audit" --artifact "$RUNNER_TEMP/au6-selected"
+      - name: Group completeness and exact plan gate
+        run: |
+          (cd "$RUNNER_TEMP/au6-audit" && sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"au6-audit"
+          q=Path(os.environ["RUNNER_TEMP"])/"au6-selected"
+          g=int(os.environ["GROUP"])
+          s=json.loads((p/"results.json").read_text())
+          plan=json.loads((p/"plan.json").read_text())
+          expected="340526ddba505904760c763a755eccb1c5a40445a39e64c96409c95623773d98"
+          assert hashlib.sha256((p/"plan.json").read_bytes()).hexdigest()==expected
+          assert s["status"]=="real_group_checkpoint_completed"
+          assert not s["scientific_external_comparison_completed"]
+          assert not s["raw_catalogue_archived"] and not s["full_archive_downloaded"]
+          assert len(plan["groups"])==35 and g not in (0,6)
+          assert s["group_id"]==g and s["group"]==plan["groups"][g]
+          assert s["processed_files"]==len(plan["groups"][g]["file_ids"])
+          assert s["download_bytes"]<=s["transfer_budget_bytes"]==4*1024**3
+          assert s["fixtures"]["original_selection_and_accounting_exact"]
+          assert s["fixtures"]["positive_source_radius_rejected"]
+          assert s["checkpoint_audit"]["group_id"]==g
+          assert s["checkpoint_audit"]["plan_sha256"]==s["plan_sha256"]==expected
+          assert json.loads((q/"audit.json").read_text())==s["checkpoint_audit"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: au6-selected-group-${{ matrix.group }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/au6-selected/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-group-${{ matrix.group }}-audit-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/au6-audit/
+          if-no-files-found: warn
+  assemble:
+    name: Verify all 35 checkpoints and full scientific result
+    needs: scan
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Retrieve all production audit attempts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: au6-group-*-audit-attempt-*
+          path: ${{ runner.temp }}/au6-audits
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: false
+      - name: Retrieve successful production checkpoints
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: au6-selected-group-*-attempt-*
+          path: ${{ runner.temp }}/au6-checkpoints
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: false
+      - name: Reuse original group 0 checkpoint
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          artifact-ids: '15464949108'
+          github-token: ${{ github.token }}
+          run-id: '46604626502'
+          path: ${{ runner.temp }}/au6-checkpoints/pilot-0
+          merge-multiple: true
+      - name: Reuse original group 6 checkpoint
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          artifact-ids: '15466335234'
+          github-token: ${{ github.token }}
+          run-id: '46604645285'
+          path: ${{ runner.temp }}/au6-checkpoints/pilot-6
+          merge-multiple: true
+      - name: Preserve audit attempts and verify global reconstruction
+        run: |
+          p=docs/research/astronomy-validation/wp6d
+          python -m py_compile "$p/auriga_full_scan.py"
+          python "$p/auriga_full_scan.py" --audit-root "$RUNNER_TEMP/au6-audits" --checkpoint-root "$RUNNER_TEMP/au6-checkpoints" --out "$p/au6-production-results"
+      - name: Preserve derived evidence even on incomplete collection
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/au6-production-results
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          test -z "$(find "$p" -type f ! -name '*.json' ! -name SHA256SUMS -print)"
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Preserve complete Au6 production evidence, run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/research/wp6d-au6-full-results-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Full scientific completion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/research/astronomy-validation/wp6d/au6-production-results")
+          s=json.loads((p/"results.json").read_text())
+          c=json.loads((p/"collection.json").read_text())
+          assert c["status"]=="all_groups_and_scientific_merge_completed"
+          assert c["completed_groups"]==35 and not c["issues"] and not c["missing_groups"]
+          assert c["total_files"]==277 and c["total_source_rows"]==804707820
+          assert s["status"]=="auriga_mock_pilot_completed" and s["scientific_external_comparison_completed"] is True
+          assert not s["raw_catalogue_archived"] and not s["full_archive_downloaded"]
+          assert s["force_archive_blob"]=="2ef14be9eb02c7d4dbe766a0e743061d88c1e574"
+          assert s["force"]["passed"] and len(s["force"]["rows"])==121
+          assert s["mock"]["total_rows"]==804707820 and len(s["mock"]["members"])==277
+          assert s["mock"]["family_accounting"]["bright"]["rows"]==117667825
+          assert s["mock"]["family_accounting"]["faint"]["rows"]==687039995
+          assert len(s["tracer_cases"])==3
+          assert s["tracer_cases"]["primary_20_300Myr"]["groups"]["all_azimuth"]["contrast"] is not None
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-production-evidence-attempt-${{ github.run_attempt }}
+          path: docs/research/astronomy-validation/wp6d/au6-production-results/
+          if-no-files-found: warn
