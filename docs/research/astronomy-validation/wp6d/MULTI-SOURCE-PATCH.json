@@ -1,0 +1,41 @@
+{
+  "source_blob": "28fc8443816600f8bb0b2551bdf6fff236aff72f",
+  "substitutions": [
+    {
+      "before": "BASE=P.FIRE+\"m12f_res7100/\"",
+      "after": "BASE=None\nMODEL=None\nSOURCE_MANIFEST={\n    \"m12i_res7100\":{\"shards\":4,\"first_size\":1922403918,\"first_etag\":'\"5b2380bb-72958e4e\"',\"first_modified\":\"Fri, 15 Jun 2018 09:02:51 GMT\",\"first_prefix_sha256\":\"b738564cd9b19405f36481a2a934f41bdd0952d624465cb3240a860ee98bc2ef\"},\n    \"m12m_res7100\":{\"shards\":8,\"first_size\":1872140500,\"first_etag\":'\"5b23b9f7-6f9698d4\"',\"first_modified\":\"Fri, 15 Jun 2018 13:07:03 GMT\",\"first_prefix_sha256\":\"5c046cd85682f3795089b4da23cbc8e13f626530c8678b18404dbc3368d23727\"}\n}"
+    },
+    {
+      "before": "MAX_TOTAL=16*1024**3",
+      "after": "MAX_TOTAL=32*1024**3 # transport-only budget for complete larger snapshots"
+    },
+    {
+      "before": "PRIOR_SHARD_HASHES=(\"d3ec5e9af84dba7d3682856977e1ff135393d151cb47c010fd344fbd705476a9\",\"094efd2e0f4daaa04a21c44930074893bbb0c038665cc280bfc2ff75b8dd8f70\",\"2e4742edfc781d8eb87e118964309481d614bb6d2a5196fc0d6c19469c024bbb\",\"4a29043f9bc4c0e67244edd77f3a8d79092541dbf3126273b50e573b87b71fe0\")",
+      "after": ""
+    },
+    {
+      "before": "\"metadata_bytes\":rf.bytes,\"range_requests\":rf.requests}",
+      "after": "\"metadata_bytes\":rf.bytes,\"range_requests\":rf.requests,\"prefix_sha256\":rf.info[\"sha256\"]}"
+    },
+    {
+      "before": "need(records[0][\"size\"]==2132747007 and records[0][\"etag\"]=='\"5b238b18-7f1f22ff\"',\"original first shard identity changed\")",
+      "after": "source=SOURCE_MANIFEST[MODEL]\n    need(len(records)==source[\"shards\"],\"source manifest shard count changed\")\n    need(records[0][\"size\"]==source[\"first_size\"] and records[0][\"etag\"]==source[\"first_etag\"] and records[0][\"last_modified\"]==source[\"first_modified\"] and records[0][\"prefix_sha256\"]==source[\"first_prefix_sha256\"],\"previously probed first shard identity changed\")"
+    },
+    {
+      "before": "def main():\n    parser=argparse.ArgumentParser();parser.add_argument(\"--out\",type=Path,required=True);args=parser.parse_args()",
+      "after": "def main():\n    global BASE,MODEL\n    parser=argparse.ArgumentParser();parser.add_argument(\"--out\",type=Path,required=True);parser.add_argument(\"--model\",choices=tuple(SOURCE_MANIFEST),required=True);args=parser.parse_args()\n    MODEL=args.model\n    BASE=P.FIRE+MODEL+\"/\""
+    },
+    {
+      "before": "result={\"status\":\"execution_error\",\"source\":BASE,",
+      "after": "result={\"status\":\"execution_error\",\"source\":BASE,\"model\":MODEL,\"source_manifest\":SOURCE_MANIFEST[MODEL],\"transport_budget_bytes\":MAX_TOTAL,"
+    },
+    {
+      "before": "len(urls)==len(PRIOR_SHARD_HASHES)",
+      "after": "len(urls)==SOURCE_MANIFEST[MODEL][\"shards\"]"
+    },
+    {
+      "before": "                need(meta[\"download_sha256\"]==PRIOR_SHARD_HASHES[i],\"full source SHA256 changed since previous run\")",
+      "after": "                # First full acquisition for these targets: record complete SHA256 and verify the previously observed prefix.\n                with path.open(\"rb\") as prefix_file:\n                    need(sha(prefix_file.read(65536))==result[\"shard_preflight\"][\"files\"][i][\"prefix_sha256\"],\"downloaded prefix differs from preflight\")"
+    }
+  ]
+}

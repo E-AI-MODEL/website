@@ -1,3 +1,5 @@
+> **Actuele stand:** [CURRENT-STATUS.md](CURRENT-STATUS.md). Dit oorspronkelijke bewijsregister blijft als historische bron behouden; latere werkpakketten en actuele conclusies staan in het overzicht.
+
 # Bewijsregister — 29 november 2026
 
 ## Oorspronkelijke baseline
