@@ -1,0 +1,4 @@
+2026-11-29T20:24:38.8354012Z {"ou": 37, "bovy_rix": 43, "reid": 199, "reid_unique_names": 198, "archive_blob_and_schema_checks": "passed"}
+2026-11-29T20:24:39.1277578Z 26 binary measurements for 27 pulsars; A/B shared measurement verified; 1 trailing blank CSV record; original bytes retained.
+2026-11-29T20:24:39.1278718Z Full catalogue: 53 rows, 27 finite binary accelerations. Compared 459 common numeric fields; 457 equal, two documented J1518+4904 uncertainty differences.
+2026-11-29T20:24:39.1279729Z Primary: binary_only.csv; J1518+4904 alternate uncertainty to be tested separately, never chosen by fit residual.

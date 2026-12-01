@@ -1,21 +1,22 @@
 # Astronomy Scientific Validation
 
-Onderzoeksdossier, gestart 29 november 2026. Doel: onafhankelijke en reproduceerbare toetsing van de Melkweg-berekeningen en hun natuurkundige aannames. Dit onderzoek is niet opgezet om Feng te weerleggen of het eigen model te laten winnen.
+Onderzoeksdossier, gestart 29 november 2026. Doel: toetsing van de Melkweg-berekeningen en hun natuurkundige aannames. Het onderzoek is niet opgezet om Feng te weerleggen of het eigen model te laten winnen.
 
-Dit dossier staat buiten de publicatiebron van de website. De oorspronkelijke benchmark, het publieksmodel en de bestaande CI blijven ongewijzigd. De branch is een onderzoeksbranch; geen toestemming voor merge of publicatie.
+**[Actuele stand, resultaten en beslissingen (1 december 2026)](CURRENT-STATUS.md)** is het overzicht dat de oude voortgangsnotities vervangt. Het oorspronkelijke plan en historische bewijsstukken blijven behouden. WP1–WP6d zijn uitgevoerd binnen de gedocumenteerde scopes; belangrijke vragen over empirische interpretatie, bronherkomst en onafhankelijke reproductie zijn open. WP7: de overdrachtspakketten en negen afgebakende reproductietests zijn geslaagd. Onafhankelijke beoordeling en externe herpublicatierechten blijven open.
 
 ## Begin hier
 
-- [Plan van aanpak WP0–WP7](PLAN.md)
-- [Bewijsregister, resultaten en beperkingen](EVIDENCE.md)
-- [WP1 rekenproef](wp1/README.md)
-- [WP1 uitvoerlog](wp1/run.log)
-- [Originele controlehashes](wp1/SHA256SUMS)
-- [WP2 fysische audit](wp2/README.md)
-- [WP2 parameterregister](wp2/PARAMETERS.md)
+- [Actuele stand](CURRENT-STATUS.md)
+- [Plan van aanpak en uitvoeringshistorie](PLAN.md)
+- [Oorspronkelijk bewijsregister](EVIDENCE.md)
+- [WP1 rekentoets](wp1/README.md) en [archief](wp1/ARCHIVE.md)
+- [WP2 fysische aannames](wp2/README.md)
+- [WP3 brondata](wp3/README.md) en [audit](wp3/audit/README.md)
+- [WP4a](wp4a/README.md), [WP4b](wp4b/README.md), [WP4c](wp4c/EXTENSION-RESULTS.md), [WP4d](wp4d/RESULTS.md), [WP4e](wp4e/RESULTS.md)
+- [WP5a](wp5a/RESULTS.md) en [WP5b](wp5b/RESULTS.md)
+- [WP6a](wp6a/RESULTS.md), [WP6b](wp6b/RESULTS.md), [WP6c](wp6c/RESULTS.md), [WP6d FIRE](wp6d/FIRE-REPLICATION-RESULTS.md), [WP6d Auriga](wp6d/AU6-SCIENCE-RESULTS.md), [parentweging](wp6d/AU6-PARENT-RESULTS.md)
+- [WP7 beoordelingsprotocol](wp7/PROTOCOL.md), [uitgevoerde resultaten en ZIP-pakketten](wp7/RESULTS.md)
 
-## Status
+De broncatalogi worden niet gespiegeld. De oorspronkelijke benchmark, website en publieksmodel blijven ongewijzigd. De branch is een onderzoeksbranch, geen toestemming voor merge of publicatie.
 
-WP0: oorspronkelijke referentie geïdentificeerd; archivering deels voltooid. WP1: aanvullende brongebonden proef uitgevoerd; externe review ontbreekt. WP2: eerste fysische audit uitgevoerd, inclusief 21 scenario's, dichtheidsvergelijkingen en analytische tegenproeven. Exacte historische parameterherkomst en externe review deels open. WP3–WP7: gepland, niet uitgevoerd.
-
-Alle 18 bestanden uit de oorspronkelijke WP1-ZIP staan onder `wp1/`, inclusief de volledige ruwe resultaten en de eerste poging. De oorspronkelijke paden en inhoud zijn behouden. Zie [archiefverantwoording](wp1/ARCHIVE.md) en [volledige controlelijst](wp1/ARCHIVE-SHA256SUMS). De ZIP-container zelf staat niet in GitHub. De eerdere afzonderlijke tegenproef is nog niet volledig overgezet.
+[Historische README vóór actualisering](README-HISTORY-20261201.md).

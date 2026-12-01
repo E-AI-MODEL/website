@@ -1,0 +1,33 @@
+{
+  "fixture_blob": "8c7b4d457a9525eb7cf65121f2a2d9a478d06967",
+  "verified_against": "publisher Table 1 text (A&A PDF extracted table; screenshot request failed with cache miss; Oxford HTML)",
+  "checks": [
+    {
+      "id": "poder2023",
+      "doi": "https://doi.org/10.1051/0004-6361/202346474",
+      "rows": 8,
+      "fields": 32,
+      "differences": 0,
+      "source_format": "A&A published PDF table 1, page A134 p6, text extraction compared manually; no PDF screenshot available",
+      "native_x": [
+        0.66,
+        0.79,
+        0.91,
+        1.03,
+        1.15,
+        1.27,
+        1.39,
+        1.57
+      ]
+    },
+    {
+      "id": "feng2026",
+      "doi": "https://doi.org/10.1093/mnras/stag011",
+      "rows": 12,
+      "fields": 36,
+      "differences": 0,
+      "source_format": "Oxford published HTML Table 1, corrected/typeset 22 January 2026; symmetric error duplicated in fixture"
+    }
+  ],
+  "note": "32+36 distinct numeric fields match; 20 rows. No data changes. Source tables known previously. No averaged Feng RC used."
+}

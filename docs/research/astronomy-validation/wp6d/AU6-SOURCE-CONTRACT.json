@@ -1,0 +1,467 @@
+{
+  "version": "au6-source-contract-v1",
+  "manifest_sha256": "751686b0c1177692d5e90a9940416d6b97709cf4ebc27309069e15826b3fc3e7",
+  "manifest_result_blob": "a01ea4d97423dd040003c8e0d75e59236fa1df4d",
+  "manifest_blob": "f110f52cb4774e7f595f525ae47708840042782c",
+  "force_result_blob": "2ef14be9eb02c7d4dbe766a0e743061d88c1e574",
+  "source_identity": {
+    "archive_size": 167388712960,
+    "etag": "H_Au06_L3_Ext_Angle030.tar",
+    "last_modified": "Fri, 12 Oct 2018 21:50:47 GMT",
+    "prefix_sha256": "dd3e8fd3f89793c27f231efccfa75e9e2074cbed508d611902c716d0522a30d9"
+  },
+  "common_header": {
+    "HubbleParam": 0.6777,
+    "Omega0": 0.307,
+    "OmegaBaryon": 0.048,
+    "OmegaLambda": 0.693,
+    "Redshift": 0,
+    "Time": 0.9999999999999998
+  },
+  "common_parameters": {
+    "Distance_to_centre": 0,
+    "ErrorMonth": 22,
+    "ErrorType": "GaiaError",
+    "ExternalGal": -1,
+    "ExtinctionType": "Schlegel3D",
+    "FSample": 1,
+    "IMF": "Kroupa",
+    "Inclination_angle": 0,
+    "Position_angle": 0,
+    "SubhaloNum": 0,
+    "solarazimuth": 30,
+    "solarheight": 0.00002,
+    "solarradius": -0.008,
+    "usun": 11.1,
+    "vlsr": 224.67974119451233,
+    "vsun": 12.24,
+    "wsun": 7.25
+  },
+  "families": {
+    "bright": {
+      "count": 99,
+      "total": 117667825,
+      "ChosenLim": 16
+    },
+    "faint": {
+      "count": 178,
+      "total": 687039995,
+      "ChosenLim": 20
+    }
+  },
+  "fields": {
+    "Age": {
+      "dtype": "float32",
+      "units": "Gyr",
+      "tail_shape": []
+    },
+    "ParticleID": {
+      "dtype": "uint64",
+      "units": "dimensionless",
+      "tail_shape": []
+    },
+    "HCoordinates": {
+      "dtype": "float32",
+      "units": "radians-radians-arcsec",
+      "tail_shape": [
+        3
+      ]
+    },
+    "HVelocities": {
+      "dtype": "float32",
+      "units": "arcsec/yr-arcsec/yr-km/s",
+      "tail_shape": [
+        3
+      ]
+    },
+    "HCoordinatesObs": {
+      "dtype": "float32",
+      "units": "radians-radians-arcsec",
+      "tail_shape": [
+        3
+      ]
+    },
+    "HVelocitiesObs": {
+      "dtype": "float32",
+      "units": "arcsec/yr-arcsec/yr-km/s",
+      "tail_shape": [
+        3
+      ]
+    },
+    "HCoordinateErrors": {
+      "dtype": "float32",
+      "units": "radians-radians-arcsec",
+      "tail_shape": [
+        3
+      ]
+    },
+    "Gmagnitude": {
+      "dtype": "float32",
+      "units": "magnitude",
+      "tail_shape": []
+    },
+    "EffectiveTemperature": {
+      "dtype": "float32",
+      "units": "kelvin",
+      "tail_shape": []
+    }
+  },
+  "reference": "https://github.com/jchelly/aurigaia-examples/blob/master/cartesian_plot.py",
+  "normalized_solarradius_mpc": 0.008,
+  "source_samples": [
+    {
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_030.0.hdf5",
+      "rows": 6504,
+      "field_hashes": {
+        "Age": {
+          "shape": [
+            4096
+          ],
+          "sha256": "7dff7e21f8d6be423e35c2c927e4b31fbed90d16e05ecd0059496f088180b2bc",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "ParticleID": {
+          "shape": [
+            4096
+          ],
+          "sha256": "609c83df007ecf0b5ab8ddfca9c0f5bce3efb7232e34b7f5416cc68015f8d178",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "HCoordinates": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "b7de1d947811f796d90fd6f28ac6f9506614c88a7ecd53f7c37c2e7f5e1717cd",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocities": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "cce8cfc605392491c8d7d94f3dac8a97286d1fd6312420d6fab626b8de94671c",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "1020da48f6cba60928bd494857fcb8ed95ad6fe407838b897f956dc8f316a1d8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "eb335164bc33c20457d400bf6a6e5c8a051e77f60da911ab5d1dcc4ece51bb7a",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "ea40a11a6ceab893d5bf6701f054f07c114b93faead14bafbb0a8f38037e486e",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "Gmagnitude": {
+          "shape": [
+            4096
+          ],
+          "sha256": "6a43644f8b9e6d5ce4e4d2c97c46115a2dd2413eb233e914b17a60a64c00e38d",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            4096
+          ],
+          "sha256": "8a6d06291944068932bd2f6318daf8c707b97e1ae40b94a3f0bc067edf61cc9a",
+          "finite_count": 4096,
+          "element_count": 4096
+        }
+      },
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      }
+    },
+    {
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_030.98.hdf5",
+      "rows": 833,
+      "field_hashes": {
+        "Age": {
+          "shape": [
+            833
+          ],
+          "sha256": "af636552ef80820f4db6641ed7d6399b2c23a79d28e00d5ab98b8a735b7796a5",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "ParticleID": {
+          "shape": [
+            833
+          ],
+          "sha256": "3b32d198f9630860153e62fe9ed0b02d74700fa0609af98b5f906e85cad4fe51",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "HCoordinates": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "64f48def49b5081c91f00e1baf871d4c1723666ad10831d216339ef8bea5a5f1",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HVelocities": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "8259745fc69101a21a0376b59ebe349b2c8f9b8d1b4c7dde3397098f7d773b55",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "f5d12b94970a22772c327d1c257952516c19d110aae81e3ecbd338f6eb4f0391",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "c7c0230c09de53f5ee6b3d71afaa0c90169772f19276b5e969734ebffa92d82d",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "54723e573140e8be35ad23d3e232d6356f4dca4dbb33f3a700cb8d46c17639da",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "Gmagnitude": {
+          "shape": [
+            833
+          ],
+          "sha256": "0ccd424fc52b13849499d24236f5e16b7a39224caaeadd44cd837d1dc3e736dc",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            833
+          ],
+          "sha256": "08da3728f38790c556ed79e481459351bd71b979eb41e0ba4e1bf64739aafc98",
+          "finite_count": 833,
+          "element_count": 833
+        }
+      },
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      }
+    },
+    {
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_faint_030.0.hdf5",
+      "rows": 193,
+      "field_hashes": {
+        "Age": {
+          "shape": [
+            193
+          ],
+          "sha256": "0fbb98dbdc3d4f81e6055225250d0a6aa4420708c7e15a99e55ceb8001f2d3e7",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "ParticleID": {
+          "shape": [
+            193
+          ],
+          "sha256": "b9e7383a8165e247d89d42e42920e832cba52059424897a3a785ef209c21f8a1",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "HCoordinates": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "9f75aa2a376890a90def88ca3153852679c3fafbf675cb22fae5d478d39246e5",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HVelocities": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "7232f8188cd05336598711e71ee7b2f493e3b985f53b6429122b454170bed223",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "23f62edcdb206c53ac77a839ab4d6a1fc8d2c1b71437d30f8711979debf6fc0e",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "d6c9cb9bd8bd6cd2fc65ebd71b6e98bf21d2a1189a92f2f3282aedb7fa0d7dee",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "f1f74043307213bcd03f81ac81ac4f52ceb7d9fcbe9492ce1d6b17b005e2de8f",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "Gmagnitude": {
+          "shape": [
+            193
+          ],
+          "sha256": "02ae70b3e74c0acbe6b86f5b9616abfb5c5b157978413c972a4eb44bbe1aac0f",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            193
+          ],
+          "sha256": "cf0c581d5c10bb39a09584ac6869d3e4d6d5a95e7a9ced290332f9bd11b74af1",
+          "finite_count": 193,
+          "element_count": 193
+        }
+      },
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      }
+    },
+    {
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_faint_030.177.hdf5",
+      "rows": 11824,
+      "field_hashes": {
+        "Age": {
+          "shape": [
+            4096
+          ],
+          "sha256": "9f01c08ad467fb77ea7cacc7388c580d0be991823c4f72ae16571a99f0937998",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "ParticleID": {
+          "shape": [
+            4096
+          ],
+          "sha256": "55c62e85af228665db0f4a5a25f02ddad2c3d5c4d6a3579e39e981a0d90463fe",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "HCoordinates": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "614c0349907f5eab6dfa77888e0502b91256ad20f8c443e8be8e13d8f7eb9d1e",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocities": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "2d6c1bd246f069b664bb0024c5828649367c303830a5c1bd6b16bc0272725110",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "fa1560f34a1a4cde959efac6defa864c4200d5cb2e7dc3b407e13f6bff467a73",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "bf96abebb8f21b3aa81024929d3cfd9d65c861106e45629b42cda2fdd72fdcb8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "95f9b6b91fe9678f9b11239372beb215ca7b3f1d8122c92e98073ad7e02594f8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "Gmagnitude": {
+          "shape": [
+            4096
+          ],
+          "sha256": "ba675e712c88ec38b55cdf7f68afc9a4c454cdacd8346bdd9870484b0a69390c",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            4096
+          ],
+          "sha256": "a377bd8d2ca90a1077c49310f234792b62425ae931cfdf766453fcd24b7df4c1",
+          "finite_count": 4096,
+          "element_count": 4096
+        }
+      },
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      }
+    }
+  ],
+  "batch_count": 35,
+  "first_groups": [
+    0,
+    6
+  ],
+  "first_group_rule": "groups containing largest member of each family; tie smallest manifest_file_id; selection uses byte lengths only"
+}

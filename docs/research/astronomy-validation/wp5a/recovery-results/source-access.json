@@ -1,0 +1,711 @@
+{
+  "expected": {
+    "cepheid": 15021,
+    "skowron": 3424
+  },
+  "attempts": [
+    {
+      "kind": "skowron_parent",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-xml",
+      "request_sha256": "33ac96d579f13814460868fac9e3f06c4704e0ce819d73d218edd9892f1fe50c",
+      "expected_rows": 3424,
+      "query_parameters": {
+        "-source": "J/ApJS/278/57/table1",
+        "-out": "GaiaDR3,Dist,e_Dist,Q",
+        "-out.max": "3425"
+      },
+      "http_status": 200,
+      "content_type": "application/x-votable+xml",
+      "response_bytes": 143942,
+      "response_sha256": "434dfb75012d408c4a02a03f4ddcca2515b76c48682da04a264421327daf5cf0",
+      "rows": 0,
+      "units": {
+        "source_id": "",
+        "dist_pc": "pc",
+        "dist_err_pc": "pc",
+        "quality": ""
+      },
+      "status": "failed",
+      "error": "ValueError: row count 0 != 3424"
+    },
+    {
+      "kind": "cepheid_parent",
+      "endpoint": "https://vizier.cfa.harvard.edu/viz-bin/asu-xml",
+      "request_sha256": "f86768ae3a08ee6b7748eae90d31073f67fced000ef9a9c7a33dee7d3689f0bc",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "-source": "I/358/vcep",
+        "-out": "Source,Class,ModeClass,MulModeClass,PF,e_PF,P1O,e_P1O,P2O,Gmagavg,BPmagavg,RPmagavg,e_Gmagavg,e_BPmagavg,e_RPmagavg,RVavg,e_RVavg,NclEpRV",
+        "-out.max": "15022"
+      },
+      "http_status": 200,
+      "content_type": "application/x-votable+xml",
+      "response_bytes": 3734673,
+      "response_sha256": "1699c667642880097fa275df7d23772ebf8621d8d943e82ccaf58b714962c466",
+      "rows": 0,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km / s",
+        "average_rv_error": "km / s",
+        "num_clean_epochs_rv": ""
+      },
+      "status": "failed",
+      "error": "ValueError: row count 0 != 15021"
+    },
+    {
+      "kind": "skowron_parent",
+      "endpoint": "https://vizier.idia.ac.za/viz-bin/asu-xml",
+      "request_sha256": "33ac96d579f13814460868fac9e3f06c4704e0ce819d73d218edd9892f1fe50c",
+      "expected_rows": 3424,
+      "query_parameters": {
+        "-source": "J/ApJS/278/57/table1",
+        "-out": "GaiaDR3,Dist,e_Dist,Q",
+        "-out.max": "3425"
+      },
+      "http_status": 200,
+      "content_type": "application/x-votable+xml",
+      "response_bytes": 143932,
+      "response_sha256": "3e9ffcc3d41afb487b9824f6588499bd5a5c900ccf548b31c56ac71aadbd1673",
+      "rows": 0,
+      "units": {
+        "source_id": "",
+        "dist_pc": "pc",
+        "dist_err_pc": "pc",
+        "quality": ""
+      },
+      "status": "failed",
+      "error": "ValueError: row count 0 != 3424"
+    },
+    {
+      "kind": "skowron_parent",
+      "endpoint": "https://vizier.cds.unistra.fr/viz-bin/asu-xml",
+      "request_sha256": "33ac96d579f13814460868fac9e3f06c4704e0ce819d73d218edd9892f1fe50c",
+      "expected_rows": 3424,
+      "query_parameters": {
+        "-source": "J/ApJS/278/57/table1",
+        "-out": "GaiaDR3,Dist,e_Dist,Q",
+        "-out.max": "3425"
+      },
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "kind": "cepheid_parent",
+      "endpoint": "https://vizier.idia.ac.za/viz-bin/asu-xml",
+      "request_sha256": "f86768ae3a08ee6b7748eae90d31073f67fced000ef9a9c7a33dee7d3689f0bc",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "-source": "I/358/vcep",
+        "-out": "Source,Class,ModeClass,MulModeClass,PF,e_PF,P1O,e_P1O,P2O,Gmagavg,BPmagavg,RPmagavg,e_Gmagavg,e_BPmagavg,e_RPmagavg,RVavg,e_RVavg,NclEpRV",
+        "-out.max": "15022"
+      },
+      "http_status": 200,
+      "content_type": "application/x-votable+xml",
+      "response_bytes": 3734663,
+      "response_sha256": "1b15f70811eb2a2b75e5e895f145f902b01e58a0122961989e2613c38b7dc001",
+      "rows": 0,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km / s",
+        "average_rv_error": "km / s",
+        "num_clean_epochs_rv": ""
+      },
+      "status": "failed",
+      "error": "ValueError: row count 0 != 15021"
+    },
+    {
+      "kind": "cepheid_parent",
+      "endpoint": "https://vizier.cds.unistra.fr/viz-bin/asu-xml",
+      "request_sha256": "f86768ae3a08ee6b7748eae90d31073f67fced000ef9a9c7a33dee7d3689f0bc",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "-source": "I/358/vcep",
+        "-out": "Source,Class,ModeClass,MulModeClass,PF,e_PF,P1O,e_P1O,P2O,Gmagavg,BPmagavg,RPmagavg,e_Gmagavg,e_BPmagavg,e_RPmagavg,RVavg,e_RVavg,NclEpRV",
+        "-out.max": "15022"
+      },
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "2547f5916586795d39c504874af8b835060ef7b87315a7024ad3e3d001feb502",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "votable",
+        "MAXREC": "15022",
+        "QUERY": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid"
+      },
+      "http_status": 200,
+      "content_type": "application/xml",
+      "response_bytes": 4478131,
+      "response_sha256": "e1cd24f1870425eb9d105d173cfcc6de932f4ae28b17d3b4d96e870221fff85c",
+      "rows": 15021,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km.s**-1",
+        "average_rv_error": "km.s**-1",
+        "num_clean_epochs_rv": ""
+      },
+      "status": "success",
+      "canonical_rows_sha256": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "e884257c615ebfa869a72aa957ad3275e656a04f9c7994dd2c3e6ff133c95139",
+      "expected_rows": 8,
+      "requested_ids_sha256": "23cfc44490cbf1ba3abc69cb262d5b8da94f26d03c6ea09352b1e7886a3e187b",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "response_bytes": 7405,
+      "response_sha256": "5ceb7c7e0f4880e372e43c053b48e33b89ae03dfc96eeaa05601f5266cb8642c",
+      "rows": 8,
+      "units": {
+        "source_id": "",
+        "ra": "deg",
+        "dec": "deg",
+        "l": "deg",
+        "b": "deg",
+        "ruwe": "",
+        "parallax": "mas",
+        "parallax_error": "mas",
+        "pmra": "mas.yr**-1",
+        "pmdec": "mas.yr**-1",
+        "pmra_error": "mas.yr**-1",
+        "pmdec_error": "mas.yr**-1",
+        "pmra_pmdec_corr": "",
+        "radial_velocity": "km.s**-1",
+        "radial_velocity_error": "km.s**-1",
+        "rv_nb_transits": "",
+        "rv_method_used": ""
+      },
+      "status": "success",
+      "canonical_rows_sha256": "0a6cbb88fc90e1b14c3862ee788dd7a75e513b453f1d189393a60ed3346f83fe"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "b7ff2934de3da2039a586836737f8ee510bf2534cdc0b2046c627d65f7528d76",
+      "expected_rows": 512,
+      "requested_ids_sha256": "40aa7eb13655830d3f8acffe76cae1d051e357ae6f68cbf6d37b112033bc33c2",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "03e8069fdfef6fc4fd36ab89c79e7f1dc8ecbcf07d8514a2ec6047ef5914c7e5",
+      "expected_rows": 512,
+      "requested_ids_sha256": "9a8785b73114928f5eef1166371198b6a4b2315701d2c470c066cc0f3667dd83",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "9ec8f4121b8dd3d4706c832f763f57f4406b6f76b08cf943dd007a41114e4dac",
+      "expected_rows": 512,
+      "requested_ids_sha256": "29213f5b5189d9175056997e448f7fb27579936f6e142f7407e6a92ba5adc6d1",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "85004764a7d5f0e4e7f090ba74ca8f6043b841089b7c1243cb246e1b56422c7c",
+      "expected_rows": 512,
+      "requested_ids_sha256": "22f56cc78dca51041adf25914a6a758501afb9a8a18230d8cb55f6ff69b11ff4",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "85004764a7d5f0e4e7f090ba74ca8f6043b841089b7c1243cb246e1b56422c7c",
+      "expected_rows": 512,
+      "requested_ids_sha256": "22f56cc78dca51041adf25914a6a758501afb9a8a18230d8cb55f6ff69b11ff4",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "03e8069fdfef6fc4fd36ab89c79e7f1dc8ecbcf07d8514a2ec6047ef5914c7e5",
+      "expected_rows": 512,
+      "requested_ids_sha256": "9a8785b73114928f5eef1166371198b6a4b2315701d2c470c066cc0f3667dd83",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "b7ff2934de3da2039a586836737f8ee510bf2534cdc0b2046c627d65f7528d76",
+      "expected_rows": 512,
+      "requested_ids_sha256": "40aa7eb13655830d3f8acffe76cae1d051e357ae6f68cbf6d37b112033bc33c2",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "9ec8f4121b8dd3d4706c832f763f57f4406b6f76b08cf943dd007a41114e4dac",
+      "expected_rows": 512,
+      "requested_ids_sha256": "29213f5b5189d9175056997e448f7fb27579936f6e142f7407e6a92ba5adc6d1",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "8b9285bc85de65e2625bc86f07192ffd245fba7181ca0507481bb79ab838f46b",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e42c88ee7e03ee4661447d4c2123493eb1e6a3be69197fd3607e9292b864ff24",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1d380a0e1dbcd33ea880ec7310c2a23791ddcc48d15f1b20d08f77fe5ad63406",
+      "expected_rows": 512,
+      "requested_ids_sha256": "7ef457930e18b1f87a95fa14ada35016bfa04957f2a12588918e4fb5838307a0",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "4d1da16037609626bd0bc1365f7746ad59d34664365923e5b19f749ab0c0f8fd",
+      "expected_rows": 512,
+      "requested_ids_sha256": "db80c4224373c386cacbf9567e2e304cccae249df5a8a782741379b98855fb01",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "99249d79a49345d00939a75be6dfc308737fb826555f6402dad3111c020056c3",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e22562937664edb6df4dc54b97c1e15666135f5a52f13f21ff0cc5447564bc0e",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1d380a0e1dbcd33ea880ec7310c2a23791ddcc48d15f1b20d08f77fe5ad63406",
+      "expected_rows": 512,
+      "requested_ids_sha256": "7ef457930e18b1f87a95fa14ada35016bfa04957f2a12588918e4fb5838307a0",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "4d1da16037609626bd0bc1365f7746ad59d34664365923e5b19f749ab0c0f8fd",
+      "expected_rows": 512,
+      "requested_ids_sha256": "db80c4224373c386cacbf9567e2e304cccae249df5a8a782741379b98855fb01",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "0c6ae2e78522e75fba82d584e3e76815b8c2d144596ed15062eac6649a2baf97",
+      "expected_rows": 512,
+      "requested_ids_sha256": "507f7fdce1f4d8dfb1f1a2e6af08b9490658991da0570c59622639cbffb0e85c",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "7acb0f4cd770d37faf39a81800a014da6ad2b96229ae9366fa7c4a6545b85cc8",
+      "expected_rows": 512,
+      "requested_ids_sha256": "4e8b1e65aec1d32322af4d24f9e0ecdf146c118a01b9d21e3411cfbe8bd5b884",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "0c6ae2e78522e75fba82d584e3e76815b8c2d144596ed15062eac6649a2baf97",
+      "expected_rows": 512,
+      "requested_ids_sha256": "507f7fdce1f4d8dfb1f1a2e6af08b9490658991da0570c59622639cbffb0e85c",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "7acb0f4cd770d37faf39a81800a014da6ad2b96229ae9366fa7c4a6545b85cc8",
+      "expected_rows": 512,
+      "requested_ids_sha256": "4e8b1e65aec1d32322af4d24f9e0ecdf146c118a01b9d21e3411cfbe8bd5b884",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "29fae99018f72be482c13cbdec9112ce549164b074a47321f9531052241fe466",
+      "expected_rows": 512,
+      "requested_ids_sha256": "8e9d9d1482057d00fd8f0705e052d840bc8f7ddf4c127afccaeea5341415d62f",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "6ff9154e14e61ee10abcdf6aacc047e6af8b543624abddf5cbb6d084c4fddc86",
+      "expected_rows": 512,
+      "requested_ids_sha256": "b456adc41e9ef2596067352c605e805b26199be4b6492debc8109d9b6b1b78a9",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "29fae99018f72be482c13cbdec9112ce549164b074a47321f9531052241fe466",
+      "expected_rows": 512,
+      "requested_ids_sha256": "8e9d9d1482057d00fd8f0705e052d840bc8f7ddf4c127afccaeea5341415d62f",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "6ff9154e14e61ee10abcdf6aacc047e6af8b543624abddf5cbb6d084c4fddc86",
+      "expected_rows": 512,
+      "requested_ids_sha256": "b456adc41e9ef2596067352c605e805b26199be4b6492debc8109d9b6b1b78a9",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "7351a46f7dea6bc839ae1024e34d9331aa47c55156f124e849fe94cd000ccfe6",
+      "expected_rows": 512,
+      "requested_ids_sha256": "c7cfe23b9f24c19d63b7cc4ef49cfaf44b6de75ae2051aeebdaba95bf86dadd8",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "51296be4076c4bcdc0e3a8d5f284533eac02b3d9a6186ce946bcc3ceb2c2e890",
+      "expected_rows": 512,
+      "requested_ids_sha256": "56640448f164fe5412d466a5e729c52827e370583722c0dd99f790755931c934",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "51296be4076c4bcdc0e3a8d5f284533eac02b3d9a6186ce946bcc3ceb2c2e890",
+      "expected_rows": 512,
+      "requested_ids_sha256": "56640448f164fe5412d466a5e729c52827e370583722c0dd99f790755931c934",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "7351a46f7dea6bc839ae1024e34d9331aa47c55156f124e849fe94cd000ccfe6",
+      "expected_rows": 512,
+      "requested_ids_sha256": "c7cfe23b9f24c19d63b7cc4ef49cfaf44b6de75ae2051aeebdaba95bf86dadd8",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "d6b4dfd4e3a97a6fbbee665e176fb37ed78f8eea7f588e12633f4444ee2eca8c",
+      "expected_rows": 512,
+      "requested_ids_sha256": "c6501313e7ebd0dc463da6e8d2c2999a7c8206f76b764e76076d10b7a7249e5c",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "ba5c4cfad265e4b5bcd67e55c522a415f7e3c8f4a106cfcce93e571265b3f95e",
+      "expected_rows": 512,
+      "requested_ids_sha256": "6acbd91ac9f33163fecc837a66aaa5634069ebcb877406d94eb4ca3a845bbc76",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "ba5c4cfad265e4b5bcd67e55c522a415f7e3c8f4a106cfcce93e571265b3f95e",
+      "expected_rows": 512,
+      "requested_ids_sha256": "6acbd91ac9f33163fecc837a66aaa5634069ebcb877406d94eb4ca3a845bbc76",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "d6b4dfd4e3a97a6fbbee665e176fb37ed78f8eea7f588e12633f4444ee2eca8c",
+      "expected_rows": 512,
+      "requested_ids_sha256": "c6501313e7ebd0dc463da6e8d2c2999a7c8206f76b764e76076d10b7a7249e5c",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "4e395015c4e2e3d2b52be75a2427bc32e1e3ca252d4e14a3dfd2dc1ae009c140",
+      "expected_rows": 512,
+      "requested_ids_sha256": "ea1105b3362cee7e4d786729b1f215eec403abd502f624ea8069d4fd7252a491",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "ed2d8fee5b49bc1e12dbf882b2b4b68665b98c2aa09c1368921414d2a74117fd",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e9a6dc0799ff4ea89e720518d83075ad839855822fa63bac99a010fbcf80fa95",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "4e395015c4e2e3d2b52be75a2427bc32e1e3ca252d4e14a3dfd2dc1ae009c140",
+      "expected_rows": 512,
+      "requested_ids_sha256": "ea1105b3362cee7e4d786729b1f215eec403abd502f624ea8069d4fd7252a491",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "ed2d8fee5b49bc1e12dbf882b2b4b68665b98c2aa09c1368921414d2a74117fd",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e9a6dc0799ff4ea89e720518d83075ad839855822fa63bac99a010fbcf80fa95",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "8a8c0c20f2105d5359e7a17f631902f430ee709b2d28405d136c632a4221e3ae",
+      "expected_rows": 512,
+      "requested_ids_sha256": "7d749e49856309f78dd45f7b50c3caed48037f6979ab8190770604984268df9e",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1f2ec1490543e5af2651c759261ccea9ead4740fd9dce2d758204b586a3292f7",
+      "expected_rows": 512,
+      "requested_ids_sha256": "cacd7b255f00b29170406e02a4c59c18382069a45dae21937c78d94d4891d04d",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1f2ec1490543e5af2651c759261ccea9ead4740fd9dce2d758204b586a3292f7",
+      "expected_rows": 512,
+      "requested_ids_sha256": "cacd7b255f00b29170406e02a4c59c18382069a45dae21937c78d94d4891d04d",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "8a8c0c20f2105d5359e7a17f631902f430ee709b2d28405d136c632a4221e3ae",
+      "expected_rows": 512,
+      "requested_ids_sha256": "7d749e49856309f78dd45f7b50c3caed48037f6979ab8190770604984268df9e",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "91d728ae5b92075b669a5e75f9bc12519783f563bb0430f9d5dcb8ff1c7d684f",
+      "expected_rows": 512,
+      "requested_ids_sha256": "bee8a7298362d50f11e52670facec81e2392a736960ac7647f03ec6d20760495",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1558e69ca763db542b3fc36b37f1aaef85375ea4e8c5351e49662fef317a7a6d",
+      "expected_rows": 512,
+      "requested_ids_sha256": "a4b292b10d59b1add1294375372ff2bef444fbad3652242585797bae37c1379e",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "91d728ae5b92075b669a5e75f9bc12519783f563bb0430f9d5dcb8ff1c7d684f",
+      "expected_rows": 512,
+      "requested_ids_sha256": "bee8a7298362d50f11e52670facec81e2392a736960ac7647f03ec6d20760495",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "1558e69ca763db542b3fc36b37f1aaef85375ea4e8c5351e49662fef317a7a6d",
+      "expected_rows": 512,
+      "requested_ids_sha256": "a4b292b10d59b1add1294375372ff2bef444fbad3652242585797bae37c1379e",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "c513ee4ad719970e780270835ecd050367ee1900bc521c309d91a07121286fd0",
+      "expected_rows": 512,
+      "requested_ids_sha256": "712f4dac49267fff79bfc9e633a043bbb7d2981fa1f7444743721369e2ece596",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "cb20bd64938e911c107d8e2e2c7e52607bc96392ae5940dbcb2bd100097286a9",
+      "expected_rows": 512,
+      "requested_ids_sha256": "fe4120274c44c1f7a3021537a0eb8da3cdb21583bab19fd2e2d44dba943b2bd0",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "c513ee4ad719970e780270835ecd050367ee1900bc521c309d91a07121286fd0",
+      "expected_rows": 512,
+      "requested_ids_sha256": "712f4dac49267fff79bfc9e633a043bbb7d2981fa1f7444743721369e2ece596",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "61226f203a0292d0d943d4d9b4e385cafef611b7cff5e53d1bd298b6f7ce2d19",
+      "expected_rows": 512,
+      "requested_ids_sha256": "9b047a530f5e69efe361b6991603a57c54f7869ae3a8687505db8613fd2aabce",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "61226f203a0292d0d943d4d9b4e385cafef611b7cff5e53d1bd298b6f7ce2d19",
+      "expected_rows": 512,
+      "requested_ids_sha256": "9b047a530f5e69efe361b6991603a57c54f7869ae3a8687505db8613fd2aabce",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "8b9285bc85de65e2625bc86f07192ffd245fba7181ca0507481bb79ab838f46b",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e42c88ee7e03ee4661447d4c2123493eb1e6a3be69197fd3607e9292b864ff24",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "99249d79a49345d00939a75be6dfc308737fb826555f6402dad3111c020056c3",
+      "expected_rows": 512,
+      "requested_ids_sha256": "e22562937664edb6df4dc54b97c1e15666135f5a52f13f21ff0cc5447564bc0e",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "cb20bd64938e911c107d8e2e2c7e52607bc96392ae5940dbcb2bd100097286a9",
+      "expected_rows": 512,
+      "requested_ids_sha256": "fe4120274c44c1f7a3021537a0eb8da3cdb21583bab19fd2e2d44dba943b2bd0",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "a234d86946f730df52c5f41cebeef33079819dc9ae09ce55c1632b92e5dd0427",
+      "expected_rows": 277,
+      "requested_ids_sha256": "de58ec969cd00b27f6e9547b2f5f363fb08d6e41d3b81bf1a36b42ca8bdea4e7",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "gaia_source_batch",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "a234d86946f730df52c5f41cebeef33079819dc9ae09ce55c1632b92e5dd0427",
+      "expected_rows": 277,
+      "requested_ids_sha256": "de58ec969cd00b27f6e9547b2f5f363fb08d6e41d3b81bf1a36b42ca8bdea4e7",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "kind": "join_completion",
+      "route": [
+        "tap",
+        "https://gaia.aip.de/tap/sync"
+      ],
+      "requested": 13077,
+      "received": 0,
+      "missing": 13077,
+      "status": "incomplete"
+    }
+  ],
+  "raw_catalogue_archived": false
+}

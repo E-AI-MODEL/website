@@ -1,0 +1,215 @@
+{
+  "version": "WP4e-v1.0",
+  "status": "frozen_before_new_diagnostic_scores",
+  "date": "2026-11-30",
+  "parent_commit": "cce716c97e909956fd33af2ceade3665df9d56d3",
+  "models": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "locks": {
+    "fixture_blob": "8c7b4d457a9525eb7cf65121f2a2d9a478d06967",
+    "protocol_blob": "70b3a0278d54a45587766ea08610f2570c2bb1a8",
+    "predict_blob": "be4e8ef2fa5346af57b3aac989e6cdad181a872c"
+  },
+  "datasets": {
+    "poder2023": {
+      "rows": 8,
+      "source": "https://doi.org/10.1051/0004-6361/202346474",
+      "table": "Table 1",
+      "native_R0": 8.277,
+      "errors": "16th/84th percentiles of marginal posterior, not an independent Gaussian sampling error",
+      "base": {
+        "rho": 0.5,
+        "w": 0.5,
+        "L": 3,
+        "err": "mean",
+        "rscale": 1,
+        "offset": 0
+      },
+      "extra": {
+        "diagonal": {
+          "rho": 0
+        },
+        "high_corr": {
+          "rho": 0.9
+        },
+        "global": {
+          "w": 1
+        },
+        "local": {
+          "w": 0
+        },
+        "short": {
+          "L": 1.5
+        },
+        "long": {
+          "L": 6
+        },
+        "lower_error": {
+          "err": "lower"
+        },
+        "upper_error": {
+          "err": "upper"
+        },
+        "radius_scale_low": {
+          "rscale": 0.9423704240666909
+        },
+        "radius_scale_high": {
+          "rscale": 1.0269421287906246
+        }
+      }
+    },
+    "feng2026": {
+      "rows": 12,
+      "source": "https://doi.org/10.1093/mnras/stag011",
+      "table": "Table 1 (measured Cepheids, not averaged RC)",
+      "native_R0": 8.275,
+      "errors": "100 bootstrap resamples; solar and azimuthal sensitivity separately assessed",
+      "base": {
+        "f": 0.03,
+        "w": 0.5,
+        "L": 3,
+        "err": "mean",
+        "rscale": 1,
+        "offset": 0
+      },
+      "extra": {
+        "bootstrap_only": {
+          "f": 0
+        },
+        "sys_1pct": {
+          "f": 0.01
+        },
+        "sys_4pct": {
+          "f": 0.04
+        },
+        "global": {
+          "w": 1
+        },
+        "local": {
+          "w": 0
+        },
+        "short": {
+          "L": 1.5
+        },
+        "long": {
+          "L": 6
+        },
+        "solar_shift_minus": {
+          "offset": -10
+        },
+        "solar_shift_plus": {
+          "offset": 10
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "primary_log": {
+      "dev": "primary",
+      "prior": "log"
+    },
+    "primary_linear": {
+      "dev": "primary",
+      "prior": "linear"
+    },
+    "dev_fo_1": {
+      "dev": "fo_1",
+      "prior": "log"
+    },
+    "dev_fo_2": {
+      "dev": "fo_2",
+      "prior": "log"
+    },
+    "dev_fb_1": {
+      "dev": "fb_1",
+      "prior": "log"
+    },
+    "dev_fb_2": {
+      "dev": "fb_2",
+      "prior": "log"
+    },
+    "dev_w_1": {
+      "dev": "w_1",
+      "prior": "log"
+    },
+    "dev_w_2": {
+      "dev": "w_2",
+      "prior": "log"
+    },
+    "dev_rho_1": {
+      "dev": "rho_1",
+      "prior": "log"
+    },
+    "dev_rho_2": {
+      "dev": "rho_2",
+      "prior": "log"
+    },
+    "dev_Lscale_1": {
+      "dev": "Lscale_1",
+      "prior": "log"
+    },
+    "dev_Lscale_2": {
+      "dev": "Lscale_2",
+      "prior": "log"
+    },
+    "dev_stat_1": {
+      "dev": "stat_1",
+      "prior": "log"
+    },
+    "dev_stat_2": {
+      "dev": "stat_2",
+      "prior": "log"
+    },
+    "dev_R0_1": {
+      "dev": "R0_1",
+      "prior": "log"
+    },
+    "dev_R0_2": {
+      "dev": "R0_2",
+      "prior": "log"
+    },
+    "dev_R0_3": {
+      "dev": "R0_3",
+      "prior": "log"
+    },
+    "dev_H_1": {
+      "dev": "H_1",
+      "prior": "log"
+    },
+    "dev_H_2": {
+      "dev": "H_2",
+      "prior": "log"
+    },
+    "dev_bh_1": {
+      "dev": "bh_1",
+      "prior": "log"
+    }
+  },
+  "counts": {
+    "poder2023": 30,
+    "feng2026": 29,
+    "total_dataset_scenarios": 59,
+    "model_evaluations": 295
+  },
+  "covariance": {
+    "poder": "C=D[(1-rho)I+rho K]D, K=w+(1-w)exp(-dR²/(2L²)), preserves reported marginal scale; lower/upper stress; no extra R0 variance added",
+    "feng": "C=diag(s_boot²)+f² diag(q) K diag(q), q frozen M0 at native tabulated radii, not observations or fitted predictions; f=0.03 primary illustrative, 0/0.01/0.04 sensitivity, not measured covariance. Offset +/-10 km/s is an imposed coherent velocity perturbation, not a reconstructed transformation or posterior",
+    "radius": "Use published native R primary; coordinate-only scaling of Põder R on prior R0 extremes tests horizontal sensitivity, does not reconstruct source velocities or repropagate R0.",
+    "no_pooled_families": true
+  },
+  "metrics": {
+    "primary": "RMSE of posterior mean, signed bias=model-observation, centered RMSE, latent 90% interval and surrogate predictive 90% interval per row, Gaussian working overlap log score per row, delta vs M0",
+    "legacy": "asymmetric quoted interval agreement against y-sminus,y+splus; descriptive not coverage",
+    "shape": "Feng contrast mean of bins R=13.50,14.46 minus mean of R=10.52,11.42; primary predefined to characterize reported dip/bump; difference of means removes additive offset; posterior and surrogate predictive distribution, no p-value",
+    "score_stability": "exact equal-weight sum over all archived draws, per-chain log mixture scores; flag chain spread >0.1 nat/bin or importance weight ESS <100; these are diagnostics not full sampling ESS; no refit, no new sampler",
+    "predictive_intervals": "Marginal Gaussian mixture CDF inverted numerically with brentq; no added RNG noise, use all archived draws. For shape use exact linear contrast conditional on C.",
+    "no_selection": true,
+    "no_bayes_factor_between_datasets": true,
+    "interpretation": "Known diagnostic curves only. Unknown Gaia overlap and source covariance; all scores conditional on working assumptions; no physical superiority or rejection of source authors."
+  }
+}

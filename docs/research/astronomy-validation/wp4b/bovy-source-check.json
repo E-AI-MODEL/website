@@ -1,0 +1,11 @@
+{
+  "source": "https://doi.org/10.1088/0004-637X/779/2/115",
+  "publisher_table": "Table 3; apj486512t3, revision1",
+  "archive_blob": "4a20f8a857a4ca2566fe0527c0614cc026d0bff4",
+  "rows": 43,
+  "columns": 8,
+  "fields_compared": 344,
+  "differences": [],
+  "passed": true,
+  "method": "publisher HTML numeric comparison against frozen preprint-derived CSV; no changes to observations"
+}

@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-29",
+  "version": "WP3-v0.3",
+  "purpose": "Frozen data roles before WP4; not blind holdout",
+  "datasets": [
+    {
+      "id": "poder2023",
+      "role": "known_diagnostic_only",
+      "source": "https://doi.org/10.1051/0004-6361/202346474",
+      "file": "../wp1/fixture.json",
+      "rows": 8,
+      "observable": "vc(R)",
+      "family": "Gaia DR3 red giants",
+      "dependencies": [
+        "Gaia DR3",
+        "solar parameters",
+        "Jeans/inference assumptions"
+      ],
+      "catalogue_doi": "https://doi.org/10.5281/zenodo.8014011",
+      "catalogue_md5": "1a6edec11f66858c66400b1a51ac9102",
+      "catalogue_rows": 665660,
+      "catalogue_unique_source_ids": 665660,
+      "download_verified": true
+    },
+    {
+      "id": "feng2026",
+      "role": "known_diagnostic_only",
+      "source": "https://doi.org/10.1093/mnras/stag011",
+      "file": "../wp1/fixture.json",
+      "rows": 12,
+      "observable": "vc(R)",
+      "family": "Gaia DR3 classical Cepheids",
+      "dependencies": [
+        "Gaia DR3",
+        "solar parameters",
+        "asymmetric drift",
+        "Cepheid distances"
+      ],
+      "final_sample_count": 903,
+      "final_source_ids_available": false,
+      "source_parent": "Gaia DR3 vari_cepheid; exact membership requires authors' list or reproducible selection including spatial masks",
+      "overlap_status": "unknown"
+    },
+    {
+      "id": "ou2024",
+      "role": "development",
+      "source": "https://doi.org/10.1093/mnras/stae034",
+      "extracted_from": "https://arxiv.org/html/2303.12838v2",
+      "table": "Table 1",
+      "file": "data/development/ou2024_table1.csv",
+      "git_blob": "f5ea7a611ea9e7b6a1b0dfdb3c196dd2bce6c2e1",
+      "rows": 37,
+      "native_R0_kpc": 8.178,
+      "native_zsun_kpc": 0.0208,
+      "native_solar_vxyz_kms": [
+        5.1,
+        247.3,
+        7.8
+      ],
+      "family": "APOGEE DR17 + Gaia DR3 + 2MASS/WISE, spectrophotometric parallax",
+      "observable": "circular speed",
+      "uncertainty": "asymmetric statistical errors; systematic budget 2–4% to 22 kpc, >15% farther out; covariance not supplied here",
+      "fit_scope": "R<=20 kpc; other rows out-of-domain diagnostic; no fit with formal errors alone",
+      "dependencies": [
+        "Gaia DR3",
+        "APOGEE",
+        "Jeans",
+        "solar parameters",
+        "tracer density profile",
+        "Eilers methodology"
+      ],
+      "publisher_table_verified": true,
+      "parent_sample_count": 120309,
+      "final_sample_count": 33335,
+      "supplementary_file": "spec_plx_dr17_kin_output_new_solar6d_all_AP.fits",
+      "supplement_access": "publisher returned HTTP 403 in first retrieval run",
+      "overlap_status": "unknown"
+    },
+    {
+      "id": "bovy_rix2013",
+      "role": "development",
+      "source": "https://doi.org/10.1088/0004-637X/779/2/115",
+      "extracted_from": "https://arxiv.org/html/1309.0809v3",
+      "table": "Published Table 3; arXiv HTML v3 labels it 6",
+      "file": "data/development/bovy_rix2013_table3.csv",
+      "git_blob": "4a20f8a857a4ca2566fe0527c0614cc026d0bff4",
+      "rows": 43,
+      "native_R0_kpc": 8,
+      "native_z_kpc": 1.1,
+      "observable": "abs(Kz)/(2piG), not column density; both representations retained",
+      "uncertainty": "reported MAP errors, shared SEGUE distance scale and fixed fiducial potential assumptions",
+      "fit_scope": "Kz column ONLY; preserve R-R0 for new R0 as authors specify",
+      "dependencies": [
+        "SDSS/SEGUE G dwarfs",
+        "action-based DF",
+        "photometric distance scale",
+        "fiducial R0/vc/slope"
+      ]
+    },
+    {
+      "id": "reid2019",
+      "role": "reserved_external_method",
+      "source": "https://doi.org/10.3847/1538-4357/ab4a11",
+      "extracted_from": "https://arxiv.org/html/1910.03357v1",
+      "catalog": "https://doi.org/10.26093/cds/vizier.18850131",
+      "table": "Table 1 arXiv v1, VizieR catalogue confirms 199 rows; final row equality not checked",
+      "file": "data/reserved/reid2019_table1.csv",
+      "git_blob": "ea2aad93a6724dc847df6a8cd164886379e9eb0e",
+      "rows": 199,
+      "unique_source_names": 198,
+      "observable": "RA Dec, trigonometric parallax, east/north proper motions, V_LSR",
+      "family": "VLBI maser astrometry and radio velocities",
+      "uncertainty": "per measurement errors; source peculiar motions/spiral streaming; shared name group for rows 172/173",
+      "fit_scope": "none until freeze; forward model distance/solar nuisance; no naive 1/parallax or use of Reid fit-derived parameters for calibration",
+      "dependencies": [
+        "VLBA/VERA/EVN/LBA",
+        "solar motion",
+        "radio line velocities",
+        "spiral streaming"
+      ]
+    },
+    {
+      "id": "donlon2025_binary_v3",
+      "role": "reserved_external_method",
+      "source": "https://doi.org/10.1103/PhysRevD.111.103036",
+      "upstream": "https://github.com/thomasdonlon/Empirical_Model_MSP_Spindown_Accels",
+      "commit": "6cb4e31f6b2e732f5973b024634507c2e4f59988",
+      "path": "v3/binary_only.csv",
+      "git_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
+      "rows": 26,
+      "raw_archived": false,
+      "license": "Separate rights: no explicit redistribution license for the standalone GitHub CSVs established. Published APS article and arXiv preprint have distinct publication terms. Use pinned author-provided source at runtime, cite and retain checksum; do not mirror or redistribute the source CSVs. Check applicable access/use conditions. Redistribution permission is NOT a prerequisite for this no-mirror workflow.",
+      "observable": "ALOS_PB differential line-of-sight acceleration, mm/s/yr",
+      "uncertainty": "reported errors; distance, Shklovskii and GR corrections; disequilibrium/local companions",
+      "fit_scope": "none until freeze; binary only; no spin-derived acceleration; no duplicate fit-derived rho_DM",
+      "dependencies": [
+        "pulsar timing",
+        "curated distances",
+        "Shklovskii",
+        "GR",
+        "solar acceleration"
+      ],
+      "physical_pulsars": 27,
+      "measurement_systems": 26,
+      "full_catalog_blob": "5e15cbabd91324909e4005b967b52b435a482a68",
+      "full_catalog_rows": 53,
+      "full_catalog_finite_binary_rows": 27,
+      "count_reconciliation": "Section II and v3 full catalogue: J0737-3039A and B share one orbital acceleration measurement; count the A/B row once.",
+      "j1518_uncertainty": {
+        "primary_binary": {
+          "PBDOT_ERR": 2.2e-13,
+          "ALOS_PB_ERR": 2.79095791
+        },
+        "alternate_full": {
+          "PBDOT_ERR": 2.2e-14,
+          "ALOS_PB_ERR": 2.790869102
+        },
+        "rule": "Preselect binary-only; Ding et al. 2023 supports primary PBDOT_ERR. Sensitivity uses alternate published acceleration error, never choose by fit."
+      },
+      "source_validation_run": 46306322512,
+      "redistribution": {
+        "status": "not_in_scope",
+        "raw_mirroring": false,
+        "source_download_for_analysis": true,
+        "derived_results_only": true,
+        "rights_note": "No blanket licensing assertion; no original CSV bytes in our repository or public artifacts. Any later redistribution requires a separate rights review."
+      }
+    },
+    {
+      "id": "licquia_newman2015",
+      "role": "context_prior_candidate",
+      "source": "https://doi.org/10.1088/0004-637X/806/1/96",
+      "observable": "stellar disk and bulge+bar masses",
+      "dependencies": [
+        "literature meta-analysis",
+        "IMF",
+        "R0",
+        "exponential disk",
+        "local density"
+      ]
+    },
+    {
+      "id": "nakanishi_sofue2016",
+      "role": "context_prior_candidate",
+      "source": "https://arxiv.org/abs/1511.08877",
+      "observable": "H I and H2 gas budget",
+      "dependencies": [
+        "HI/CO surveys",
+        "assumed rotation curve",
+        "kinematic distances",
+        "CO-to-H2 conversion"
+      ]
+    },
+    {
+      "id": "lutsenko2025",
+      "role": "context_photometric_census",
+      "source": "https://arxiv.org/abs/2507.06052",
+      "observable": "100 pc stellar+remnant mean density",
+      "dependencies": [
+        "Gaia Catalogue of Nearby Stars",
+        "binary correction",
+        "IMF",
+        "stellar models"
+      ]
+    },
+    {
+      "id": "gravity2022",
+      "role": "solar_geometry_candidate",
+      "source": "https://doi.org/10.1051/0004-6361/202142465",
+      "observable": "S2 orbit R0 and central mass",
+      "dependencies": [
+        "GRAVITY infrared astrometry",
+        "S2 spectroscopy",
+        "joint orbital fit"
+      ]
+    }
+  ],
+  "audit": {
+    "date": "2026-11-29",
+    "status": "partial; exact Gaia overlap not established",
+    "report": "audit/README.md",
+    "validation_run": 46306322512,
+    "gaia_probe_run": 46306424676,
+    "gaia_fallback_run": 46306663768,
+    "wp4_authorization": "WP4 not started. Missing permission to redistribute source CSVs is not a blocker for the pinned, non-mirroring analysis workflow. Exact Gaia membership remains unknown; no combined Gaia likelihood or independence claim without an appropriate dependence model.",
+    "gaia_fallback_status": "run 46306663768 failed because of incompatible NumPy/Astropy (numpy.in1d missing); not evidence about overlap",
+    "gaia_bounded_run": 46307138011,
+    "gaia_bounded_status": "running at last inspection"
+  }
+}
