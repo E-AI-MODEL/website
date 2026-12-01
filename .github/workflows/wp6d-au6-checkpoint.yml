@@ -1,0 +1,59 @@
+name: WP6d Au6 exact checkpoint aggregation fixtures
+on:
+  push:
+    branches: [research/wp6d-au6-checkpoint-fixtures]
+    paths: [.github/workflows/wp6d-au6-checkpoint.yml]
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  checkpoint-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp6d/science-requirements.txt
+      - name: Verify unchanged scientific implementation and source manifest reader
+        run: |
+          p=docs/research/astronomy-validation
+          test "$(git hash-object "$p/wp5a/reconstruct.py")" = 526d8e35279bf0ef6c4319668719512027927558
+          test "$(git hash-object "$p/wp6d/fire_particle_pilot.py")" = 28fc8443816600f8bb0b2551bdf6fff236aff72f
+          test "$(git hash-object "$p/wp6d/auriga_pilot.py")" = 8d6b66f5ba376da65d8ba607d17167163515b22a
+          test "$(git hash-object "$p/wp6d/auriga_transport_recovery.py")" = afd3a5b6ae445b57251c5cebdc2b8483b9211221
+          test "$(git hash-object "$p/wp6d/auriga_remote_manifest.py")" = 23739b1364381f87abf1f031acf364f719907ff9
+          python -m py_compile "$p/wp6d/auriga_checkpoints.py"
+      - name: Exact reassembly, identity and failure fixtures
+        run: python docs/research/astronomy-validation/wp6d/auriga_checkpoints.py --out docs/research/astronomy-validation/wp6d/au6-checkpoint-fixtures
+      - name: Preserve fixture evidence
+        if: always()
+        run: |
+          p=docs/research/astronomy-validation/wp6d/au6-checkpoint-fixtures
+          test -d "$p"
+          (cd "$p" && sha256sum -c SHA256SUMS)
+          git add -- "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve exact Au6 checkpoint fixture evidence'
+          git push origin HEAD:refs/heads/research/wp6d-au6-checkpoint-fixtures
+      - name: Engineering gate (not external science)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("docs/research/astronomy-validation/wp6d/au6-checkpoint-fixtures/results.json").read_text())
+          assert s["status"]=="checkpoint_fixtures_completed"
+          assert s["scientific_external_comparison_completed"] is False
+          assert s["passed"]==s["expected"]==len(s["tests"])==11
+          assert all(s["tests"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au6-checkpoint-fixture-results
+          path: docs/research/astronomy-validation/wp6d/au6-checkpoint-fixtures/
+          if-no-files-found: warn
