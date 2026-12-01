@@ -1,5 +1,7 @@
 # Plan van aanpak — Melkwegvalidatie
 
+> **Actuele stand (1 december 2026):** zie [CURRENT-STATUS.md](CURRENT-STATUS.md). De oorspronkelijke planstatus en voortgangsnotities hieronder zijn historisch; ze beschrijven de stand op het betreffende moment, niet de actuele uitvoeringsstatus. WP7 is voorbereid, geen onafhankelijke beoordeling voltooid.
+
 **Versie 0.1 | 29 november 2026 | onderzoeksplan, geen afgeronde wetenschappelijke validatie**
 
 ## Onderzoeksvraag
@@ -52,3 +54,23 @@ WP4e uitgevoerd: 59 scenario's en 295 modelvergelijkingen. [Resultaten en beperk
 
 
 WP5a uitgevoerd binnen de bevroren kandidaat-scope: [resultaten](wp5a/RESULTS.md), 13077/13077 Gaia-ID's gekoppeld, 3424 Skowron-afstanden, twintig scenario's, 899 geselecteerde sterren (Feng 903), interpolatie-RMSE 0,626 km/s op tien punten. Exacte selectie, volledige reproductie en externe review niet vastgesteld. WP5b, WP6 en WP7 open.
+
+WP5b AIP-kandidaat uitgevoerd: [resultaten](wp5b/RESULTS.md), 20/20 gelijke selecties, maximale bin-snelheidsafwijking tegenover IRSA 0,00629 km/s, 2.000 gepaarde bootstrap-trekkingen (1.972 gezamenlijk evalueerbaar), sectorcontrastverschil 6,525 km/s beschrijvend. Exacte IRSA-sterreplay, veldvergelijking, sectoronzekerheid en externe review blijven open. WP6 kan onafhankelijk beginnen; publieksmodel ongewijzigd.
+
+WP6a uitgevoerd: [resultaten](wp6a/RESULTS.md), 15 gecontroleerde kinematische proeven. Zes bekende waarheidcontroles geslaagd; opgelegde stroming plus asymmetrische selectie geeft +4,539 km/s bij vlakke waarheid. Geen fysische verklaring vastgesteld; geconstrueerde snelheidsvelden, geen zelfconsistente dynamische simulaties. WP6b baanintegratie en verdere onafhankelijke simulaties open. Publieksmodel ongewijzigd.
+
+WP6b uitgevoerd binnen vastgelegde testdeeltjesscope: [resultaten](wp6b/RESULTS.md), 16.384 tracers per potentiaal, drie potentialen, twee tijden, vier richtingen. Numerieke gates geslaagd. Bij sterkste verstoring na 1 Gyr contrast -3,745 tot +6,469 km/s over vier wedges bij vlakke axisymmetrische achtergrond; nulcontrole heeft ook niet-nul contrast. Contrastconvergentie en realistische onafhankelijke simulaties blijven open. Geen fysische verklaring vastgesteld of publiekswijziging.
+
+WP6c uitgevoerd: [resultaten](wp6c/RESULTS.md), 150 contrastvergelijkingen, maximale resolutieafwijking 0,187474 km/s, één tekenwisseling; drie stationaire DF's met juiste gradiënten herstellen de vlakke waarheid, oorspronkelijke Jeans-aannames geven contrast -0,932 tot +0,837 km/s. WP6d externe simulaties nog open. Geen publiekswijziging.
+
+WP6d eerste externe FIRE-2-pilot m12f uitgevoerd: [resultaten](wp6d/M12F-RESULTS.md). Alle vier snapshotbestanden, 161.341 unieke jonge sterdeeltjes, krachtveldresolutieverschil maximaal 0,003432 km/s. Primair contrastverschil -14,525 km/s tegenover dezelfde-snapshot krachtreferentie; sterpopulatie en richting beïnvloeden de uitkomst. Benaderd krachtveld, geen Cepheïden-mock of fysische oorzaak vastgesteld. m12i/m12m, Auriga en externe toetsing blijven open.
+
+WP6d FIRE-2-replicatie uitgevoerd: [drie stelsels](wp6d/FIRE-REPLICATION-RESULTS.md). 16/16 snapshotdelen; 476.114 jonge sterdeeltjes, primaire contrastafwijkingen -14,525, -2,068, -2,532 km/s. Alle numerieke gates geslaagd. Benaderde krachtreferentie, geen exacte GIZMO-zwaartekracht, geen Cepheïden-mock of causale verklaring. Auriga, gepubliceerde krachtmodelvergelijking en WP7 blijven open.
+
+WP6d Au6 volledige externe krachtveld/mock-proef geslaagd: [resultaten](wp6d/AU6-SCIENCE-RESULTS.md). Alle 277 bestanden/804.707.820 catalogusregels, 4.119.929 geselecteerde jonge mocksterren uit 14.326 parent-ID's. Primair contrast -9,164 tegenover -4,374 km/s krachtveld bij overeenkomstige binradiï, verschil -4,789 km/s. Sterpopulatie en selectie beïnvloeden de uitkomst; twee primaire richtingen en gepaard geobserveerd/waar contrast ontbreken wegens radiale dekking. Geen Cepheïden-identificatie of causale verklaring. Parent- en footprintgevoeligheid, andere observers, FIRE-potentialen en onafhankelijke beoordeling blijven open.
+
+
+WP6d parentweging uitgevoerd: [resultaten](wp6d/AU6-PARENT-RESULTS.md). 35 checkpoints, 15 oorspronkelijke curves exact gereproduceerd, vier fixtures geslaagd. Primair contrastverschil -4,789 naar -2,752 km/s; jongste leeftijd -0,908 naar +2,074 km/s. De alternatieve weging is een gevoeligheidsproef, geen bewezen correctie. De uitgevoerde WP6d-scope is afgerond; WP7 overdracht en onafhankelijke beoordeling nog open. Zie [actuele synthese](CURRENT-STATUS.md) en [WP7 protocol](wp7/PROTOCOL.md).
+
+
+WP7 pakketbouw en afgebakende offline reproductie uitgevoerd: [resultaten](wp7/RESULTS.md). Run 46641124923 geslaagd. 1.227 oorspronkelijke bestanden, 69 historische checksumlijsten met 1.141 regels zonder afwijking; 9/9 tests opnieuw uitgevoerd, WP1 oorspronkelijke resultaten byte-identiek. Onafhankelijke beoordeling en herpublicatierechten blijven open; geen nieuwe grootschalige catalogusberekening, merge of publieke modelwijziging.

@@ -1,0 +1,310 @@
+{
+  "source_run": 46459827297,
+  "source_job": 141992663271,
+  "source_commit": "e64ec887fa72255957d6553f19fcd5cb3e8a2bb2",
+  "source": "six actual SNAPSHOT log records",
+  "rows": [
+    {
+      "epsilon": 0,
+      "time": 0.5,
+      "convergence": {
+        "max_position_kpc": 0.004821444401326246,
+        "rms_position_kpc": 0.0013680804109842835,
+        "max_velocity_kms": 0.20494475966142248,
+        "rms_velocity_kms": 0.04864691340900357,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0,
+        "passed": true,
+        "max_energy_drift": 0.000009446363600840169,
+        "max_L_drift": 3.3306690738754696e-14
+      },
+      "contrast": {
+        "all_azimuth": 1.282598744196207,
+        "0/negative": 0.2791669492716835,
+        "0/nonnegative": 1.1452500262587648,
+        "0/wedge": 0.7195860497225794,
+        "0/balanced_radial": 0.9688062626504461,
+        "0/asymmetric": 1.1677611271370267,
+        "0/sector_difference": 0.8660830769870813,
+        "90/negative": 1.273228294784417,
+        "90/nonnegative": 0.9637238012662976,
+        "90/wedge": 1.0893775435386601,
+        "90/balanced_radial": 1.353066953664296,
+        "90/asymmetric": 1.3475479289325847,
+        "90/sector_difference": -0.30950449351811926,
+        "180/negative": 3.332778987367618,
+        "180/nonnegative": 1.192790089081143,
+        "180/wedge": 2.1106903361277602,
+        "180/balanced_radial": 2.227346428436846,
+        "180/asymmetric": 2.3079161534863886,
+        "180/sector_difference": -2.139988898286475,
+        "270/negative": 1.1659516453252934,
+        "270/nonnegative": 2.5349842459166894,
+        "270/wedge": 1.8594967568251946,
+        "270/balanced_radial": 1.5396322590853515,
+        "270/asymmetric": 1.8245730541841567,
+        "270/sector_difference": 1.369032600591396
+      }
+    },
+    {
+      "epsilon": 0,
+      "time": 1,
+      "convergence": {
+        "max_position_kpc": 0.009037188225553588,
+        "rms_position_kpc": 0.0027095843818149908,
+        "max_velocity_kms": 0.4030051327939403,
+        "rms_velocity_kms": 0.09693818305360019,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0.00001012095270214175,
+        "passed": true,
+        "max_energy_drift": 0.000008310019793289491,
+        "max_L_drift": 5.728750807065808e-14
+      },
+      "contrast": {
+        "all_azimuth": 0.8548206261959876,
+        "0/negative": 0.007375007858087201,
+        "0/nonnegative": 0.6191768081043563,
+        "0/wedge": 0.24752934486369327,
+        "0/balanced_radial": 0.2488035612012709,
+        "0/asymmetric": 0.14468680094182673,
+        "0/sector_difference": 0.6118018002462691,
+        "90/negative": 0.6058058680731335,
+        "90/nonnegative": -0.5689805426256953,
+        "90/wedge": -0.018749378705393838,
+        "90/balanced_radial": 0.06506142372458612,
+        "90/asymmetric": -0.4607344749380218,
+        "90/sector_difference": -1.1747864106988288,
+        "180/negative": 3.262385335892077,
+        "180/nonnegative": -0.008482672632595722,
+        "180/wedge": 1.6331965516417029,
+        "180/balanced_radial": 1.8682543349381717,
+        "180/asymmetric": 1.1027975077034,
+        "180/sector_difference": -3.2708680085246726,
+        "270/negative": 0.2873610042750556,
+        "270/nonnegative": 0.7530376908751748,
+        "270/wedge": 0.5213761893961077,
+        "270/balanced_radial": 0.5985967900609808,
+        "270/asymmetric": 1.896263099193277,
+        "270/sector_difference": 0.4656766866001192
+      }
+    },
+    {
+      "epsilon": 0.0025,
+      "time": 0.5,
+      "convergence": {
+        "max_position_kpc": 0.004853165974293171,
+        "rms_position_kpc": 0.0013727794149300363,
+        "max_velocity_kms": 0.2349717848265529,
+        "rms_velocity_kms": 0.04891177763300511,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0,
+        "passed": true
+      },
+      "contrast": {
+        "all_azimuth": 1.4942635013087227,
+        "0/negative": 0.6494139333989324,
+        "0/nonnegative": 2.8440120143578724,
+        "0/wedge": 1.8118163405361543,
+        "0/balanced_radial": 1.728495610692903,
+        "0/asymmetric": 1.8305834992513041,
+        "0/sector_difference": 2.19459808095894,
+        "90/negative": 1.5902298863979354,
+        "90/nonnegative": -0.00214498375413541,
+        "90/wedge": 0.8152631735233058,
+        "90/balanced_radial": 1.2147651595373645,
+        "90/asymmetric": 0.9305749207244389,
+        "90/sector_difference": -1.5923748701520708,
+        "180/negative": 2.022522289829169,
+        "180/nonnegative": 3.515382270549736,
+        "180/wedge": 2.800579385683534,
+        "180/balanced_radial": 2.894311285495803,
+        "180/asymmetric": 3.506620909450845,
+        "180/sector_difference": 1.4928599807205671,
+        "270/negative": 2.7561226486648422,
+        "270/nonnegative": 0.462701540659765,
+        "270/wedge": 1.6636899034606643,
+        "270/balanced_radial": 1.642259480227608,
+        "270/asymmetric": 1.082904117468928,
+        "270/sector_difference": -2.2934211080050773
+      }
+    },
+    {
+      "epsilon": 0.0025,
+      "time": 1,
+      "convergence": {
+        "max_position_kpc": 0.00930004969756442,
+        "rms_position_kpc": 0.0027310505649807723,
+        "max_velocity_kms": 0.42267963276864395,
+        "rms_velocity_kms": 0.09764910822152685,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0.000010361554520721405,
+        "passed": true
+      },
+      "contrast": {
+        "all_azimuth": 0.5894748461617212,
+        "0/negative": -2.0555833331042095,
+        "0/nonnegative": -0.6051096393142643,
+        "0/wedge": -1.6112226335162632,
+        "0/balanced_radial": -1.6851941638450114,
+        "0/asymmetric": -1.5055620972613895,
+        "0/sector_difference": 1.4504736937899452,
+        "90/negative": 2.040324179180004,
+        "90/nonnegative": 1.3888223542280684,
+        "90/wedge": 1.7134892931216257,
+        "90/balanced_radial": 1.5872200435098307,
+        "90/asymmetric": 1.5332284592666383,
+        "90/sector_difference": -0.6515018249519358,
+        "180/negative": -0.5824831077569002,
+        "180/nonnegative": -2.4340763198941886,
+        "180/wedge": -1.5087937177017068,
+        "180/balanced_radial": -1.7245646812877737,
+        "180/asymmetric": -1.842504328475627,
+        "180/sector_difference": -1.8515932121372884,
+        "270/negative": 2.723576979050904,
+        "270/nonnegative": 3.219640775074481,
+        "270/wedge": 2.9338922750850145,
+        "270/balanced_radial": 3.006800070648353,
+        "270/asymmetric": 3.47305514488707,
+        "270/sector_difference": 0.4960637960235772
+      }
+    },
+    {
+      "epsilon": 0.005,
+      "time": 0.5,
+      "convergence": {
+        "max_position_kpc": 0.0052588177355519785,
+        "rms_position_kpc": 0.0013855935449015176,
+        "max_velocity_kms": 0.26263448146046164,
+        "rms_velocity_kms": 0.04961026616343908,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0,
+        "passed": true
+      },
+      "contrast": {
+        "all_azimuth": 1.7832899136960236,
+        "0/negative": -1.5910995413270825,
+        "0/nonnegative": 6.335145423905431,
+        "0/wedge": 2.6939030081080944,
+        "0/balanced_radial": 2.2194420141090347,
+        "0/asymmetric": 3.721282442545089,
+        "0/sector_difference": 7.926244965232513,
+        "90/negative": 1.9604983265189162,
+        "90/nonnegative": -2.14754372403803,
+        "90/wedge": -0.07439175799706277,
+        "90/balanced_radial": 0.34412712456111194,
+        "90/asymmetric": -0.3706820218771725,
+        "90/sector_difference": -4.108042050556946,
+        "180/negative": 0.19225541706396143,
+        "180/nonnegative": 6.274837210776241,
+        "180/wedge": 3.4660956751170033,
+        "180/balanced_radial": 3.2365315273735575,
+        "180/asymmetric": 5.104571618995152,
+        "180/sector_difference": 6.082581793712279,
+        "270/negative": 4.378326807376652,
+        "270/nonnegative": -1.483610272203265,
+        "270/wedge": 1.5567218146510982,
+        "270/balanced_radial": 1.4127189190207048,
+        "270/asymmetric": 0.700408675521885,
+        "270/sector_difference": -5.861937079579917
+      }
+    },
+    {
+      "epsilon": 0.005,
+      "time": 1,
+      "convergence": {
+        "max_position_kpc": 0.01002200754343823,
+        "rms_position_kpc": 0.002789708493593543,
+        "max_velocity_kms": 0.48418046207127907,
+        "rms_velocity_kms": 0.0993627480214501,
+        "passed": true
+      },
+      "invariants": {
+        "max_Jacobi_drift_after_ramp": 0.000010477251695784062,
+        "passed": true
+      },
+      "contrast": {
+        "all_azimuth": 1.2579447630126879,
+        "0/negative": -4.851861240616898,
+        "0/nonnegative": -2.1279079417704736,
+        "0/wedge": -3.7295255317651197,
+        "0/balanced_radial": -3.521599877297689,
+        "0/asymmetric": -3.415756596709116,
+        "0/sector_difference": 2.723953298846425,
+        "90/negative": 6.32163797695722,
+        "90/nonnegative": 3.275227900002591,
+        "90/wedge": 4.748781719555296,
+        "90/balanced_radial": 4.326076201852743,
+        "90/asymmetric": 4.482955881102157,
+        "90/sector_difference": -3.046410076954629,
+        "180/negative": -5.37278169474763,
+        "180/nonnegative": -2.216809025444121,
+        "180/wedge": -3.745445228916111,
+        "180/balanced_radial": -4.021120672579201,
+        "180/asymmetric": -4.084007751422291,
+        "180/sector_difference": 3.155972669303509,
+        "270/negative": 6.675979354104953,
+        "270/nonnegative": 6.751969473368433,
+        "270/wedge": 6.46927318314431,
+        "270/balanced_radial": 7.095349996624037,
+        "270/asymmetric": 6.683525564523563,
+        "270/sector_difference": 0.07599011926347998
+      }
+    }
+  ],
+  "matched_null": [
+    {
+      "epsilon": 0.0025,
+      "time": 0.5,
+      "all": 0.21166475711251564,
+      "wedges": [
+        1.0922302908135748,
+        -0.2741143700153543,
+        0.6898890495557737,
+        -0.1958068533645303
+      ]
+    },
+    {
+      "epsilon": 0.0025,
+      "time": 1,
+      "all": -0.26534578003426645,
+      "wedges": [
+        -1.8587519783799564,
+        1.7322386718270195,
+        -3.1419902693434096,
+        2.4125160856889067
+      ]
+    },
+    {
+      "epsilon": 0.005,
+      "time": 0.5,
+      "all": 0.5006911694998166,
+      "wedges": [
+        1.974316958385515,
+        -1.1637693015357229,
+        1.355405338989243,
+        -0.3027749421740964
+      ]
+    },
+    {
+      "epsilon": 0.005,
+      "time": 1,
+      "all": 0.40312413681670023,
+      "wedges": [
+        -3.977054876628813,
+        4.76753109826069,
+        -5.378641780557814,
+        5.947896993748202
+      ]
+    }
+  ]
+}
