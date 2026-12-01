@@ -1,0 +1,39 @@
+{
+  "attempts": [
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.aip.de/tap/sync",
+      "request_sha256": "2547f5916586795d39c504874af8b835060ef7b87315a7024ad3e3d001feb502",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "votable",
+        "MAXREC": "15022",
+        "QUERY": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid"
+      },
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "request_sha256": "2547f5916586795d39c504874af8b835060ef7b87315a7024ad3e3d001feb502",
+      "expected_rows": 15021,
+      "query_parameters": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "votable",
+        "MAXREC": "15022",
+        "QUERY": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid"
+      },
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "response_bytes": 1563023,
+      "response_sha256": "6e16967f5ed07ee38d48b8bf5ea763a7e38b56c4aeedc3d86cf0582db0306dba",
+      "status": "failed",
+      "error": "ParseError: syntax error: line 1, column 0"
+    }
+  ],
+  "raw_catalogue_archived": false
+}

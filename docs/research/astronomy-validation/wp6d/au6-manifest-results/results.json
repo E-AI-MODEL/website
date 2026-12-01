@@ -1,0 +1,2265 @@
+{
+  "status": "manifest_and_remote_field_test_completed",
+  "scientific_external_comparison_completed": false,
+  "raw_catalogue_archived": false,
+  "full_archive_downloaded": false,
+  "scope": "complete tar-header manifest and representative remote HDF5 field reads, not full stellar scan",
+  "samples": [
+    {
+      "manifest_file_id": 177,
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_030.0.hdf5",
+      "family": "bright",
+      "status": "fields_read",
+      "schema": {
+        "groups": [
+          "Header",
+          "Parameters",
+          "Stardata"
+        ],
+        "header": {
+          "HubbleParam": 0.6777,
+          "NumFilesPerSnapshot": 99,
+          "NumPartThisFile": 6504,
+          "NumPartTotal": 117667825,
+          "Omega0": 0.307,
+          "OmegaBaryon": 0.048,
+          "OmegaLambda": 0.693,
+          "Redshift": 0.0,
+          "Time": 0.9999999999999998
+        },
+        "parameters": {
+          "ChosenLim": 16.0,
+          "Distance_to_centre": 0.0,
+          "ErrorMonth": 22.0,
+          "ErrorType": "GaiaError",
+          "ExternalGal": -1,
+          "ExtinctionType": "Schlegel3D",
+          "FSample": 1.0,
+          "IMF": "Kroupa",
+          "Inclination_angle": 0.0,
+          "Position_angle": 0.0,
+          "SubhaloNum": 0,
+          "solarazimuth": 30.0,
+          "solarheight": 2e-05,
+          "solarradius": -0.008,
+          "usun": 11.1,
+          "vlsr": 224.67974119451233,
+          "vsun": 12.24,
+          "wsun": 7.25
+        },
+        "datasets": {
+          "AccretedFlag": {
+            "shape": [
+              6504
+            ],
+            "dtype": "int32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1252048
+          },
+          "Age": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Gyr",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 533232
+          },
+          "EffectiveTemperature": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1065840
+          },
+          "EffectiveTemperatureError": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1174000
+          },
+          "EffectiveTemperatureObs": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1117872
+          },
+          "Extinction31": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1226032
+          },
+          "GBmagnitude": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 797488
+          },
+          "GBmagnitudeError": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 957680
+          },
+          "GBmagnitudeObs": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 877584
+          },
+          "GRmagnitude": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 823504
+          },
+          "GRmagnitudeError": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 983696
+          },
+          "GRmagnitudeObs": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 903600
+          },
+          "Gmagnitude": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 771472
+          },
+          "GmagnitudeError": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 931664
+          },
+          "GmagnitudeObs": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 851568
+          },
+          "GravPotential": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float64",
+            "chunks": null,
+            "compression": null,
+            "units": "km^2/s^2",
+            "storage_bytes": 52032,
+            "contiguous_data_offset": 1282160
+          },
+          "HCoordinateErrors": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 323056
+          },
+          "HCoordinates": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 6768
+          },
+          "HCoordinatesObs": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 166960
+          },
+          "HVelocities": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 88912
+          },
+          "HVelocitiesObs": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 245008
+          },
+          "HVelocityErrors": {
+            "shape": [
+              6504,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 78048,
+            "contiguous_data_offset": 401104
+          },
+          "IabsMagnitude": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1039824
+          },
+          "Magnitudes": {
+            "shape": [
+              6504,
+              8
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 208128,
+            "contiguous_data_offset": 563344
+          },
+          "Mass": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Msun",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 481200
+          },
+          "Metallicity": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 507216
+          },
+          "ParticleID": {
+            "shape": [
+              6504
+            ],
+            "dtype": "uint64",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 52032,
+            "contiguous_data_offset": 1334192
+          },
+          "SurfaceGravity": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1091856
+          },
+          "SurfaceGravityError": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1200016
+          },
+          "SurfaceGravityObs": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1147984
+          },
+          "VabsMagnitude": {
+            "shape": [
+              6504
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26016,
+            "contiguous_data_offset": 1013808
+          }
+        }
+      },
+      "rows_in_age_dataset": 6504,
+      "rows_tested": 4096,
+      "missing_fields": [],
+      "field_samples": {
+        "Age": {
+          "shape": [
+            4096
+          ],
+          "sha256": "7dff7e21f8d6be423e35c2c927e4b31fbed90d16e05ecd0059496f088180b2bc",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "ParticleID": {
+          "shape": [
+            4096
+          ],
+          "sha256": "609c83df007ecf0b5ab8ddfca9c0f5bce3efb7232e34b7f5416cc68015f8d178",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "HCoordinates": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "b7de1d947811f796d90fd6f28ac6f9506614c88a7ecd53f7c37c2e7f5e1717cd",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocities": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "cce8cfc605392491c8d7d94f3dac8a97286d1fd6312420d6fab626b8de94671c",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "1020da48f6cba60928bd494857fcb8ed95ad6fe407838b897f956dc8f316a1d8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "eb335164bc33c20457d400bf6a6e5c8a051e77f60da911ab5d1dcc4ece51bb7a",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "ea40a11a6ceab893d5bf6701f054f07c114b93faead14bafbb0a8f38037e486e",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "Gmagnitude": {
+          "shape": [
+            4096
+          ],
+          "sha256": "6a43644f8b9e6d5ce4e4d2c97c46115a2dd2413eb233e914b17a60a64c00e38d",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            4096
+          ],
+          "sha256": "8a6d06291944068932bd2f6318daf8c707b97e1ae40b94a3f0bc067edf61cc9a",
+          "finite_count": 4096,
+          "element_count": 4096
+        }
+      },
+      "young_rows_in_test": 3767,
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      },
+      "range_bytes": 1572864,
+      "range_requests": 6,
+      "range_transcript_sha256": "6f161ca737ad0d592ac63c530c2a2ba402250c0d09ebf86e701e96ccb4c6bdb1"
+    },
+    {
+      "manifest_file_id": 173,
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_030.98.hdf5",
+      "family": "bright",
+      "status": "fields_read",
+      "schema": {
+        "groups": [
+          "Header",
+          "Parameters",
+          "Stardata"
+        ],
+        "header": {
+          "HubbleParam": 0.6777,
+          "NumFilesPerSnapshot": 99,
+          "NumPartThisFile": 833,
+          "NumPartTotal": 117667825,
+          "Omega0": 0.307,
+          "OmegaBaryon": 0.048,
+          "OmegaLambda": 0.693,
+          "Redshift": 0.0,
+          "Time": 0.9999999999999998
+        },
+        "parameters": {
+          "ChosenLim": 16.0,
+          "Distance_to_centre": 0.0,
+          "ErrorMonth": 22.0,
+          "ErrorType": "GaiaError",
+          "ExternalGal": -1,
+          "ExtinctionType": "Schlegel3D",
+          "FSample": 1.0,
+          "IMF": "Kroupa",
+          "Inclination_angle": 0.0,
+          "Position_angle": 0.0,
+          "SubhaloNum": 0,
+          "solarazimuth": 30.0,
+          "solarheight": 2e-05,
+          "solarradius": -0.008,
+          "usun": 11.1,
+          "vlsr": 224.67974119451233,
+          "vsun": 12.24,
+          "wsun": 7.25
+        },
+        "datasets": {
+          "AccretedFlag": {
+            "shape": [
+              833
+            ],
+            "dtype": "int32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 185900
+          },
+          "Age": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Gyr",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 79552
+          },
+          "EffectiveTemperature": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 158480
+          },
+          "EffectiveTemperatureError": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 175904
+          },
+          "EffectiveTemperatureObs": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 165144
+          },
+          "Extinction31": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 182568
+          },
+          "GBmagnitude": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 116968
+          },
+          "GBmagnitudeError": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 141056
+          },
+          "GBmagnitudeObs": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 129012
+          },
+          "GRmagnitude": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 120300
+          },
+          "GRmagnitudeError": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 144388
+          },
+          "GRmagnitudeObs": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 132344
+          },
+          "Gmagnitude": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 113636
+          },
+          "GmagnitudeError": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 137724
+          },
+          "GmagnitudeObs": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 125680
+          },
+          "GravPotential": {
+            "shape": [
+              833
+            ],
+            "dtype": "float64",
+            "chunks": null,
+            "compression": null,
+            "units": "km^2/s^2",
+            "storage_bytes": 6664,
+            "contiguous_data_offset": 193328
+          },
+          "HCoordinateErrors": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 50848
+          },
+          "HCoordinates": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 6768
+          },
+          "HCoordinatesObs": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 30856
+          },
+          "HVelocities": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 20860
+          },
+          "HVelocitiesObs": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 40852
+          },
+          "HVelocityErrors": {
+            "shape": [
+              833,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 9996,
+            "contiguous_data_offset": 60844
+          },
+          "IabsMagnitude": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 155148
+          },
+          "Magnitudes": {
+            "shape": [
+              833,
+              8
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 26656,
+            "contiguous_data_offset": 86980
+          },
+          "Mass": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Msun",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 72888
+          },
+          "Metallicity": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 76220
+          },
+          "ParticleID": {
+            "shape": [
+              833
+            ],
+            "dtype": "uint64",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 6664,
+            "contiguous_data_offset": 199992
+          },
+          "SurfaceGravity": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 161812
+          },
+          "SurfaceGravityError": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 179236
+          },
+          "SurfaceGravityObs": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 172572
+          },
+          "VabsMagnitude": {
+            "shape": [
+              833
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 3332,
+            "contiguous_data_offset": 151816
+          }
+        }
+      },
+      "rows_in_age_dataset": 833,
+      "rows_tested": 833,
+      "missing_fields": [],
+      "field_samples": {
+        "Age": {
+          "shape": [
+            833
+          ],
+          "sha256": "af636552ef80820f4db6641ed7d6399b2c23a79d28e00d5ab98b8a735b7796a5",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "ParticleID": {
+          "shape": [
+            833
+          ],
+          "sha256": "3b32d198f9630860153e62fe9ed0b02d74700fa0609af98b5f906e85cad4fe51",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "HCoordinates": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "64f48def49b5081c91f00e1baf871d4c1723666ad10831d216339ef8bea5a5f1",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HVelocities": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "8259745fc69101a21a0376b59ebe349b2c8f9b8d1b4c7dde3397098f7d773b55",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "f5d12b94970a22772c327d1c257952516c19d110aae81e3ecbd338f6eb4f0391",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "c7c0230c09de53f5ee6b3d71afaa0c90169772f19276b5e969734ebffa92d82d",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            833,
+            3
+          ],
+          "sha256": "54723e573140e8be35ad23d3e232d6356f4dca4dbb33f3a700cb8d46c17639da",
+          "finite_count": 2499,
+          "element_count": 2499
+        },
+        "Gmagnitude": {
+          "shape": [
+            833
+          ],
+          "sha256": "0ccd424fc52b13849499d24236f5e16b7a39224caaeadd44cd837d1dc3e736dc",
+          "finite_count": 833,
+          "element_count": 833
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            833
+          ],
+          "sha256": "08da3728f38790c556ed79e481459351bd71b979eb41e0ba4e1bf64739aafc98",
+          "finite_count": 833,
+          "element_count": 833
+        }
+      },
+      "young_rows_in_test": 426,
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      },
+      "range_bytes": 0,
+      "range_requests": 0,
+      "range_transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "manifest_file_id": 145,
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_faint_030.0.hdf5",
+      "family": "faint",
+      "status": "fields_read",
+      "schema": {
+        "groups": [
+          "Header",
+          "Parameters",
+          "Stardata"
+        ],
+        "header": {
+          "HubbleParam": 0.6777,
+          "NumFilesPerSnapshot": 178,
+          "NumPartThisFile": 193,
+          "NumPartTotal": 687039995,
+          "Omega0": 0.307,
+          "OmegaBaryon": 0.048,
+          "OmegaLambda": 0.693,
+          "Redshift": 0.0,
+          "Time": 0.9999999999999998
+        },
+        "parameters": {
+          "ChosenLim": 20.0,
+          "Distance_to_centre": 0.0,
+          "ErrorMonth": 22.0,
+          "ErrorType": "GaiaError",
+          "ExternalGal": -1,
+          "ExtinctionType": "Schlegel3D",
+          "FSample": 1.0,
+          "IMF": "Kroupa",
+          "Inclination_angle": 0.0,
+          "Position_angle": 0.0,
+          "SubhaloNum": 0,
+          "solarazimuth": 30.0,
+          "solarheight": 2e-05,
+          "solarradius": -0.008,
+          "usun": 11.1,
+          "vlsr": 224.67974119451233,
+          "vsun": 12.24,
+          "wsun": 7.25
+        },
+        "datasets": {
+          "AccretedFlag": {
+            "shape": [
+              193
+            ],
+            "dtype": "int32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 65580
+          },
+          "Age": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Gyr",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 28352
+          },
+          "EffectiveTemperature": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 56080
+          },
+          "EffectiveTemperatureError": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 63264
+          },
+          "EffectiveTemperatureObs": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 57624
+          },
+          "Extinction31": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 64808
+          },
+          "GBmagnitude": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 40168
+          },
+          "GBmagnitudeError": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 48896
+          },
+          "GBmagnitudeObs": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 44532
+          },
+          "GRmagnitude": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 40940
+          },
+          "GRmagnitudeError": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 49668
+          },
+          "GRmagnitudeObs": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 45304
+          },
+          "Gmagnitude": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 39396
+          },
+          "GmagnitudeError": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 48124
+          },
+          "GmagnitudeObs": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 43760
+          },
+          "GravPotential": {
+            "shape": [
+              193
+            ],
+            "dtype": "float64",
+            "chunks": null,
+            "compression": null,
+            "units": "km^2/s^2",
+            "storage_bytes": 1544,
+            "contiguous_data_offset": 70448
+          },
+          "HCoordinateErrors": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 20128
+          },
+          "HCoordinates": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 6768
+          },
+          "HCoordinatesObs": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 15496
+          },
+          "HVelocities": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 13180
+          },
+          "HVelocitiesObs": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 17812
+          },
+          "HVelocityErrors": {
+            "shape": [
+              193,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 2316,
+            "contiguous_data_offset": 22444
+          },
+          "IabsMagnitude": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 55308
+          },
+          "Magnitudes": {
+            "shape": [
+              193,
+              8
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 6176,
+            "contiguous_data_offset": 33220
+          },
+          "Mass": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Msun",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 26808
+          },
+          "Metallicity": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 27580
+          },
+          "ParticleID": {
+            "shape": [
+              193
+            ],
+            "dtype": "uint64",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 1544,
+            "contiguous_data_offset": 71992
+          },
+          "SurfaceGravity": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 56852
+          },
+          "SurfaceGravityError": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 64036
+          },
+          "SurfaceGravityObs": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 62492
+          },
+          "VabsMagnitude": {
+            "shape": [
+              193
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 772,
+            "contiguous_data_offset": 54536
+          }
+        }
+      },
+      "rows_in_age_dataset": 193,
+      "rows_tested": 193,
+      "missing_fields": [],
+      "field_samples": {
+        "Age": {
+          "shape": [
+            193
+          ],
+          "sha256": "0fbb98dbdc3d4f81e6055225250d0a6aa4420708c7e15a99e55ceb8001f2d3e7",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "ParticleID": {
+          "shape": [
+            193
+          ],
+          "sha256": "b9e7383a8165e247d89d42e42920e832cba52059424897a3a785ef209c21f8a1",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "HCoordinates": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "9f75aa2a376890a90def88ca3153852679c3fafbf675cb22fae5d478d39246e5",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HVelocities": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "7232f8188cd05336598711e71ee7b2f493e3b985f53b6429122b454170bed223",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "23f62edcdb206c53ac77a839ab4d6a1fc8d2c1b71437d30f8711979debf6fc0e",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "d6c9cb9bd8bd6cd2fc65ebd71b6e98bf21d2a1189a92f2f3282aedb7fa0d7dee",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            193,
+            3
+          ],
+          "sha256": "f1f74043307213bcd03f81ac81ac4f52ceb7d9fcbe9492ce1d6b17b005e2de8f",
+          "finite_count": 579,
+          "element_count": 579
+        },
+        "Gmagnitude": {
+          "shape": [
+            193
+          ],
+          "sha256": "02ae70b3e74c0acbe6b86f5b9616abfb5c5b157978413c972a4eb44bbe1aac0f",
+          "finite_count": 193,
+          "element_count": 193
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            193
+          ],
+          "sha256": "cf0c581d5c10bb39a09584ac6869d3e4d6d5a95e7a9ced290332f9bd11b74af1",
+          "finite_count": 193,
+          "element_count": 193
+        }
+      },
+      "young_rows_in_test": 0,
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      },
+      "range_bytes": 0,
+      "range_requests": 0,
+      "range_transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "manifest_file_id": 204,
+      "member": "HITS/v2/kroupaIMF/level3_MHD/halo_6/mockdir_angle030/mock_faint_030.177.hdf5",
+      "family": "faint",
+      "status": "fields_read",
+      "schema": {
+        "groups": [
+          "Header",
+          "Parameters",
+          "Stardata"
+        ],
+        "header": {
+          "HubbleParam": 0.6777,
+          "NumFilesPerSnapshot": 178,
+          "NumPartThisFile": 11824,
+          "NumPartTotal": 687039995,
+          "Omega0": 0.307,
+          "OmegaBaryon": 0.048,
+          "OmegaLambda": 0.693,
+          "Redshift": 0.0,
+          "Time": 0.9999999999999998
+        },
+        "parameters": {
+          "ChosenLim": 20.0,
+          "Distance_to_centre": 0.0,
+          "ErrorMonth": 22.0,
+          "ErrorType": "GaiaError",
+          "ExternalGal": -1,
+          "ExtinctionType": "Schlegel3D",
+          "FSample": 1.0,
+          "IMF": "Kroupa",
+          "Inclination_angle": 0.0,
+          "Position_angle": 0.0,
+          "SubhaloNum": 0,
+          "solarazimuth": 30.0,
+          "solarheight": 2e-05,
+          "solarradius": -0.008,
+          "usun": 11.1,
+          "vlsr": 224.67974119451233,
+          "vsun": 12.24,
+          "wsun": 7.25
+        },
+        "datasets": {
+          "AccretedFlag": {
+            "shape": [
+              11824
+            ],
+            "dtype": "int32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2252208
+          },
+          "Age": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Gyr",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 958832
+          },
+          "EffectiveTemperature": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1917040
+          },
+          "EffectiveTemperatureError": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2110320
+          },
+          "EffectiveTemperatureObs": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "kelvin",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2011632
+          },
+          "Extinction31": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2204912
+          },
+          "GBmagnitude": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1435888
+          },
+          "GBmagnitudeError": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1723760
+          },
+          "GBmagnitudeObs": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1579824
+          },
+          "GRmagnitude": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1483184
+          },
+          "GRmagnitudeError": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1771056
+          },
+          "GRmagnitudeObs": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1627120
+          },
+          "Gmagnitude": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1388592
+          },
+          "GmagnitudeError": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1676464
+          },
+          "GmagnitudeObs": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1532528
+          },
+          "GravPotential": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float64",
+            "chunks": null,
+            "compression": null,
+            "units": "km^2/s^2",
+            "storage_bytes": 94592,
+            "contiguous_data_offset": 2303600
+          },
+          "HCoordinateErrors": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 578416
+          },
+          "HCoordinates": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 6768
+          },
+          "HCoordinatesObs": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "radians-radians-arcsec",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 294640
+          },
+          "HVelocities": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 152752
+          },
+          "HVelocitiesObs": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 436528
+          },
+          "HVelocityErrors": {
+            "shape": [
+              11824,
+              3
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "arcsec/yr-arcsec/yr-km/s",
+            "storage_bytes": 141888,
+            "contiguous_data_offset": 720304
+          },
+          "IabsMagnitude": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1869744
+          },
+          "Magnitudes": {
+            "shape": [
+              11824,
+              8
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 378368,
+            "contiguous_data_offset": 1010224
+          },
+          "Mass": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "Msun",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 864240
+          },
+          "Metallicity": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 911536
+          },
+          "ParticleID": {
+            "shape": [
+              11824
+            ],
+            "dtype": "uint64",
+            "chunks": null,
+            "compression": null,
+            "units": "dimensionless",
+            "storage_bytes": 94592,
+            "contiguous_data_offset": 2398192
+          },
+          "SurfaceGravity": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1964336
+          },
+          "SurfaceGravityError": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2157616
+          },
+          "SurfaceGravityObs": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "dex",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 2063024
+          },
+          "VabsMagnitude": {
+            "shape": [
+              11824
+            ],
+            "dtype": "float32",
+            "chunks": null,
+            "compression": null,
+            "units": "magnitude",
+            "storage_bytes": 47296,
+            "contiguous_data_offset": 1822448
+          }
+        }
+      },
+      "rows_in_age_dataset": 11824,
+      "rows_tested": 4096,
+      "missing_fields": [],
+      "field_samples": {
+        "Age": {
+          "shape": [
+            4096
+          ],
+          "sha256": "9f01c08ad467fb77ea7cacc7388c580d0be991823c4f72ae16571a99f0937998",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "ParticleID": {
+          "shape": [
+            4096
+          ],
+          "sha256": "55c62e85af228665db0f4a5a25f02ddad2c3d5c4d6a3579e39e981a0d90463fe",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "HCoordinates": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "614c0349907f5eab6dfa77888e0502b91256ad20f8c443e8be8e13d8f7eb9d1e",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocities": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "2d6c1bd246f069b664bb0024c5828649367c303830a5c1bd6b16bc0272725110",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinatesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "fa1560f34a1a4cde959efac6defa864c4200d5cb2e7dc3b407e13f6bff467a73",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HVelocitiesObs": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "bf96abebb8f21b3aa81024929d3cfd9d65c861106e45629b42cda2fdd72fdcb8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "HCoordinateErrors": {
+          "shape": [
+            4096,
+            3
+          ],
+          "sha256": "95f9b6b91fe9678f9b11239372beb215ca7b3f1d8122c92e98073ad7e02594f8",
+          "finite_count": 12288,
+          "element_count": 12288
+        },
+        "Gmagnitude": {
+          "shape": [
+            4096
+          ],
+          "sha256": "ba675e712c88ec38b55cdf7f68afc9a4c454cdacd8346bdd9870484b0a69390c",
+          "finite_count": 4096,
+          "element_count": 4096
+        },
+        "EffectiveTemperature": {
+          "shape": [
+            4096
+          ],
+          "sha256": "a377bd8d2ca90a1077c49310f234792b62425ae931cfdf766453fcd24b7df4c1",
+          "finite_count": 4096,
+          "element_count": 4096
+        }
+      },
+      "young_rows_in_test": 0,
+      "coordinate_test": {
+        "status": "schema_blocker",
+        "error": "ValueError: unexpected Sun position units"
+      },
+      "range_bytes": 2359296,
+      "range_requests": 9,
+      "range_transcript_sha256": "b5c71d71c0156ff6df44643b4ef316fbdcd371d2f6632e2a87b170d816371b1f"
+    }
+  ],
+  "force_archive_blob": "2ef14be9eb02c7d4dbe766a0e743061d88c1e574",
+  "force_reference_contrast": -4.427156165843883,
+  "fixtures": {
+    "tar_member_index": true,
+    "hdf5_seekable_subfile": true
+  },
+  "transport_probe": {
+    "final_url": "https://dataweb.cosma.dur.ac.uk:8443/gaia-mocks/download?halo=H_Au06_L3_Ext&angle=30",
+    "http_status": 206,
+    "content_length": "65536",
+    "content_range": "bytes 0-65535/167388712960",
+    "content_type": "application/octet-stream",
+    "content_encoding": null,
+    "content_disposition": "attachment; filename=\"H_Au06_L3_Ext_Angle030.tar\"",
+    "etag": "H_Au06_L3_Ext_Angle030.tar",
+    "last_modified": "Fri, 12 Oct 2018 21:50:47 GMT",
+    "accept_ranges": "bytes",
+    "prefix_bytes": 65536,
+    "prefix_sha256": "dd3e8fd3f89793c27f231efccfa75e9e2074cbed508d611902c716d0522a30d9",
+    "prefix_magic": "484954532f76322f6b726f75",
+    "tar_magic": "757374617200",
+    "archive_size": 167388712960
+  },
+  "manifest_sha256": "751686b0c1177692d5e90a9940416d6b97709cf4ebc27309069e15826b3fc3e7",
+  "file_count": 277,
+  "families": {
+    "bright": {
+      "count": 99,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "total_member_bytes": 24478213408
+    },
+    "faint": {
+      "count": 178,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "total_member_bytes": 142910262736
+    }
+  },
+  "unknown_files": [],
+  "sample_range_bytes": 4980736,
+  "sample_range_requests": 19,
+  "sample_transcript_sha256": "7c2ef22464a9a35b2aaca493813f5b73c1c5b45bb7459460ca23a0e4ed47c65a"
+}

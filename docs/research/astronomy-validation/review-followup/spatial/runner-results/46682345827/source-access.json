@@ -1,0 +1,119 @@
+{
+  "attempts": [
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.ari.uni-heidelberg.de/tap/async",
+      "query": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid",
+      "expected_rows": 15021,
+      "status": "failed",
+      "result_attempts": [],
+      "job_url": "https://gaia.ari.uni-heidelberg.de/tap/async/1796139795203",
+      "submit_http": 303,
+      "phase": "QUEUED",
+      "error": "ValueError: UWS did not complete: QUEUED"
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/async",
+      "query": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid",
+      "expected_rows": 15021,
+      "status": "failed",
+      "result_attempts": [],
+      "error": "ValueError: unexpected UWS creation status: 200"
+    },
+    {
+      "kind": "cepheid_parent_native",
+      "endpoint": "https://gaia.aip.de/tap/async",
+      "query": "SELECT source_id,type_best_classification,mode_best_classification,multi_mode_best_classification,pf,pf_error,p1_o,p1_o_error,p2_o,int_average_g,int_average_bp,int_average_rp,int_average_g_error,int_average_bp_error,int_average_rp_error,average_rv,average_rv_error,num_clean_epochs_rv FROM gaiadr3.vari_cepheid",
+      "expected_rows": 15021,
+      "status": "success",
+      "result_attempts": [
+        {
+          "url": "https://gaia.aip.de/tap/async/78b8e404-beda-432b-a81a-cb8d22f8d8b7/results/result",
+          "http_status": 200,
+          "bytes": 4478131,
+          "response_sha256": "1f6895e8cbb800b6bd073953dc87d7e146caaea835e6cd619dacb89161ee1d11",
+          "status": "success",
+          "rows": 15021,
+          "units": {
+            "source_id": "",
+            "type_best_classification": "",
+            "mode_best_classification": "",
+            "multi_mode_best_classification": "",
+            "pf": "d",
+            "pf_error": "d",
+            "p1_o": "d",
+            "p1_o_error": "d",
+            "p2_o": "d",
+            "int_average_g": "mag",
+            "int_average_bp": "mag",
+            "int_average_rp": "mag",
+            "int_average_g_error": "mag",
+            "int_average_bp_error": "mag",
+            "int_average_rp_error": "mag",
+            "average_rv": "km.s**-1",
+            "average_rv_error": "km.s**-1",
+            "num_clean_epochs_rv": ""
+          }
+        }
+      ],
+      "job_url": "https://gaia.aip.de/tap/async/78b8e404-beda-432b-a81a-cb8d22f8d8b7",
+      "submit_http": 303,
+      "phase": "COMPLETED",
+      "rows": 15021,
+      "units": {
+        "source_id": "",
+        "type_best_classification": "",
+        "mode_best_classification": "",
+        "multi_mode_best_classification": "",
+        "pf": "d",
+        "pf_error": "d",
+        "p1_o": "d",
+        "p1_o_error": "d",
+        "p2_o": "d",
+        "int_average_g": "mag",
+        "int_average_bp": "mag",
+        "int_average_rp": "mag",
+        "int_average_g_error": "mag",
+        "int_average_bp_error": "mag",
+        "int_average_rp_error": "mag",
+        "average_rv": "km.s**-1",
+        "average_rv_error": "km.s**-1",
+        "num_clean_epochs_rv": ""
+      },
+      "result_url": "https://gaia.aip.de/tap/async/78b8e404-beda-432b-a81a-cb8d22f8d8b7/results/result",
+      "canonical_rows_sha256": "97330b90fd13362787413d3e1e4869f48bd6e24ba6ffe1a975f787480abf24f6"
+    },
+    {
+      "kind": "aip_pinned_result_reuse",
+      "url": "https://gaia.aip.de/tap/async/7650fd2e-ba06-4e4f-8279-435fe23b3be9/results/result",
+      "expected_rows": 13077,
+      "status": "success",
+      "http_status": 200,
+      "bytes": 4755841,
+      "response_sha256": "74b2a6d57605e46096ebaadb6174fef4a03a3b7e1ac704355c1ca78d5d6a8da2",
+      "rows": 13077,
+      "units": {
+        "source_id": "",
+        "ra": "deg",
+        "dec": "deg",
+        "l": "deg",
+        "b": "deg",
+        "ruwe": "",
+        "parallax": "mas",
+        "parallax_error": "mas",
+        "pmra": "mas.yr**-1",
+        "pmdec": "mas.yr**-1",
+        "pmra_error": "mas.yr**-1",
+        "pmdec_error": "mas.yr**-1",
+        "pmra_pmdec_corr": "",
+        "radial_velocity": "km.s**-1",
+        "radial_velocity_error": "km.s**-1",
+        "rv_nb_transits": "",
+        "rv_method_used": ""
+      },
+      "canonical_rows_sha256": "91ec00ba850c0246ec3c1e885716d908764849f67246f471b46cb96c704310ea"
+    }
+  ],
+  "raw_catalogue_archived": false
+}

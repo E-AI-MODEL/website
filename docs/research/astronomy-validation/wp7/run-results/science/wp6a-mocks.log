@@ -1,0 +1,16 @@
+WP6A_STATUS controlled_mock_experiments_completed
+flat_cold {"full": 5.400124791776761e-13, "truth": 0.0, "negative": 5.115907697472721e-13, "positive": 5.684341886080801e-13, "max_residual": 1.0183711651734484e-06}
+flat_hot {"full": -9.224834229826229e-10, "truth": 0.0, "negative": -1.706334273876564e-08, "positive": 1.5218319049381535e-08, "max_residual": 1.012610454154128e-06}
+falling_cold {"full": -4.514999999999418, "truth": -4.515000000000015, "negative": -4.514999999999475, "positive": -4.514999999999418, "max_residual": 1.0201768816386902e-06}
+falling_hot {"full": -4.515000001260063, "truth": -4.515000000000015, "negative": -4.515000018669554, "positive": -4.514999983850629, "max_residual": 1.0150035620881681e-06}
+localized_cold {"full": 8.596434371865712, "truth": 8.596434372161639, "negative": 8.596433913967047, "positive": 8.596434374263708, "max_residual": 1.0213005623427307e-06}
+localized_hot {"full": 8.596434371664259, "truth": 8.596434372161639, "negative": 8.596433900785172, "positive": 8.596434387042706, "max_residual": 1.0129163570127275e-06}
+stream_plus_symmetric {"full": -0.000499400304079245, "truth": 0.0, "negative": -13.622537208602381, "positive": 13.622872745814107, "max_residual": 0.10779434676271649}
+stream_minus_symmetric {"full": -0.0004985811993947209, "truth": 0.0, "negative": 13.622871995852961, "positive": -13.622537893209, "max_residual": 0.10779434553873557}
+stream_plus_asymmetric {"full": 4.538704080599388, "truth": 0.0, "negative": -13.622537208602381, "positive": 13.622872745814135, "max_residual": 2.418947185216922}
+no_stream_asymmetric {"full": 4.457774593902286e-09, "truth": 0.0, "negative": -1.706334273876564e-08, "positive": 1.5218347471090965e-08, "max_residual": 1.2815401646548708e-06}
+distance_minus_7pct {"full": 0.6219432806485656, "truth": 0.0, "negative": 0.6641244985680714, "positive": 0.5799062714245622, "max_residual": 2.0077748252171546}
+distance_plus_7pct {"full": -0.5508088708827472, "truth": 0.0, "negative": -0.5865914841998858, "positive": -0.5149061196072466, "max_residual": 1.9145126872101343}
+Rd_3 {"full": 0.014370471174601107, "truth": 0.0, "negative": 0.014370454460561177, "positive": 0.014370487479084204, "max_residual": 0.6529033851867325}
+Rd_5 {"full": -0.008661013418674202, "truth": 0.0, "negative": -0.008661029212447602, "positive": -0.008660997378086677, "max_residual": 0.392631568041935}
+Rsigma_8 {"full": 0.03038321477691852, "truth": 0.0, "negative": 0.030383197427994446, "positive": 0.030383231260032062, "max_residual": 1.3825382064489133}
