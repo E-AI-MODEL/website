@@ -1,0 +1,65 @@
+{
+  "poder": {
+    "url": "https://zenodo.org/records/8014011/files/Poder_vc_DR3_input.csv?download=1",
+    "scope": "author input catalogue, not verified final sample until row count and membership evidence",
+    "columns": [
+      "source_id",
+      "ra",
+      "dec",
+      "rgeo",
+      "b_rgeo",
+      "B_rgeo",
+      "b_rpgeo",
+      "B_rpgeo",
+      "ra_error",
+      "dec_error",
+      "parallax",
+      "parallax_error",
+      "PM",
+      "pmra",
+      "pmra_error",
+      "pmdec",
+      "pmdec_error",
+      "radial_velocity",
+      "radial_velocity_error",
+      "rGSPPhot",
+      "ra_dec_corr",
+      "ra_pmdec_corr",
+      "ra_parallax_corr",
+      "ra_pmra_corr",
+      "b_rGSPPhot",
+      " B_rGSPPhot",
+      "dec_pmra_corr",
+      "dec_pmdec_corr",
+      "dec_parallax_corr",
+      "parallax_pmdec_corr",
+      "parallax_pmra_corr",
+      "pmra_pmdec_corr",
+      "r_est_rpgeo",
+      "parallax_over_error"
+    ],
+    "header_status": 206,
+    "id_column": "source_id",
+    "md5": "1a6edec11f66858c66400b1a51ac9102",
+    "rows": 665660,
+    "unique_ids": 665660,
+    "duplicates": 0,
+    "checksum_verified": true
+  },
+  "feng_parent": {
+    "query": "SELECT source_id FROM gaiadr3.vari_cepheid WHERE type_best_classification='DCEP'",
+    "role": "parent DCEP superset, NOT the exact 903 final IDs",
+    "error": "Error: field larger than field limit (131072)"
+  },
+  "ou": {
+    "article": "https://academic.oup.com/mnras/article/528/1/693/7513209",
+    "scope": "published supplementary parallax file; exact final membership needs explicit evidence",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "intersections": {
+    "poder__feng_parent": null,
+    "poder__ou": null,
+    "feng_parent__ou": null
+  },
+  "note": "Intersections describe the retrieved lists only. A parent intersection is at most an upper bound on the final sample intersection, not proof of exact final membership. No model predictions."
+}

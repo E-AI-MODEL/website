@@ -1,0 +1,153 @@
+{
+  "source_tree": "a0f91c5227b47a8ac6f22920f3aabec1aa160ff1",
+  "definition": "mean v_c at 13.50 and 14.46 kpc minus mean v_c at 10.52 and 11.42 kpc, using existing WP5a interpolation only (no extrapolation); same contrast as WP4e",
+  "published_feng_contrast_km_s": 5.31,
+  "cases": [
+    {
+      "scenario": "primary",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.6257934690372576,
+      "contrast": 5.487607662681839
+    },
+    {
+      "scenario": "mask_1",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.6257934690372576,
+      "contrast": 5.487607662681839
+    },
+    {
+      "scenario": "mask_2",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.6257934690372576,
+      "contrast": 5.487607662681839
+    },
+    {
+      "scenario": "mask_3",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.6257934690372576,
+      "contrast": 5.487607662681839
+    },
+    {
+      "scenario": "epoch_1",
+      "n": 919,
+      "points": 10,
+      "rmse": 0.6487907114164054,
+      "contrast": 5.529593961379916
+    },
+    {
+      "scenario": "epoch_2",
+      "n": 854,
+      "points": 10,
+      "rmse": 0.7563165489406353,
+      "contrast": 6.017742623731877
+    },
+    {
+      "scenario": "mode_1",
+      "n": 925,
+      "points": 10,
+      "rmse": 0.6365128193588825,
+      "contrast": 5.4477266791015495
+    },
+    {
+      "scenario": "distance_scale_1",
+      "n": 978,
+      "points": 10,
+      "rmse": 2.5528079644723047,
+      "contrast": 4.832932228893711
+    },
+    {
+      "scenario": "distance_scale_2",
+      "n": 843,
+      "points": 11,
+      "rmse": 1.8757412668521622,
+      "contrast": 5.612830417830963
+    },
+    {
+      "scenario": "wedge_1",
+      "n": 607,
+      "points": 10,
+      "rmse": 1.253926914758916,
+      "contrast": 5.396909742352619
+    },
+    {
+      "scenario": "wedge_2",
+      "n": 1192,
+      "points": 10,
+      "rmse": 1.218293719203976,
+      "contrast": 5.739006543062644
+    },
+    {
+      "scenario": "wedge_3",
+      "n": 1441,
+      "points": 10,
+      "rmse": 4.5012779956650215,
+      "contrast": 1.04555001152346
+    },
+    {
+      "scenario": "wedge_frame_1",
+      "n": 126,
+      "points": 8,
+      "rmse": 3.103499052189476,
+      "contrast": 6.028341748274173
+    },
+    {
+      "scenario": "solar_v_1",
+      "n": 899,
+      "points": 10,
+      "rmse": 9.570611206473645,
+      "contrast": 5.120163461487451
+    },
+    {
+      "scenario": "solar_v_2",
+      "n": 899,
+      "points": 10,
+      "rmse": 9.4053898066804,
+      "contrast": 5.849500364967668
+    },
+    {
+      "scenario": "rd_1",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.6976302152297769,
+      "contrast": 5.231071380813447
+    },
+    {
+      "scenario": "rd_2",
+      "n": 899,
+      "points": 10,
+      "rmse": 0.7689528623627482,
+      "contrast": 5.642093778542019
+    },
+    {
+      "scenario": "rsigma_1",
+      "n": 899,
+      "points": 10,
+      "rmse": 1.1067084584440436,
+      "contrast": 4.944909464587539
+    },
+    {
+      "scenario": "drift_1",
+      "n": 899,
+      "points": 10,
+      "rmse": 1.765951539118252,
+      "contrast": 6.120137747774322
+    },
+    {
+      "scenario": "tilt_1",
+      "n": 903,
+      "points": 10,
+      "rmse": 0.5347775291187958,
+      "contrast": 5.336343490844797
+    }
+  ],
+  "matched_optical_contrast": 5.747772039355553,
+  "matched_ir_contrast": 5.70784787826382,
+  "reselected_ir_contrast": 5.022221023809024,
+  "n_positive": 20,
+  "n_evaluable": 20,
+  "scope": "descriptive post-run comparison using already frozen scenarios; not blind or independent evidence"
+}

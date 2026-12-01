@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-29",
+  "status": "source_table_extraction_and_structural_checks_passed_with_documented_dependency_group",
+  "extraction": {
+    "method": "Firecrawl HTML tables, remove duplicate MathML annotations, normalize signs and whitespace, split +/- values; all rows preserved",
+    "table_ids": [
+      "S4.T1.2",
+      "S4.T6.2",
+      "A2.T1.4"
+    ],
+    "sources": [
+      "https://arxiv.org/html/2303.12838v2",
+      "https://arxiv.org/html/1309.0809v3",
+      "https://arxiv.org/html/1910.03357v1"
+    ]
+  },
+  "ou": {
+    "rows": 37,
+    "R_range_kpc": [
+      6.27,
+      27.31
+    ],
+    "N_star_sum": 33335,
+    "within_20_kpc": 28,
+    "outside_20_kpc": 9,
+    "strictly_increasing_radii": true,
+    "positive_errors": true,
+    "publisher_table_comparison": {
+      "url": "https://academic.oup.com/mnras/article/528/1/693/7513209",
+      "rows": 37,
+      "numeric_fields": 185,
+      "mismatches": 0,
+      "method": "compare all five fields of all published rows numerically against archived preprint extraction"
+    }
+  },
+  "bovy_rix": {
+    "rows": 43,
+    "R_range_native_kpc": [
+      4.59,
+      8.55
+    ],
+    "unique_abundance_pairs": 43,
+    "positive_errors": true,
+    "R_plus_offset_equals_8": true
+  },
+  "reid": {
+    "rows": 199,
+    "unique_source_names": 198,
+    "duplicate_name_groups": [
+      [
+        "G123.06-06.30",
+        [
+          "172",
+          "173"
+        ]
+      ]
+    ],
+    "duplicate_aliases": [
+      "NGC281",
+      "NGC281W"
+    ],
+    "parallax_range_mas": [
+      0.049,
+      2.421
+    ],
+    "fractional_parallax_error_gt_0p2": 31,
+    "positive_errors": true,
+    "all_coordinates_parse": true,
+    "disposition": "retain both measurements, distinct row IDs, common name/dependency group, no assumption of independence; check source-level association before modelling"
+  },
+  "donlon": {
+    "rows": 26,
+    "source_commit": "6cb4e31f6b2e732f5973b024634507c2e4f59988",
+    "source_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
+    "header": [
+      "NAME",
+      "GL",
+      "GB",
+      "PX",
+      "PX_ERR",
+      "DIST",
+      "DIST_ERR",
+      "PMTOT",
+      "PMTOT_ERR",
+      "PB",
+      "PB_ERR",
+      "PBDOT",
+      "PBDOT_ERR",
+      "PBDOT_SHK",
+      "PBDOT_SHK_ERR",
+      "PBDOT_GR",
+      "PBDOT_GR_ERR",
+      "ALOS_PB",
+      "ALOS_PB_ERR"
+    ],
+    "units": [
+      "",
+      "(deg)",
+      "(deg)",
+      "(mas)",
+      "(mas)",
+      "(kpc)",
+      "(kpc)",
+      "(mas/yr)",
+      "(mas/yr)",
+      "(days)",
+      "(days)",
+      "(s/s)",
+      "(s/s)",
+      "(s/s)",
+      "(s/s)",
+      "(s/s)",
+      "(s/s)",
+      "(mm/s/yr)",
+      "(mm/s/yr)"
+    ],
+    "unique_source_ids": 26,
+    "invalid_required_fields": [],
+    "raw_file_rehosted": false,
+    "license": null,
+    "source_read_by_connector": true,
+    "paper_count_note": "Publisher abstract reports 27 binary sources; pinned v3 CSV returned 26 rows. Source-version difference unresolved; do not silently add or assume missing row. Confirm before WP4 external scoring."
+  },
+  "archived_blobs": [
+    {
+      "path": "data/development/ou2024_table1.csv",
+      "sha": "f5ea7a611ea9e7b6a1b0dfdb3c196dd2bce6c2e1",
+      "bytes": 1041
+    },
+    {
+      "path": "data/development/bovy_rix2013_table3.csv",
+      "sha": "4a20f8a857a4ca2566fe0527c0614cc026d0bff4",
+      "bytes": 1968
+    },
+    {
+      "path": "data/reserved/reid2019_table1.csv",
+      "sha": "ea2aad93a6724dc847df6a8cd164886379e9eb0e",
+      "bytes": 19127
+    }
+  ],
+  "limits": [
+    "No star-level crossmatch between Gaia catalogues",
+    "No independent row-by-row comparison Reid and Bovy preprint versus publisher tables",
+    "No covariance reconstruction",
+    "No likelihood fit or model scoring",
+    "No proof of statistical independence",
+    "External direct download route not run in container (DNS failure)"
+  ],
+  "archive_readback": {
+    "commit": "a1e9756fdd36c6daac0308623d2495a85f563d5c",
+    "blobs_verified": 3
+  }
+}

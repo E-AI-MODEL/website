@@ -1,0 +1,27 @@
+{
+  "prior_preflight": {
+    "original_reconstruction": {
+      "status": "passed",
+      "cases": [
+        "scenario_count",
+        "rotation",
+        "distance_modulus",
+        "inverse_projection",
+        "cold_circular",
+        "no_drift",
+        "jeans",
+        "integer_id",
+        "three_bad_CSVs",
+        "bin_bootstrap"
+      ],
+      "max_synthetic_projection_abs_error": 5.635673186399394e-16
+    },
+    "VOTable_64bit": true,
+    "bad_response_overflow_duplicate_float_ID_rejected": true,
+    "ambiguous_match_rejected": true
+  },
+  "MRT_exact_64bit_and_units": true,
+  "MRT_missing_Q_9999": true,
+  "negative_row_count_units_and_membership": true,
+  "IRSA_upload_int64_roundtrip_and_duplicate_rejection": true
+}

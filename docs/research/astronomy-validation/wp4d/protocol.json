@@ -1,0 +1,264 @@
+{
+  "version": "WP4d-v1.0",
+  "status": "frozen_before_external_model_scoring",
+  "date": "2026-11-29",
+  "parent_commit": "8a2ac93012dfcb471d2c51012733eb343c60dc72",
+  "locks": {
+    "protocol_blob": "70b3a0278d54a45587766ea08610f2570c2bb1a8",
+    "physics_blob": "1e0323f01d7ef6e75a878b44b1569bdc3c2c9173",
+    "primary_index_blob": "1dcb837355f93b50b16716c18f00981612370d50",
+    "extension_index_blob": "a4d7a051ffef53eec80084dc7b96e907c42978a6",
+    "extension_tree": "823eb665b4a5a31449131e5798bc0cca2c282409",
+    "reid_blob": "ea2aad93a6724dc847df6a8cd164886379e9eb0e",
+    "pulsar_blob": "db71bfb53b9ef4981bf01bef4dae5307cf083af3",
+    "source_fetch_blob": "38f4fc20f6a6f06a74a919008d764182d6859205"
+  },
+  "models": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "geometry": {
+    "R0_primary": 8.2,
+    "R0_support": [
+      8,
+      8.178,
+      8.2,
+      8.277
+    ],
+    "z_sun": 0.0208,
+    "coordinate_convention": "GC x toward solar cylindrical position, y direction of rotation, z north; left handed; heliocentric U toward center, V rotation, W north; tilt alpha=atan(zsun/R0). ICRS J2000 Galactic rotation matrix; no warp.",
+    "reid_R": [
+      4,
+      20
+    ],
+    "pulsar_R": [
+      0.5,
+      20
+    ],
+    "abs_z_max": 3,
+    "min_support_mass": 0.95,
+    "distance_grid_kpc": [
+      0.001,
+      200
+    ],
+    "distance_grid_n": 65536
+  },
+  "nuisance": {
+    "sigma_v": 10,
+    "sigma_arm": 5,
+    "L": 3,
+    "lag": 0,
+    "solar": "self_consistent",
+    "solar_uvw": [
+      11.1,
+      12.24,
+      7.25
+    ],
+    "solar_uvw_sigma": [
+      1.5,
+      2,
+      1
+    ],
+    "radio_lsr_uvw": [
+      10,
+      15,
+      7
+    ],
+    "sgra_pm": 6.411,
+    "sgra_pm_sigma": 0.008,
+    "sgra_peculiar_v_sigma": 2.23,
+    "pulsar_scatter": 0.5,
+    "dpm_rho": 0,
+    "gr_rho": 0,
+    "j1518_alt": false
+  },
+  "integration": {
+    "method": "scrambled Sobol marginalization over frozen posterior draws, distance and nuisance; no likelihood update of development parameters",
+    "seed_coarse": 20261202,
+    "seed_fine": 20261203,
+    "powers": [
+      13,
+      14,
+      16
+    ],
+    "family_delta_tolerance_nats_per_group": 0.05,
+    "rmse_relative_tolerance": 0.02,
+    "selection_grid_check": "32768 vs 65536 nodes; require same membership and domain mass difference <0.002"
+  },
+  "scenarios": {
+    "primary_log": {
+      "dev": "primary",
+      "prior": "log"
+    },
+    "primary_linear": {
+      "dev": "primary",
+      "prior": "linear"
+    },
+    "dev_fo_1": {
+      "dev": "fo_1",
+      "prior": "log"
+    },
+    "dev_fo_2": {
+      "dev": "fo_2",
+      "prior": "log"
+    },
+    "dev_fb_1": {
+      "dev": "fb_1",
+      "prior": "log"
+    },
+    "dev_fb_2": {
+      "dev": "fb_2",
+      "prior": "log"
+    },
+    "dev_w_1": {
+      "dev": "w_1",
+      "prior": "log"
+    },
+    "dev_w_2": {
+      "dev": "w_2",
+      "prior": "log"
+    },
+    "dev_rho_1": {
+      "dev": "rho_1",
+      "prior": "log"
+    },
+    "dev_rho_2": {
+      "dev": "rho_2",
+      "prior": "log"
+    },
+    "dev_Lscale_1": {
+      "dev": "Lscale_1",
+      "prior": "log"
+    },
+    "dev_Lscale_2": {
+      "dev": "Lscale_2",
+      "prior": "log"
+    },
+    "dev_stat_1": {
+      "dev": "stat_1",
+      "prior": "log"
+    },
+    "dev_stat_2": {
+      "dev": "stat_2",
+      "prior": "log"
+    },
+    "dev_R0_1": {
+      "dev": "R0_1",
+      "prior": "log"
+    },
+    "dev_R0_2": {
+      "dev": "R0_2",
+      "prior": "log"
+    },
+    "dev_R0_3": {
+      "dev": "R0_3",
+      "prior": "log"
+    },
+    "dev_H_1": {
+      "dev": "H_1",
+      "prior": "log"
+    },
+    "dev_H_2": {
+      "dev": "H_2",
+      "prior": "log"
+    },
+    "dev_bh_1": {
+      "dev": "bh_1",
+      "prior": "log"
+    },
+    "reid_disp_low": {
+      "dev": "primary",
+      "prior": "log",
+      "sigma_v": 5
+    },
+    "reid_disp_high": {
+      "dev": "primary",
+      "prior": "log",
+      "sigma_v": 20
+    },
+    "reid_arm_low": {
+      "dev": "primary",
+      "prior": "log",
+      "sigma_arm": 0
+    },
+    "reid_arm_high": {
+      "dev": "primary",
+      "prior": "log",
+      "sigma_arm": 10
+    },
+    "reid_dist_low": {
+      "dev": "primary",
+      "prior": "log",
+      "L": 1.5
+    },
+    "reid_dist_high": {
+      "dev": "primary",
+      "prior": "log",
+      "L": 6
+    },
+    "reid_lag": {
+      "dev": "primary",
+      "prior": "log",
+      "lag": -5
+    },
+    "reid_solar_sgra": {
+      "dev": "primary",
+      "prior": "log",
+      "solar": "sgra"
+    },
+    "pulsar_extra_low": {
+      "dev": "primary",
+      "prior": "log",
+      "pulsar_scatter": 0
+    },
+    "pulsar_extra_high": {
+      "dev": "primary",
+      "prior": "log",
+      "pulsar_scatter": 1
+    },
+    "pulsar_dpm_neg": {
+      "dev": "primary",
+      "prior": "log",
+      "dpm_rho": -0.5
+    },
+    "pulsar_dpm_pos": {
+      "dev": "primary",
+      "prior": "log",
+      "dpm_rho": 0.5
+    },
+    "pulsar_gr_neg": {
+      "dev": "primary",
+      "prior": "log",
+      "gr_rho": -0.5
+    },
+    "pulsar_gr_pos": {
+      "dev": "primary",
+      "prior": "log",
+      "gr_rho": 0.5
+    },
+    "pulsar_alt_J1518": {
+      "dev": "primary",
+      "prior": "log",
+      "j1518_alt": true
+    }
+  },
+  "score": {
+    "reid": "conditional on parallax and sky position: joint per-row 3-vector Gaussian mixture log density in pmE,pmN,vLSR; equal total weight per unique source_name; also raw row and arm strata; composite of marginal source predictions, not catalogue joint density",
+    "pulsar": "conditional on ancillary DIST, PMTOT, PB, PBDOT_GR; score observed PBDOT in acceleration units; separate corrected ALOS_PB plug-in diagnostic, never combine",
+    "metrics": [
+      "per_group_mean_composite_logscore",
+      "delta_vs_M0",
+      "per_observable_RMSE",
+      "signed_bias",
+      "50_and_90_percent_coverage",
+      "excluded_domain_counts"
+    ],
+    "no_refit": true,
+    "no_pooled_families": true,
+    "no_rank_selection": true,
+    "conclusion": "Descriptive comparison only; no significance or physical superiority claim. A consistent positive delta must occur in both families under all relevant prespecified scenarios, including integration stability; report all negative and inconclusive outcomes."
+  }
+}

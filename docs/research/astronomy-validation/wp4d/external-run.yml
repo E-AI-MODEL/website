@@ -1,0 +1,105 @@
+name: WP4d frozen external predictions
+on:
+  push:
+    branches: [research/wp4d-external-run]
+    paths: [.github/workflows/wp4d-external.yml]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4d/requirements.txt
+      - run: python docs/research/astronomy-validation/wp3/fetch_pulsars.py "$RUNNER_TEMP/binary_only.csv"
+      - run: python docs/research/astronomy-validation/wp4d/external_predict.py --preflight --pulsar "$RUNNER_TEMP/binary_only.csv" --out "$RUNNER_TEMP/wp4d"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4d-preflight
+          path: ${{ runner.temp }}/wp4d/
+          if-no-files-found: warn
+  score:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        scenario: ["primary_log","primary_linear","dev_fo_1","dev_fo_2","dev_fb_1","dev_fb_2","dev_w_1","dev_w_2","dev_rho_1","dev_rho_2","dev_Lscale_1","dev_Lscale_2","dev_stat_1","dev_stat_2","dev_R0_1","dev_R0_2","dev_R0_3","dev_H_1","dev_H_2","dev_bh_1","reid_disp_low","reid_disp_high","reid_arm_low","reid_arm_high","reid_dist_low","reid_dist_high","reid_lag","reid_solar_sgra","pulsar_extra_low","pulsar_extra_high","pulsar_dpm_neg","pulsar_dpm_pos","pulsar_gr_neg","pulsar_gr_pos","pulsar_alt_J1518"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - run: pip install -r docs/research/astronomy-validation/wp4d/requirements.txt
+      - run: python docs/research/astronomy-validation/wp3/fetch_pulsars.py "$RUNNER_TEMP/binary_only.csv"
+      - name: Score frozen predictions only
+        run: python docs/research/astronomy-validation/wp4d/external_predict.py --scenario "${{ matrix.scenario }}" --pulsar "$RUNNER_TEMP/binary_only.csv" --out "$RUNNER_TEMP/wp4d"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp4d-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/wp4d/
+          if-no-files-found: warn
+          compression-level: 6
+  archive:
+    needs: [preflight, score]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/wp4d-external-run
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wp4d-*
+          path: docs/research/astronomy-validation/wp4d/results
+      - name: Preserve all scenarios including numerical failures
+        working-directory: docs/research/astronomy-validation/wp4d
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path("results")
+          root.mkdir(exist_ok=True)
+          p=root/"wp4d-preflight/preflight.json"
+          pre=json.loads(p.read_text()) if p.exists() else None
+          cfg=json.loads(Path("protocol.json").read_text())
+          scores=[]
+          for name in cfg["scenarios"]:
+              f=root/("wp4d-"+name)/"result.json"
+              if not f.exists():
+                  scores.append({"scenario":name,"status":"missing"})
+                  continue
+              d=json.loads(f.read_text())
+              assert d["scenario"]==name and d["refit"] is False and d["raw_pulsar_data_archived"] is False
+              assert set(d["levels"][-1]["models"])==set(cfg["models"])
+              if pre:
+                  assert d["selection_counts"]==pre["selection_counts"]
+                  assert d["selection"]==pre["selection"]
+              scores.append({"scenario":name,"status":d["status"],"counts":d["selection_counts"],"integration_tests":d["integration_tests"],"power":d["levels"][-1]["power"],"selected_distance_support":d["levels"][-1]["selected_distance_support"],"models":{m:{k:v[k] for k in ["posterior_sha256","reid","pulsar","pulsar_corrected_diagnostic"]} for m,v in d["levels"][-1]["models"].items()},"sha256":hashlib.sha256(f.read_bytes()).hexdigest()})
+          result={"preflight":None if pre is None else {k:v for k,v in pre.items() if k!="selection"},"scenarios":scores,"completed":sum(x["status"]!="missing" for x in scores),"integration_stable":sum(x["status"]=="integration_stable" for x in scores),"refit":False,"raw_pulsar_data_archived":False}
+          (root/"index.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+          paths=sorted(f for f in root.rglob("*") if f.is_file() and f.name!="SHA256SUMS")
+          (root/"SHA256SUMS").write_text("".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+str(f.relative_to(root))+"\n" for f in paths))
+          print(json.dumps({k:result[k] for k in ["completed","integration_stable","refit"]}))
+          PY
+      - name: Preserve result bytes on isolated branch
+        run: |
+          git add docs/research/astronomy-validation/wp4d/results
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive frozen external prediction results without source catalogue mirrors'
+          git push origin HEAD:refs/heads/research/wp4d-external-run

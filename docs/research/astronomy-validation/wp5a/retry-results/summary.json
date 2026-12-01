@@ -1,0 +1,13 @@
+{
+  "status": "source_access_blocked",
+  "exact_Feng_reproduction": false,
+  "raw_catalogue_archived": false,
+  "gaia_join_complete": false,
+  "skowron_parent": {
+    "catalogue_rows": 3424,
+    "invalid_or_missing_ids": 0,
+    "ambiguous_ids": 0,
+    "usable_unique_positive_distances": 3424
+  },
+  "IR_status": "available"
+}

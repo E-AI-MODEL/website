@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "M0_JS_comparisons": 20,
+  "max_abs_JS_difference_kms": 1.4210854715202004e-13,
+  "normal_quantile_and_density": "passed",
+  "protocol_blob": "dc28c557a88fa4c5d3dd489092a696374b94de10",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "posterior_files_verified": 80,
+  "covariance_target_invariance": 59
+}
