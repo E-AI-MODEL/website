@@ -1,5 +1,7 @@
 # Plan van aanpak — Melkwegvalidatie
 
+> **Actuele stand (1 december 2026):** zie [CURRENT-STATUS.md](CURRENT-STATUS.md). De oorspronkelijke planstatus en voortgangsnotities hieronder zijn historisch; ze beschrijven de stand op het betreffende moment, niet de actuele uitvoeringsstatus. WP7 is voorbereid, geen onafhankelijke beoordeling voltooid.
+
 **Versie 0.1 | 29 november 2026 | onderzoeksplan, geen afgeronde wetenschappelijke validatie**
 
 ## Onderzoeksvraag
@@ -66,3 +68,6 @@ WP6d eerste externe FIRE-2-pilot m12f uitgevoerd: [resultaten](wp6d/M12F-RESULTS
 WP6d FIRE-2-replicatie uitgevoerd: [drie stelsels](wp6d/FIRE-REPLICATION-RESULTS.md). 16/16 snapshotdelen; 476.114 jonge sterdeeltjes, primaire contrastafwijkingen -14,525, -2,068, -2,532 km/s. Alle numerieke gates geslaagd. Benaderde krachtreferentie, geen exacte GIZMO-zwaartekracht, geen Cepheïden-mock of causale verklaring. Auriga, gepubliceerde krachtmodelvergelijking en WP7 blijven open.
 
 WP6d Au6 volledige externe krachtveld/mock-proef geslaagd: [resultaten](wp6d/AU6-SCIENCE-RESULTS.md). Alle 277 bestanden/804.707.820 catalogusregels, 4.119.929 geselecteerde jonge mocksterren uit 14.326 parent-ID's. Primair contrast -9,164 tegenover -4,374 km/s krachtveld bij overeenkomstige binradiï, verschil -4,789 km/s. Sterpopulatie en selectie beïnvloeden de uitkomst; twee primaire richtingen en gepaard geobserveerd/waar contrast ontbreken wegens radiale dekking. Geen Cepheïden-identificatie of causale verklaring. Parent- en footprintgevoeligheid, andere observers, FIRE-potentialen en onafhankelijke beoordeling blijven open.
+
+
+WP6d parentweging uitgevoerd: [resultaten](wp6d/AU6-PARENT-RESULTS.md). 35 checkpoints, 15 oorspronkelijke curves exact gereproduceerd, vier fixtures geslaagd. Primair contrastverschil -4,789 naar -2,752 km/s; jongste leeftijd -0,908 naar +2,074 km/s. De alternatieve weging is een gevoeligheidsproef, geen bewezen correctie. De uitgevoerde WP6d-scope is afgerond; WP7 overdracht en onafhankelijke beoordeling nog open. Zie [actuele synthese](CURRENT-STATUS.md) en [WP7 protocol](wp7/PROTOCOL.md).

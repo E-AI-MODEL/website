@@ -1,0 +1,56 @@
+# Melkwegvalidatie: stand van het onderzoek op 1 december 2026
+
+Dit overzicht geeft de actuele stand. Het oorspronkelijke plan, de eerdere statusnotities, de ruwe resultaten en de mislukte pogingen blijven bewaard. Een geslaagde rekentoets is geen bewijs dat een gekozen massamodel de echte Melkweg juist beschrijft.
+
+## Wat is uitgevoerd?
+
+| Werkpakket | Uitgevoerd resultaat | Wat nog ontbreekt |
+|---|---|---|
+| WP0 | Bevroren bron en bewijsarchief voor de uitgevoerde onderzoeken; WP1-archief gecontroleerd | De eerdere afzonderlijke tegenproef is niet volledig overgezet; volledige baseline-inventaris voor externe overdracht |
+| WP1 | 33.840 vergelijkingen van de oorspronkelijke functies binnen de oorspronkelijke toleranties | Onafhankelijke beoordeling; geen volledige browser- of empirische toets |
+| WP2 | 21 scenario's, eenheden en fysische aannames; aantoonbaar verschil tussen MN-schijf en exponentiële Q-dichtheid | Historische parameterherkomst, interpretatie en keuze eventuele correctie |
+| WP3 | Bron- en selectiecontroles, pulsartelling, catalogusgebruik zonder spiegeling | Exacte overlap van uiteindelijke Gaia-selecties, broncovariantie |
+| WP4a–e | Vijf bevroren modellen, optimalisatie/posterior, bloktoets, gevoeligheid, externe VLBI/pulsartoets en vergelijking met Põder/Feng | Geen modelwinnaar bewezen; werkcovariantie, prior- en modelafhankelijkheid, kleine niet-tekenstabiele scoreverschillen |
+| WP5a–b | Kandidaat-reconstructie van Feng, twee Gaia-leveringen, afstands- en geometriegevoeligheid | Exact lidmaatschap 903 publicatiesterren, veld-voor-veld IRSA-replay, ruimtelijke onzekerheid |
+| WP6a–d | Bekende waarheid, dynamische tegenproeven, exacte stationaire DF's, drie FIRE-2-stelsels en volledige Au6-mock, parentweging | Geen exacte GIZMO-kracht, representatieve Cepheïden-mock of causale verklaring; andere observers open |
+| WP7 | Voorbereiding brongebonden synthese en afzonderlijke beoordeling | Zelfstandig overdrachtspakket en werkelijk onafhankelijke reproductie/beoordeling nog niet voltooid |
+
+## Wat kunnen we nu zeggen?
+
+**De oorspronkelijke rekencode voert de gekozen analytische modellen nauwkeurig uit binnen de geteste scope.** Dat maakt een afwijking van de metingen niet automatisch een fout van de waarnemers. WP2 laat bijvoorbeeld zien dat de illustratieve Toomre-Q bij R=8,2 kpc 1,315 is met het exponentiële dichtheidsprofiel en 2,004 met de bijbehorende Miyamoto–Nagai-dichtheid, onder gelijk gehouden kappa en sigma. Dat verschil is concreet en vraagt een afzonderlijke beslissing over de publieksillustratie.
+
+**Geen van de vijf bevroren massamodellen reproduceert de positieve lokale contrastmaat uit Feng onder de primaire aannames.** Gepubliceerd contrast +5,310 km/s; M0–M4 -5,506, -4,647, -5,634, -6,272, -6,344 km/s. De contrastmaat was gekozen met kennis van de dip/bump, dus geen blinde ontdekking. M2 is interessant op de externe scores maar de kleinste pulsardelta wisselde van teken tussen integratieresoluties. Geen bewijs voor een algemene modelwinnaar.
+
+**De positieve contrastmaat is goed benaderd in de kandidaat-reconstructie.** IRSA +5,487608, AIP +5,486570 km/s, 899 geselecteerde sterren tegenover 903 in de publicatie, interpolatie-RMSE 0,626 km/s over 10 van 12 publicatiepunten. Alle twintig scenario's op beide leveringen dezelfde selectiehash; grootste binverschil 0,0062901 km/s. Dezelfde Gaia-waarnemingen zijn geen onafhankelijke detecties. De 20 oorspronkelijke scenario's zijn gevoeligheidsvarianten. Bij AIP is het sectorverschil +6,525374 km/s beschrijvend, zonder sectorspecifieke onzekerheidsanalyse. De gepaarde afstandsstapintervallen omvatten nul; dat bewijst niet dat afstandssystematiek afwezig is.
+
+**De reconstructie is aantoonbaar gevoelig voor dynamische aannames, waarnemingsgeometrie, tracerleeftijd en weging.** Bij exact geconstrueerde controles is het maximale snelheidsresidu 1,02131e-6 km/s. De ontworpen stroming plus asymmetrische selectie geeft +4,539 km/s bij vlakke krachtreferentie; de sterkste voorgeschreven dynamische verstoring geeft -3,745 tot +6,469 km/s in vier wedges. De contrastniveau-resolutieaudit heeft max 0,187474 km/s verschil en één tekenwisseling vlak bij nul. De drie exact stationaire DF's geven met de vaste gradiënten -0,932 tot +0,837 km/s contrast, met juiste gradiënten vrijwel nul. Deze gecontroleerde systemen tonen mogelijkheden, geen kansverdeling voor de Melkweg.
+
+| Extern stelsel, primaire leeftijd 20–300 Myr | Referentie op overeenkomstige binradiï | Reconstructie | Verschil |
+|---|---:|---:|---:|
+| FIRE m12f | 2,764 | -11,762 | -14,525 |
+| FIRE m12i | -3,332 | -5,400 | -2,068 |
+| FIRE m12m | -1,696 | -4,228 | -2,532 |
+| Auriga Au6 | -4,374 | -9,164 | -4,789 |
+| Au6, alternatieve gelijke parentweging | -4,382 | -7,134 | -2,752 |
+
+Alle waarden km/s; de laatste rij is een gevoeligheidsvariant van hetzelfde Au6-stelsel, geen vijfde stelsel. FIRE-referenties zijn benaderde ringkrachten van dezelfde snapshots; Au6 gebruikt gepubliceerde krachtvelden. De vier primaire oorspronkelijke verschillen zijn negatief, maar andere leeftijden/richtingen/wegingen kunnen een ander teken geven. Bij Au6 0–100 Myr verandert het verschil van -0,908 naar +2,074 km/s door de alternatieve parentweging. De mock is geen exacte Cepheïden-selectie. Geen causale verklaring van Feng, geen universele correctie of statistische frequentie uit vier simulaties.
+
+## Omvang zonder dubbeltelling
+
+FIRE: 16 volledige snapshotdelen, 640.306.812 simulatiedeeltjes en 476.114 geselecteerde jonge sterdeeltjes. Au6: 277 bestanden, 804.707.820 synthetische catalogusregels, 4.119.929 geselecteerde jonge mockregels uit 14.326 parent-ID's; primair 2.459.344 regels uit 8.743 parents. De 804 miljoen regels zijn geen 804 miljoen onafhankelijke waarnemingen. Au6 range-overdracht 27.401.388.032 bytes in de productiescan tegenover 167.388.712.960 bytes taromvang, 83,63% minder; de volledige bron blijft bij Durham. De meetfoutdiagnostiek telt 41.246 primaire gepaarde regels, maar beide contrasten zijn niet evalueerbaar wegens ontbrekende radiale dekking. Dit blijft een ontbrekend resultaat, niet een nul-effect.
+
+## Besluit voor vervolg
+
+Stop het toevoegen van nieuwe grootschalige catalogi als standaardroute. Rond WP7 af op een vastgelegde versie: controleer herkomst, maak een zelfstandig reproduceerbaar pakket, houd echte uitvoerreproductie apart van archiefcontrole en geef een afzonderlijke beoordelaar de onderzoeksvraag zonder gewenste conclusie. Maak drie beslissingen expliciet: welke correcties aan het huidige model zijn aantoonbaar nodig, welke fysische varianten verdienen een nieuwe vooraf vastgelegde toets, en welke uitspraken over Feng zijn houdbaar. De aangetoonde Q-profielinconsistentie kan afzonderlijk worden hersteld na beoordeling; geen massamodel kiezen of fit aanpassen op de reeds bekende Feng-contrastmaat.
+
+Nog uit te voeren mogelijke studies zijn geen opdracht om eindeloos door te rekenen. Geef voor ieder vervolg de beslisvraag, verwachte informatiewinst, noodzakelijke data, vaste stopcriteria en de uitkomst die een bestaande conclusie kan veranderen. De oorspronkelijke publicatie en het publieksmodel blijven ongewijzigd. Externe review en merge zijn niet uitgevoerd.
+
+## Bronnen binnen dit dossier
+
+- [WP1](wp1/README.md), [WP1 archief](wp1/ARCHIVE.md), [WP2](wp2/README.md), [WP3 audit](wp3/audit/README.md).
+- [WP4a protocol](wp4a/README.md), [WP4c vervolg](wp4c/EXTENSION-RESULTS.md), [WP4d](wp4d/RESULTS.md), [WP4e](wp4e/RESULTS.md).
+- [WP5a](wp5a/RESULTS.md), [WP5b](wp5b/RESULTS.md).
+- [WP6a](wp6a/RESULTS.md), [WP6b](wp6b/RESULTS.md), [WP6c](wp6c/RESULTS.md), [FIRE-replicatie](wp6d/FIRE-REPLICATION-RESULTS.md), [Au6 volledig](wp6d/AU6-SCIENCE-RESULTS.md), [Au6 parentweging](wp6d/AU6-PARENT-RESULTS.md).
+- [WP7 beoordelingsprotocol](wp7/PROTOCOL.md).
+
+Deze synthese is een brongebonden zelfreview op de aangehaalde uitgevoerde resultaten, geen nieuw experiment of onafhankelijke beoordeling. De oorspronkelijke bronversies en archieven zijn leidend.
