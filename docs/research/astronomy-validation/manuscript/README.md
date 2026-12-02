@@ -4,7 +4,7 @@
 
 *Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force*
 
-The [research overview](../OVERVIEW.md) defines the scientific question. The complete package contains 42 files, transferred byte-for-byte from the locally verified archive.
+The [article overview](../OVERVIEW.md) defines the specific question addressed in this draft. The [resource description](../DATA-RESOURCE.md) and [findings index](../FINDINGS.md) describe the broader research collection. The complete v0.3 package contains 42 files, transferred byte-for-byte from the locally verified archive.
 
 | Document | Location |
 |---|---|
