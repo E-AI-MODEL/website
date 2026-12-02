@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "version": "0.3",
+  "date": "2026-12-01",
+  "title": "Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force",
+  "author": {
+    "name": "Hans Visser",
+    "status": "draft attribution; affiliation and correspondence pending"
+  },
+  "status": "research draft; not submitted or independently peer reviewed",
+  "doi": null,
+  "evidence": {
+    "repository": "https://github.com/E-AI-MODEL/website",
+    "path": "docs/research/astronomy-validation",
+    "commit": "efc1a66ecb525714018ab1e21262d0d93c7b56d0",
+    "overview_commit": "c58c0353e28bd801cffbb5ca562ab31fa2cf3ae0",
+    "overview_blob": "f17e5472704800ba040d65311708423df0a2044c",
+    "trend_results_blob": "e3a2e33f6771caa54a5ad39ed6c6a1160cc02b6f",
+    "spatial_summary_blob": "ed5627f3b7905866eb13f3fcacf78defa92f31ce",
+    "spatial_summary_sha256": "64071b1bed725296a13a75a74ce32a0635473ecce380a59e031011f416aee85f",
+    "spatial_draws_sha256": "b6364136f629987a1986c89449bde6e0cbe3fc6691b9824a0ff642633fe50234",
+    "spatial_run_id": 46682345827,
+    "wp7_run_id": 46641124923,
+    "wp7_frozen_commit": "e1571938e8e8191457eab63a0508a020c53f25b4"
+  },
+  "documents": {
+    "article": "manuscript.pdf",
+    "supplement": "supplement.pdf",
+    "latex_sources": [
+      "manuscript.tex",
+      "supplement.tex",
+      "preamble.tex",
+      "references_main.tex",
+      "references_supplement.tex",
+      "references.tex",
+      "references.bib"
+    ],
+    "figure_provenance": "FIGURE-SOURCES.json",
+    "checksums": "SHA256SUMS",
+    "pages": {
+      "manuscript": 6,
+      "supplement": 10
+    }
+  },
+  "changes_from_v02": [
+    "New observed/model raw-affine-quadratic contrast figure in main article",
+    "Move existing simulation contrast figure to main article",
+    "Retain both exact tables and full force-matched curves in supplement",
+    "Add versioned citation, PDF, evidence and build metadata"
+  ],
+  "build": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "tex": "pdfTeX 1.40.26 (TeX Live 2025/dev/Debian), mnras.cls",
+    "source_date_epoch": 1796083200,
+    "script": "build.sh"
+  },
+  "checks": {
+    "plot_data_check": "passed",
+    "comparison_to_pinned_trend_results": {
+      "values": 47,
+      "max_absolute_difference_kms": 4.5207393384316674e-11
+    },
+    "original_large_simulations_rerun": false,
+    "independent_scientific_review_completed": false,
+    "third_party_redistribution_clearance_confirmed": false,
+    "unchanged_csv_files": 11,
+    "vector_figures": 11,
+    "visual_pages_reviewed": {
+      "article": 6,
+      "supplement": 10
+    },
+    "unresolved_citation_or_cross_reference_warnings": false,
+    "overfull_box_warnings": false,
+    "pdf_metadata_confirmed": true
+  },
+  "rights": "No raw third-party catalogue rows or source tables newly bundled; third-party redistribution review remains open."
+}

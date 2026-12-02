@@ -1,0 +1,175 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\input{preamble}
+\title[Local structure in the Galactic rotation curve]{Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force}
+\author[H. Visser]{Hans Visser\thanks{Author attribution, affiliation and correspondence details remain to be confirmed before submission.}\\
+\textit{Research project, The Netherlands}}
+\date{Research draft v0.3, 1 December 2026. Not submitted or peer reviewed.}
+\hypersetup{pdftitle={Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force},pdfsubject={Research draft v0.3; Cepheid rotation curves and force-matched simulation comparisons},pdfkeywords={Milky Way, classical Cepheids, Gaia DR3, rotation curve, radial force, Jeans equation, spatial bootstrap, FIRE-2, Auriga}}
+\begin{document}
+\maketitle
+\pagestyle{headings}
+\begin{abstract}
+We investigate whether the local dip and subsequent rise in the Milky Way rotation curve inferred from classical Cepheids can be interpreted directly as structure in the radial gravitational force. A candidate reconstruction of the Gaia DR3 analysis of Feng et al. retains 899 stars and agrees with ten supported published radii to an rms difference of $0.63\,\kms$. The outer-minus-inner velocity contrast is $5.49\,\kms$; after subtraction of a linear trend fitted outside the contrast radii it is $7.19\,\kms$ (published curve: $6.59\,\kms$). The mean curves of five smooth analytical mass models give contrasts between $-0.50$ and $0.78\,\kms$ after the same detrending. An ordinary star bootstrap and one of six spatial-block schemes satisfy a pre-specified 90 per cent support requirement for the detrended contrast; their conditional 95 per cent percentile ranges are $[4.14,9.90]$ and $[3.93,10.13]\,\kms$. The other spatial schemes have insufficient radial support, although their supported-draw percentile ranges also lie above zero. Applying the same Jeans estimator and contrast to young tracers in three FIRE-2 galaxies and the Aurigaia Au6 mock gives detrended reconstruction-minus-force differences of $-11.66$, $+1.46$, $+0.19$ and $-5.42\,\kms$. The resampling and simulation comparisons distinguish sampling sensitivity from departures of the estimator from the force reference. The local contrast is robust to the examined trend choices, but its attribution to the Galactic mass distribution is not unique. The analysis is retrospective and does not provide a global detection significance or a calibrated correction for the Milky Way.
+\end{abstract}
+\begin{keywords}
+Galaxy: kinematics and dynamics -- Galaxy: structure -- stars: variables: Cepheids -- methods: data analysis -- methods: numerical
+\end{keywords}
+
+\section{Introduction}
+A stellar rotation curve inferred from kinematics is an estimator of a gravitational quantity. It is not a direct measurement of the radial force. The distinction matters when fitting a smooth mass model to a curve with local structure: discrepancies may arise from the potential, from the tracer population and the inference procedure, or from both.
+
+Gaia-era rotation curves use several tracer populations and distance methods. Red-giant measurements provide precise constraints over a wide radial range \citep{eilers2019,poder2023,ou2024}. Classical Cepheids extend measurements of young stars with period--luminosity or period--Wesenheit distances \citep{mroz2019,ripepi2023}. \citet{feng2026} report a dip at approximately 10--11 kpc followed by a rise at 13--14 kpc. The authors also discuss earlier evidence for this feature and avoid the affected region in constructing their combined curve for mass modelling. The feature is not a discovery of the present work.
+
+The limits of Jeans inference are likewise established. \citet{koop2024} compare inferred circular speeds with force-based curves in simulated systems, including Auriga. \citet{ou2025} identify galaxy-dependent departures from the assumptions of Jeans modelling in FIRE-2 Latte simulations and their synthetic surveys. Orientation-dependent biases have also been examined in a barred Milky Way analogue \citep{yamaguchi2026}. A single radial trend or global rms residual cannot, however, describe every local shape difference between a reconstruction and a force reference.
+
+Here we focus on the local Cepheid feature. We use a candidate reconstruction of the published measurement procedure, a common contrast that removes an affine trend, and source-level resampling at several spatial scales. We evaluate the same contrast in controlled kinematic systems, integrated test-particle orbits, stationary distribution functions, and four externally produced simulated galaxies. The principal comparison is between a tracer-based estimate and an azimuthally averaged force reference, not between different theories of gravity.
+
+The study originated in the verification of an existing analytical Milky Way model. This provides a fixed computational baseline and five restricted mass-model variants. The mathematical verification, physical assumptions, multi-probe model fits and their full evidence records are retained in the technical supplement. The present analysis does not select a new Galactic mass model. The contrast radii were selected after the Cepheid feature was reported, and the additional analyses were specified before their individual computations; the overall design is retrospective.
+
+\section{Methods}
+\subsection{Gravitational reference and tracer estimator}
+For an axisymmetric potential, the circular speed in the midplane is $v_c^2(R)=R\partial\Phi(R,0)/\partial R$. For non-axisymmetric systems we use the speed associated with the azimuthally averaged midplane radial acceleration,
+\begin{equation}
+ v_{\rm ref}(R)=\sqrt{-R\langle a_R(R,0,\phi)\rangle_\phi}.
+ \label{eq:force}
+\end{equation}
+This is not a claim that a unique local circular orbit exists in the non-axisymmetric field.
+
+The steady, axisymmetric radial Jeans equation relates the radial force to the density $\nu$ and velocity moments of a collisionless population. Neglecting the mixed vertical moment gradient and taking $\nu\propto\exp(-R/R_d)$ and $\langle v_R^2\rangle\propto\exp(-2R/R_\sigma)$ gives the estimator used throughout \citep{feng2026},
+\begin{equation}
+ \widehat v_J^2(R)=\langle v_\phi^2\rangle-\langle v_R^2\rangle
+ \left(1-\frac{R}{R_d}-\frac{2R}{R_\sigma}\right),
+ \label{eq:jeans}
+\end{equation}
+with $R_d=4\,\kpc$ and $R_\sigma=27.3\,\kpc$. We use uncentred second moments rather than dispersions about the sample mean. The estimator is held fixed across the comparisons, including systems that violate its assumptions. The radial bins have width 1 kpc from 6 to 18 kpc, require at least five rows and are represented by their mean radii. Comparisons interpolate linearly between supported adjacent bins; they do not bridge missing bins or extrapolate.
+
+\subsection{Gaia DR3 candidate reconstruction}
+We obtain the 15,021-row Gaia DR3 variability parent table and join all 13,077 sources classified as classical Cepheids (DCEP) to Gaia source astrometry. The primary optical distance relation is $W=G_{\rm mag}-1.90(G_{\rm BP}-G_{\rm RP})$ and $M_W=\alpha+\beta\log_{10}(P/{\rm d})$. The coefficients $(\alpha,\beta)$ are $(-2.744,-3.391)$ for fundamental pulsators and $(-3.224,-3.588)$ for first overtones. Distances in kpc are $10^{(W-M_W-10)/5}$. We use the explicit single-mode interpretation, circular sky-exclusion approximations, RUWE below 1.4 and at least eight combined radial-velocity transits. The published membership and exact masks were not recovered; the sample size is an outcome of these choices, not a fitting target.
+
+The Galactocentric transformation uses $R_0=8.275\,\kpc$, $z_0=0.025\,\kpc$ and the adopted heliocentric velocity correction $(U,V,W)=(11.1,250.2,7.9)\,\kms$. Here $V$ is the total solar azimuthal velocity. We select $R>6\,\kpc$, $|\phi|\leq30^\circ$, $|z|\leq0.5\,\kpc$ and $|v_z|\leq100\,\kms$. Twenty specified candidate scenarios vary selection, distance, reference-frame and Jeans settings. The infrared comparison uses the distance catalogue of \citet{skowron2025}; it is performed on matched membership before changing radial grouping or reselecting sources.
+
+The two complete catalogue deliveries, from NASA/IPAC IRSA and AIP Gaia, share the same underlying Gaia observations. Their selected source-ID hashes agree for all twenty scenarios, but their canonical astrometric value hashes differ. We therefore preserve them as separate candidate inputs, not as identical tables or independent measurements. The spatial analysis below uses the exact pinned AIP values and parent-table hash.
+
+\subsection{Local contrast and trend subtraction}
+\label{sec:contrast}
+Define the signed contrast, in $\kms$, by
+\begin{align}
+ C[v]={}&\tfrac12\{v(13.50)+v(14.46)\}\nonumber\\
+        &-\tfrac12\{v(10.52)+v(11.42)\},
+ \label{eq:raw}
+\end{align}
+where the arguments are radii in kpc. The difference in the mean radii of the two groups is 3.01 kpc. A constant offset cancels, but an overall slope does not. We fit an unweighted affine trend $p_1(R)=a_1+b_1R$ to five sideband radii, 7.49, 8.48, 9.50, 15.21 and 15.88 kpc. The primary trend-adjusted contrast is
+\begin{equation}
+ C_{\rm lin}[v]=C[v-p_1]=C[v]-3.01\,\kpc\, b_1.
+ \label{eq:lin}
+\end{equation}
+We also fit a quadratic on these five radii and an affine trend on all ten common comparison radii (including 12.50 kpc); leave-one-anchor-out calculations test sensitivity to the sideband choice. A sideband at 15.21 kpc may still be affected by the feature. None of these operators removes arbitrary smooth curvature or uniquely separates a physical feature from selection effects.
+
+For simulations, each force curve is evaluated at the mean radii of its corresponding tracer bins before interpolation. With the same trend operator applied to both curves,
+\begin{equation}
+ \Delta C_{\rm lin}=C_{\rm lin}[\widehat v_J]-C_{\rm lin}[v_{\rm ref}].
+ \label{eq:bias}
+\end{equation}
+The same definition is used for raw and quadratic contrasts. The retrospective trend analysis replays 550 archived raw contrasts with maximum absolute discrepancy $2.51\times10^{-12}\,\kms$. Affine and quadratic null curves return zero to numerical precision. All 611 recorded curves, including unsupported cases, are retained in the results archive; 580 support the new sideband contrasts. These curves reuse populations and model fits and are not independent measurements.
+
+\subsection{Spatial resampling and support}
+\label{sec:bootstrap}
+We retrieve the exact AIP astrometric table and variability parent again. The original source-value and membership hashes match; all 36 full-sample and sector bins reproduce the archived values and contrast estimates. The resampling protocol was fixed before this retrieval. All 899 selected stars enter the resampling population; 893 fall in the 6--18 kpc bin interval.
+
+The reference scheme resamples individual stars with replacement. Six alternatives resample occupied square cells in the Galactocentric $(x,y)$ plane, using side lengths 0.5, 1 and 2 kpc and origins $(0,0)$ and $(s/2,s/2)$ for side length $s$. For each of the 2000 replicates per scheme, the original number of occupied cells is drawn with replacement. All stars in a selected cell have its multiplicity. We recompute weighted mean radii, velocity moments, the Jeans curve, interpolation and each trend fit in every draw. At least five distinct original stars and five weighted rows are required per bin. Identical replicate weights are used for the full selection and its two azimuthal half-sectors.
+
+An interval is reported under the protocol only if the original contrast is supported and at least 90 per cent of the replicates are supported. Otherwise, conditional percentiles are reported as diagnostics with their valid-draw fractions. This 90 per cent rule is a reporting criterion, not a calibration of coverage. Leave-one-occupied-cell-out calculations measure leverage. This resampling addresses sensitivity to spatially clustered tracers in the observed footprint; it does not propagate all astrometric, distance, selection or dynamical systematics. Neither the percentile ranges nor the fraction of non-positive replicates provide a blind-detection $p$-value.
+
+\subsection{Analytical mass models}
+The five specified models use a Miyamoto--Nagai disc, a Hernquist bulge and an NFW-family halo \citep{mn1975,hernquist1990,nfw1997}. M0 is the fixed original model. M1 varies the three component masses; M2 also varies halo concentration; M3 adds the two disc scale parameters. M4 has the same six free parameters as M3 but fixes the inner halo density slope to zero rather than one. The concentration convention $c_2=r_{200}/r_{-2}$ is shared between the two halo shapes. These restricted models are not a comprehensive search over Galactic mass distributions.
+
+The fitting data comprise 28 rotation bins with $R\leq20$ kpc from \citet{ou2024} and 43 vertical-force estimates at $|z|=1.1$ kpc from \citet{bovyrix2013}. The primary independent log-uniform parameter priors and working covariance assumptions were fixed before fitting. Reserved maser and binary-pulsar measurements \citep{reid2019,donlon2025} are used only for prediction tests. The known P\~oder and Feng curves are diagnostics, not blind tests. The supplement specifies the covariance, parameter bounds and fitting results. We apply the contrast to the posterior mean curves rather than treating those curves as posterior contrast distributions.
+
+\subsection{Controlled systems and simulation comparisons}
+We first examine moment-matched kinematic samples, planar orbits in a logarithmic potential with a rotating spiral perturbation, and exactly stationary planar distribution functions. These controls distinguish the implementation of equation~(\ref{eq:jeans}) from its physical assumptions. The orbit experiment uses the same 16,384 tracers at two times and three perturbation amplitudes; the initial conditions are not equilibrium distribution functions. The stationary controls separately vary the radial tracer and dispersion gradients in a fixed flat-force potential. The supplement provides the equations and numerical checks.
+
+The external simulation analysis uses the three FIRE-2 Latte Core targets m12f, m12i and m12m at snapshot 600 ($z=0$), and the Aurigaia Au6 level-3 HITS mock, observer 030 \citep{wetzel2023,wetzel2025,grand2018}. The targets were selected before their contrast results were calculated. For FIRE we use all mass species and snapshot shards and calculate an approximate midplane force from azimuthally averaged softened mass rings. For Au6 we use the published potential and acceleration grids, checking the units and overlap between Cartesian and polar products. Neither reference is represented as an exact replay of the original gravity solver.
+
+Primary young-tracer ages are 20--300 Myr, with alternatives 0--100 and 0--500 Myr. The geometric cuts are $6\leq R<18$ kpc, $|z|\leq0.5$ kpc and $|v_z|\leq100\,\kms$. FIRE uses all azimuths and four fixed $30^\circ$ half-width wedges. Au6 uses all available mock azimuths and the same wedge definitions, but has a strongly non-uniform footprint. Its repeated mock-star parents are also examined by assigning equal total weight per parent within each radial bin and group, requiring at least five distinct parents. This changes the estimand, not necessarily its accuracy for the intended observational population. None of these age selections is an exact Cepheid survey simulation.
+
+\section{Results}
+\subsection{Reconstruction and local shape}
+The AIP candidate retains 899 stars, compared with the reported 903; 893 enter the twelve radial bins. Across the ten supported published radii the interpolation rms difference is $0.63\,\kms$ (Fig.~\ref{fig:cepheids}). The maximum corresponding bin speed difference between the two Gaia deliveries over all twenty scenarios is $0.0063\,\kms$. This agreement supports procedural robustness to these two deliveries, not independence from shared Gaia systematics.
+
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{cepheid.pdf}
+\caption{Top: reconstructed AIP candidate curve with marginal per-bin bootstrap standard deviations and the original M0 reference. Bottom: interpolated AIP minus published Feng speeds at ten supported radii. Error bars do not represent total uncertainty; the residuals use the same underlying Gaia observations.}
+\label{fig:cepheids}
+\end{figure}
+
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{observational_contrast.pdf}
+\caption{Local velocity contrasts before and after trend subtraction, for the published Feng curve, the two candidate reconstructions and the five specified model mean curves (primary log-prior analysis, M0 fixed). Symbols give point estimates, not error bars; AIP and IRSA reuse Gaia observations. Both detrended contrasts use the same five sidebands. Exact numerical values are in the supplement.}
+\label{fig:obscontrast}
+\end{figure}
+
+Subtracting the affine trend increases the reconstructed contrast from 5.49 to $7.19\,\kms$. Relative to that trend the mean inner residual is $-3.02\,\kms$ and the mean outer residual is $+4.17\,\kms$. A quadratic fit gives $6.08\,\kms$; an affine fit including all ten radii gives $6.20\,\kms$. Removing one sideband at a time gives $6.38$--$8.08\,\kms$. The published curve behaves similarly (Fig.~\ref{fig:obscontrast}; exact values in the supplement). Of the twenty AIP selection and inference variants, all nineteen supporting the sideband fit have positive $C_{\rm lin}$, spanning 0.51--8.13 $\kms$. The all-azimuth variant gives the smallest contrast. The heliocentric-wedge variant lacks sideband support. We retain that missing result rather than changing the radii.
+
+The five model mean curves have much smaller detrended contrasts than the candidate and published curves. The difference to the Feng curve decreases from 9.96--11.65 $\kms$ in the raw contrast to 5.81--7.09 $\kms$ after linear detrending. The discrepancy is therefore partly a slope difference, but is not removed by correcting the slope. Across 145 archived model-scenario curves the affine-adjusted contrast lies between $-0.62$ and $+0.79\,\kms$. This is a comparison of specified model mean shapes, not a rejection of all smooth mass distributions or a posterior probability of a feature.
+
+\subsection{Resampling stability and radial support}
+\begin{figure*}
+\centering\includegraphics[width=0.88\textwidth]{spatial_contrast.pdf}
+\caption{Spatial and individual-star resampling of the AIP candidate. Left: median and 2.5--97.5 percentiles of the detrended contrast among supported draws, with the original estimate marked by a vertical dashed line. Filled symbols meet the pre-specified support criterion; open symbols show diagnostic ranges only. Right: proportion of supported draws for the raw and affine-adjusted contrasts. Every scheme has 2,000 attempted draws; schemes reuse the same 899 stars.}
+\label{fig:spatial}
+\end{figure*}
+The individual-star bootstrap and the shifted 0.5-kpc cell scheme satisfy the 90 per cent criterion for the affine contrast (93.65 and 90.70 per cent supported). The corresponding conditional percentile ranges are $[4.14,9.90]$ and $[3.93,10.13]\,\kms$. The remaining five cell schemes support 72.00--89.85 per cent of draws. Their conditional ranges are all positive, but the missing support prevents reporting them as eligible intervals (Fig.~\ref{fig:spatial}). Across all 1,069 leave-one-cell-out calculations the contrast is supported and positive, ranging from 6.01 to $8.30\,\kms$. This shows that the observed contrast is not driven solely by any single occupied cell in the tested grids.
+
+All seven raw-contrast schemes meet the support criterion, with percentile lower limits from 1.33 to $2.90\,\kms$. The additional anchors make detrended comparisons more demanding. The distinction between a stable contrast when measurable and the probability of retaining adequate radial coverage is important: simply discarding the unsupported replicates would conceal the latter.
+
+The negative and non-negative azimuthal sectors contain 408 and 491 stars. Their raw contrasts are 1.53 and $8.06\,\kms$, a descriptive difference of $6.53\,\kms$. At the coarser spatial scales, the raw sector-difference support falls to about 48 per cent and its conditional ranges can include zero. The negative sector lacks the required anchors even in the original sample, so a detrended sector difference is not available. The analysis supports neither a precise trend-adjusted sector asymmetry nor a claim of azimuthal invariance.
+
+The paired optical/infrared calculation provides a separate sensitivity test: among 1,972 jointly supported replicates of 2,000, the difference between the regrouped infrared and matched optical raw contrasts has median $-0.13\,\kms$ and conditional range $[-1.96,1.64]\,\kms$. Both individual contrasts remain positive over their reported percentile ranges. This constrains the specific distance substitution, rather than ruling out distance systematics generally.
+
+\subsection{Known-force controls}
+The six moment-matched controls reproduce their specified reference curves with maximum bin discrepancy $1.03\times10^{-6}\,\kms$. In a separate designed example, antisymmetric streaming combined with unequal spatial sampling produces a raw contrast of $+4.54\,\kms$ despite a flat reference. This establishes a possible estimator response, not the physical origin of the Cepheid feature.
+
+The orbit experiment produces raw wedge contrasts from $-3.75$ to $+6.47\,\kms$ at 1 Gyr for the strongest prescribed perturbation. A nonzero contrast also occurs in the unperturbed finite-sample control. A two-resolution audit of 150 jointly supported contrasts finds a maximum change of $0.19\,\kms$, with one sign reversal close to zero. The strongest wedge effects are larger than the tested integration sensitivity.
+
+In the stationary planar controls, using the true radial gradients returns the flat reference to numerical precision (maximum residual $1.77\times10^{-11}\,\kms$ over 36 analytic ring results). Substitution of the fixed gradients in equation~(\ref{eq:jeans}) produces raw contrasts of $+0.84$, $+0.21$ and $-0.93\,\kms$ for the three chosen distributions. Gradient mismatch can therefore alter a local contrast even without time dependence. These particular stationary examples yield smaller contrasts than the observed candidate.
+
+\subsection{Local shape differences in external simulations}
+The three FIRE snapshots contain 640.3 million simulation particles, of which 55.4 million are star particles. The primary selections retain 86,767, 53,777 and 125,904 star particles. The Au6 catalogue scan covers 804.7 million mock rows; the primary group has 2,459,344 rows from 8,743 parent IDs. These rows are not independent observations or distinct galaxies.
+
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{simulation_contrast.pdf}
+\caption{Raw and trend-adjusted primary contrast differences. Removing the slope changes the sign in m12i and m12m; the Au6 equal-parent result shows sensitivity to mock-row weighting. These are point estimates from four simulated galaxies, not a population distribution.}
+\label{fig:simcontrast}
+\end{figure}
+
+All four primary raw contrast differences are negative. After subtracting the affine trends, the m12i and m12m differences change sign (Fig.~\ref{fig:simcontrast}; exact values in the supplement). The quadratic sensitivity likewise yields positive differences in these two cases. The negative difference persists in m12f and Au6. Thus a uniform negative bias in the raw contrast does not imply a uniform negative error in the local shape. The largest detrended differences are comparable to or larger than the measured Cepheid contrast; the near-zero m12m affine difference should not be overinterpreted. The individual matched curves are provided in the technical supplement.
+
+
+Age selection and orientation change the reconstructed contrasts. For example, the youngest m12i selection has a detrended difference of $+7.73\,\kms$, whereas the primary selection has $+1.46\,\kms$. In Au6 the youngest sample changes from $-3.77$ to $+0.43\,\kms$ after equal-parent weighting. The primary Au6 difference changes from $-5.42$ to $-2.70\,\kms$ under the same weighting. About 90 per cent of the primary mock rows fall in one wedge; the 90- and 180-degree primary wedge contrasts are unsupported. These results illustrate the importance of footprint and weighting rather than identify a preferred correction.
+
+The FIRE force reference passes the recorded ring, grid-resolution and cutoff checks. Changing the softening from 0.1 to 0.2 kpc changes some speeds by up to $1.28\,\kms$, while the archived raw contrast changes by less than $0.132\,\kms$ for m12i and m12m. For Au6, the maximum speed difference in the Cartesian/polar overlap is $0.023\,\kms$ and the potential-gradient check differs by up to $0.63\,\kms$. These tests support the specific reference implementations, but do not validate them against every approximation to the source solver.
+
+\section{Discussion}
+The common detrending operator changes the interpretation of both sides of the comparison. The positive Cepheid contrast is not a consequence of the overall declining curve: removing the decline increases the measured contrast. The tested analytic model means retain little of the same shape. In the simulated systems, by contrast, the sign of a raw reconstruction-minus-force difference does not reliably identify the sign of the local shape difference. This separates two questions that a global goodness-of-fit statistic or an unadjusted four-radius contrast can conflate.
+
+The bootstrap adds a source-level check rather than simply propagating independent marginal bin uncertainties. It demonstrates positive contrast ranges among supported draws for every tested resampling geometry, and the leave-one-cell-out analysis rules out a single occupied cell as the sole driver within those grids. The loss of radial support at larger block sizes is itself a result. We do not regard the conditional ranges from incomplete-support schemes as unconditional confidence intervals. Distance errors, common calibration shifts, the selection function and the physical Jeans assumptions remain outside this uncertainty calculation.
+
+Previous analyses of FIRE and Auriga already show that Jeans-inferred speeds depend on dynamics and tracer selection \citep{koop2024,ou2025}. The present contribution is the application of the same retrospectively chosen local, slope-adjusted diagnostic to a Cepheid reconstruction, specified mass-model mean curves and force-matched young-tracer samples. The sign changes after detrending, the support losses in the spatial bootstrap and the dependence on mock-parent weighting are explicit outcomes of this comparison. The simulation samples and several of the source products overlap with prior work; they are not new independent cosmological realizations. Priority for the particular local diagnostic has not been established by an exhaustive literature review.
+
+The analytical baseline provides an additional distinction. Its numerical functions pass 33,840 comparisons, but the illustrative Toomre $Q$ uses an exponential surface density inconsistent with the adopted disc potential. At the model radius 8.2 kpc, changing to the projected Miyamoto--Nagai density changes illustrative $Q$ from 1.32 to 2.00 with the original velocity dispersion and epicyclic frequency retained. Moreover, the entire disc midplane rotation curve is invariant at fixed $a+b$ and disc mass, whereas its vertical force changes. These are model-specific results. Multi-probe fits are preferable to inferring all physical parameters from the rotation curve alone \citep{mcmillan2017}. The fitted models here do not establish a general winner: predictive performance trades off across development families, and the small improvement in reserved pulsar prediction is sensitive to numerical integration. Further parameter estimates and fit diagnostics are in the supplement.
+
+The comparison is limited to five specified smooth model families, four external simulated systems and one age-based tracer proxy; it does not locate the origin of the real Galactic feature. The fixed-radius operator is retrospective and its support depends on the footprint. A future attribution test would need a more faithful Cepheid selection and observational forward model, repeated simulated observers and epochs, and a measured or validated systematic covariance. Such a test should compare both true radial-force structure and tracer-driven reconstruction structure, rather than fit the observed contrast alone.
+
+\section{Conclusions}
+The candidate reconstruction retains a local positive contrast of $7.19\,\kms$ after linear trend removal, whereas the five tested analytical model means have contrasts between $-0.50$ and $+0.78\,\kms$. The contrast remains positive under quadratic detrending and all tested single-cell deletions. The spatial bootstrap provides two eligible conditional percentile ranges and exposes a substantial loss of radial support in other schemes; the detrended azimuthal sector difference remains unmeasurable with the chosen anchors.
+
+In the four external simulated systems, subtracting the trend changes the sign of the reconstruction-minus-force contrast in two cases. Age, orientation and mock-parent weighting change the result further. These findings demonstrate why a local residual between a mass model and an inferred rotation curve cannot be assigned uniquely to the mass distribution. They support treating the force and reconstruction comparisons as separate parts of Galactic model assessment. No specific physical explanation of the reported Cepheid feature or preferred dark-matter halo is inferred here.
+
+\section*{Acknowledgements and use of AI}
+This work uses data from ESA Gaia and its Data Processing and Analysis Consortium, AIP, NASA/IPAC, FIRE and Aurigaia. OpenAI ChatGPT and associated coding tools were used extensively for planning, implementation, review of protocols, execution, analysis and drafting under human direction. Responsibility rests with the author; author details, independent expert assessment and facility acknowledgements remain to be confirmed.
+
+\section*{Data availability}
+Code, protocols and derived outputs are pinned to Git commit \href{https://github.com/E-AI-MODEL/website/tree/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation}{\texttt{efc1a66}} (1 December 2026), including \path{review-followup/}. The supplement maps the original and new execution records. The versioned manuscript source package includes figure inputs, generation code and SHA-256 manifests. No large raw catalogues are bundled. External redistribution checks remain open; the archive merge is not a scientific review or clearance for distribution.
+\input{references_main}
+\label{lastpage}
+\end{document}

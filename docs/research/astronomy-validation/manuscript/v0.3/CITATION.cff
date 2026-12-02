@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this versioned research draft and its source archive; it is not peer reviewed. Author attribution is provisional pending author confirmation."
+title: "Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force"
+authors:
+  - family-names: Visser
+    given-names: Hans
+version: "0.3"
+date-released: 2026-12-01
+repository-code: https://github.com/E-AI-MODEL/website/tree/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation
+keywords:
+  - Milky Way
+  - classical Cepheids
+  - Gaia DR3
+  - rotation curve
+  - radial force
+  - Jeans equation
+  - spatial bootstrap
+  - FIRE-2
+  - Auriga
