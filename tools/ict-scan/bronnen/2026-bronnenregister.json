@@ -16,10 +16,10 @@
         ],
         "identityField": "provenance.file",
         "groupingRule": "Alleen een exact gelijk provenance.file of die exacte bestandsnaam gevolgd door de letterlijke scheiding \" / \" koppelt een verwijzing aan een bestandsidentiteit. Overige verwijzingen blijven afzonderlijk.",
-        "referenceCount": 530,
-        "recordCount": 64,
+        "referenceCount": 552,
+        "recordCount": 86,
         "groupedFileCount": 2,
-        "previousRecordCount": 51,
+        "previousRecordCount": 64,
         "notes": []
       },
       "notes": [
@@ -27,7 +27,8 @@
         "Twee expliciet vastgelegde bestandsidentiteiten bevatten samen 419 exacte verwijzingen; 49 overige verwijzingen zijn afzonderlijk behouden.",
         "Bronhouder, versie, rechten, toegestaan gebruik en goedkeuring zijn niet uit verwijsteksten afgeleid. Deze gegevens moeten nog worden beoordeeld.",
         "Zeven aanvullende bronidentiteiten voor het schoolbrede IAM-overzicht, M365-werkbladen en vier officiële Microsoft Learn-pagina's; nog geen formele goedkeuring.",
-        "Vijf extra openbare bronnen: licentietoewijzing, klasTeams, leerlingenbeleid en verwerkersovereenkomsten via Kennisnet. Geen schooltenanttoegang of ondertekende overeenkomst afgeleid."
+        "Vijf extra openbare bronnen: licentietoewijzing, klasTeams, leerlingenbeleid en verwerkersovereenkomsten via Kennisnet. Geen schooltenanttoegang of ondertekende overeenkomst afgeleid.",
+        "3 december 2026: 20 overeenkomstregistraties uit de DV-export, een afzonderlijke bevestiging van ToetsPers 4.1 en een exportbron toegevoegd. Brongebruiksclassificaties behouden; geen ondertekende documenten of persoonsgebonden gegevens toegevoegd."
       ]
     }
   },
@@ -1777,6 +1778,1020 @@
         "asOf": "2026-11-24",
         "note": "Door schoolleiding gemelde feiten; geen technische tenantmeting of formele juridische beoordeling."
       }
+    },
+    {
+      "id": "SRC-00065",
+      "name": "Verwerkersovereenkomsten · export 3 december 2026",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv"
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "contentSha256": "f23c7268ecbd9a50cd77634295c8b9106b61ca581516de89b70914e3b254cdff",
+      "omschrijving": "Momentopname van titels, leveranciers, statussen en laatste wijzigingen. Ondertekenstukken, bijlagen, geldigheidsduur en namen van beoordelaars of ondertekenaars staan buiten deze export.",
+      "statusverdeling": {
+        "Ondertekend": 16,
+        "Ingetrokken": 1,
+        "In behandeling": 3
+      },
+      "uniekeLeveranciers": 15,
+      "betrokkenRollen": "Leveranciers zoals vermeld in de export. Kennisnet beheert de dienst. Gemachtigde beoordelaar en bevoegd ondertekenaar zijn schoolrollen. De export noemt geen personen."
+    },
+    {
+      "id": "SRC-00066",
+      "name": "VanDijk V1.4. 2026 Verwerkersovereenkomst (Edu-V 4.1)",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 2"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 2
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Van Dijk",
+      "KvK leverancier": "05010273",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-11-20 15:17:30",
+      "sourceFields": {
+        "Naam": "VanDijk V1.4. 2026 Verwerkersovereenkomst (Edu-V 4.1)",
+        "Naam leverancier": "Van Dijk",
+        "KvK leverancier": "05010273",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-11-20 15:17:30"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00067",
+      "name": "Noordhoff - Nieuwe Verwerkersovereenkomst - Voortgezet Onderwijs - April26",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 3"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 3
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Noordhoff",
+      "KvK leverancier": "02031391",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-11-20 15:16:57",
+      "sourceFields": {
+        "Naam": "Noordhoff - Nieuwe Verwerkersovereenkomst - Voortgezet Onderwijs - April26",
+        "Naam leverancier": "Noordhoff",
+        "KvK leverancier": "02031391",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-11-20 15:16:57"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "additionalCandidates",
+          "targetId": "A-018",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 3",
+          "note": "Leverancier komt overeen. Welke producten de overeenkomst dekt staat nog open."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00068",
+      "name": "Dia LVS en Diaplus 2026 Diataal B.V.",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 4"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 4
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "DIATAAL B.V.",
+      "KvK leverancier": "52835731",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-11-20 15:16:31",
+      "sourceFields": {
+        "Naam": "Dia LVS en Diaplus 2026 Diataal B.V.",
+        "Naam leverancier": "DIATAAL B.V.",
+        "KvK leverancier": "52835731",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-11-20 15:16:31"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-001",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 4",
+          "note": "Bron voor contractcontrole. De dekking of geldende versie moet worden bevestigd."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00069",
+      "name": "Verwerkersovereenkomst diensten Kennisnet - versie 3.0",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 5"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 5
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Stichting Kennisnet",
+      "KvK leverancier": "27244834",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-11-20 15:15:58",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst diensten Kennisnet - versie 3.0",
+        "Naam leverancier": "Stichting Kennisnet",
+        "KvK leverancier": "27244834",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-11-20 15:15:58"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00070",
+      "name": "ToetsPers verwerkersovereenkomst 2.1",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 6
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Toetspers B.V.",
+      "KvK leverancier": "86894501",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-11-20 15:08:25",
+      "sourceFields": {
+        "Naam": " ToetsPers verwerkersovereenkomst 2.1",
+        "Naam leverancier": "Toetspers B.V.",
+        "KvK leverancier": "86894501",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-11-20 15:08:25"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-016",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+          "note": "Bron voor contractcontrole. De export vermeldt de status op de peildatum."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00071",
+      "name": "Plenda verwerkingsovereenkomst 4.0 2026",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 7"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 7
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Plenda B.V.",
+      "KvK leverancier": "76717526",
+      "status": "Ingetrokken",
+      "laatstGewijzigd": "2026-11-10 06:00:02",
+      "sourceFields": {
+        "Naam": "Plenda verwerkingsovereenkomst 4.0 2026",
+        "Naam leverancier": "Plenda B.V.",
+        "KvK leverancier": "76717526",
+        "Status": "Ingetrokken",
+        "Laatst gewijzigd": "2026-11-10 06:00:02"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00072",
+      "name": "Verwerkersovereenkomst 4.1 - JoJoschool BV - 3.1 - 3aug2026",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 8"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 8
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "JoJoschool B.V.",
+      "KvK leverancier": "69785759",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-09-15 04:00:02",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst 4.1 - JoJoschool BV - 3.1 - 3aug2026",
+        "Naam leverancier": "JoJoschool B.V.",
+        "KvK leverancier": "69785759",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-09-15 04:00:02"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-006",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 8",
+          "note": "Bron voor contractcontrole. De export vermeldt de status op de peildatum."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00073",
+      "name": "Verwerkersovereenkomst Sportfolio App & Portfolio App",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 9"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 9
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Sportfolio App",
+      "KvK leverancier": "89143337",
+      "status": "In behandeling",
+      "laatstGewijzigd": "2026-08-26 13:05:01",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst Sportfolio App & Portfolio App",
+        "Naam leverancier": "Sportfolio App",
+        "KvK leverancier": "89143337",
+        "Status": "In behandeling",
+        "Laatst gewijzigd": "2026-08-26 13:05:01"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00074",
+      "name": "Verwerkersovereenkomst digitale leermiddelen 2026-2027",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 10"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 10
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "ThiemeMeulenhoff B.V.",
+      "KvK leverancier": "02067077",
+      "status": "In behandeling",
+      "laatstGewijzigd": "2026-08-20 15:21:05",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst digitale leermiddelen 2026-2027",
+        "Naam leverancier": "ThiemeMeulenhoff B.V.",
+        "KvK leverancier": "02067077",
+        "Status": "In behandeling",
+        "Laatst gewijzigd": "2026-08-20 15:21:05"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00075",
+      "name": "AURA Software v4.0-A25-07",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 11"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 11
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Aura Software B.V.",
+      "KvK leverancier": "30100467",
+      "status": "In behandeling",
+      "laatstGewijzigd": "2026-04-30 11:45:42",
+      "sourceFields": {
+        "Naam": "AURA Software v4.0-A25-07",
+        "Naam leverancier": "Aura Software B.V.",
+        "KvK leverancier": "30100467",
+        "Status": "In behandeling",
+        "Laatst gewijzigd": "2026-04-30 11:45:42"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-011",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 11",
+          "note": "Bron voor contractcontrole. De export vermeldt de status op de peildatum."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00076",
+      "name": "WOLF Verwerkersovereenkomst versie 2025",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 12"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 12
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Stichting Cito Instituut voor Toetsontwikkeling",
+      "KvK leverancier": "09103470",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-02-24 09:13:19",
+      "sourceFields": {
+        "Naam": "WOLF Verwerkersovereenkomst versie 2025",
+        "Naam leverancier": "Stichting Cito Instituut voor Toetsontwikkeling",
+        "KvK leverancier": "09103470",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-02-24 09:13:19"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00077",
+      "name": "Verwerkersovereenkomst 4.1 VO",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 13"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 13
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "L.C.G. Malmberg B.V.",
+      "KvK leverancier": "16026989",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-02-24 09:11:38",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst 4.1 VO",
+        "Naam leverancier": "L.C.G. Malmberg B.V.",
+        "KvK leverancier": "16026989",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-02-24 09:11:38"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00078",
+      "name": "Dia leerlingvolgsysteem en adaptief oefenmateriaal",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 14"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 14
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "DIATAAL B.V.",
+      "KvK leverancier": "52835731",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2026-02-24 09:01:06",
+      "sourceFields": {
+        "Naam": "Dia leerlingvolgsysteem en adaptief oefenmateriaal",
+        "Naam leverancier": "DIATAAL B.V.",
+        "KvK leverancier": "52835731",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2026-02-24 09:01:06"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-001",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 14",
+          "note": "Bron voor contractcontrole. De dekking of geldende versie moet worden bevestigd."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00079",
+      "name": "NIVO Online Verwerkersovereenkomst 1.6",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 15"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 15
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "IDFocus B.V.",
+      "KvK leverancier": "55456413",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2025-01-22 15:54:29",
+      "sourceFields": {
+        "Naam": "NIVO Online Verwerkersovereenkomst 1.6",
+        "Naam leverancier": "IDFocus B.V.",
+        "KvK leverancier": "55456413",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2025-01-22 15:54:29"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-026",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 15",
+          "note": "Bron voor contractcontrole. De export vermeldt de status op de peildatum."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00080",
+      "name": "Hebban in de Klas juli 2024",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 16"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 16
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Stichting Collectieve Propaganda van het Nederlandse Boek",
+      "KvK leverancier": "41203083",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-11-19 12:35:49",
+      "sourceFields": {
+        "Naam": "Hebban in de Klas juli 2024",
+        "Naam leverancier": "Stichting Collectieve Propaganda van het Nederlandse Boek",
+        "KvK leverancier": "41203083",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-11-19 12:35:49"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00081",
+      "name": "Diataal - digitaal toetsplatform en leermiddelen",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 17"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 17
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "DIATAAL B.V.",
+      "KvK leverancier": "52835731",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-04-02 08:51:44",
+      "sourceFields": {
+        "Naam": "Diataal - digitaal toetsplatform en leermiddelen",
+        "Naam leverancier": "DIATAAL B.V.",
+        "KvK leverancier": "52835731",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-04-02 08:51:44"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ],
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-001",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 17",
+          "note": "Bron voor contractcontrole. De dekking of geldende versie moet worden bevestigd."
+        }
+      ]
+    },
+    {
+      "id": "SRC-00082",
+      "name": "Adapt(ief)",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 18"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 18
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "LWEO B.V.",
+      "KvK leverancier": "78276578",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-04-02 08:38:40",
+      "sourceFields": {
+        "Naam": "Adapt(ief)",
+        "Naam leverancier": "LWEO B.V.",
+        "KvK leverancier": "78276578",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-04-02 08:38:40"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00083",
+      "name": "LWEOplus en BEplus",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 19"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 19
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "LWEO B.V.",
+      "KvK leverancier": "78276578",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-04-02 08:36:29",
+      "sourceFields": {
+        "Naam": "LWEOplus en BEplus",
+        "Naam leverancier": "LWEO B.V.",
+        "KvK leverancier": "78276578",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-04-02 08:36:29"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00084",
+      "name": "Verwerkersovereenkomst 4.0 VO",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 20"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 20
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "L.C.G. Malmberg B.V.",
+      "KvK leverancier": "16026989",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-04-02 08:32:46",
+      "sourceFields": {
+        "Naam": "Verwerkersovereenkomst 4.0 VO",
+        "Naam leverancier": "L.C.G. Malmberg B.V.",
+        "KvK leverancier": "16026989",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-04-02 08:32:46"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00085",
+      "name": "Cito dienstverlenings en verwerkersovereenkomst Wolf 2024",
+      "referenceKeys": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 21"
+      ],
+      "owner": "Emmauscollege · beheer Dienst Verwerkersovereenkomsten",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Door de school aangeleverde export voor intern beheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · Dienst Verwerkersovereenkomsten Kennisnet",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Export-alle-overeenkomsten_41129306_2026-12-03.csv",
+          "row": 21
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Stichting Cito Instituut voor Toetsontwikkeling",
+      "KvK leverancier": "09103470",
+      "status": "Ondertekend",
+      "laatstGewijzigd": "2024-03-28 13:15:13",
+      "sourceFields": {
+        "Naam": "Cito dienstverlenings en verwerkersovereenkomst Wolf 2024",
+        "Naam leverancier": "Stichting Cito Instituut voor Toetsontwikkeling",
+        "KvK leverancier": "09103470",
+        "Status": "Ondertekend",
+        "Laatst gewijzigd": "2024-03-28 13:15:13"
+      },
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03"
+      ],
+      "sourceIds": [
+        "SRC-00065"
+      ]
+    },
+    {
+      "id": "SRC-00086",
+      "name": "ToetsPers 4.1 · bevestiging ondertekening door schoolleiding",
+      "referenceKeys": [
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
+      ],
+      "owner": "Schoolleiding Emmauscollege",
+      "version": "2026-12-03",
+      "rightsStatus": "Beperkt",
+      "rightsBasis": "Interne mededeling van de schoolleiding voor contractbeheer.",
+      "allowedUse": "Intern raadplegen voor contractbeheer, privacybeoordeling en opvolging.",
+      "scope": "Emmauscollege · ToetsPers, versie 4.1",
+      "retention": "",
+      "approvalStatus": "Nog te beoordelen",
+      "approvedBy": "",
+      "approvedAt": "",
+      "approvalEvidence": "",
+      "nextReviewAt": "",
+      "provenance": [
+        {
+          "file": "Bevestiging schoolleiding in gesprek",
+          "date": "2026-12-03"
+        }
+      ],
+      "category": "Verwerkersovereenkomsten",
+      "supplier": "Toetspers B.V.",
+      "KvK leverancier": "86894501",
+      "status": "Ondertekend",
+      "omschrijving": "De schoolleiding bevestigt dat versie 4.1 is ondertekend. De bevestiging bevat geen ondertekeningsdatum of ondertekend exemplaar.",
+      "relations": [
+        {
+          "targetType": "apps",
+          "targetId": "APP-016",
+          "relationType": "supports",
+          "status": "Geregistreerd",
+          "evidence": "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1",
+          "note": "De schoolleiding bevestigt de ondertekening van versie 4.1."
+        }
+      ]
     }
   ]
 }
