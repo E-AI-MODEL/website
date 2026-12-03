@@ -493,7 +493,7 @@ try {
   await page.locator('#viewOverview .scene-tab').first().click();
   await page.locator('#viewOverviewScene0:not([hidden])').waitFor({state:'visible'});
   if(width===1440){await page.locator('#viewOverviewScene0').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));await page.screenshot({path:'test-results/ict-scan-overview-categories.png'});}
-  assert.equal(await page.locator('#viewOverview .scene-tab').count(),4,'Schoolbreed, relaties, broncontrole en toepassingen moeten afzonderlijk toegankelijk zijn');
+  assert.deepEqual(await page.locator('#viewOverview .scene-tab').allTextContents(),['Start','Koppelingen','Cijfers en verdeling','Applicaties','Overeenkomsten'],'Alle vijf onderdelen van het overzicht moeten afzonderlijk bereikbaar zijn');
   const size=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,height:innerHeight,main:document.querySelector('.main-content').getBoundingClientRect().height,cardWidth:document.querySelector('.panel')?.getBoundingClientRect().width}));
   assert(size.scrollWidth<=size.clientWidth+1,'Horizontale overflow bij '+width+': '+JSON.stringify(size));
   assert(size.main<size.height,'Hoofdvenster groeit buiten de viewport bij '+width);
