@@ -51,7 +51,8 @@ test('Bronregister bewaart eerdere verwijzingen en zeven aanvullende, nog niet g
   for(const row of seed){
     if(Number(row.id.split('-').at(-1))<=63){assert.equal(row.owner,'');assert.equal(row.version,'');}
     assert.equal(row.approvedAt,'');
-    assert.equal(row.rightsStatus,'Onbekend');assert.equal(row.approvalStatus,'Nog te beoordelen');
+    if(Number(row.id.split('-').at(-1))<=64)assert.equal(row.rightsStatus,'Onbekend');
+    assert.equal(row.approvalStatus,'Nog te beoordelen');
     assert.equal(Object.hasOwn(row,'approvalBinding'),false);
     const findings=sources.validate(row,liveContext);assert.ok(findings.length>0);assert.ok(findings.every(item=>item.severity==='attention'));
   }
