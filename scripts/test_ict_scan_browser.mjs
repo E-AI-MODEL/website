@@ -240,6 +240,23 @@ try {
     continue;
   }
   assert.equal(await page.locator('#sectionTitle').textContent(),'ICT-overzicht');
+  await page.locator('#viewOverviewTab4').click();
+  await page.locator('#agreementPanel').waitFor({state:'visible'});
+  const expectedAgreements=expectedIndex.agreementRecords();
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),expectedAgreements.length);
+  assert.deepEqual((await page.locator('#agreementList [data-agreement-id]').evaluateAll(els=>els.map(el=>el.dataset.agreementId))).sort(),expectedAgreements.map(r=>r.id).sort());
+  await page.locator('#agreementStatus').selectOption('In behandeling');
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),expectedAgreements.filter(r=>r.status==='In behandeling').length);
+  await page.locator('#agreementStatus').selectOption('');
+  await page.locator('#agreementSearch').fill('SRC-00086');
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),1);
+  await page.locator('[data-agreement-id="SRC-00086"]').click();
+  await page.locator('#cardEditor:not([hidden])').waitFor({state:'visible'});
+  assert.match(await page.locator('#cardTabPaneloverview').textContent(),/Toetspers B\.V\./i);
+  assert.match(await page.locator('#cardTabPaneloverview').textContent(),/Ondertekend/);
+  await page.locator('#cardEditorClose').click();
+  await page.locator('#agreementSearch').fill('');
+  await page.locator('#viewOverviewTab0').click();
   assert.match(await page.locator('#evidencePath').textContent(),/^Overzicht/);
   assert.equal(await page.locator('#overviewQuickActions button').count(),6,'De zes gebruikerstaken ontbreken');
   await page.locator('#overviewQuickActions button').filter({hasText:'Applicatie zoeken'}).click();
@@ -343,8 +360,8 @@ try {
   await page.locator('#viewStudio:not([hidden])').waitFor();
   assert.equal(await page.locator('#viewStudio .ds-panel-head h2').textContent(),'Gegevens en grafieken');
   assert.equal(await page.locator('.rail-button[data-view="studio"] .rail-label').textContent(),'Op maat');
-  assert.equal(await page.locator('#dsDataOptions .ds-option').count(),Object.keys(inventory.STORES).length,'Gegevenskeuze moet alle registers bevatten');
-  assert.equal(await page.locator('#dsDataOptions .ds-option-description').count(),Object.keys(inventory.STORES).length,'Een gegevensgroep moet direct vertellen waarvoor die dient');
+  assert.equal(await page.locator('#dsDataOptions .ds-option').count(),Object.keys(inventory.STORES).length+1,'Gegevenskeuze moet alle registers bevatten');
+  assert.equal(await page.locator('#dsDataOptions .ds-option-description').count(),Object.keys(inventory.STORES).length+1,'Een gegevensgroep moet direct vertellen waarvoor die dient');
   assert.equal(await page.locator('#dsPartOptions .ds-option-description').count(),9,'Elk dashboardonderdeel moet zijn werking uitleggen');
   assert.equal(await page.locator('#dsPartOptions .ds-part').count(),9,'Er ontbreken vrij kiesbare dashboardonderdelen');
   assert.equal(await page.locator('#dsCanvas .ds-component').count(),5,'Het startdashboard moet direct bruikbaar zijn');
