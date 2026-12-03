@@ -318,6 +318,10 @@ try {
   await page.locator('#overviewQuickActions button').filter({hasText:'Registratie bewerken'}).click();
   await page.locator('#cardEditor').waitFor({state:'visible'});
   assert.equal(await page.locator('#cardBrowserList [data-tree-register]').count(),Object.keys(inventory.STORES).length,'Mappen voor alle registers ontbreken');
+  // Opening the agreement card earlier leaves a valid last-opened record.
+  // Choose the application folder explicitly, as a user would, before testing its directory.
+  await page.locator('#cardBrowserList [data-tree-register="apps"]').click();
+  assert.equal(await page.locator('#cardTypeFilter').inputValue(),'apps');
   assert((await page.locator('#cardReadView .card-directory-folder').count())>0,'Register moet als mappen kunnen worden doorlopen');
   assert.equal(await page.locator('#cardPendingPanel').isVisible(),false,'Leeg wijzigingenpaneel hoort niet in de verkenner');
   await page.locator('#cardReadView .card-directory-folder').first().click();
