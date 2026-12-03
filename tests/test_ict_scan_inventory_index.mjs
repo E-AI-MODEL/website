@@ -9,6 +9,7 @@ const landscape=JSON.parse(readFileSync(directory+'2026-applicatielandschap.json
 const work=JSON.parse(readFileSync(directory+'2026-werkregister.json','utf8'));
 const faq=JSON.parse(readFileSync(directory+'2026-faq.json','utf8'));
 const source=JSON.parse(readFileSync(directory+'2026-bronnenregister.json','utf8'));
+const manifest=JSON.parse(readFileSync(directory+'manifest.json','utf8'));
 const catalog=JSON.parse(readFileSync('tools/ict-scan/frameworks.json','utf8'));
 
 function state(){
@@ -36,7 +37,9 @@ test('Een index uit vier bestaande bronbestanden, zonder extra bronbestand of ge
   assert.equal(built.count('ai'),76);
   assert.equal(built.count('connections'),93);
   assert.equal(built.count('devices'),4);
-  assert.equal(built.count('sourceRegister'),64);
+  assert.ok(built.count('sourceRegister')>=64);
+  const sourceSpec=manifest.dataFiles.find(item=>item.path==='2026-bronnenregister.json');
+  assert.equal(built.count('sourceRegister'),sourceSpec.recordCounts.sourceRegister);
   assert.equal(built.count('faqs'),17);
   assert.equal(built.count('parts'),53,'13 Entra-registraties en 40 Microsoft 365-productonderdelen');
   assert.equal(built.count('hardwareGroups'),15,'Hardwaregroepen zijn geen Entra-apparaatmetingen');

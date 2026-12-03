@@ -110,7 +110,7 @@
     ['Privacy en opvolging',['dpia','checks','workActions']],
     ['Bronnen en vragen',['sourceRegister','faqs']]
   ];
-  const GROUP_FIELD={apps:'area',parts:'kind',additionalCandidates:'kind',licenseReview:'domain',ai:'product',aiControls:'domain',connections:'category',hardwareGroups:'category',devices:'type',dpia:'type',checks:'category',faqs:'topic'};
+  const GROUP_FIELD={apps:'area',parts:'kind',additionalCandidates:'kind',licenseReview:'domain',ai:'product',aiControls:'domain',connections:'category',hardwareGroups:'category',devices:'type',dpia:'type',checks:'category',faqs:'topic',sourceRegister:'category'};
   const folderState={group:null,collapsed:false};
   function groupName(type,r){
     const value=r?.[GROUP_FIELD[type]];
@@ -309,7 +309,13 @@
     }
     const overview=panes.get('overview');
     lines(overview,'Belangrijkste gegevens',first.map(k=>[label(k,r),r[k]]),spec.key==='sourceRegister');
-    if(spec.key==='sourceRegister')lines(overview,'Bronbeoordeling',[['Goedkeuringsstatus',sourceApprovalState(r)]]);
+    if(spec.key==='sourceRegister'){
+      lines(overview,'Overeenkomst',[
+        ['Leverancier',r.supplier],['KvK leverancier',r['KvK leverancier']],
+        ['Status overeenkomst',r.status],['Laatst gewijzigd',r.laatstGewijzigd]
+      ]);
+      lines(overview,'Bronbeoordeling',[['Goedkeuringsstatus',sourceApprovalState(r)]]);
+    }
     if((spec.key==='apps'||spec.key==='parts')&&r.defaultPolicy){
       const p=r.defaultPolicy;
       lines(overview,'M365-instellingen volgens Microsoft',[
