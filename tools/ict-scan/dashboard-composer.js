@@ -21,7 +21,8 @@
     {key:'workActions',store:'workActions',card:'workActions',label:'Werkacties',help:'Vastgelegde acties en verantwoordelijken.',unit:'werkacties',field:'status',fieldLabel:'Status',fields:['action','involvedRoles','status']},
     {key:'softwareReview',store:'softwareReview',card:'softwareReview',label:'Softwarecontroles',help:'Bekende gegevens en te controleren onderdelen.',unit:'softwarecontroles',field:'status',fieldLabel:'Status',fields:['known','action','status']},
     {key:'faqs',store:'faqs',card:'faqs',label:'Veelgestelde vragen',help:'Vaste antwoorden uit de registratie.',unit:'vragen',field:'topic',fieldLabel:'Onderwerp',fields:['answer','status','reviewedAt']},
-    {key:'sourceRegister',store:'sourceRegister',card:'sourceRegister',label:'Bronregister',help:'Bronidentiteiten en beoordelingsstatus.',unit:'bronnen',field:'approvalStatus',fieldLabel:'Beoordeling',fields:['owner','version','rightsStatus']}
+    {key:'sourceRegister',store:'sourceRegister',card:'sourceRegister',label:'Bronregister',help:'Bronidentiteiten en beoordelingsstatus.',unit:'bronnen',field:'approvalStatus',fieldLabel:'Beoordeling',fields:['owner','version','rightsStatus']},
+    {key:'agreements',store:'sourceRegister',card:'sourceRegister',label:'Verwerkersovereenkomsten',help:'Selectie uit het bronregister; meerdere versies per leverancier zijn mogelijk.',unit:'overeenkomstregistraties',field:'status',fieldLabel:'Overeenkomststatus',fields:['supplier','status','laatstGewijzigd','version']}
   ];
   const PARTS=[
     {id:'numbers',name:'Aantallen per onderdeel',eyebrow:'AANTALLEN',caption:'Klik op een cijfer om de bijbehorende registraties te bekijken.',span:12},
@@ -64,7 +65,7 @@
   const known=v=>{const x=clean(v);return !!x&&!/^\?|^(nog |onbekend|niet gecontroleerd|niet bevestigd|niet vastgesteld|geen gegevens|n.v.t)/i.test(x);};
   function enabled(d){return !d.role||window.EmmausRoles?.isEnabled(d.role)===true;}
   function availableData(){return DATA.filter(d=>config.data.includes(d.key)&&enabled(d));}
-  function source(d){return window.IctInventoryIndex?.build(state).records(d.card)||[];}
+  function source(d){const index=window.IctInventoryIndex?.build(state);return d.key==='agreements'?(index?.agreementRecords()||[]):(index?.records(d.card)||[]);}
   function definition(k){return DATA.find(d=>d.key===k);}
   function activeSource(){const list=availableData();return list.find(d=>d.key===config.primary)||list[0]||null;}
   function filtered(d){
@@ -150,6 +151,7 @@
       item.title='Bekijk '+d.label+' in de registratielijst';row.append(item);
     }
     if(!entries.length)root.append(text('p','Selecteer links een gegevensbron.','ds-component-hint'));else root.append(row);
+    if(entries.some(d=>d.key==='agreements'))root.append(text('p','Verwerkersovereenkomsten zijn onderdeel van het bronregister. Tel beide groepen niet bij elkaar op.','ds-note'));
     if(entries.some(d=>d.key==='devices'))root.append(text('p','Apparaten telt hier de beschikbare metingen, niet het aantal fysieke apparaten.','ds-note'));
   }
   function drawDistribution(root){
@@ -426,10 +428,10 @@
     const wrap=text('div',undefined,'ds-records');const input=text('input');input.type='search';input.placeholder='Zoek binnen '+d.label.toLowerCase();input.className='ds-record-search';input.setAttribute('aria-label','Doorzoek '+d.label);root.append(input,wrap);
     function fill(){
       const q=input.value.trim().toLocaleLowerCase('nl-NL');const matched=all.filter(r=>window.IctInventoryIndex.matchesRecord(r,q));wrap.replaceChildren();
-      for(const r of matched.slice(0,10)){const b=button('','ds-record-row',()=>openCard(d,r));b.append(text('span',r.id,'ds-record-id'),text('strong',r.name||'Naam ontbreekt'),text('span','Bekijk','ds-record-open'));wrap.append(b);}
+      for(const r of (d.key==='agreements'?matched:matched.slice(0,10))){const b=button('','ds-record-row',()=>openCard(d,r));b.append(text('span',r.id,'ds-record-id'),text('strong',r.name||'Naam ontbreekt'),text('span','Bekijk','ds-record-open'));wrap.append(b);}
       if(!matched.length)wrap.append(text('p','Geen registraties voor deze zoekterm.','ds-note'));
-      const result=text('p',fmt(matched.length)+' registraties'+(matched.length>10?' · de eerste tien getoond':''),'ds-note');wrap.append(result);
-      if(matched.length>10)wrap.append(button('Open alle registraties','ds-action-text',()=>window.EmmausRecordCards.launch(d.card)));
+      const result=text('p',fmt(matched.length)+' registraties'+(matched.length>10&&d.key!=='agreements'?' · de eerste tien getoond':''),'ds-note');wrap.append(result);
+      if(matched.length>10&&d.key!=='agreements')wrap.append(button('Open alle registraties','ds-action-text',()=>window.EmmausRecordCards.launch(d.card)));
     }
     input.addEventListener('input',fill);fill();
   }
