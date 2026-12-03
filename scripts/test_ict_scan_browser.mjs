@@ -691,7 +691,14 @@ try {
   await page.locator('#railMore').click();
   await page.locator('#cardOpen').click();
   await page.locator('#cardTypeFilter').selectOption('sourceRegister');
-  await page.locator('#cardBrowserList .card-browser-item').first().click();
+  // Select a source with unknown metadata, not an arbitrary (possibly hidden) first item.
+  const sourceFixture=expectedIndex.records('sourceRegister').find(r=>r.owner===''&&r.version===''&&r.rightsStatus==='Onbekend'&&r.approvalStatus==='Nog te beoordelen'&&!r.rightsBasis&&!r.approvalEvidence);
+  assert(sourceFixture,'Bronregistratie met lege metadata ontbreekt');
+  const sourceItem=page.locator('#cardBrowserList [data-record-type="sourceRegister"][data-record-id="'+sourceFixture.id+'"]');
+  const sourceFolder=sourceItem.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " card-tree-subfolder ")][1]').locator('[data-tree-group]');
+  if(await sourceFolder.count()&&await sourceFolder.getAttribute('aria-expanded')!=='true')await sourceFolder.click();
+  await sourceItem.click();
+  assert.equal(await page.locator('#cardRecordId').textContent(),sourceFixture.id);
   const sourceOverview=await page.evaluate(()=>{
     const panel=document.querySelector('#cardReadView [data-card-tab="overview"]');
     const values=Object.fromEntries([...panel.querySelectorAll('dt')].map(node=>[node.textContent,node.nextElementSibling?.textContent]));
