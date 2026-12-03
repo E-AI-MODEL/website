@@ -246,8 +246,17 @@
       return {groups,featureCount:features.length,unknownCount:unknownLocal.length,unknownLocal,
         possibleHighRisk:features.filter(record=>/mogelijk hoog risico/i.test(record.aiAct||'')).map(feature)};
     }
+    // Agreements are a projection of the source register, never a new register.
+    function agreementRecords(){
+      return records('sourceRegister').filter(r=>r.category==='Verwerkersovereenkomsten'&&!(r.statusverdeling&&!r.supplier&&!r.status));
+    }
+    function agreementSummary(){
+      const rows=agreementRecords(),statuses=new Map(),suppliers=new Set();
+      for(const row of rows){const status=String(row.status||'').trim()||'Onbekend';statuses.set(status,(statuses.get(status)||0)+1);const supplier=String(row['KvK leverancier']||row.supplier||'').trim();if(supplier)suppliers.add(supplier);}
+      return {total:rows.length,suppliers:suppliers.size,statuses:[...statuses].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'nl')),unlinked:rows.filter(r=>!connected('sourceRegister',r.id).some(x=>['apps','parts','additionalCandidates'].includes(x.otherType))).length};
+    }
     return Object.freeze({
-      version:VERSION,nodes,edges,errors,sourceCoverage,
+      version:VERSION,nodes,edges,errors,sourceCoverage,agreementRecords,agreementSummary,
       get,records,connected,descendants,sourcesFor,aiProgress,searchRecords,findById,
       count:type=>records(type).length,
       countLinked:(type,id,targetType)=>new Set(connected(type,id,{type:targetType}).map(x=>x.otherId)).size
