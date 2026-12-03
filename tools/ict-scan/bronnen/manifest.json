@@ -7,8 +7,8 @@
     "firstInventoryStarted": "2026-08-10",
     "compiledBy": "Hans Visser",
     "referencePeriod": "november 2026",
-    "evidenceCutoff": "2026-11-24",
-    "dataVersion": "2026-11-24-ai-tussenstand",
+    "evidenceCutoff": "2026-12-03",
+    "dataVersion": "2026-12-03-verwerkersovereenkomsten",
     "faqDataVersion": "2026-11-24",
     "indexContractVersion": "1.0.0"
   },
@@ -29,17 +29,17 @@
         "licenseReview": 40,
         "hardwareGroups": 15
       },
-      "sha": "ffd92033b9595bb5db986cf910e7fa22e6e9f289",
+      "sha": "23e9a7602af57039c701c4827ddd98ff8aafc161",
       "verified": true
     },
     {
       "path": "2026-werkregister.json",
       "schema": "eai-school-ict-v1",
       "recordCounts": {
-        "workActions": 16,
+        "workActions": 19,
         "softwareReview": 12
       },
-      "sha": "b868edc2ffa67498676618b470ef488184936da5",
+      "sha": "01ae5c80af2a4fdc494524b92bd62b6eb398dc31",
       "verified": true
     },
     {
@@ -55,9 +55,9 @@
       "path": "2026-bronnenregister.json",
       "schema": "eai-school-ict-v1",
       "recordCounts": {
-        "sourceRegister": 64
+        "sourceRegister": 86
       },
-      "sha": "495f77e27897e181b183dfce04700cd6a8669dcc",
+      "sha": "a056789b5c6a0c651d3651e848c5948375d2bf9a",
       "verified": true
     }
   ],
@@ -71,6 +71,7 @@
     "Één afgeleide index verbindt de vier gecontroleerde bronbestanden, geen vijfde bronbestand.",
     "64 bronnen in het bronnenregister, waaronder vijf nieuwe openbare bronnen voor Microsoft Education-standaarden en de Kennisnet-verwerkersovereenkomstprocedure. Alle nieuwe bronnen blijven inhoudelijk te beoordelen.",
     "17 FAQ-kaarten, waaronder standaard M365-instellingen en de eHerkenning-route. Geen automatische goedkeuring van verwerkersovereenkomsten, tenanttoegang of individuele licentietoewijzing.",
-    "Interview schoolleiding 24 november 2026 verwerkt in bestaande kaarten; lokale status en bronbewijs blijven gescheiden."
+    "Interview schoolleiding 24 november 2026 verwerkt in bestaande kaarten; lokale status en bronbewijs blijven gescheiden.",
+    "3 december 2026: 608 registraties in 15 registers; 86 bronnen, waaronder 20 overeenkomstregistraties uit de DV-export en een afzonderlijke bevestiging van ToetsPers 4.1. Totaal 21 overeenkomstregistraties: 17 ondertekend, 3 in behandeling, 1 ingetrokken. Geen verklaring over actuele contractdekking of formele bronbeoordeling."
   ]
 }
