@@ -4,7 +4,9 @@
     "title": "Applicatielandschap Emmauscollege",
     "firstInventoryStarted": "2026-08-10",
     "compiledBy": "Hans Visser",
-    "sourceFile": "AI-werkregister-Emmauscollege-gecontroleerd.xlsx"
+    "sourceFile": "AI-werkregister-Emmauscollege-gecontroleerd.xlsx",
+    "dataVersion": "2026-12-03-verwerkersovereenkomsten",
+    "evidenceCutoff": "2026-12-03"
   },
   "workActions": [
     {
@@ -201,15 +203,19 @@
     {
       "id": "WRK-008",
       "name": "ToetsPers gebruik en contract",
-      "action": "FG heeft verwerkersovereenkomst 4.1 goedgekeurd volgens schoolleiding. ToetsPers beschikt over een DPIA. Ondertekenbewijs, lokale DPIA-reikwijdte, gegevensstromen en bewaartermijnen controleren. Subsidiebesluit landelijk onderzoek afwachten.",
-      "involvedRoles": "Examencommissie / ToetsExpert / inkoop",
+      "action": "Versie 4.1 is ondertekend, bevestigd door de schoolleiding op 3 december 2026. De DV-export vermeldt daarnaast versie 2.1 als Ondertekend. Volgens de schoolleiding heeft de FG versie 4.1 goedgekeurd. Leg het ondertekende exemplaar en de ondertekeningsdatum vast. Controleer de lokale DPIA-reikwijdte, gegevensstromen en bewaartermijnen. Subsidiebesluit landelijk onderzoek afwachten.",
+      "involvedRoles": "Examencommissie / ToetsExpert / inkoop / FG",
       "status": "Open",
       "sources": [
         "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Openstaande acties rij 11",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00070",
+        "SRC-00086"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -220,9 +226,9 @@
           "article": "art. 26",
           "status": "Nog te beoordelen",
           "evidence": "Interview schoolleiding Emmauscollege, 24 november 2026",
-          "note": "FG heeft verwerkersovereenkomst 4.1 goedgekeurd volgens schoolleiding. ToetsPers beschikt over een DPIA. Ondertekenbewijs, lokale DPIA-reikwijdte, gegevensstromen en bewaartermijnen controleren. Subsidiebesluit landelijk onderzoek afwachten.",
+          "note": "Versie 4.1 is ondertekend, bevestigd door de schoolleiding op 3 december 2026. De DV-export vermeldt daarnaast versie 2.1 als Ondertekend. Volgens de schoolleiding heeft de FG versie 4.1 goedgekeurd. Leg het ondertekende exemplaar en de ondertekeningsdatum vast. Controleer de lokale DPIA-reikwijdte, gegevensstromen en bewaartermijnen. Subsidiebesluit landelijk onderzoek afwachten.",
           "role": "Gebruiksverantwoordelijke",
-          "followUp": "Controleer documenten en waarborgen vóór eventuele productie-inzet.",
+          "followUp": "Leg de ondertekende overeenkomst 4.1 en bijlagen vast en controleer overige waarborgen vóór eventuele productie-inzet.",
           "followUpOwner": "Examencommissie / ToetsExpert / inkoop / FG",
           "followUpStatus": "Open"
         }
@@ -546,6 +552,124 @@
           "source": "Interview schoolleiding Emmauscollege, 24 november 2026"
         }
       ]
+    },
+    {
+      "id": "WRK-017",
+      "name": "Verwerkersovereenkomsten in behandeling",
+      "action": "Controleer de stand van Aura Software, Sportfolio App en ThiemeMeulenhoff. Leg per overeenkomst vast wie de beoordeling doet, welk besluit volgt en waar stukken en bijlagen worden bewaard.",
+      "involvedRoles": "Inkoop / gemachtigde beoordelaar DV / bevoegd ondertekenaar / betreffende leveranciers",
+      "status": "Open",
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 9",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 10",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 11"
+      ],
+      "sourceIds": [
+        "SRC-00065",
+        "SRC-00073",
+        "SRC-00074",
+        "SRC-00075"
+      ],
+      "recordMeta": {
+        "referenceDate": "2026-12-03"
+      },
+      "relations": [
+        {
+          "targetType": "sourceRegister",
+          "targetId": "SRC-00073",
+          "relationType": "reviews",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 9",
+          "note": "De vervolgactie hoort bij deze exportregel."
+        },
+        {
+          "targetType": "sourceRegister",
+          "targetId": "SRC-00074",
+          "relationType": "reviews",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 10",
+          "note": "De vervolgactie hoort bij deze exportregel."
+        },
+        {
+          "targetType": "sourceRegister",
+          "targetId": "SRC-00075",
+          "relationType": "reviews",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 11",
+          "note": "De vervolgactie hoort bij deze exportregel."
+        }
+      ]
+    },
+    {
+      "id": "WRK-018",
+      "name": "Ingetrokken verwerkersovereenkomst Plenda",
+      "action": "Controleer met Plenda waarom de overeenkomst is ingetrokken, of de school Plenda gebruikt en welke afspraken gelden voor eventuele vervanging, gegevensretour of verwijdering.",
+      "involvedRoles": "Inkoop / betreffende proceseigenaar (nog vast te stellen) / Plenda B.V.",
+      "status": "Open",
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 7"
+      ],
+      "sourceIds": [
+        "SRC-00065",
+        "SRC-00071"
+      ],
+      "recordMeta": {
+        "referenceDate": "2026-12-03"
+      },
+      "relations": [
+        {
+          "targetType": "sourceRegister",
+          "targetId": "SRC-00071",
+          "relationType": "reviews",
+          "status": "Geregistreerd",
+          "evidence": "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 7",
+          "note": "De vervolgactie hoort bij deze exportregel."
+        }
+      ]
+    },
+    {
+      "id": "WRK-019",
+      "name": "Reikwijdte en versie verwerkersovereenkomsten vergelijken",
+      "action": "Leg per toepassing vast welke overeenkomst en versie gelden. Vergelijk de afzonderlijke overeenkomsten van Diataal, Malmberg, LWEO en Cito WOLF. Koppel Noordhoff, Van Dijk, Kennisnet en Hebban pas op productniveau zodra de reikwijdte is vastgesteld. Controleer voor Hebban ook de betrokken schooltoepassing.",
+      "involvedRoles": "Inkoop / gemachtigde beoordelaar DV / betreffende proceseigenaren (nog vast te stellen)",
+      "status": "Open",
+      "sources": [
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 2",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 3",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 4",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 5",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 12",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 13",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 14",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 16",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 17",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 18",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 19",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 20",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 21"
+      ],
+      "sourceIds": [
+        "SRC-00065",
+        "SRC-00066",
+        "SRC-00067",
+        "SRC-00068",
+        "SRC-00069",
+        "SRC-00076",
+        "SRC-00077",
+        "SRC-00078",
+        "SRC-00080",
+        "SRC-00081",
+        "SRC-00082",
+        "SRC-00083",
+        "SRC-00084",
+        "SRC-00085"
+      ],
+      "recordMeta": {
+        "referenceDate": "2026-12-03"
+      }
     }
   ],
   "softwareReview": [
@@ -655,14 +779,18 @@
       "id": "SWR-005",
       "name": "ToetsPers",
       "known": "Overeenkomst uit januari 2025 met 17 docentenlicenties; kwartaalrapportages afgesproken. School werkt met ToetsPers samen aan beoogd landelijk onderzoek naar AI-nakijken. Subsidiebesluit wordt afgewacht. AI-nakijken uitsluitend in de playground.",
-      "action": "Testen met menselijke controle; geen definitieve beoordeling of eindproduct. Contract en DPIA afzonderlijk controleren.",
+      "action": "Testen met menselijke controle. Leg het ondertekende exemplaar van versie 4.1 vast en beoordeel de DPIA afzonderlijk.",
       "status": "In uitvoering",
       "sources": [
         "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Software en AI rij 8",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00070",
+        "SRC-00086"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -704,14 +832,16 @@
       "id": "SWR-006",
       "name": "JoJo School",
       "known": "Gebruiksgegevens uit 2026 en inzet bij vwo 5 beschikbaar. Licentie beëindigd volgens schoolleiding.",
-      "action": "Actuele AI-inzetcontrole afgerond.",
+      "action": "Actuele AI-inzetcontrole afgerond. Controleer de afwikkeling van de beëindigde licentie. De overeenkomst staat in de export als Ondertekend.",
       "status": "Afgerond",
       "sources": [
         "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Software en AI rij 9",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 8"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00072"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -783,10 +913,22 @@
       "id": "SWR-009",
       "name": "Diataal / Cito",
       "known": "Toetslicenties en financiële/contractsporen beschikbaar.",
-      "action": "Actuele gegevensstromen, AI in toetsverwerking en contracten.",
+      "action": "Actuele gegevensstromen, AI in toetsverwerking en contracten. Controleer de dekking voor Diataal Nederlands. Beoordeel WOLF afzonderlijk binnen de Cito-producten.",
       "status": "Te controleren",
       "sources": [
-        "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Software en AI rij 12"
+        "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Software en AI rij 12",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 4",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 12",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 14",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 17",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 21"
+      ],
+      "sourceIds": [
+        "SRC-00068",
+        "SRC-00076",
+        "SRC-00078",
+        "SRC-00081",
+        "SRC-00085"
       ]
     },
     {
