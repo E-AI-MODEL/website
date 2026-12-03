@@ -309,13 +309,14 @@
     }
     const overview=panes.get('overview');
     lines(overview,'Belangrijkste gegevens',first.map(k=>[label(k,r),r[k]]),spec.key==='sourceRegister');
-    if(spec.key==='sourceRegister'){
+    if(spec.key==='sourceRegister'&&r.category==='Verwerkersovereenkomsten'&&!(r.statusverdeling&&!r.supplier&&!r.status)){
       lines(overview,'Overeenkomst',[
         ['Leverancier',r.supplier],['KvK leverancier',r['KvK leverancier']],
-        ['Status overeenkomst',r.status],['Laatst gewijzigd',r.laatstGewijzigd]
-      ]);
-      lines(overview,'Bronbeoordeling',[['Goedkeuringsstatus',sourceApprovalState(r)]]);
+        ['Status overeenkomst',r.status],['Laatst gewijzigd',r.laatstGewijzigd],['Bronversie (niet de contractversie)',r.version],['Toelichting',r.omschrijving],['Bronverwijzing',r.referenceKeys]
+      ],true);
+      lines(overview,'Afbakening',[['Betekenis','De status volgens de bron is geen bevestiging van actuele contractdekking of inhoudelijke goedkeuring.']]);
     }
+    if(spec.key==='sourceRegister')lines(overview,'Bronbeoordeling',[['Goedkeuringsstatus',sourceApprovalState(r)]]);
     if((spec.key==='apps'||spec.key==='parts')&&r.defaultPolicy){
       const p=r.defaultPolicy;
       lines(overview,'M365-instellingen volgens Microsoft',[
@@ -336,7 +337,11 @@
     }
 
     if(spec.key==='apps'){const ix=window.IctInventoryIndex?.build(state);
-      if(ix)lines(overview,'AI-functies',[['Beschreven functies',ix.connected('apps',r.id,{type:'ai'}).length]]);
+      if(ix){
+        lines(overview,'AI-functies',[['Beschreven functies',ix.connected('apps',r.id,{type:'ai'}).length]]);
+        const agreementIds=new Set(ix.agreementRecords().map(x=>x.id));const linked=ix.connected('apps',r.id,{type:'sourceRegister'}).filter(x=>agreementIds.has(x.otherId));
+        if(linked.length){const box=text('section','card-read-section');box.append(text('h4','','Gekoppelde verwerkersovereenkomsten'));for(const link of linked){const b=text('button','card-button',link.other.name+' · '+(link.other.status||'Onbekend'));b.type='button';b.addEventListener('click',()=>open('sourceRegister',link.otherId));box.append(b);}overview.append(box);}
+      }
     }
     if(!overview.children.length)overview.append(text('p','card-empty','Voor deze registratie zijn nog geen hoofdgegevens ingevuld.'));
     const details=panes.get('details');
