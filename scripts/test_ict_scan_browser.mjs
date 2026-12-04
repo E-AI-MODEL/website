@@ -387,6 +387,15 @@ try {
   if(width<700)await assertNoComponentOverlap('start');
   assert.match(await page.locator('#dsCanvas .ds-numbers').textContent(),/69/);
   assert.match(await page.locator('#dsCanvas .ds-numbers').textContent(),/93/);
+  // The composer and the ordinary relation screen expose identical typed endpoints.
+  const composerProjection=expectedIndex.applicationRelations('APP-034');
+  const composerRelations=page.locator('#dsCanvas [data-component="relations"]');
+  await composerRelations.locator('select.ds-link-choice').selectOption('APP-034');
+  for(const scope of ['direct','indirect']){
+    const keys=await composerRelations.locator('[data-relation-scope="'+scope+'"] [data-related-key]').evaluateAll(nodes=>nodes.map(el=>el.dataset.relatedKey).sort());
+    assert.deepEqual(keys,composerProjection[scope].map(x=>x.type+':'+x.id).sort(),'Dashboardmaker mist registraties ('+scope+')');
+  }
+  assert.match(await composerRelations.locator('.ds-network-center').textContent(),/In gebruik/);
   const coverage=page.locator('#dsCanvas .ds-coverage');
   await coverage.locator('.ds-coverage-settings summary').click();
   const fields=coverage.locator('.ds-coverage-option input');
@@ -502,6 +511,25 @@ try {
   assert.equal(await page.locator('#viewOverview .scene-tab.active').textContent(),'Koppelingen');
   assert.equal(await page.locator('#viewOverview .scene-panel:not([hidden])').count(),1);
   assert.equal(await page.locator('#relationshipExplorer .relation-spoke').count(),4,'FG-informatie mag niet standaard zichtbaar zijn');
+  await page.locator('#familyApp').selectOption('APP-034');
+  assert.match(await page.locator('#relationshipExplorer .relation-center').textContent(),/In gebruik/);
+  assert.match(await page.locator('#familyApp option:checked').textContent(),/51 directe registraties/);
+  for(const id of ['APP-034','APP-016','APP-027']){
+    await page.locator('#familyApp').selectOption(id);
+    const projection=expectedIndex.applicationRelations(id);
+    for(const scope of ['direct','indirect']){
+      await page.locator('#relationBrowse').selectOption('all-'+scope);
+      const keys=await page.locator('#relationDetail [data-related-key]').evaluateAll(nodes=>nodes.map(el=>el.dataset.relatedKey).sort());
+      assert.deepEqual(keys,projection[scope].map(x=>x.type+':'+x.id).sort(),id+' '+scope+' mist registraties');
+    }
+  }
+  await page.locator('#familyApp').selectOption('APP-016');
+  await page.locator('#relationBrowse').selectOption('all-direct');
+  await page.locator('#relationDetail [data-related-key="sourceRegister:SRC-00086"] button').click();
+  assert.equal(await page.locator('#cardRecordId').textContent(),'SRC-00086');
+  await page.locator('#cardEditorClose').click();
+  await page.locator('#familyApp').selectOption('APP-034');
+  await page.locator('#relationBrowse').selectOption('parts');
   // Alle verbanden komen uit een enkele index, inclusief licenties en acties.
   await page.locator('#relationAtlasOpen').click();
   const atlas=page.locator('#relationAtlasDialog');
