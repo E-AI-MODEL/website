@@ -8,7 +8,6 @@
   const items=map=>Array.from(map.values());
   const fmt=n=>Number(n).toLocaleString('nl-NL');
   const safe=x=>esc(x==null?'':String(x));
-  const unknown=v=>!String(v||'').trim()||/^\?|niet vastgesteld|onbekend|niet gecontroleerd|niet inzichtelijk/i.test(String(v));
   const digits=s=>Number(String(s||'').match(/\d+/)?.[0]||0);
   const openCard=(type,id)=>window.EmmausRecordCards?.open(type,id);
   const action=(label,fn,cls='monitor-button subtle')=>{
