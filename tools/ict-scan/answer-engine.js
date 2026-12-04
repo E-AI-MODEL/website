@@ -74,7 +74,7 @@
       (type==='ai'?data.ai.filter(x=>x.parentId===app.id):
        type==='connections'?data.connections.filter(x=>x.matchedId===app.id):
        type==='parts'?data.parts.filter(x=>x.parent===app.id):[]);
-    const ai=related('ai'),entra=related('connections'),indirectAi=ix?ix.applicationRelations(app.id).byType('ai','indirect').map(x=>x.record):[];
+    const ai=related('ai'),entra=related('connections'),summary=ix?.applicationRelations(app.id),indirectAi=summary?.byType('ai','indirect').map(x=>x.record)||[],indirectEntra=summary?.byType('connections','indirect').map(x=>x.record)||[];
     const parts=related('parts').filter(x=>x.kind==='Microsoft 365-onderdeel'||x.parent===app.id);
     if(/\b(wie|verantwoordelijk|beheerder|beheert|eigenaar|beheer)\b/.test(q)){
       return result('field',candidateAnswer(app.owner,'Bij '+own+' staat als verantwoordelijke: ','Voor '+own+' is de verantwoordelijke nog niet vastgesteld in de inventarisatie.'),base,unknown(app.owner)?'Niet vastgesteld':'Geregistreerd',src);
@@ -99,8 +99,8 @@
       return result('field',candidateAnswer(app.data,'Bij '+own+' zijn de volgende gegevens geregistreerd: ','Voor '+own+' is nog niet vastgesteld welke gegevens worden verwerkt.'),base,unknown(app.data)?'Niet vastgesteld':'Geregistreerd',src);
     }
     if(/\b(entra|sso|aanmeld|login)\b/.test(q)){
-      if(!entra.length)return result('relations','Voor '+own+' is geen koppeling vanuit Entra geregistreerd. Er kan wel een koppeling bestaan die niet in deze gegevens staat.',base,'Niet vastgesteld',src);
-      return result('relations','Bij '+own+' staan '+entra.length+' mogelijke koppelingen vanuit Entra: '+shortList(entra)+'. Dit zijn technische registraties; hun actuele werking is niet bevestigd.',entra.map(x=>entry('connections',x)).concat(base),'Mogelijke koppeling',recordSources(entra).concat(src));
+      if(!entra.length&&!indirectEntra.length)return result('relations','Voor '+own+' is geen directe match vanuit Entra geregistreerd. Er kan wel een koppeling bestaan die niet in deze gegevens staat.',base,'Niet vastgesteld',src);
+      return result('relations','Bij '+own+' staan '+entra.length+' mogelijke koppelingen vanuit Entra met een directe match'+(entra.length?': '+shortList(entra):'')+'. '+(indirectEntra.length?'Via onderliggende registraties zijn '+indirectEntra.length+' andere Entra-registraties bereikbaar. ':'')+'Dit zijn technische registraties; hun actuele werking is niet bevestigd.',[...entra,...indirectEntra].map(x=>entry('connections',x)).concat(base),'Mogelijke koppeling',recordSources([...entra,...indirectEntra]).concat(src));
     }
     if(/\b(koppel|koppelingen|deelt|uitwisseling|uitwisselen|integratie|api)\b/.test(q)){
       const linked=ix?ix.connected('apps',app.id).filter(x=>['integration','sso','possible_match','registered_as'].includes(x.relationType)):[];
@@ -130,8 +130,9 @@
       const audience=/\b(leerling|leerlingen)\b/.test(q)?'leerlingen':/\b(docent|docenten|medewerker|medewerkers)\b/.test(q)?'medewerkers':'alle gebruikers';
       const relevant=modules.filter(x=>audience==='alle gebruikers'||
         (Array.isArray(x.audience)&&x.audience.includes(audience)));
+      const directParts=summary?.byType('parts').filter(x=>x.record.kind==='Microsoft 365-onderdeel').length||0;
       const description=modules.length?
-        'In het bronpakket zijn '+modules.length+' Microsoft 365-onderdelen beschreven, waaronder '+shortList(relevant.length?relevant:modules,8)+'. ':
+        'In het bronpakket zijn '+modules.length+' Microsoft 365-onderdelen beschreven ('+directParts+' rechtstreeks en '+(modules.length-directParts)+' via onderliggende toepassingen), waaronder '+shortList(relevant.length?relevant:modules,8)+'. ':
         'In de gedeelde index zijn nog geen Microsoft 365-productonderdelen vastgelegd. ';
       return result('relations',description+
         'Dit is geen bevestiging dat ieder onderdeel is geactiveerd of dat '+audience+' werkelijk toegang hebben. Licenties, leeftijdsinstellingen en rechten moeten afzonderlijk worden gecontroleerd.',
@@ -145,11 +146,11 @@
       const extra=aiAsked?[...related('licenseReview').map(x=>entry('licenseReview',x)),...related('softwareReview').map(x=>entry('softwareReview',x)),...ai.map(x=>entry('ai',x))]:[];
       const local=String(app.local||'').trim();
       const registered=local&&!local.startsWith('?')?'Bij '+own+' staat als lokale status: '+local.replace(/[.]+$/,'')+'.':'De lokale status van '+own+' is nog niet vastgesteld.';
-      return result('usage',registered,base.concat(extra),localState(app).known?'Geregistreerde schoolstatus':'Niet vastgesteld',src);
+      return result('usage',registered,base.concat(extra),localState(app).known?'Geregistreerde schoolstatus':localState(app).code.startsWith('ai-')?'Deelstatus geregistreerd':'Niet vastgesteld',src);
     }
     if(/\b(ai|copilot|kunstmatige|functie|functies)\b/.test(q)){
-      if(!ai.length)return result('relations','Aan '+own+' zijn in het AI-register geen AI-functies gekoppeld. Dat bewijst niet dat de leverancier geen AI-functies aanbiedt.',base,'Geen bronkoppeling',src);
-      return result('relations','Voor '+own+' zijn '+ai.length+' AI-functies beschreven met een directe relatie, waaronder '+shortList(ai)+'. '+(indirectAi.length?'Via onderliggende registraties zijn '+indirectAi.length+' andere AI-functies beschreven. ':'')+'Beschrijving betekent niet dat de functies op school zijn ingeschakeld.',base.concat([...ai,...indirectAi].map(x=>entry('ai',x))),'Beschreven functies',recordSources([...ai,...indirectAi]).concat(src));
+      if(!ai.length&&!indirectAi.length)return result('relations','Aan '+own+' zijn in het AI-register geen AI-functies gekoppeld. Dat bewijst niet dat de leverancier geen AI-functies aanbiedt.',base,'Geen bronkoppeling',src);
+      return result('relations','Voor '+own+' zijn '+ai.length+' AI-functies beschreven met een directe relatie'+(ai.length?', waaronder '+shortList(ai):'')+'. '+(indirectAi.length?'Via onderliggende registraties zijn '+indirectAi.length+' andere AI-functies beschreven. ':'')+'Beschrijving betekent niet dat de functies op school zijn ingeschakeld.',base.concat([...ai,...indirectAi].map(x=>entry('ai',x))),'Beschreven functies',recordSources([...ai,...indirectAi]).concat(src));
     }
     if(/\b(onderdelen|modules|onderdeel|module|familie|parent|child)\b/.test(q)){
       if(!parts.length)return result('relations','Bij '+own+' zijn nog geen technische onderdelen in het bronregister gekoppeld. Eventuele andere modules zijn hiermee niet uitgesloten.',base,'Geen bronkoppeling',src);
