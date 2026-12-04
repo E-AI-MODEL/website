@@ -1,3 +1,7 @@
+## 4 december 2026: consistente tellingen en statusduiding
+
+Alle applicatierelaties worden in `inventory-index.js` geprojecteerd op unieke getypeerde registratie-ID's. Directe relaties en registraties via productonderdelen en AI-functies zijn afzonderlijk toegankelijk, zonder dubbel te tellen of feitelijke integratie te veronderstellen. Bij een vermoedelijke productrelatie blijft die status zichtbaar. De diagrammen kunnen via AI/FG-instellingen minder categorieën tonen; de complete lijsten blijven bereikbaar. De gedeelde statusduiding maakt onderscheid tussen gemeld gebruik, onbekende inrichting, beschikbaarheid, beperkingen en een deelstatus over AI. Een bronstatus bewijst geen actuele tenantconfiguratie. Er zijn geen brongegevens aangepast. Tests controleren de relaties voor elke applicatie, statusconsistentie en representatieve browserhandelingen.
+
 ## Update 3 december 2026: verwerkersovereenkomsten
 
 Overzicht bevat een tab Overeenkomsten, met alle overeenkomstregistraties uit het bronregister, inclusief records zonder productrelatie en eerdere versies. Status, leverancier, laatste wijziging en bronkaart blijven afzonderlijk zichtbaar. De 21 registraties (20 exportregels en één aanvullende bevestiging) zijn geen telling van unieke actuele contracten. Het manifest telt 608 registraties in vijftien registers. De dashboardmaker gebruikt een afgeleide selectie uit het bronregister; de bestuurlijke, FG- en volledige rapportages gebruiken dezelfde index. De oorspronkelijke classificatie van brongebruik blijft bewaard. Geen nieuwe databank.
