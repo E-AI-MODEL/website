@@ -282,8 +282,9 @@
     const families=apps.slice().sort((a,b)=>familyScore(b,ix)-familyScore(a,ix)||a.name.localeCompare(b.name,'nl'));
     if(!families.length){subtitle(panel,'Er zijn nog geen relaties beschreven.');el('familyContext').textContent='Geen relaties verzonnen uit productnamen.';return;}
     const active=focusedFamily&&families.some(x=>x.id===focusedFamily)?focusedFamily:families[0].id;
-    if(select.options.length!==families.length||select.value!==active){
-      select.replaceChildren();for(const app of families){const opt=dom('option','',app.name+' · '+familyScore(app,ix)+' directe registraties');opt.value=app.id;select.append(opt);}
+    const options=families.map(app=>[app.id,app.name+' · '+familyScore(app,ix)+' directe registraties']);
+    if(select.options.length!==options.length||options.some(([id,label],i)=>select.options[i]?.value!==id||select.options[i]?.textContent!==label)){
+      select.replaceChildren();for(const [id,label] of options){const opt=dom('option','',label);opt.value=id;select.append(opt);}
     }
     select.value=active;focusedFamily=active;
     const app=state.apps.get(active);if(!app)return;
