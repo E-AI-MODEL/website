@@ -11,7 +11,7 @@ const faq=JSON.parse(read('tools/ict-scan/bronnen/2026-faq.json'));
 const sources=JSON.parse(read('tools/ict-scan/bronnen/2026-bronnenregister.json'));
 const source=read('tools/ict-scan/answer-engine.js');
 const html=read('tools/ict-scan/index.html');
-const ctx={window:{},document:{getElementById(){return null;}}};
+const ctx={window:{IctInventoryIndex:inventoryIndex},document:{getElementById(){return null;}}};
 vm.runInNewContext(source,ctx,{filename:'answer-engine.js'});
 const query=ctx.window.EmmausAnswerLogic.search;
 const predict=ctx.window.EmmausAnswerLogic.predict;
@@ -273,4 +273,16 @@ test('Vragen naar daadwerkelijk AI-gebruik geven de schoolstatus en geen leveran
     assert.match(out.answer,rx,q);
     assert.ok(out.records.some(r=>r.id===id),q);
   }
+});
+
+test('Vraagfunctie bewaart gemeld gebruik en onderscheidt directe en indirecte AI-relaties',()=>{
+  const data=indexedDataset();
+  const use=query('Gebruiken we Microsoft 365?',data);
+  assert.match(use.answer,/in gebruik/i);
+  assert.match(use.answer,/niet gecontroleerd/i);
+  assert.doesNotMatch(use.answer,/daadwerkelijke schoolgebruik is nog niet bevestigd/i);
+  const count=query('Hoeveel AI-functies heeft Microsoft 365?',data);
+  assert.match(count.answer,/16 AI-functies beschreven met een directe relatie/);
+  assert.match(count.answer,/32 andere AI-functies/);
+  assert.equal(count.records.filter(r=>r.type==='ai').length,48);
 });
