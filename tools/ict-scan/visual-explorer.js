@@ -265,40 +265,16 @@
     foot.append(dom('th','',fmt(total)));body.append(foot);
     table.append(body);shell.append(table);result.append(shell);
   }
-  function recordedConnections(app,index){
-    return index.connected('apps',app.id).filter(x=>x.origin==='declared').map(link=>({
-      id:link.otherId,name:link.other?.name||link.otherId,
-      cardType:link.otherType,
-      description:link.relationType+' · '+link.status+(link.note?' · '+link.note:'')
-    }));
-  }
-  function applicableRules(app){
-    return (app.frameworkLinks||[]).map(link=>({
-      id:link.frameworkId+' '+link.article,
-      name:link.frameworkId+' · '+link.article,
-      description:(link.status||'Nog te beoordelen')+(link.note?' · '+link.note:'')
-    }));
-  }
   function matchingFamily(app,index){
-    const related=index.connected('apps',app.id);
-    const entries=(type,predicate=()=>true)=>related.filter(x=>x.otherType===type&&predicate(x)).map(x=>x.other);
-    const unique=items=>[...new Map(items.map(x=>[x.id,x])).values()];
-    return [
-      {key:'child',title:'Onderliggende toepassingen',
-        entries:unique(entries('apps',x=>x.relationType==='part_of'&&x.direction==='incoming')),view:'apps'},
-      {key:'part',title:'Technische onderdelen en M365-modules',
-        entries:unique(entries('parts',x=>x.relationType==='part_of')),view:''},
-      {key:'ai',title:'Beschreven AI-functies',entries:unique(entries('ai')),view:'ai'},
-      {key:'entra',title:'Koppelingen vanuit Entra',entries:unique(entries('connections')),view:'connections'},
-      {key:'recorded',title:'Vastgelegde verbanden',entries:recordedConnections(app,index),view:''},
-      {key:'hardware',title:'Apparatuur en beheer',
-        entries:unique(entries('hardwareGroups')).map(x=>({
-          id:x.id,name:x.name,description:(x.owner||'Verantwoordelijke onbekend')+' · '+(x.status||'Nog te controleren')+' · '+(x.note||x.description||'')
-        })),view:''},
-      {key:'legal',title:'Normbeoordelingen',entries:applicableRules(app),view:''}
-    ].filter(g=>g.entries.length>0);
+    const summary=index.applicationRelations(app.id),labels={apps:'Applicaties',parts:'Onderdelen',ai:'AI-functies',connections:'Entra-matches',aiControls:'AI-beheer',dpia:'DPIA-bronnen',hardwareGroups:'Hardwaregroepen',licenseReview:'Licentiecontroles',softwareReview:'Softwarecontroles',workActions:'Werkacties',sourceRegister:'Bronnen en overeenkomsten',checks:'Controles',devices:'Apparaatmetingen',additionalCandidates:'Overige software',faqs:'FAQ'},groups=[];
+    for(const type of Object.keys(labels)){
+      const entries=summary.byType(type).map(x=>({...x.record,cardType:x.type,
+        description:x.links.map(l=>l.relationType+' · '+l.status).join('; ')}));
+      if(entries.length)groups.push({key:type,title:labels[type],entries,view:''});
+    }
+    return groups;
   }
-  function familyScore(app,index){return matchingFamily(app,index).reduce((n,g)=>n+g.entries.length,0);}
+  function familyScore(app,index){return index.applicationRelations(app.id).directCount;}
   function renderFamily(){
     const ix=window.IctInventoryIndex?.build(state);
     const apps=array(state.apps),select=el('familyApp'),panel=el('familyVisual');panel.replaceChildren();
@@ -306,12 +282,13 @@
     const families=apps.slice().sort((a,b)=>familyScore(b,ix)-familyScore(a,ix)||a.name.localeCompare(b.name,'nl'));
     if(!families.length){subtitle(panel,'Er zijn nog geen relaties beschreven.');el('familyContext').textContent='Geen relaties verzonnen uit productnamen.';return;}
     const active=focusedFamily&&families.some(x=>x.id===focusedFamily)?focusedFamily:families[0].id;
-    if(select.options.length!==families.length||select.value!==active){
-      select.replaceChildren();for(const app of families){const opt=dom('option','',app.name+' · '+familyScore(app,ix));opt.value=app.id;select.append(opt);}
+    const options=families.map(app=>[app.id,app.name+' · '+familyScore(app,ix)+' directe registraties']);
+    if(select.options.length!==options.length||options.some(([id,label],i)=>select.options[i]?.value!==id||select.options[i]?.textContent!==label)){
+      select.replaceChildren();for(const [id,label] of options){const opt=dom('option','',label);opt.value=id;select.append(opt);}
     }
     select.value=active;focusedFamily=active;
     const app=state.apps.get(active);if(!app)return;
-    const groups=matchingFamily(app,ix),size=groups.reduce((n,g)=>n+g.entries.length,0);
+    const groups=matchingFamily(app,ix),summary=ix.applicationRelations(app.id),size=summary.directCount;
     const root=dom('div','family-main');
     const label=dom('span','family-main-label',app.id+' · '+category(app.kind));
     root.append(label,dom('strong','family-main-name',app.name));
@@ -365,7 +342,7 @@
       }
       panel.append(grid);
     }
-    el('familyContext').textContent=size?fmt(size)+' bronrelaties in '+fmt(groups.length)+' soorten; onderdelen en matches kunnen naar dezelfde registratie verwijzen. Een Entra-match is geen bevestigde actieve koppeling.':'Geen bronrelaties vastgesteld; dit zegt niets over de feitelijke technische inrichting.';
+    el('familyContext').textContent=fmt(size)+' unieke directe registraties · '+fmt(summary.indirectCount)+' overige registraties via productonderdelen en AI-functies. Een Entra-match is geen bevestigde actieve koppeling.';
   }
 
   const previousRenderOverview=renderOverview;
