@@ -232,7 +232,7 @@
     const d=activeSource();if(!d){root.append(text('p','Kies een gegevensgroep om te zien welke gegevens bekend zijn.','ds-component-hint'));return;}
     const rows=filtered(d);
     const top=text('div',undefined,'ds-coverage-tools');
-    top.append(text('p','Per veld: hoeveel registraties hebben een beschreven status of waarde? Gebruik en inrichting worden afzonderlijk beoordeeld.','ds-component-hint'));
+    top.append(text('p','Aantal registraties met een bekende waarde. Bij lokaal gebruik telt een expliciet gemelde status; dat is geen bevestiging van de inrichting.','ds-component-hint'));
     const settings=text('details',undefined,'ds-coverage-settings');
     settings.append(text('summary','Velden aanpassen'));
     const selected=visibleCoverage.get(d.key)||new Set(d.fields);
