@@ -430,6 +430,9 @@ try {
   assert.equal(await page.locator('#dsCanvas').getAttribute('data-layout'),'editorial');
   await page.locator('#dsPrimary').selectOption('ai');
   assert.match(await page.locator('#dsCanvas .ds-distribution .ds-inline-label').textContent(),/AI-functies/);
+  const knownAi=expectedIndex.records('ai').filter(r=>inventory.fieldKnown('ai',r,'local')).length;
+  const aiLocalCoverage=page.locator('#dsCanvas .ds-coverage-row').filter({hasText:'Gebruik op school'});
+  assert.match(await aiLocalCoverage.textContent(),new RegExp(knownAi+' / '+expectedIndex.count('ai')));
   await page.locator('#dsPrimary').selectOption('apps');
   const chart=page.locator('#dsCanvas .ds-distribution');
   const activeLine=width<700?chart.locator('.ds-mobile-line-row:not(:disabled)'):chart.locator('svg .ds-figure-row[role="button"]');
