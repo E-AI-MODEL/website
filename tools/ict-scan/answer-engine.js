@@ -5,7 +5,8 @@
   const stop=new Set(['de','het','een','en','of','in','op','met','voor','van','tot','bij','aan','wat','wie','waar','hoe','welke','welk','zijn','is','hebben','heeft','we','wij','er','deze','die','ons','onze','dit','ik','nog','kan','kun','moet','doet','over']);
   function norm(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
   function words(value){return norm(value).split(' ').filter(w=>w&&!stop.has(w));}
-  function unknown(value){const v=norm(value);return String(value??'').trim().startsWith('?')||!v||v.startsWith('nog ')||v.startsWith('niet vastgesteld')||v.startsWith('niet inzichtelijk')||v.startsWith('onbekend')||v.startsWith('schoolgebruik nog niet')||v.startsWith('afhankelijk van')||v.startsWith('standaard volgens leverancier');}
+  const unknown=value=>window.IctInventoryIndex.unknownText(value);
+  const localState=app=>window.IctInventoryIndex.localStatus('apps',app.local);
   const label={apps:'Applicatie',ai:'AI-functie',connections:'Koppeling vanuit Entra',candidates:'Overige software',additionalCandidates:'Overige software',faqs:'FAQ',parts:'Technisch onderdeel',checks:'Controle',dpia:'DPIA',aiControls:'AI-beheer',devices:'Apparaatmeting',hardwareGroups:'Hardwaregroep',licenseReview:'Licentiecontrole',workActions:'Actie',softwareReview:'Softwarecontrole',sourceRegister:'Bron'};
   const result=(kind,answer,records=[],status='Brongebonden',sources=[],question='')=>({kind,answer,status,records:[...new Map(records.map(row=>[row.type+':'+row.id,row])).values()],sources:[...new Set(sources.filter(Boolean))],question});
   function entry(type,x){return {type,id:x.id,name:x.name||x.question||x.id,detail:type==='apps'?(x.description||''):type==='ai'?(x.product||''):type==='connections'?(x.matched||''):type==='faqs'?(x.topic||''):(x.kind||'')};}
@@ -69,11 +70,11 @@
   function describeApp(q,app,data){
     const own=app.name,base=[entry('apps',app)],src=recordSources([app]);
     const ix=data.index;
-    const related=type=>ix?ix.connected('apps',app.id,{type}).map(x=>x.other):
+    const related=type=>ix?ix.applicationRelations(app.id).byType(type).map(x=>x.record):
       (type==='ai'?data.ai.filter(x=>x.parentId===app.id):
        type==='connections'?data.connections.filter(x=>x.matchedId===app.id):
        type==='parts'?data.parts.filter(x=>x.parent===app.id):[]);
-    const ai=related('ai'),entra=related('connections');
+    const ai=related('ai'),entra=related('connections'),indirectAi=ix?ix.applicationRelations(app.id).byType('ai','indirect').map(x=>x.record):[];
     const parts=related('parts').filter(x=>x.kind==='Microsoft 365-onderdeel'||x.parent===app.id);
     if(/\b(wie|verantwoordelijk|beheerder|beheert|eigenaar|beheer)\b/.test(q)){
       return result('field',candidateAnswer(app.owner,'Bij '+own+' staat als verantwoordelijke: ','Voor '+own+' is de verantwoordelijke nog niet vastgesteld in de inventarisatie.'),base,unknown(app.owner)?'Niet vastgesteld':'Geregistreerd',src);
@@ -144,24 +145,24 @@
       const extra=aiAsked?[...related('licenseReview').map(x=>entry('licenseReview',x)),...related('softwareReview').map(x=>entry('softwareReview',x)),...ai.map(x=>entry('ai',x))]:[];
       const local=String(app.local||'').trim();
       const registered=local&&!local.startsWith('?')?'Bij '+own+' staat als lokale status: '+local.replace(/[.]+$/,'')+'.':'De lokale status van '+own+' is nog niet vastgesteld.';
-      return result('usage',registered,base.concat(extra),unknown(local)?'Niet vastgesteld':'Geregistreerde schoolstatus',src);
+      return result('usage',registered,base.concat(extra),localState(app).known?'Geregistreerde schoolstatus':'Niet vastgesteld',src);
     }
     if(/\b(ai|copilot|kunstmatige|functie|functies)\b/.test(q)){
       if(!ai.length)return result('relations','Aan '+own+' zijn in het AI-register geen AI-functies gekoppeld. Dat bewijst niet dat de leverancier geen AI-functies aanbiedt.',base,'Geen bronkoppeling',src);
-      return result('relations','Voor '+own+' zijn '+ai.length+' AI-functies beschreven, waaronder '+shortList(ai)+'. Beschrijving betekent niet dat de functies op school zijn ingeschakeld.',base.concat(ai.map(x=>entry('ai',x))),'Beschreven functies',recordSources(ai).concat(src));
+      return result('relations','Voor '+own+' zijn '+ai.length+' AI-functies beschreven met een directe relatie, waaronder '+shortList(ai)+'. '+(indirectAi.length?'Via onderliggende registraties zijn '+indirectAi.length+' andere AI-functies beschreven. ':'')+'Beschrijving betekent niet dat de functies op school zijn ingeschakeld.',base.concat([...ai,...indirectAi].map(x=>entry('ai',x))),'Beschreven functies',recordSources([...ai,...indirectAi]).concat(src));
     }
     if(/\b(onderdelen|modules|onderdeel|module|familie|parent|child)\b/.test(q)){
       if(!parts.length)return result('relations','Bij '+own+' zijn nog geen technische onderdelen in het bronregister gekoppeld. Eventuele andere modules zijn hiermee niet uitgesloten.',base,'Geen bronkoppeling',src);
       return result('relations','Bij '+own+' staan '+parts.length+' technische registraties: '+shortList(parts)+'. Hun productrelatie en actieve werking vragen afzonderlijke bevestiging.',parts.map(x=>entry('parts',x)).concat(base),'Geregistreerde onderdelen',recordSources(parts).concat(src));
     }
     if(/\b(gebruiken|gebruikt|gebruik|actief|ingeschakeld|aanwezig|hebben|heeft|installatie)\b/.test(q)){
-      if(unknown(app.local))return result('usage',own+' is geregistreerd in het applicatieregister ('+app.id+'). Het daadwerkelijke schoolgebruik is nog niet bevestigd.',base,'Niet vastgesteld',src);
+      if(!localState(app).known)return result('usage',own+' is geregistreerd in het applicatieregister ('+app.id+'). Het daadwerkelijke schoolgebruik is nog niet bevestigd.'+(app.local&&!String(app.local).startsWith('?')?' Bronstatus: '+app.local:''),base,'Niet vastgesteld',src);
       return result('usage','Bij '+own+' staat als lokale gebruiksstatus: '+String(app.local).replace(/[.]+$/,'')+'.',base,'Geregistreerde status',src);
     }
     if(/\b(wat|waarvoor|functie|beschrijving|doel)\b/.test(q)){
-      return result('description',own+' is geregistreerd met de omschrijving: '+(app.description||'Geen beschrijving aanwezig')+'.'+(unknown(app.local)?' Het daadwerkelijke schoolgebruik is nog niet bevestigd.':''),base,unknown(app.local)?'Gebruik niet vastgesteld':'Bronbeschrijving',src);
+      return result('description',own+' is geregistreerd met de omschrijving: '+(app.description||'Geen beschrijving aanwezig')+'.'+(!localState(app).known?' Het daadwerkelijke schoolgebruik is nog niet bevestigd.':''),base,!localState(app).known?'Gebruik niet vastgesteld':'Bronbeschrijving',src);
     }
-    return result('record',own+' staat in de basisinventaris ('+app.id+'). '+(app.description||'Er is nog geen beschrijving.')+(unknown(app.local)?' Het schoolgebruik is nog niet afzonderlijk bevestigd.':''),base,'Geregistreerd',src);
+    return result('record',own+' staat in de basisinventaris ('+app.id+'). '+(app.description||'Er is nog geen beschrijving.')+(!localState(app).known?' Het schoolgebruik is nog niet afzonderlijk bevestigd.':''),base,'Geregistreerd',src);
   }
   function countQuery(q,data){
     if(!/\b(hoeveel|aantal|totaal)\b/.test(q))return null;
@@ -185,20 +186,20 @@
       /\b(functie|functies|functionaliteiten)\b/.test(q)){
       if(!data.index)return result('count','De gedeelde relatie-index is niet geladen. Een telling van AI-functies bij '+mentioned.name+' is niet betrouwbaar.',
         [entry('apps',mentioned)],'Niet vastgesteld',recordSources([mentioned]));
-      const related=data.index.connected('apps',mentioned.id,{type:'ai'});
-      const unique=[...new Map(related.map(link=>[link.otherId,link.other])).values()];
-      return result('count','Bij '+mentioned.name+' zijn '+unique.length+' AI-functies beschreven. Dit bewijst niet dat deze functies op school zijn ingeschakeld.',
-        [entry('apps',mentioned),...unique.map(x=>entry('ai',x))],
+      const summary=data.index.applicationRelations(mentioned.id);
+      const unique=summary.byType('ai').map(x=>x.record),indirect=summary.byType('ai','indirect').map(x=>x.record);
+      return result('count','Bij '+mentioned.name+' zijn '+unique.length+' AI-functies beschreven met een directe relatie. '+(indirect.length?'Via onderliggende registraties zijn '+indirect.length+' andere AI-functies beschreven. ':'')+'Dit bewijst niet dat deze functies op school zijn ingeschakeld.',
+        [entry('apps',mentioned),...[...unique,...indirect].map(x=>entry('ai',x))],
         'Beschreven AI-functies; gebruik niet vastgesteld',recordSources([mentioned]));
     }
     if(mentioned&&/\b(entra|sso)\b/.test(q)&&
       /\b(registratie|registraties|match|matches|koppeling|koppelingen)\b/.test(q)){
       if(!data.index)return result('count','De gegevens over koppelingen zijn niet geladen. Het aantal koppelingen vanuit Entra bij '+mentioned.name+' kan niet worden bepaald.',
         [entry('apps',mentioned)],'Niet vastgesteld',recordSources([mentioned]));
-      const related=data.index.connected('apps',mentioned.id,{type:'connections'});
-      const unique=[...new Map(related.map(link=>[link.otherId,link.other])).values()];
-      return result('count','Bij '+mentioned.name+' staan '+unique.length+' mogelijke koppelingen vanuit Entra. Actueel gebruik is niet bevestigd.',
-        [entry('apps',mentioned),...unique.map(x=>entry('connections',x))],
+      const summary=data.index.applicationRelations(mentioned.id);
+      const unique=summary.byType('connections').map(x=>x.record),indirect=summary.byType('connections','indirect').map(x=>x.record);
+      return result('count','Bij '+mentioned.name+' staan '+unique.length+' mogelijke koppelingen vanuit Entra met een directe match. '+(indirect.length?'Via onderliggende registraties zijn '+indirect.length+' andere Entra-registraties bereikbaar. ':'')+'Geen directe match betekent niet dat er geen koppeling bestaat. Actueel gebruik is niet bevestigd.',
+        [entry('apps',mentioned),...[...unique,...indirect].map(x=>entry('connections',x))],
         'Koppelingen vanuit Entra; gebruik niet vastgesteld',recordSources([mentioned]));
     }
     if(mentioned?.id==='APP-034'&&
