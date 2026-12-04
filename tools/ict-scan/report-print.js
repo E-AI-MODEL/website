@@ -56,6 +56,7 @@
   const privacySection=()=>section('DPIA-bronnen en lokale toepassing','Externe beoordelingen zijn geen lokale DPIA of toestemming. De FG adviseert en houdt onafhankelijk toezicht; het bevoegd gezag beslist.',[
    chart('Bewijsstatus volgens de bron',counts(dp,'evidence')),
    cards('dpia',dp,[['Externe beoordeling','assessment'],['Bewijsstatus','evidence'],['Beschrijving','description'],['Lokale toepassing','local']])]);
+  const agreementsSection=()=>{const rows=index.agreementRecords();const summary=index.agreementSummary();section('Verwerkersovereenkomsten','Overeenkomstregistraties uit het bronregister, inclusief eerdere versies en bevestigingen. Ondertekend is een vastgelegde status, geen bewijs van actuele dekking of inhoudelijke beoordeling.',[note(summary.total+' registraties; '+summary.suppliers+' leveranciers; '+summary.unlinked+' zonder vastgelegde productkoppeling.'),chart('Status volgens registratie',summary.statuses),cards('sourceRegister',rows,[['Leverancier','supplier'],['KvK leverancier','KvK leverancier'],['Overeenkomststatus','status'],['Laatst gewijzigd','laatstGewijzigd'],['Bronversie','version'],['Toelichting','omschrijving'],['Bronverwijzing',x=>x.referenceKeys],['Bronbeoordeling','approvalStatus']])]);};
   const findingsSection=()=>section('Onderzoekspunten en opvolging','Geregistreerde controles en automatisch afgeleide signalen zijn verschillende soorten informatie. Een open vraag is geen bewezen probleem.',[
    chart('Geregistreerde controles naar categorie',counts(ctl,'category')),cards('checks',ctl,checkFields),
    chart('Automatische signalen per onderwerp',counts(options.signals||[],'category')),table(['Signaal','Categorie','Toelichting'],(options.signals||[]).map(x=>[value(x.id)+' · '+value(x.name),value(x.category),value(x.explanation)]))]);
@@ -145,7 +146,7 @@
         ['Hardware',h.length+' hardwaregroepen','Unieke fysieke apparaten en actuele meetstand']
       ]),
       chart('Werkacties naar status',counts(wa,'status')),chart('Controles naar status',counts(ctl,'status'))
-    ]);compactFollowUp();assuranceSection();break;
+    ]);agreementsSection();compactFollowUp();assuranceSection();break;
    case 'ibp':
     kpis=[k('Vastgelegde IBP-verwijzingen',ibpRefs.length),k('Niet afgesloten werkacties (schoolbreed)',openWork.length),k('Niet afgesloten controles (schoolbreed)',pending.length)];
     summary='Stand van geregistreerde IBP-normverwijzingen, informatie over ICT-beheer en vervolgacties. Dit is geen volledige normmeting; controleer per norm de actuele versie en het onderliggende bewijs.';
@@ -164,7 +165,7 @@
    case 'processing':
     kpis=[k('Applicatieregistraties',a.length),k('Gegevensveld onbekend',a.filter(x=>unknown(x.data)).length),k('DPIA-brononderwerpen',dp.length),k('AVG/UAVG-verwijzingen',avgRefs.length)];
     summary='Voorbereidende informatie voor het verwerkingsregister, privacytoetsen en eventuele DPIA’s. De scan is geen register op verwerkingsactiviteitsniveau en vervangt geen beoordeling per verwerking.';
-    processingSection();privacySection();frameworkSection(l=>['AVG','UAVG'].includes(l.frameworkId),'Vastgelegde AVG- en UAVG-verwijzingen');break;
+    processingSection();privacySection();agreementsSection();frameworkSection(l=>['AVG','UAVG'].includes(l.frameworkId),'Vastgelegde AVG- en UAVG-verwijzingen');break;
    case 'ict':
     kpis=[k('Applicaties',a.length),k('Entra-registraties',c.length),k('Hardwaregroepen',h.length),k('Licentiecontroles',lic.length),k('Niet afgesloten controles',pending.length),k('Niet afgesloten werkacties',openWork.length)];
     summary='Voor technisch beheer: applicaties, identiteit, toegang, apparaten, licenties en opvolging. Controleer vooral of geregistreerde mogelijkheden daadwerkelijk zijn ingericht en wie verantwoordelijk is.';
@@ -172,7 +173,7 @@
    case 'privacy':
     kpis=[k('DPIA-brononderwerpen',dp.length),k('Applicatieregistraties',a.length),k('Gegevensveld onbekend',a.filter(x=>unknown(x.data)).length),k('Niet afgesloten controles (schoolbreed)',pending.length)];
     summary='Voor onafhankelijk advies en toezicht: beschikbare externe privacybeoordelingen, lokaal bewijs, gegevensstromen en vragen aan het bevoegd gezag. Dit is geen FG-advies, verwerkingsregister of uitgevoerde DPIA.';
-    privacySection();sourceReviewSection();
+    privacySection();agreementsSection();sourceReviewSection();
     section('Gegevens en toegang','Het applicatieregister beschrijft gegevens en koppelingen voor zover bekend. Grondslag, doelen, bewaartermijnen, verwerkersovereenkomsten en doorgiften moeten per verwerking afzonderlijk worden gecontroleerd.',[cards('apps',a,[['Gegevens','data'],['Koppelingen','links'],['Lokale status','local'],['Eigenaar','owner']]),list('connections',c,[['Ingeschakeld','enabled'],['Mogelijke applicatie','matched']])]);
     frameworkSection(x=>/AVG|UAVG|IBP|GDPR/i.test(str(x.frameworkId)),'Geregistreerde privacy- en IBP-verwijzingen');findingsSection();workSection();assuranceSection();break;
    case 'aiGovernance':
@@ -182,12 +183,12 @@
     frameworkSection(x=>/AIACT/i.test(str(x.frameworkId)),'AI-verordening: vastgelegde verwijzingen en acties');
     section('AI-indicaties en gebruik','De indicatie uit het register is geen definitieve juridische risicoklasse. Beoordeel per concrete inzet, doel en gebruikersgroep.',[chart('Lokale status volgens registratie',counts(ai,'local')),chart('AI Act-indicatie volgens registratie',counts(ai,'aiAct')),list('ai',ai,[['Product','product'],['Indicatie','aiAct'],['Lokale status','local']]),note('Scholing en AI-geletterdheid: registreer doelgroep, inhoud, maatregelen en bewijs van uitvoering. Deze rapportage leidt geen bekwaamheid af uit een geplande activiteit.')]);
     aiSection();privacySection();assuranceSection();break;
-   case 'schoolbreed':kpis=[k('Applicaties',a.length),k('Onderdelen',p.length),k('Niet ingedeelde kandidaten',cand.length)];summary='Overzicht van geregistreerde toepassingen, onderdelen en technische functie.';appSection();licenseSection();break;
+   case 'schoolbreed':kpis=[k('Applicaties',a.length),k('Onderdelen',p.length),k('Niet ingedeelde kandidaten',cand.length)];summary='Overzicht van geregistreerde toepassingen, onderdelen en technische functie.';appSection();licenseSection();agreementsSection();break;
    case 'koppelingen':kpis=[k('Entra-registraties',c.length),k('Applicatieverwijzing onbekend',c.filter(x=>unknown(x.matched)).length)];summary='Overzicht van de geregistreerde Entra-koppelingen en hun bekende status.';connectionSection();break;
    case 'ai':kpis=[k('AI-functies',ai.length),k('Onderwijs',cls.length),k('Organisatie en beheer',org.length),k('Niet ingedeeld',other.length)];summary='Functies en de verdeling van handelingen tussen AI, docent en leerling.';aiSection();aiControlSection();break;
    case 'devices':kpis=[k('Apparaatmetingen',d.length),k('Hardwaregroepen',h.length)];summary='Meetwaarden, peildata en beperkingen van de hardware-inventarisatie.';deviceSection();break;
    case 'controles':kpis=[k('Geregistreerde controles',ctl.length),k('Niet afgesloten controles',pending.length),k('Automatische signalen',(options.signals||[]).length),k('Werkacties',wa.length)];summary='Onderzoeksvragen, vervolgacties en de meest recente beschikbare automatische gegevenscontrole.';findingsSection();workSection();assuranceSection();break;
-   default:kpis=[k('Applicaties',a.length),k('Entra-registraties',c.length),k('AI-functies',ai.length),k('Niet afgesloten controles',pending.length)];summary='Schoolbreed beeld van toepassingen, toegang, hardware, AI, privacy en openstaande controles. Registraties en feitelijk gebruik zijn niet hetzelfde.';appSection();connectionSection();deviceSection();licenseSection();aiSection();aiControlSection();privacySection();sourceReviewSection();findingsSection();frameworkSection(()=>true,'Toetsingskaders en geregistreerde vervolgacties');assuranceSection();
+   default:kpis=[k('Applicaties',a.length),k('Entra-registraties',c.length),k('AI-functies',ai.length),k('Niet afgesloten controles',pending.length)];summary='Schoolbreed beeld van toepassingen, toegang, hardware, AI, privacy en openstaande controles. Registraties en feitelijk gebruik zijn niet hetzelfde.';appSection();connectionSection();deviceSection();licenseSection();aiSection();aiControlSection();privacySection();agreementsSection();sourceReviewSection();findingsSection();frameworkSection(()=>true,'Toetsingskaders en geregistreerde vervolgacties');assuranceSection();
   }
   const sourceRecords=r('sourceRegister').filter(x=>usedSources.has(x.id));
   section('Bronnen en afbakening','Bron-ID’s verwijzen naar het bestaande bronregister. Een gekoppelde bronverwijzing bewijst niet dat de bron is beoordeeld. Niet gekoppelde verwijzingen blijven bij het betreffende record staan.',[

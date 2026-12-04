@@ -202,6 +202,30 @@
     family.parentNode.insertBefore(relation,family.nextSibling);
     byId('familyApp')?.addEventListener('change',renderRelations);
   }
+  function renderAgreements(index=window.IctInventoryIndex.build(state)){
+    const host=byId('agreementList'),status=byId('agreementStatus'),search=byId('agreementSearch');
+    if(!host||!status||!search)return;
+    const rows=index.agreementRecords(),summary=index.agreementSummary(),selection=status.value;
+    status.replaceChildren(new Option('Alle statussen',''));
+    for(const [name,count] of summary.statuses)status.append(new Option(name+' ('+fmt(count)+')',name));
+    status.value=summary.statuses.some(([name])=>name===selection)?selection:'';
+    byId('agreementSummary').textContent=fmt(summary.total)+' overeenkomstregistraties · '+fmt(summary.suppliers)+' leveranciers · '+summary.statuses.map(([name,count])=>fmt(count)+' '+name.toLocaleLowerCase('nl-NL')).join(' · ')+' · '+fmt(summary.unlinked)+' zonder vastgelegde productkoppeling';
+    const shown=rows.filter(r=>(!status.value||(String(r.status||'').trim()||'Onbekend')===status.value)&&window.IctInventoryIndex.matchesRecord(r,search.value));
+    byId('agreementResultCount').textContent=fmt(shown.length)+' van '+fmt(rows.length)+' registraties';
+    host.replaceChildren();
+    for(const r of shown){
+      const linked=index.connected('sourceRegister',r.id).filter(x=>['apps','parts','additionalCandidates'].includes(x.otherType));
+      const button=action('',()=>openCard('sourceRegister',r.id),'overview-count-row');
+      button.dataset.agreementId=r.id;
+      const title=document.createElement('span');title.className='overview-count-label';title.textContent=r.name||r.id;
+      const stateLabel=document.createElement('strong');stateLabel.className='kpi-value';stateLabel.textContent=String(r.status||'').trim()||'Onbekend';stateLabel.style.fontSize='inherit';
+      const detail=document.createElement('span');detail.className='overview-count-detail';detail.textContent=[r.id,r.supplier||'Leverancier onbekend',r.laatstGewijzigd?'Laatst gewijzigd: '+r.laatstGewijzigd:'Laatste wijziging onbekend',linked.length?linked.map(x=>x.other.name||x.otherId).join(', '):'Geen productkoppeling'].join(' · ');
+      button.append(title,stateLabel,detail);host.append(button);
+    }
+    if(!shown.length){const empty=document.createElement('p');empty.className='no-results';empty.textContent=rows.length?'Geen overeenkomsten bij deze selectie.':'Geen overeenkomstregistraties in de geladen bron.';host.append(empty);}
+  }
+  byId('agreementStatus')?.addEventListener('change',()=>renderAgreements());
+  byId('agreementSearch')?.addEventListener('input',()=>renderAgreements());
   const earlierOverview=renderOverview;
   function renderOverviewMetrics(){
     // Count source records by type, not all graph nodes or inferred relationships.
@@ -250,6 +274,13 @@
         b.addEventListener('click',()=>selectView(row.view));host.append(b);
       }
     }
+    if(host){
+      const a=index.agreementSummary(),b=document.createElement('button');
+      b.type='button';b.className='overview-count-row';b.dataset.countMetric='agreements';
+      b.innerHTML='<span class="overview-count-label">Verwerkersovereenkomsten</span><strong class="kpi-value">'+safe(fmt(a.total))+'</strong><span class="overview-count-detail"><span class="kpi-desc">'+safe(a.statuses.map(([name,n])=>fmt(n)+' '+name.toLowerCase()).join(' · '))+'</span><span class="evidence-kpi-context">Uit het bronregister; geen telling van actieve contracten.</span></span>';
+      b.addEventListener('click',()=>window.EmmausScenes?.show('overview',4,false));host.append(b);
+    }
+    renderAgreements(index);
     const countNote=byId('overviewRegisterCount');
     if(countNote)countNote.textContent=fmt(totalRecords)+' records in alle ingelezen registers. Geen telling van unieke systemen.';
     const sub=byId('inventoryPopulation');

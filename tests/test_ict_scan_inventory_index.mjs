@@ -103,3 +103,14 @@ test('Volledig registratie-ID zoekt exact in een register, ook bij overlappende 
   assert.ok(index.matchesRecord(sample,'Instellingen Teams',options));
   assert.ok(index.matchesRecord(sample,' b - 02 ',options));
 });
+
+test('Verwerkersovereenkomsten zijn volledig bereikbaar vanuit dezelfde bronindex',()=>{
+  const idx=index.build(state(),{catalog}),rows=idx.agreementRecords(),summary=idx.agreementSummary();
+  assert.deepEqual(rows.map(x=>x.id).sort(),source.sourceRegister.filter(x=>x.category==='Verwerkersovereenkomsten'&&!(x.statusverdeling&&!x.supplier&&!x.status)).map(x=>x.id).sort());
+  assert.ok(rows.length>=21);assert.equal(summary.statuses.reduce((n,[,count])=>n+count,0),rows.length);
+  assert.equal(idx.get('sourceRegister','SRC-00086').record.status,'Ondertekend');
+  assert.ok(rows.some(x=>x.id==='SRC-00070'));assert.ok(rows.some(x=>x.id==='SRC-00086'));
+  assert.ok(idx.connected('apps','APP-016',{type:'sourceRegister'}).some(x=>x.otherId==='SRC-00086'));
+  const sample=state();sample.sourceRegister.set('SRC-TEST',{id:'SRC-TEST',category:'Verwerkersovereenkomsten',name:'Zonder status'});
+  const next=index.build(sample);assert.ok(next.agreementRecords().some(x=>x.id==='SRC-TEST'));assert.ok(next.agreementSummary().statuses.some(([name])=>name==='Onbekend'));
+});

@@ -1,3 +1,7 @@
+## Update 3 december 2026: verwerkersovereenkomsten
+
+Overzicht bevat een tab Overeenkomsten, met alle overeenkomstregistraties uit het bronregister, inclusief records zonder productrelatie en eerdere versies. Status, leverancier, laatste wijziging en bronkaart blijven afzonderlijk zichtbaar. De 21 registraties (20 exportregels en één aanvullende bevestiging) zijn geen telling van unieke actuele contracten. Het manifest telt 608 registraties in vijftien registers. De dashboardmaker gebruikt een afgeleide selectie uit het bronregister; de bestuurlijke, FG- en volledige rapportages gebruiken dezelfde index. De oorspronkelijke classificatie van brongebruik blijft bewaard. Geen nieuwe databank.
+
 ## Update 24 november 2026: GitHub is leidend
 
 De ICT-scan heeft vier hoofdonderdelen: Overzicht, Register, AI en Acties. Zoeken staat bovenaan. In Register is ieder bestaand register direct bereikbaar; het menu bevat Dashboard op maat, Entra, apparaten, FG, rapporten en bronbeheer. De bestaande kaarten, ID's, taxonomie en vier bronbestanden zijn behouden.

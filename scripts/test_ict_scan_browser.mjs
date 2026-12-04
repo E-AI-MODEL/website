@@ -240,6 +240,23 @@ try {
     continue;
   }
   assert.equal(await page.locator('#sectionTitle').textContent(),'ICT-overzicht');
+  await page.locator('#viewOverviewTab4').click();
+  await page.locator('#agreementPanel').waitFor({state:'visible'});
+  const expectedAgreements=expectedIndex.agreementRecords();
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),expectedAgreements.length);
+  assert.deepEqual((await page.locator('#agreementList [data-agreement-id]').evaluateAll(els=>els.map(el=>el.dataset.agreementId))).sort(),expectedAgreements.map(r=>r.id).sort());
+  await page.locator('#agreementStatus').selectOption('In behandeling');
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),expectedAgreements.filter(r=>r.status==='In behandeling').length);
+  await page.locator('#agreementStatus').selectOption('');
+  await page.locator('#agreementSearch').fill('SRC-00086');
+  assert.equal(await page.locator('#agreementList [data-agreement-id]').count(),1);
+  await page.locator('[data-agreement-id="SRC-00086"]').click();
+  await page.locator('#cardEditor:not([hidden])').waitFor({state:'visible'});
+  assert.match(await page.locator('#cardTabPaneloverview').textContent(),/Toetspers B\.V\./i);
+  assert.match(await page.locator('#cardTabPaneloverview').textContent(),/Ondertekend/);
+  await page.locator('#cardEditorClose').click();
+  await page.locator('#agreementSearch').fill('');
+  await page.locator('#viewOverviewTab0').click();
   assert.match(await page.locator('#evidencePath').textContent(),/^Overzicht/);
   assert.equal(await page.locator('#overviewQuickActions button').count(),6,'De zes gebruikerstaken ontbreken');
   await page.locator('#overviewQuickActions button').filter({hasText:'Applicatie zoeken'}).click();
@@ -301,6 +318,10 @@ try {
   await page.locator('#overviewQuickActions button').filter({hasText:'Registratie bewerken'}).click();
   await page.locator('#cardEditor').waitFor({state:'visible'});
   assert.equal(await page.locator('#cardBrowserList [data-tree-register]').count(),Object.keys(inventory.STORES).length,'Mappen voor alle registers ontbreken');
+  // Opening the agreement card earlier leaves a valid last-opened record.
+  // Choose the application folder explicitly, as a user would, before testing its directory.
+  await page.locator('#cardBrowserList [data-tree-register="apps"]').click();
+  assert.equal(await page.locator('#cardTypeFilter').inputValue(),'apps');
   assert((await page.locator('#cardReadView .card-directory-folder').count())>0,'Register moet als mappen kunnen worden doorlopen');
   assert.equal(await page.locator('#cardPendingPanel').isVisible(),false,'Leeg wijzigingenpaneel hoort niet in de verkenner');
   await page.locator('#cardReadView .card-directory-folder').first().click();
@@ -343,8 +364,8 @@ try {
   await page.locator('#viewStudio:not([hidden])').waitFor();
   assert.equal(await page.locator('#viewStudio .ds-panel-head h2').textContent(),'Gegevens en grafieken');
   assert.equal(await page.locator('.rail-button[data-view="studio"] .rail-label').textContent(),'Op maat');
-  assert.equal(await page.locator('#dsDataOptions .ds-option').count(),Object.keys(inventory.STORES).length,'Gegevenskeuze moet alle registers bevatten');
-  assert.equal(await page.locator('#dsDataOptions .ds-option-description').count(),Object.keys(inventory.STORES).length,'Een gegevensgroep moet direct vertellen waarvoor die dient');
+  assert.equal(await page.locator('#dsDataOptions .ds-option').count(),Object.keys(inventory.STORES).length+1,'Gegevenskeuze moet alle registers bevatten');
+  assert.equal(await page.locator('#dsDataOptions .ds-option-description').count(),Object.keys(inventory.STORES).length+1,'Een gegevensgroep moet direct vertellen waarvoor die dient');
   assert.equal(await page.locator('#dsPartOptions .ds-option-description').count(),9,'Elk dashboardonderdeel moet zijn werking uitleggen');
   assert.equal(await page.locator('#dsPartOptions .ds-part').count(),9,'Er ontbreken vrij kiesbare dashboardonderdelen');
   assert.equal(await page.locator('#dsCanvas .ds-component').count(),5,'Het startdashboard moet direct bruikbaar zijn');
@@ -472,7 +493,7 @@ try {
   await page.locator('#viewOverview .scene-tab').first().click();
   await page.locator('#viewOverviewScene0:not([hidden])').waitFor({state:'visible'});
   if(width===1440){await page.locator('#viewOverviewScene0').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));await page.screenshot({path:'test-results/ict-scan-overview-categories.png'});}
-  assert.equal(await page.locator('#viewOverview .scene-tab').count(),4,'Schoolbreed, relaties, broncontrole en toepassingen moeten afzonderlijk toegankelijk zijn');
+  assert.deepEqual(await page.locator('#viewOverview .scene-tab').allTextContents(),['Start','Koppelingen','Cijfers en verdeling','Applicaties','Overeenkomsten'],'Alle vijf onderdelen van het overzicht moeten afzonderlijk bereikbaar zijn');
   const size=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,height:innerHeight,main:document.querySelector('.main-content').getBoundingClientRect().height,cardWidth:document.querySelector('.panel')?.getBoundingClientRect().width}));
   assert(size.scrollWidth<=size.clientWidth+1,'Horizontale overflow bij '+width+': '+JSON.stringify(size));
   assert(size.main<size.height,'Hoofdvenster groeit buiten de viewport bij '+width);
@@ -670,7 +691,14 @@ try {
   await page.locator('#railMore').click();
   await page.locator('#cardOpen').click();
   await page.locator('#cardTypeFilter').selectOption('sourceRegister');
-  await page.locator('#cardBrowserList .card-browser-item').first().click();
+  // Select a source with unknown metadata, not an arbitrary (possibly hidden) first item.
+  const sourceFixture=expectedIndex.records('sourceRegister').find(r=>r.owner===''&&r.version===''&&r.rightsStatus==='Onbekend'&&r.approvalStatus==='Nog te beoordelen'&&!r.rightsBasis&&!r.approvalEvidence);
+  assert(sourceFixture,'Bronregistratie met lege metadata ontbreekt');
+  const sourceItem=page.locator('#cardBrowserList [data-record-type="sourceRegister"][data-record-id="'+sourceFixture.id+'"]');
+  const sourceFolder=sourceItem.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " card-tree-subfolder ")][1]').locator('[data-tree-group]');
+  if(await sourceFolder.count()&&await sourceFolder.getAttribute('aria-expanded')!=='true')await sourceFolder.click();
+  await sourceItem.click();
+  assert.equal(await page.locator('#cardRecordId').textContent(),sourceFixture.id);
   const sourceOverview=await page.evaluate(()=>{
     const panel=document.querySelector('#cardReadView [data-card-tab="overview"]');
     const values=Object.fromEntries([...panel.querySelectorAll('dt')].map(node=>[node.textContent,node.nextElementSibling?.textContent]));

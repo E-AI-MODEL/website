@@ -3,7 +3,7 @@
    Only existing DOM nodes move, so graphs, imports and form listeners are retained. */
 (function(){
   const groups={
-    overview:[['Start',2],['Koppelingen',1],['Cijfers en verdeling',4],['Applicaties',1]],
+    overview:[['Start',2],['Koppelingen',1],['Cijfers en verdeling',4],['Applicaties',1],['Overeenkomsten',1]],
     apps:[['Applicaties zoeken',3]],
     connections:[['Koppelingen in cijfers',2],['Koppelingen zoeken',3]],
     devices:[['Apparaten in cijfers',3],['Meetgegevens',1]],
@@ -82,6 +82,7 @@
   // The start screen itself does not scroll. Long collections have their own
   // named and keyboard-accessible viewport, without losing any records.
   for(const [selector,label] of [
+    ['#agreementList','Alle overeenkomstregistraties'],
     ['#appsList','Applicatieregistraties'],['#candidatesList','Overige software'],
     ['#connectionChart','Entra-status en legenda'],
     ['#viewDevicesScene0 > .two-col','Apparaatbeleid en aandachtspunten'],

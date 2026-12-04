@@ -7,8 +7,8 @@
     "firstInventoryStarted": "2026-08-10",
     "compiledBy": "Hans Visser",
     "referencePeriod": "november 2026",
-    "evidenceCutoff": "2026-11-24",
-    "dataVersion": "2026-11-24-ai-tussenstand",
+    "evidenceCutoff": "2026-12-03",
+    "dataVersion": "2026-12-03-verwerkersovereenkomsten",
     "classification": "Openbare, gestructureerde inventaris. Geen persoonsgebonden Entra-roltoewijzingen, wachtwoorden of toegangssleutels.",
     "limitations": [
       "61 basisregistraties zijn nog niet het gegarandeerde totaal",
@@ -109,7 +109,9 @@
         "SRC-00063"
       ],
       "asOf": "2026-11-23"
-    }
+    },
+    "faqDataVersion": "2026-11-24",
+    "indexContractVersion": "1.0.0"
   },
   "apps": [
     {
@@ -815,10 +817,10 @@
       "users": "? Nog vaststellen",
       "data": "? Nog vaststellen",
       "links": "? Nog controleren",
-      "processorAgreement": "? Contract controleren",
+      "processorAgreement": "NIVO Online 1.6: Ondertekend volgens de export van 3 december 2026 (leverancier IDFocus B.V.).",
       "dpiaStatus": "? Lokale beoordeling controleren",
       "sourceDescription": "Broninventaris, rij 234; stand november 2026",
-      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie",
+      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie. Controleer de ondertekende bijlagen en de dekking voor de huidige inrichting.",
       "parent": "",
       "sourceFields": {
         "16": "0",
@@ -850,7 +852,8 @@
       ],
       "sources": [
         "Emmauscollege_schoolbreed_applicatielandschap_en_AI_2026.xlsx / Applicaties rij 13",
-        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 233"
+        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 233",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 15"
       ],
       "recordMeta": {
         "ownerSource": "Uitdrukkelijke opdracht schoolleiding, 23 november 2026: verantwoordelijke functie; geen toewijzing van Microsoft- of applicatierechten.",
@@ -865,6 +868,9 @@
           "evidence": "Emmauscollege_nulmeting_M365_en_applicaties_2026(1).xlsx / M365 & ICT!A20:P20 (ICT-012)",
           "note": "NIVO wordt als bestaande voorziening genoemd; actuele provisioning, gegevensstroom en bevoegdheden moeten worden geverifieerd."
         }
+      ],
+      "sourceIds": [
+        "SRC-00079"
       ]
     },
     {
@@ -1403,10 +1409,10 @@
       "users": "? Nog vaststellen",
       "data": "? Nog vaststellen",
       "links": "? Nog controleren",
-      "processorAgreement": "? Contract controleren",
+      "processorAgreement": "Er staan drie ondertekende overeenkomsten van DIATAAL B.V. in de export. De dekking van Diataal Nederlands per overeenkomst is nog te controleren.",
       "dpiaStatus": "? Lokale beoordeling controleren",
       "sourceDescription": "Broninventaris, rij 260; stand november 2026",
-      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie",
+      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie. Leg vast welke versie en bijlagen de taaltoetsen en vaardigheidsmetingen dekken.",
       "parent": "",
       "sourceFields": {
         "16": "0",
@@ -1438,7 +1444,10 @@
       ],
       "sources": [
         "Emmauscollege_schoolbreed_applicatielandschap_en_AI_2026.xlsx / Applicaties rij 23",
-        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 259"
+        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 259",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 4",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 14",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 17"
       ],
       "relations": [
         {
@@ -1449,6 +1458,11 @@
           "evidence": "AI-werkregister-Emmauscollege-gecontroleerd.xlsx / Software en AI rij 12",
           "note": "Deze toepassing wordt in de softwarecontrole genoemd. De open controle wordt hierdoor niet automatisch afgerond. Een gecombineerde bronregel kan ook andere producten noemen."
         }
+      ],
+      "sourceIds": [
+        "SRC-00068",
+        "SRC-00078",
+        "SRC-00081"
       ]
     },
     {
@@ -1715,10 +1729,10 @@
       "users": "? Nog vaststellen",
       "data": "? Nog vaststellen",
       "links": "? Nog controleren",
-      "processorAgreement": "? Contract controleren",
+      "processorAgreement": "JoJoschool B.V. 3.1: Ondertekend volgens de export van 3 december 2026. De schoolregistratie vermeldt dat de licentie is beëindigd.",
       "dpiaStatus": "? Lokale beoordeling controleren",
       "sourceDescription": "Broninventaris, rij 271; stand november 2026",
-      "reviewAction": "Actuele AI-inzetcontrole afgerond wegens beëindigde licentie. Historische registratie behouden; eventuele gegevensbewaring en contractafwikkeling apart controleren.",
+      "reviewAction": "Actuele AI-inzetcontrole afgerond wegens beëindigde licentie. Historische registratie behouden; eventuele gegevensbewaring en contractafwikkeling apart controleren. Controleer contractafwikkeling, gegevensretour of verwijdering en eventuele bewaartermijnen.",
       "parent": "",
       "sourceFields": {
         "16": "0",
@@ -1751,7 +1765,8 @@
       "sources": [
         "Emmauscollege_schoolbreed_applicatielandschap_en_AI_2026.xlsx / Applicaties rij 28",
         "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 270",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 8"
       ],
       "relations": [
         {
@@ -1788,7 +1803,8 @@
         }
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00072"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -2031,10 +2047,10 @@
       "users": "? Nog vaststellen",
       "data": "? Nog vaststellen",
       "links": "? Nog controleren",
-      "processorAgreement": "? Contract controleren",
+      "processorAgreement": "AURA Software v4.0-A25-07: In behandeling volgens de export van 3 december 2026.",
       "dpiaStatus": "? Lokale beoordeling controleren",
       "sourceDescription": "Broninventaris, rij 294; stand november 2026",
-      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie",
+      "reviewAction": "Controleer gebruiker, proceseigenaar, koppelingen en privacydocumentatie. Vraag de stand van beoordeling en ondertekening op voor de mediatheeksoftware.",
       "parent": "",
       "sourceFields": {
         "16": "0",
@@ -2066,7 +2082,11 @@
       ],
       "sources": [
         "Emmauscollege_schoolbreed_applicatielandschap_en_AI_2026.xlsx / Applicaties rij 32",
-        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 293"
+        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 293",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 11"
+      ],
+      "sourceIds": [
+        "SRC-00075"
       ]
     },
     {
@@ -2377,10 +2397,10 @@
       "users": "? Nog vaststellen",
       "data": "? Nog vaststellen",
       "links": "? Nog controleren",
-      "processorAgreement": "Verwerkersovereenkomst 4.1 door FG goedgekeurd volgens schoolleiding; ondertekenbewijs niet ingezien.",
+      "processorAgreement": "Versie 4.1 is ondertekend, bevestigd door de schoolleiding op 3 december 2026. De DV-export vermeldt daarnaast versie 2.1 als Ondertekend.",
       "dpiaStatus": "ToetsPers beschikt over een DPIA volgens schoolleiding; document en lokale reikwijdte niet ingezien.",
       "sourceDescription": "Broninventaris, rij 303; stand november 2026",
-      "reviewAction": "Subsidiebesluit afwachten; ondertekende overeenkomst, DPIA en gegevensstromen controleren. Voor eventuele productie-inzet opnieuw beoordelen.",
+      "reviewAction": "Subsidiebesluit afwachten; ondertekende overeenkomst, DPIA en gegevensstromen controleren. Voor eventuele productie-inzet opnieuw beoordelen. Leg de ondertekeningsdatum, het ondertekende exemplaar van versie 4.1 en de bijlagen vast.",
       "parent": "",
       "sourceFields": {
         "16": "5",
@@ -2413,7 +2433,9 @@
       "sources": [
         "Emmauscollege_schoolbreed_applicatielandschap_en_AI_2026.xlsx / Applicaties rij 37",
         "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Applicatieoverzicht 2026 rij 302",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
       ],
       "relations": [
         {
@@ -2458,7 +2480,9 @@
         }
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00070",
+        "SRC-00086"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -17677,17 +17701,21 @@
       "name": "Verwerkersovereenkomst ToetsPers",
       "type": "Contract en privacy",
       "assessment": "FG-goedkeuring versie 4.1 gemeld",
-      "description": "FG heeft verwerkersovereenkomst 4.1 goedgekeurd volgens schoolleiding. ToetsPers beschikt over een DPIA; inhoud en lokale reikwijdte niet ingezien.",
+      "description": "FG heeft verwerkersovereenkomst 4.1 goedgekeurd volgens schoolleiding. ToetsPers beschikt over een DPIA; inhoud en lokale reikwijdte niet ingezien. Versie 4.1 is ondertekend, bevestigd door de schoolleiding op 3 december 2026. De DV-export vermeldt daarnaast versie 2.1 als Ondertekend.",
       "sourceDate": "M365-inrichting, rij 71",
       "url": "",
       "evidence": "Interview schoolleiding Emmauscollege, 24 november 2026",
       "local": "Ondertekening en lokale DPIA-beoordeling afzonderlijk vaststellen.",
       "sources": [
         "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Privacy en DPIA DPIA-09",
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00070",
+        "SRC-00086"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -19056,10 +19084,14 @@
       "action": "Gebruikers, doel, eigenaar, toegang en gegevensuitwisseling controleren",
       "source": "Entra-export 17-11-2026, bronrij 177",
       "evidenceDate": "2026-11-17",
-      "description": "Registratie is geen bewijs van actief gebruik.",
+      "description": "Registratie is geen bewijs van actief gebruik. De DV-export vermeldt een ondertekende overeenkomst voor Noordhoff Voortgezet Onderwijs. Controleer welke producten onder deze overeenkomst vallen.",
       "confirmed": false,
       "sources": [
-        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Aanvullingen A-018"
+        "Emmauscollege_nulmeting_gerepareerd_Excel_2026.xlsx / Aanvullingen A-018",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 3"
+      ],
+      "sourceIds": [
+        "SRC-00067"
       ]
     },
     {
@@ -20361,7 +20393,7 @@
       "localAI": "Uitsluitend playground en onderzoek; geen definitieve beoordeling.",
       "license2026": "Niet live gecontroleerd",
       "priority": "Hoog",
-      "action": "Contractstatus, ondertekenbewijs en gebruiksrapportages afzonderlijk controleren.",
+      "action": "Versie 4.1 is ondertekend volgens de schoolleiding. Leg de ondertekeningsdatum en het ondertekende exemplaar vast. Controleer licentie en gebruiksrapportages afzonderlijk.",
       "sourceNotes": "Bevestigd voor 2025: 17 docentlicenties, looptijd 1 jaar | Overeenkomst 17-01-2025",
       "sourceCode": "INV",
       "sourceFields": {
@@ -20379,10 +20411,14 @@
         "INV": "INV"
       },
       "sources": [
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 6",
+        "Bevestiging schoolleiding Emmauscollege, 3 december 2026 · ToetsPers versie 4.1"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00070",
+        "SRC-00086"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
@@ -20639,7 +20675,7 @@
       "localAI": "Geen actuele schoolinzet; licentie beëindigd.",
       "license2026": "Licentie beëindigd",
       "priority": "Hoog",
-      "action": "Controle actuele AI-inzet afgerond; eventuele gegevensbewaring en contractafwikkeling apart.",
+      "action": "Controle actuele AI-inzet afgerond; eventuele gegevensbewaring en contractafwikkeling apart. De DV-export vermeldt een ondertekende overeenkomst. Leg eventuele afwikkeling afzonderlijk vast.",
       "sourceNotes": "Adaptieve oefen- en begeleidingsomgeving | Schooloverzicht",
       "sourceCode": "INV",
       "sourceFields": {
@@ -20657,10 +20693,12 @@
         "INV": "INV"
       },
       "sources": [
-        "Interview schoolleiding Emmauscollege, 24 november 2026"
+        "Interview schoolleiding Emmauscollege, 24 november 2026",
+        "Dienst Verwerkersovereenkomsten Kennisnet, export 2026-12-03 / CSV-regel 8"
       ],
       "sourceIds": [
-        "SRC-00064"
+        "SRC-00064",
+        "SRC-00072"
       ],
       "recordMeta": {
         "referenceDate": "2026-11-24"
