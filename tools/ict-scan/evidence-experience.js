@@ -123,28 +123,17 @@
   const previouslyRenderedAi=renderAi;
   renderAi=function(){previouslyRenderedAi();byId('aiSchoolPanels')?.classList.toggle('evidence-organisational',state.aiMode==='school');};
 
-  function relationSets(app){
-    const index=window.IctInventoryIndex?.build(state);
-    if(!index)return[];
-    const ai=index.connected('apps',app.id,{type:'ai'}).map(link=>link.other);
-    const parts=index.connected('apps',app.id,{type:'parts',relationType:'part_of'}).map(link=>link.other);
-    const entra=index.connected('apps',app.id,{type:'connections'}).map(link=>link.other);
-    const controls=new Map();
-    for(const item of ai)for(const link of index.connected('ai',item.id,{type:'aiControls'})){
-      controls.set(link.otherId,link.other);
-    }
-    const dpia=index.connected('apps',app.id,{type:'dpia'}).map(link=>link.other);
+  const relationLabels={apps:'Applicaties',parts:'Onderdelen',ai:'AI-functies',connections:'Entra-matches',aiControls:'AI-beheer',dpia:'DPIA-bronnen',hardwareGroups:'Hardwaregroepen',licenseReview:'Licentiecontroles',softwareReview:'Softwarecontroles',workActions:'Werkacties',sourceRegister:'Bronnen en overeenkomsten',checks:'Controles',devices:'Apparaatmetingen',additionalCandidates:'Overige software',faqs:'FAQ'};
+  function relationSets(summary){
+    const group=(key,name,type,scope,note)=>({key,name,type,scope,items:summary.byType(type,scope),note});
     return [
-      {key:'ai',name:'AI-functies',items:ai,type:'ai',note:'Beschrijving, niet automatisch lokaal actief'},
-      {key:'parts',name:'Onderdelen',items:parts,type:'parts',note:'Vastgelegde productonderdelen; beschikbare functie is niet automatisch actief'},
-      {key:'entra',name:'Entra-matches',items:entra,type:'connections',note:'Mogelijke overeenkomst, werking niet bewezen'},
-      {key:'controls',name:'AI-beheer',items:[...controls.values()],type:'aiControls',note:'Via AI-ID gekoppelde beheercontroles'},
-      {key:'dpia',name:'DPIA-beoordelingen',items:dpia,type:'dpia',note:'Alleen expliciet vastgelegde relaties; geen automatisch privacyoordeel'}
-    ].filter(group=>{
-      if(group.key==='dpia')return window.EmmausRoles?.isEnabled('fg')===true&&group.items.length>0;
-      if(group.key==='ai'||group.key==='controls')return window.EmmausRoles?.isEnabled('ai')!==false;
-      return true;
-    });
+      group('ai','AI-functies','ai','direct','Rechtstreeks beschreven functies; gebruik per functie niet automatisch vastgesteld.'),
+      group('parts','Onderdelen','parts','direct','Rechtstreeks gekoppelde onderdelen; beschikbaarheid en gebruik zijn aparte vragen.'),
+      group('entra','Entra-matches','connections','direct','Directe mogelijke matches; geen bewijs van actieve koppelingen.'),
+      group('controls','AI-beheer','aiControls','all','Directe en via onderliggende registraties bereikbare beheercontroles; geen bewijs van afgeronde beoordeling.'),
+      group('dpia','DPIA-beoordelingen','dpia','direct','Directe bronrelaties; geen automatisch privacyoordeel.')
+    ].filter(g=>g.key==='dpia'?window.EmmausRoles?.isEnabled('fg')===true&&g.items.length>0:
+      ['ai','controls'].includes(g.key)?window.EmmausRoles?.isEnabled('ai')!==false:true);
   }
   let relationTab='ai',relationApp='';
   function renderRelations(){
@@ -153,8 +142,10 @@
     const app=state.apps.get(select?.value)||items(state.apps)[0];
     if(!app){root.innerHTML='<p>Geen toepassingen ingelezen.</p>';return;}
     if(relationApp!==app.id){relationApp=app.id;relationTab='ai';}
-    const sets=relationSets(app);
-    if(!sets.some(x=>x.key===relationTab&&x.items.length))relationTab=(sets.find(x=>x.items.length)||sets[0]).key;
+    const index=window.IctInventoryIndex.build(state),summary=index.applicationRelations(app.id);
+    const sets=relationSets(summary);
+    const browse=[...sets,{key:'all-direct',name:'Alle directe registraties',items:summary.direct,note:'Unieke registraties, ongeacht functieweergave; iedere bronrelatie blijft behouden.'},{key:'all-indirect',name:'Overige registraties via onderdelen en AI-functies',items:summary.indirect,note:'Via geregistreerde productindeling (ook vermoedelijke relaties), niet rechtstreeks gekoppeld; geen bewijs van actieve gegevensuitwisseling.'}];
+    if(!browse.some(x=>x.key===relationTab))relationTab=(sets.find(x=>x.items.length)||sets[0]).key;
     const positions=sets.length===5?[[230,105],[765,110],[847,242],[725,373],[228,369]]:
       sets.length===4?[[234,112],[765,112],[765,372],[234,372]]:
       sets.length===3?[[245,122],[775,230],[245,365]]:
@@ -169,33 +160,39 @@
       '<ellipse class="orbit-trace orbit-trace-b" cx="500" cy="240" rx="302" ry="181"/>'+
       connectors+'</svg>';
     root.innerHTML='<div class="relation-overview" data-node-count="'+sets.length+'">'+orbit+
-      '<div class="relation-center"><small>'+safe(app.id)+' · '+safe(app.kind)+'</small><strong>'+safe(app.name)+'</strong><span>'+safe(unknown(app.local)?'Gebruik niet bevestigd':app.local)+'</span></div>'+
+      '<div class="relation-center"><small>'+safe(app.id)+' · '+safe(app.kind)+'</small><strong>'+safe(app.name)+'</strong><span>'+safe(index.localStatus('apps',app.local).label)+'</span></div>'+
       '<div class="relation-spokes">'+sets.map((group,i)=>{
          const [x,y]=positions[i]||[500,95];
-         return '<button type="button" data-relation="'+group.key+'" style="--node-x:'+x/10+'%;--node-y:'+y/4.8+'%;" class="relation-spoke '+(relationTab===group.key?'active':'')+'" aria-pressed="'+(relationTab===group.key?'true':'false')+'"><small>'+safe(group.name)+'</small><strong>'+fmt(group.items.length)+'</strong><span>'+safe(group.items.length?'Vastgelegde relaties':'Geen relatie gevonden')+'</span></button>';
+         return '<button type="button" data-relation="'+group.key+'" style="--node-x:'+x/10+'%;--node-y:'+y/4.8+'%;" class="relation-spoke '+(relationTab===group.key?'active':'')+'" aria-pressed="'+(relationTab===group.key?'true':'false')+'"><small>'+safe(group.name)+'</small><strong>'+fmt(group.items.length)+'</strong><span>'+safe(group.items.length?(group.scope==='all'?'Direct en via registraties':'Directe registraties'):'Geen directe relatie geregistreerd')+'</span></button>';
       }).join('')+'</div><span class="orbit-axis-label" aria-hidden="true">VERBANDEN UIT BRONNEN · NIET AUTOMATISCH BEVESTIGD</span></div>'+
       '<div class="relation-detail" id="relationDetail"></div>';
     for(const b of root.querySelectorAll('[data-relation]'))b.addEventListener('click',()=>{relationTab=b.dataset.relation;renderRelations();});
-    const chosen=sets.find(x=>x.key===relationTab);
-    const rows=chosen.items;
-    const box=byId('relationDetail');
-    box.innerHTML='<div class="relation-detail-head"><strong>'+safe(chosen.name)+' · '+fmt(rows.length)+'</strong><span>'+safe(chosen.note)+'</span></div>';
-    if(!rows.length){box.insertAdjacentHTML('beforeend','<p class="no-results">Geen bevestigde relatie in de beschikbare bron. Dat sluit een bestaande relatie niet uit.</p>');return;}
+    const chosen=browse.find(x=>x.key===relationTab),rows=chosen.items,box=byId('relationDetail');
+    const head=document.createElement('div');head.className='relation-detail-head';
+    const title=document.createElement('strong');title.textContent=fmt(summary.directCount)+' unieke directe registraties · '+fmt(summary.indirectCount)+' via onderdelen/AI';
+    title.dataset.directCount=summary.directCount;title.dataset.indirectCount=summary.indirectCount;
+    const hint=document.createElement('span');hint.textContent='AI- en FG-weergaven kunnen de diagramcategorieën beperken; hieronder blijven alle registraties bereikbaar.';
+    head.append(title,hint);box.append(head);
+    const selectGroup=document.createElement('select');selectGroup.id='relationBrowse';selectGroup.setAttribute('aria-label','Welke registraties tonen');
+    for(const g of browse){const o=new Option(g.name+' ('+fmt(g.items.length)+')',g.key);selectGroup.append(o);}
+    selectGroup.value=relationTab;selectGroup.addEventListener('change',()=>{relationTab=selectGroup.value;renderRelations();byId('relationBrowse')?.focus();});box.append(selectGroup);
+    const note=document.createElement('p');note.className='viz-caption';note.textContent=chosen.note;box.append(note);
+    if(!rows.length){box.insertAdjacentHTML('beforeend','<p class="no-results">Geen registratie in deze selectie. Dat sluit een bestaande relatie niet uit.</p>');return;}
     const list=document.createElement('div');list.className='relation-items';
-    for(const rec of rows.slice(0,32)){
-      const item=document.createElement('div');item.className='relation-item';
-      item.innerHTML='<span><small>'+safe(rec.id)+'</small><strong>'+safe(rec.name)+'</strong></span>';
-      const store=chosen.type==='additionalCandidates'?'candidates':chosen.type;
-      if(state[store] instanceof Map&&state[store].has(rec.id)){
-        item.append(action('Bekijk',()=>openCard(chosen.type,rec.id),'evidence-link'));
-      }else if(rec.description||rec.note||rec.local){
-        item.append(document.createTextNode(' · '+(rec.note||rec.description||rec.local)));
-      }
+    for(const entry of rows){
+      const rec=entry.record,item=document.createElement('div');item.className='relation-item';item.dataset.relatedKey=entry.type+':'+entry.id;
+      const label=document.createElement('span'),meta=document.createElement('small'),name=document.createElement('strong'),proof=document.createElement('small');
+      meta.textContent=(relationLabels[entry.type]||entry.type)+' · '+entry.id;
+      name.textContent=rec.name||rec.id;
+      proof.textContent=(entry.paths.length?'Via '+entry.paths.map(p=>p.map(x=>x.name+' ('+x.status+')').join(' → ')).join('; ')+' · ':'Direct · ')+entry.links.map(x=>x.relationType+' · '+x.status).join('; ');
+      label.append(meta,name,proof);item.append(label);
+      const store=entry.type==='additionalCandidates'?'candidates':entry.type;
+      if(state[store] instanceof Map&&state[store].has(entry.id))item.append(action('Bekijk',()=>openCard(entry.type,entry.id),'evidence-link'));
       list.append(item);
     }
     box.append(list);
-    if(rows.length>32){const p=document.createElement('p');p.className='viz-caption';p.textContent='32 van '+rows.length+' relaties getoond. Open de bijbehorende registerpagina voor de volledige lijst.';box.append(p);}
   }
+
   const family=byId('familyVisual');
   if(family){
     const relation=document.createElement('div');relation.id='relationshipExplorer';relation.className='relationship-explorer';
