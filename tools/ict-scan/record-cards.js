@@ -336,6 +336,7 @@
       ]);
     }
 
+    if(spec.key==='ai')lines(overview,'Statusduiding',[['Lokale status',window.IctInventoryIndex.localStatus('ai',r.local).label],['Inrichting','Een gemelde of beschreven status is geen tenantmeting.']]);
     if(spec.key==='apps'){const ix=window.IctInventoryIndex?.build(state);
       if(ix){
         const summary=ix.applicationRelations(r.id);lines(overview,'Lokale status en relaties',[['Gebruik',ix.localStatus('apps',r.local).label],['Unieke directe registraties',summary.directCount],['Overige registraties via onderdelen/AI',summary.indirectCount],['Rechtstreeks beschreven AI-functies',summary.byType('ai').length],['Overige AI-functies via onderdelen',summary.byType('ai','indirect').length]]);
