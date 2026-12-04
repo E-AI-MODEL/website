@@ -62,7 +62,6 @@
   const clean=v=>String(v??'').trim();
   const display=v=>clean(v)||'Niet ingevuld';
   const category=v=>clean(v)||'Niet ingedeeld';
-  const known=v=>{const x=clean(v);return !!x&&!/^\?|^(nog |onbekend|niet gecontroleerd|niet bevestigd|niet vastgesteld|geen gegevens|n.v.t)/i.test(x);};
   function enabled(d){return !d.role||window.EmmausRoles?.isEnabled(d.role)===true;}
   function availableData(){return DATA.filter(d=>config.data.includes(d.key)&&enabled(d));}
   function source(d){const index=window.IctInventoryIndex?.build(state);return d.key==='agreements'?(index?.agreementRecords()||[]):(index?.records(d.card)||[]);}
@@ -233,7 +232,7 @@
     const d=activeSource();if(!d){root.append(text('p','Kies een gegevensgroep om te zien welke gegevens bekend zijn.','ds-component-hint'));return;}
     const rows=filtered(d);
     const top=text('div',undefined,'ds-coverage-tools');
-    top.append(text('p','Per veld: hoeveel registraties hebben een bekende waarde?','ds-component-hint'));
+    top.append(text('p','Per veld: hoeveel registraties hebben een beschreven status of waarde? Gebruik en inrichting worden afzonderlijk beoordeeld.','ds-component-hint'));
     const settings=text('details',undefined,'ds-coverage-settings');
     settings.append(text('summary','Velden aanpassen'));
     const selected=visibleCoverage.get(d.key)||new Set(d.fields);
@@ -255,7 +254,7 @@
     function drawRows(){
       meters.replaceChildren();
       for(const field of d.fields.filter(f=>selected.has(f))){
-        const value=rows.filter(r=>known(r[field])).length,total=rows.length;
+        const value=rows.filter(r=>window.IctInventoryIndex.fieldKnown(d.card,r,field)).length,total=rows.length;
         const line=text('div',undefined,'ds-coverage-row');
         const head=text('div',undefined,'ds-coverage-head');head.append(text('span',COVERAGE_LABELS[field]||field),text('strong',fmt(value)+' / '+fmt(total)));
         const meter=text('div',undefined,'ds-coverage-meter');const fill=text('span');fill.style.width=(total?100*value/total:0).toFixed(2)+'%';meter.append(fill);
@@ -266,25 +265,14 @@
     drawRows();
     root.append(text('small','Een bekende waarde is geen bewijs dat de inhoud klopt of is goedgekeurd.','ds-note'));
   }
-  function relationSets(app,index){
-    const ai=index.connected('apps',app.id,{type:'ai'}).map(link=>link.other);
-    const controls=new Map();
-    for(const row of ai)for(const link of index.connected('ai',row.id,{type:'aiControls'})){
-      controls.set(link.otherId,link.other);
-    }
+  function relationSets(summary){
+    const group=(label,key,card,scope,note)=>({label,key,card,scope,rows:summary.byType(card,scope).map(x=>x.record),note});
     return [
-      {label:'AI-functies',key:'ai',card:'ai',
-        rows:window.EmmausRoles?.isEnabled('ai')===false?[]:ai,note:'Beschreven functies, niet automatisch lokaal ingeschakeld'},
-      {label:'Entra-koppelingen',key:'connections',card:'connections',
-        rows:index.connected('apps',app.id,{type:'connections'}).map(link=>link.other),
-        note:'Koppelingen vanuit Entra. Actueel gebruik nog niet altijd bevestigd.'},
-      {label:'Onderdelen',key:'parts',card:'parts',
-        rows:index.connected('apps',app.id,{type:'parts',relationType:'part_of'}).map(link=>link.other),
-        note:'Onderdelen en modules uit de gezamenlijke index, niet automatisch ingeschakeld'},
-      {label:'AI-beheer',key:'aiControls',card:'aiControls',
-        rows:window.EmmausRoles?.isEnabled('ai')===false?[]:[...controls.values()],
-        note:'Beheer- en controlepunten gekoppeld via AI-ID'}
-    ].filter(g=>g.key!=='ai'&&g.key!=='aiControls'||window.EmmausRoles?.isEnabled('ai')!==false);
+      group('AI-functies','ai','ai','direct','Rechtstreeks beschreven functies; geen bewijs van lokaal gebruik.'),
+      group('Entra-matches','connections','connections','direct','Directe mogelijke matches; actuele werking niet vastgesteld.'),
+      group('Onderdelen','parts','parts','direct','Rechtstreeks gekoppelde onderdelen; geen bewijs van activatie.'),
+      group('AI-beheer','aiControls','aiControls','all','Directe en via onderliggende registraties bereikbare beheercontroles.')
+    ].filter(g=>!['ai','aiControls'].includes(g.key)||window.EmmausRoles?.isEnabled('ai')!==false);
   }
   function drawRelations(root){
     if(!availableData().some(x=>x.key==='apps')){
@@ -299,11 +287,7 @@
     for(const record of apps){const o=text('option',record.name);o.value=record.id;select.append(o);}
     select.value=app.id;
     select.addEventListener('change',()=>{config.focusApp=select.value;refresh();});root.append(select);
-    const groups=relationSets(app,index),stage=text('div',undefined,'ds-network');
-    if(app.id==='APP-034'){
-      groups.find(g=>g.key==='parts').rows=index.descendants('apps',app.id,{maxDepth:3})
-        .filter(x=>x.type==='parts'&&x.record.kind==='Microsoft 365-onderdeel').map(x=>x.record);
-    }
+    const summary=index.applicationRelations(app.id),groups=relationSets(summary),stage=text('div',undefined,'ds-network');
     const svg=svgEl('svg',{viewBox:'0 0 900 280',class:'ds-network-lines','aria-hidden':'true',preserveAspectRatio:'none'});
     svg.append(svgEl('circle',{cx:450,cy:140,r:84,class:'ds-orbit-guide'}));
     const positions=[[130,71],[755,71],[755,221],[130,221]];
@@ -315,36 +299,35 @@
     }
     stage.append(svg);
     const center=text('div',undefined,'ds-network-center');
-    center.append(text('small',app.id),text('strong',app.name),text('span','Geregistreerde toepassing'));
+    center.append(text('small',app.id),text('strong',app.name),text('span',index.localStatus('apps',app.local).label));
     stage.append(center);
     for(const [i,g] of groups.entries()){
       const b=button('','ds-network-node',()=>showRelationList(g));
       b.style.setProperty('--x',(positions[i][0]/9)+'%');
       b.style.setProperty('--y',(positions[i][1]/2.8)+'%');
       b.replaceChildren(text('small',g.label),text('strong',fmt(g.rows.length)),
-        text('span',g.rows.length?'Brongebonden registraties':'Geen relatie vastgelegd'));
+        text('span',g.rows.length?(g.scope==='all'?'Direct en via registraties':'Directe registraties'):'Geen directe registratie'));
       b.setAttribute('aria-label',g.rows.length+' '+g.label+', bekijk onderliggende registraties');
       stage.append(b);
     }
     root.append(stage,text('p','De lijnen zijn bronrelaties en bevestigen geen actieve gegevensuitwisseling.','ds-note'));
     if(app.owner&&!/^\?/.test(app.owner))root.append(text('p','Verantwoordelijke: '+app.owner,'ds-note'));
-    const links=index.connected('apps',app.id).filter(x=>
-      x.origin==='declared'||x.origin==='embedded-legacy'||x.otherType==='hardwareGroups');
-    if(links.length){
-      const section=text('section',undefined,'ds-network-records ds-recorded-links');
-      section.append(text('strong','Vastgelegde verbanden · '+links.length),
-        text('small','Klik op een regel voor de betekenis en bewijsstatus. Bronverwijzingen worden apart bewaard.'));
+    const labels={apps:'Applicaties',parts:'Onderdelen',ai:'AI-functies',connections:'Entra-matches',aiControls:'AI-beheer',dpia:'DPIA-bronnen',hardwareGroups:'Hardwaregroepen',licenseReview:'Licentiecontroles',softwareReview:'Softwarecontroles',workActions:'Werkacties',sourceRegister:'Bronnen en overeenkomsten',checks:'Controles',devices:'Apparaatmetingen',additionalCandidates:'Overige software',faqs:'FAQ'};
+    for(const [scope,entries] of [['direct',summary.direct],['indirect',summary.indirect]]){
+      const section=text('details',undefined,'ds-network-records ds-recorded-links');
+      section.dataset.relationScope=scope;
+      section.append(text('summary',(scope==='direct'?'Alle unieke directe registraties':'Overige registraties via onderdelen/AI')+' · '+entries.length));
+      section.append(text('small','Alle categorieën, ook buiten de gekozen functieweergave. Geen bewijs van actieve technische koppelingen.'));
       const list=text('div',undefined,'ds-record-links');
-      for(const link of links){
-        const details=text('details',undefined,'ds-relationship-detail');
-        const name=link.other?.name||link.otherId;
-        details.append(text('summary',name+' · '+link.relationType+' · '+link.status));
+      for(const entry of entries){
+        const details=text('details',undefined,'ds-relationship-detail');details.dataset.relatedKey=entry.type+':'+entry.id;
+        const name=entry.record.name||entry.id;
+        details.append(text('summary',(labels[entry.type]||entry.type)+' · '+name));
         const body=text('div',undefined,'ds-relationship-proof');
-        body.append(text('p',link.note||'Geen nadere toelichting vastgelegd.','ds-note'));
-        const store=link.otherType==='additionalCandidates'?'candidates':link.otherType;
-        if(state[store] instanceof Map&&state[store].has(link.otherId)){
-          body.append(button('Open '+name,'ds-record-link',()=>openCard({card:link.otherType},link.other)));
-        }
+        if(entry.paths.length)body.append(text('p','Via '+entry.paths.map(p=>p.map(x=>x.name+' ('+x.status+')').join(' → ')).join('; '),'ds-note'));
+        for(const link of entry.links)body.append(text('p',link.relationType+' · '+link.status+' · '+(link.note||'Geen nadere toelichting vastgelegd.'),'ds-note'));
+        const store=entry.type==='additionalCandidates'?'candidates':entry.type;
+        if(state[store] instanceof Map&&state[store].has(entry.id))body.append(button('Open '+name,'ds-record-link',()=>openCard({card:entry.type},entry.record)));
         details.append(body);list.append(details);
       }
       section.append(list);root.append(section);
