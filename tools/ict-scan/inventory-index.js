@@ -39,7 +39,9 @@
       return status('reported-use',uncertain?'In gebruik (gemeld); inrichting te controleren':'In gebruik (gemeld)',true);
     if(/^afgerond;\s*licentie beëindigd/i.test(raw))
       return status('license-ended','Licentie beëindigd',true);
-    if(/^AI-nakijken uitsluitend\b|^uitsluitend playground\b/i.test(raw))
+    if(type==='apps'&&/^AI-nakijken uitsluitend\b/i.test(raw))
+      return status('ai-restricted','AI-nakijken beperkt; appgebruik niet vastgesteld',false,true);
+    if(type==='ai'&&/^uitsluitend playground\b/i.test(raw))
       return status('restricted','Gebruik beperkt tot onderzoek/playground',true);
     if(type==='ai'&&/^niet beschikbaar\b/i.test(raw))
       return status('unavailable','Niet beschikbaar',true);
@@ -229,7 +231,9 @@
     // A projection of the actual graph, not another set of edges.
     // Count endpoints by (type,id); retain all edge evidence and the paths
     // through recorded product components, never infer integration by name.
+    const applicationRelationCache=new Map();
     function applicationRelations(id){
+      if(applicationRelationCache.has(id))return applicationRelationCache.get(id);
       const direct=new Map(),indirect=new Map();
       const rootKey=key('apps',id);
       function addEndpoint(map,link,path){
@@ -257,8 +261,9 @@
       }
       const order=items=>[...items.values()].sort((a,b)=>a.type.localeCompare(b.type)||String(a.record.name||a.id).localeCompare(String(b.record.name||b.id),'nl')||a.id.localeCompare(b.id));
       const d=order(direct),i=order(indirect);
-      return {direct:d,indirect:i,directCount:d.length,indirectCount:i.length,
+      const projection={direct:d,indirect:i,directCount:d.length,indirectCount:i.length,
         byType:(type,scope='direct')=>(scope==='indirect'?i:scope==='all'?[...d,...i]:d).filter(x=>x.type===equalType(type))};
+      applicationRelationCache.set(id,projection);return projection;
     }
     function sourcesFor(type,id){
       const node=get(type,id);
