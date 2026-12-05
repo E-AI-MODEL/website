@@ -1,0 +1,138 @@
+{
+  "scanned": "2026-12-05",
+  "window_start": "2026-11-28",
+  "review_required": true,
+  "items": [
+    {
+      "id": "arxiv:2612.04885",
+      "title": "When LLMs Speak for Groups: Demographic Misrepresentation in Synthetic Survey Responses",
+      "authors": [
+        "Martin Lukk",
+        "Neemias B. da Silva",
+        "Ali Sutani",
+        "Abhishek Moturu",
+        "Harris Yang",
+        "Daniel Silver"
+      ],
+      "date": "2026-12-03",
+      "source_url": "https://arxiv.org/abs/2612.04885v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.05123",
+      "title": "EduCS: A Mandarin-English Code-Switched Educational Corpus with IPA Annotations for Speech Generation",
+      "authors": [
+        "Chang Liu",
+        "Yuan-Jie Dong",
+        "Rui Song",
+        "Ya-Jun Hu",
+        "Lei Sun",
+        "Jian-Qing Gao"
+      ],
+      "date": "2026-12-03",
+      "source_url": "https://arxiv.org/abs/2612.05123v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.05877",
+      "title": "Big Data Architecture for Large Organizations:Incorporating Generative AI and Agentic AI",
+      "authors": [
+        "Fathima Nuzla Ismail",
+        "Shanika Amarasoma",
+        "Abira Sengupta"
+      ],
+      "date": "2026-12-03",
+      "source_url": "https://arxiv.org/abs/2612.05877v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.04985",
+      "title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+      "authors": [
+        "Haotian Gao",
+        "Feng Zhang",
+        "Changya Li",
+        "Guanghua Yu",
+        "Yutong Tian",
+        "Xiaotong Zhang"
+      ],
+      "date": "2026-12-03",
+      "source_url": "https://arxiv.org/abs/2612.04985v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.04572",
+      "title": "A multidecadal resolution-enhanced Arctic Sea Ice record from Generative AI",
+      "authors": [
+        "Are Frode Kvanum",
+        "Malte Müller",
+        "Cyril Palerme",
+        "Matteo Crespin Jouan",
+        "Thomas Lavergne"
+      ],
+      "date": "2026-12-02",
+      "source_url": "https://arxiv.org/abs/2612.04572v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.02967",
+      "title": "A Multimodal Dataset of Academic Writing Under Generative AI, Human-teacher and Rule-based Analytics Support",
+      "authors": [
+        "Xinyu Li",
+        "Luzhen Tang",
+        "Mengyu Xia",
+        "Zijian Li",
+        "Dragan Gašević",
+        "Yizhou Fan"
+      ],
+      "date": "2026-12-02",
+      "source_url": "https://arxiv.org/abs/2612.02967v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.01304",
+      "title": "Hybridizing Large Language Models and Ontologies for the Automated Generation of XR Learning Scenarios",
+      "authors": [
+        "Gabrielle Caneval",
+        "Alex Gabriel"
+      ],
+      "date": "2026-12-01",
+      "source_url": "https://arxiv.org/abs/2612.01304v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.00952",
+      "title": "AID-CIF: An AI-Enhanced Dynamic Curriculum Integration Framework for Agent-Mediated Education",
+      "authors": [
+        "Juan B. Gutiérrez"
+      ],
+      "date": "2026-12-01",
+      "source_url": "https://arxiv.org/abs/2612.00952v2",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2611.39077",
+      "title": "\"I never knew what Provena did\": Student Perceptions and Mental Models of Authorship Tracking in CS1",
+      "authors": [
+        "Keith Tran",
+        "Danielle Brown",
+        "Thomas W. Price"
+      ],
+      "date": "2026-11-28",
+      "source_url": "https://arxiv.org/abs/2611.39077v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    }
+  ],
+  "source_errors": [
+    "crossref: HTTPError: HTTP Error 429: Too Many Requests"
+  ]
+}
