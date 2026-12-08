@@ -691,6 +691,12 @@ html.solar-active,html.solar-active body{overflow:hidden!important;height:100dvh
 
 .guided-question{margin:0 0 14px;padding:14px;border:1px solid #3c6776;border-radius:10px;background:#10283b}.guided-label{font-size:10px;color:#97e5e3;letter-spacing:.06em;font-weight:700}.guided-question h4{font-size:16px;line-height:1.3;margin:8px 0;color:#f2faff}.guided-question p{font-size:12px;line-height:1.5;color:#c7dbe8;margin:0 0 11px}.guided-choices{display:grid;gap:7px}.guided-choices button{text-align:left;background:#142e43;color:#eef6fe;border:1px solid #466378;border-radius:7px;padding:9px 10px;font-size:12px;line-height:1.4}.guided-choices button:hover,.guided-choices button[aria-pressed=true]{border-color:#a7e8de;background:#205064}.guided-feedback{font-size:12px;line-height:1.5;color:#e1e9f6;margin-top:9px}.guided-feedback:empty{display:none}.guided-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.guided-actions button{border:0;background:transparent;color:#98e1e7;font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
 
+.atlas-sun-start{display:none}
+@media(max-width:850px){
+ .top-actions .atlas-sun-start:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 12px;border:1px solid #83c4c7;border-radius:22px;background:#102c40;color:#effffd;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+ .atlas-sun-start:focus-visible{outline:2px solid #e1fff6;outline-offset:3px}
+}
+.solar-planet-name{position:absolute;z-index:2;pointer-events:none;transform:translateX(-50%);padding:4px 8px;border:1px solid #96cbd3;border-radius:8px;background:#071422;color:#f4fdff;font:700 13px/1.2 system-ui,sans-serif;white-space:nowrap}
 </style>
 <script defer src="/assets/site-analytics.js"></script></head>
 <body>
@@ -714,7 +720,7 @@ html.solar-active,html.solar-active body{overflow:hidden!important;height:100dvh
   <div class="side-end"><div class="live"><span class="led"></span>MODEL ACTIEF</div><p>Analytisch model · synthetische sterren</p><span class="ver">MW-01 / standalone / 06.11.2026</span></div>
 </aside>
 <div class="adventure-backdrop" id="adventureBackdrop" aria-hidden="true" hidden></div>
-<header class="topbar"><div class="breadcrumb">MW / 01 <span class="slash">/</span><strong id="crumb">GALACTISCHE ATLAS</strong></div><div class="top-actions" id="topActions"><button type="button" id="solarEntry" class="solar-entry">PLANETEN</button><span class="tag"><span class="dot"></span>MODEL + BRONNEN</span><button id="toolsMenuToggle" class="tools-menu-toggle" type="button" aria-controls="topActions" aria-expanded="false" aria-label="Meer knoppen" title="Meer knoppen">⋯</button><button id="resetView" class="topbtn" title="Camera en tijd herstellen"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg><span class="btxt">Herstel beeld</span></button><button id="exportJSON" class="topbtn" title="Sla het model en de instellingen als JSON op"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v4h16v-4"/></svg><span class="btxt">Model JSON</span></button><button id="snapshot" class="topbtn primary" title="Exporteer de huidige simulatie als PNG"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span class="btxt">Afbeelding</span></button></div></header>
+<header class="topbar"><div class="breadcrumb">MW / 01 <span class="slash">/</span><strong id="crumb">GALACTISCHE ATLAS</strong></div><div class="top-actions" id="topActions"><button type="button" id="atlasSunStart" class="atlas-sun-start" hidden>Vind onze zon</button><button type="button" id="solarEntry" class="solar-entry">PLANETEN</button><span class="tag"><span class="dot"></span>MODEL + BRONNEN</span><button id="toolsMenuToggle" class="tools-menu-toggle" type="button" aria-controls="topActions" aria-expanded="false" aria-label="Meer knoppen" title="Meer knoppen">⋯</button><button id="resetView" class="topbtn" title="Camera en tijd herstellen"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg><span class="btxt">Herstel beeld</span></button><button id="exportJSON" class="topbtn" title="Sla het model en de instellingen als JSON op"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v4h16v-4"/></svg><span class="btxt">Model JSON</span></button><button id="snapshot" class="topbtn primary" title="Exporteer de huidige simulatie als PNG"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span class="btxt">Afbeelding</span></button></div></header>
 <section class="stage" id="stage" aria-label="Interactieve 3D-weergave van de Melkweg">
   <canvas id="universe" aria-label="Interactief Melkwegmodel. Sleep om te draaien, knijp om te zoomen, selecteer een meetpunt."></canvas><div class="instrument-hud" aria-label="Modelmetingen"><div class="hud-heading"><span id="hudMode">GALACTISCHE ATLAS</span><small>MW / 01 · MODEL</small></div><div class="hud-values"><div class="hud-cell"><small>PROJECTIE</small><strong id="hudProjection">72° / 16°</strong></div><div class="hud-cell"><small>SELECTIE</small><strong id="hudRadius">8,2 kpc</strong></div><div class="hud-cell"><small>SNELHEID</small><strong id="hudSpeed">232 km/s</strong></div></div></div>
   <div class="stage-head"><div class="eyebrow" id="scene-eyebrow">01 / GALACTISCHE ATLAS</div><h2 id="scene-title">De Melkweg,<br>van buiten bekeken</h2><p id="scene-desc">Draai het model, verander het tijdstip en onderzoek hoe de <strong>schijf, balk, halo en spiraalarmen</strong> samenhangen.</p></div>
@@ -740,7 +746,7 @@ html.solar-active,html.solar-active body{overflow:hidden!important;height:100dvh
  <div class="solar-shell">
   <header class="solar-top"><button id="backGalaxy" class="solar-back" type="button">← Terug naar de Melkweg</button><div class="solar-top-title"><b>Zonnestelsel</b><small>Banen / omlooptijd</small></div></header>
   <div class="solar-main">
-   <div class="solar-space" id="solarSpace"><canvas id="solarCanvas" aria-label="Bewegend zonnestelsel. Klik op een planeet om haar te ontdekken." tabindex="0"></canvas><div class="solar-over"><strong>PLANETEN / MODEL</strong><span>Selecteer een planeet.</span></div>
+   <div class="solar-space" id="solarSpace"><canvas id="solarCanvas" aria-label="Bewegend zonnestelsel. Tik op een planeet om de naam te zien." tabindex="0"></canvas><span class="solar-planet-name" id="solarPlanetName" aria-hidden="true" hidden></span><div class="solar-over"><strong>PLANETEN / MODEL</strong><span>Tik op een planeet.</span></div>
     <div class="solar-lower"><div class="solar-clock-top"><b>SIMULATIETIJD</b><span id="solarYearLabel" class="solar-year">Jaar 0</span></div><div class="solar-clock-row"><button id="solarPlay" class="solar-time-btn" aria-label="Zet de planeten in beweging">▶</button><input type="range" id="solarTime" min="0" max="40" value="0" step="0.05" aria-label="Hoeveel jaar laat je voorbijgaan?"></div></div>
    </div>
    <aside class="solar-side" aria-label="Klikbare planeten en uitleg"><h3>PLANETEN</h3><div class="planet-grid" id="planetChoices"></div><section class="planet-card" id="planetDetail" aria-live="polite"></section></aside>
@@ -1238,7 +1244,7 @@ $('adventureMenuToggle').addEventListener('click',()=>{
 $('adventureBackdrop').addEventListener('click',()=>closeAdventureMenu(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sidebar').classList.contains('menu-open')){e.preventDefault();closeAdventureMenu(true);}});
 window.addEventListener('resize',()=>{if(window.innerWidth>850)closeAdventureMenu(false)});
-function modeSet(mode){if(!MODE[mode])return;if(location.hash.slice(1)!==mode)history.replaceState(null,'',location.pathname+location.search+'#'+mode);closeAstroInfo();document.body.classList.remove('time-open');$('timeToggle').setAttribute('aria-expanded','false');$('stage').dataset.grabs=['dynamics','structure','stars','gaia'].includes(mode)?'true':'false';activeLabTab='proef';state.mode=mode;$('solarEntry').hidden=mode!=='atlas';state.running=mode==='dynamics'||mode==='blackhole';document.querySelectorAll('.nav-btn').forEach(b=>{let yes=b.dataset.mode===mode;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',yes?'true':'false')});updateAdventureMenu();updateSceneText();bindPanel();$('inspector-body').scrollTop=0;updateLiveStats(true);chartDirty=true;}
+function modeSet(mode){if(!MODE[mode])return;if(location.hash.slice(1)!==mode)history.replaceState(null,'',location.pathname+location.search+'#'+mode);closeAstroInfo();document.body.classList.remove('time-open');$('timeToggle').setAttribute('aria-expanded','false');$('stage').dataset.grabs=['dynamics','structure','stars','gaia'].includes(mode)?'true':'false';activeLabTab='proef';state.mode=mode;$('solarEntry').hidden=$('atlasSunStart').hidden=mode!=='atlas';state.running=mode==='dynamics'||mode==='blackhole';document.querySelectorAll('.nav-btn').forEach(b=>{let yes=b.dataset.mode===mode;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',yes?'true':'false')});updateAdventureMenu();updateSceneText();bindPanel();$('inspector-body').scrollTop=0;updateLiveStats(true);chartDirty=true;}
 function camSet(mode){state.cam.target=mode==='sun'?'sun':'center';if(mode==='face')Object.assign(state.cam,{elev:90,yaw:0,zoom:1.05});else if(mode==='edge')Object.assign(state.cam,{elev:3,yaw:.33,zoom:1});else if(mode==='sun')Object.assign(state.cam,{elev:66,yaw:.40,zoom:2.65});else Object.assign(state.cam,window.innerWidth<=850?{elev:72,yaw:.28,zoom:1.08}:{elev:38,yaw:.39,zoom:1});document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('active',b.dataset.cam===mode));updateLiveStats(true);}
 function restoreView(){hiddenAstroPins.clear();state.time=0;state.bhTime=0;state.running=false;state.pitch=12;state.limMag=18.5;state.observeD=8.2;state.observeVT=220;state.model={disk:6.8,bulge:1.0,halo:1.12,sigma:35};state.focusR=8.2;state.focusTheta=.7;state.layer.arms=true;state.layer.disk=true;state.layer.stellarHalo=true;state.layer.bar=true;state.layer.bulge=true;state.layer.orbit=true;state.layer.labels=true;updatePitch();recalcOmega();camSet('tilt');if(window.innerWidth<=850){state.cam.elev=73;state.cam.yaw=.26;state.cam.zoom=1.08;}chartDirty=true;bindPanel();updateLiveStats(true);/* Het herstel is direct zichtbaar: geen melding over de simulatie. */}
 function toast(txt){let x=$('toast');x.textContent=txt;x.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>x.classList.remove('show'),2200);}
@@ -1309,6 +1315,7 @@ function openSolar(){
 }
 function closeSolar(){solarOpen=false;solarPlaying=false;$('solarExplorer').hidden=true;document.documentElement.classList.remove('solar-active');document.body.style.overflow='';$('solarEntry').focus()}
 function selectPlanet(index,scrollToCard=false){solarSelected=index;const p=PLANETS[index];if(!p)return;
+ $('solarPlanetName').textContent=p.name;
  document.querySelectorAll('.planet-pick').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===index)));
  let year=p.years<1?Math.round(p.days)+' dagen':p.years===1?'1 jaar':p.years<2?'bijna 2 jaar':(p.years>=100?Math.round(p.years):p.years.toLocaleString('nl-NL',{maximumFractionDigits:1}))+' jaar';
  $('planetDetail').innerHTML=`<div class="planet-kicker">ZONNESTELSEL / BAANMODEL</div><h2>${p.name}</h2><div class="planet-portrait-wrap"><div class="planet-portrait ${p.name==='Saturnus'?'saturn':p.name==='Jupiter'?'jupiter':p.name==='Aarde'?'earth':''}" style="--pc:${p.color};--glow:${p.color}77" role="img" aria-label="Schematische ${p.name}"></div></div><div class="planet-facts"><div><small>BAANSTRAAL</small><b>${p.au.toLocaleString('nl-NL')} AE</b></div><div><small>OMLOOPTIJD</small><b>${year}</b></div><div><small>AFSTAND / ZON</small><b>${p.million.toLocaleString('nl-NL')} mln km</b></div><div><small>DIAMETER / AARDE</small><b>${p.diam.toLocaleString('nl-NL')} ×</b></div></div><button class="planet-next" type="button" id="planetNext">VOLGENDE PLANEET ↗</button>`;
@@ -1337,7 +1344,12 @@ function drawSolar(){
  PLANETS.forEach((p,i)=>{const a=p.phase+2*Math.PI*solarTime/p.years,rr=rad(i),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*ratio;const pix=Math.min(18,Math.max(5,5.4*Math.sqrt(p.diam)));solarPoints.push({x,y,pix,index:i});if(solarSelected===i){c.beginPath();c.arc(x,y,pix+8,0,2*Math.PI);c.strokeStyle='#adfff1';c.lineWidth=1.5;c.stroke()}solarBody(x,y,pix,p,solarTime)});
  // De aanwijzing naar de aarde is alleen zichtbaar als de planeten stilstaan.
  const earth=solarPoints[2];if(earth&&!solarPlaying){let {x,y,pix}=earth;let dx=x>cx?-26:26,dy=-33;let tx=x+dx,ty=y+dy;c.strokeStyle='#bcffed';c.lineWidth=1.4;c.beginPath();c.moveTo(x,y-pix-3);c.lineTo(tx,ty+6);c.stroke();c.fillStyle='#e1fff8';c.font='700 12px system-ui';c.textAlign=dx<0?'right':'left';c.fillText('HIER WONEN WIJ',tx,ty)}
- const active=solarPoints[solarSelected];if(active){let p=PLANETS[solarSelected];c.save();c.fillStyle='#c5e1ee';c.font='700 11px system-ui';c.textAlign='center';const ty=active.y+active.pix+16;if(ty<h-102&&ty>58)c.fillText(p.name.toUpperCase(),active.x,ty);c.restore()}
+ const active=solarPoints[solarSelected],name=$('solarPlanetName');name.hidden=!active;
+ if(active){
+  const below=active.y+active.pix+8, limit=Math.max(42,h-94);
+  name.style.left=clamp(active.x,51,Math.max(51,w-51))+'px';
+  name.style.top=clamp(below<=limit?below:active.y-active.pix-32,42,limit)+'px';
+ }
 }
 function solarFrame(now){
  if(!solarOpen)return;
@@ -1508,6 +1520,12 @@ $('timeToggle').addEventListener('click',()=>{
 
 // UI bindings
 $('navigation').addEventListener('click',ev=>{let b=ev.target.closest('[data-mode]');if(b)modeSet(b.dataset.mode)});
+$('atlasSunStart').addEventListener('click',()=>{
+ if(state.mode!=='atlas')return;
+ runKidAction('cam-sun');
+ closeAstroInfo();
+ toast('Camera volgt de positie van de zon');
+});
 document.querySelector('.camera-controls').addEventListener('click',ev=>{let b=ev.target.closest('[data-cam]');if(b){camSet(b.dataset.cam);if(b.dataset.cam==='sun')toast('Camera volgt de positie van de zon')}});
 $('play').onclick=()=>{state.running=!state.running;updateLiveStats(true)};
 $('timeslider').addEventListener('input',ev=>{let val=Number(ev.target.value);if(state.mode==='blackhole')state.bhTime=val;else state.time=val;chartDirty=true;updateLiveStats(true);});
