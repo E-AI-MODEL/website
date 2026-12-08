@@ -181,14 +181,15 @@ try {
     assert.equal(await galaxy.locator('[data-cam="sun"].active').count(),1);
     assert.equal(await galaxy.locator('#labDock').getAttribute('aria-expanded'),'false');
     await galaxy.locator('#solarEntry').click();
-    await galaxy.waitForFunction(()=>solarPoints.length===8);
     const planetName=galaxy.locator('#solarPlanetName');
+    await planetName.waitFor({state:'visible'});
     const planetCard=galaxy.locator('#planetDetail h2');
-    for(const [index,name] of [[3,'Mars'],[7,'Neptunus']]){
-      const target=await galaxy.evaluate(index=>{
-        const p=solarPoints[index],r=document.getElementById('solarCanvas').getBoundingClientRect();
-        return [r.left+p.x,r.top+p.y];
-      },index);
+    for(const [index,phase,name] of [[3,1.88,'Mars'],[7,2.83,'Neptunus']]){
+      // Startpositie bij jaar nul, in CSS-pixels op het echte canvas.
+      const {x,y,width,height}=await galaxy.locator('#solarCanvas').boundingBox();
+      const maxR=Math.max(78,Math.min((width-65)/2,(height-180)/1.09,310));
+      const r=maxR*(.15+.85*Math.pow(index/7,1.04));
+      const target=[x+width*.48+Math.cos(phase)*r,y+height*(height<550?.43:.52)+Math.sin(phase)*r*(height<490?.39:.53)];
       if(engine==='chromium') await galaxy.touchscreen.tap(...target);
       else await galaxy.mouse.click(...target);
       assert.equal(await planetName.textContent(),name);
