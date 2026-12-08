@@ -164,6 +164,48 @@ try {
     }
   }
   await runLeeuwConsoleChecks(browser, base, engine);
+  // Melkweg: de eerste handeling vóór het parameterscherm, en namen bij echte planeettikken.
+  const galaxyContext=await browser.newContext({viewport:{width:320,height:640},hasTouch:true});
+  try {
+    const galaxy=await galaxyContext.newPage();
+    await galaxy.route('**/*', route => new URL(route.request().url()).origin===base ? route.continue() : route.abort());
+    await galaxy.goto(base+'/tools/melkweg-lab/#atlas',{waitUntil:'load'});
+    await galaxy.waitForFunction(()=>document.documentElement.dataset.ready==='true');
+    const findSun=galaxy.getByRole('button',{name:'Vind onze zon',exact:true});
+    const shortcut=await findSun.boundingBox();
+    const menu=await galaxy.locator('#adventureMenuToggle').boundingBox();
+    assert.ok(shortcut && shortcut.x>=menu.x+menu.width && shortcut.x+shortcut.width<=320 &&
+      shortcut.y>=0 && shortcut.y+shortcut.height<=640 && shortcut.height>=44,'Zonknop past direct in het mobiele scherm');
+    assert.equal(await galaxy.locator('#labDock').getAttribute('aria-expanded'),'false');
+    await findSun.press('Enter');
+    assert.equal(await galaxy.locator('[data-cam="sun"].active').count(),1);
+    assert.equal(await galaxy.locator('#labDock').getAttribute('aria-expanded'),'false');
+    await galaxy.locator('#solarEntry').click();
+    const planetName=galaxy.locator('#solarPlanetName');
+    await planetName.waitFor({state:'visible'});
+    const planetCard=galaxy.locator('#planetDetail h2');
+    for(const [index,phase,name] of [[3,1.88,'Mars'],[7,2.83,'Neptunus']]){
+      // Startpositie bij jaar nul, in CSS-pixels op het echte canvas.
+      const {x,y,width,height}=await galaxy.locator('#solarCanvas').boundingBox();
+      const maxR=Math.max(78,Math.min((width-65)/2,(height-180)/1.09,310));
+      const r=maxR*(.15+.85*Math.pow(index/7,1.04));
+      const target=[x+width*.48+Math.cos(phase)*r,y+height*(height<550?.43:.52)+Math.sin(phase)*r*(height<490?.39:.53)];
+      if(engine==='chromium') await galaxy.touchscreen.tap(...target);
+      else await galaxy.mouse.click(...target);
+      assert.equal(await planetName.textContent(),name);
+      assert.equal(await planetCard.textContent(),name);
+      assert.equal(await galaxy.locator('.planet-pick[aria-pressed="true"]').textContent(),name);
+      const box=await planetName.boundingBox(), canvas=await galaxy.locator('#solarCanvas').boundingBox();
+      assert.ok(box && box.x>=canvas.x && box.x+box.width<=canvas.x+canvas.width &&
+        box.y>=canvas.y && box.y+box.height<=canvas.y+canvas.height,name+' blijft leesbaar in de ruimteweergave');
+    }
+    await galaxy.getByRole('button',{name:'Terug naar de Melkweg',exact:false}).click();
+    await galaxy.goto(base+'/tools/melkweg-lab/#dynamics',{waitUntil:'load'});
+    assert.equal(await findSun.isVisible(),false,'Geen atlas-ingang in andere onderzoeksstanden');
+    await galaxy.setViewportSize({width:1280,height:800});
+    await galaxy.goto(base+'/tools/melkweg-lab/#atlas',{waitUntil:'load'});
+    assert.equal(await findSun.isVisible(),false,'Desktop houdt de bestaande camera-opties');
+  } finally { await galaxyContext.close(); }
   // WiHTML: van de rustige landingspagina via elke keuze naar een echte offline HTML-les.
   const wiContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const wiPage = await wiContext.newPage();
