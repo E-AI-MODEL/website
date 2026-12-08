@@ -181,8 +181,12 @@ try {
     assert.equal(await galaxy.locator('[data-cam="sun"].active').count(),1);
     assert.equal(await galaxy.locator('#labDock').getAttribute('aria-expanded'),'false');
     await galaxy.locator('#solarEntry').click();
+    const solarDetails=galaxy.locator('#solarDetails');
+    assert.equal(await solarDetails.isVisible(),false,'Het zonnestelsel opent zonder de uitlegkaart');
+    assert.ok((await galaxy.locator('#solarCanvas').boundingBox()).height>=560,'De planeten zijn het hoofdbeeld');
     const planetName=galaxy.locator('#solarPlanetName');
     await planetName.waitFor({state:'visible'});
+    assert.equal(await planetName.getAttribute('role'),'status');
     const planetCard=galaxy.locator('#planetDetail h2');
     for(const [index,phase,name] of [[3,1.88,'Mars'],[7,2.83,'Neptunus']]){
       // Startpositie bij jaar nul, in CSS-pixels op het echte canvas.
@@ -199,6 +203,17 @@ try {
       assert.ok(box && box.x>=canvas.x && box.x+box.width<=canvas.x+canvas.width &&
         box.y>=canvas.y && box.y+box.height<=canvas.y+canvas.height,name+' blijft leesbaar in de ruimteweergave');
     }
+    const detailToggle=galaxy.locator('#solarDetailToggle');
+    await detailToggle.press('Enter');
+    assert.equal(await detailToggle.getAttribute('aria-expanded'),'true');
+    assert.equal(await solarDetails.isVisible(),true);
+    await galaxy.getByRole('button',{name:'Saturnus',exact:true}).press('Enter');
+    assert.equal(await planetName.textContent(),'Saturnus');
+    assert.equal(await planetCard.textContent(),'Saturnus');
+    await galaxy.keyboard.press('Escape');
+    assert.equal(await solarDetails.isVisible(),false);
+    assert.equal(await galaxy.locator('#solarExplorer').isVisible(),true);
+    assert.ok(await detailToggle.evaluate(el=>document.activeElement===el),'Toetsenbordfocus keert terug naar Planeten');
     await galaxy.getByRole('button',{name:'Terug naar de Melkweg',exact:false}).click();
     await galaxy.goto(base+'/tools/melkweg-lab/#dynamics',{waitUntil:'load'});
     assert.equal(await findSun.isVisible(),false,'Geen atlas-ingang in andere onderzoeksstanden');
