@@ -728,6 +728,7 @@ html.solar-active,html.solar-active body{overflow:hidden!important;height:100dvh
  #solarExplorer .planet-pick{border-radius:8px}
  #solarExplorer .solar-planet-name{border-color:#517e88;border-radius:14px;padding:3px 8px;background:#081723f2;font-size:12px}
 }
+.solar-portrait{height:100%;width:auto;max-width:100%}
 </style>
 <script defer src="/assets/site-analytics.js"></script></head>
 <body>
@@ -1360,7 +1361,9 @@ function selectPlanet(index,scrollToCard=false){solarSelected=index;const p=PLAN
  $('solarPlanetName').textContent=p.name;
  document.querySelectorAll('.planet-pick').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===index)));
  let year=p.years<1?Math.round(p.days)+' dagen':p.years===1?'1 jaar':p.years<2?'bijna 2 jaar':(p.years>=100?Math.round(p.years):p.years.toLocaleString('nl-NL',{maximumFractionDigits:1}))+' jaar';
- $('planetDetail').innerHTML=`<div class="planet-kicker">ZONNESTELSEL / BAANMODEL</div><h2>${p.name}</h2><div class="planet-portrait-wrap"><div class="planet-portrait ${p.name==='Saturnus'?'saturn':p.name==='Jupiter'?'jupiter':p.name==='Aarde'?'earth':''}" style="--pc:${p.color};--glow:${p.color}77" role="img" aria-label="Schematische ${p.name}"></div></div><div class="planet-facts"><div><small>BAANSTRAAL</small><b>${p.au.toLocaleString('nl-NL')} AE</b></div><div><small>OMLOOPTIJD</small><b>${year}</b></div><div><small>AFSTAND / ZON</small><b>${p.million.toLocaleString('nl-NL')} mln km</b></div><div><small>DIAMETER / AARDE</small><b>${p.diam.toLocaleString('nl-NL')} ×</b></div></div><button class="planet-next" type="button" id="planetNext">VOLGENDE PLANEET ↗</button>`;
+ $('planetDetail').innerHTML=`<div class="planet-kicker">ZONNESTELSEL / BAANMODEL</div><h2>${p.name}</h2><div class="planet-portrait-wrap"><canvas class="solar-portrait" id="solarPortrait" width="216" height="140" role="img" aria-label="Schematische afbeelding van ${p.name}"></canvas></div><div class="planet-facts"><div><small>BAANSTRAAL</small><b>${p.au.toLocaleString('nl-NL')} AE</b></div><div><small>OMLOOPTIJD</small><b>${year}</b></div><div><small>AFSTAND / ZON</small><b>${p.million.toLocaleString('nl-NL')} mln km</b></div><div><small>DIAMETER / AARDE</small><b>${p.diam.toLocaleString('nl-NL')} ×</b></div></div><button class="planet-next" type="button" id="planetNext">VOLGENDE PLANEET ↗</button>`;
+ const portrait=$('solarPortrait');
+ solarBody(portrait.getContext('2d'),108,70,44,p.name,16,22);
  if(scrollToCard&&window.innerWidth<=740){
   const panel=$('solarDetails'),card=$('planetDetail');
   panel.scrollTop+=card.getBoundingClientRect().top-panel.getBoundingClientRect().top-10;
@@ -1368,14 +1371,84 @@ function selectPlanet(index,scrollToCard=false){solarSelected=index;const p=PLAN
 }
 function updateSolarTime(){ $('solarTime').value=String(solarTime);$('solarYearLabel').textContent=solarTime===0?'Nu':`+ ${solarTime.toLocaleString('nl-NL',{maximumFractionDigits:1})} jaar`;$('solarPlay').textContent=solarPlaying?'Ⅱ':'▶';$('solarPlay').dataset.playing=String(solarPlaying);$('solarPlay').setAttribute('aria-label',solarPlaying?'Pauzeer de planeten':'Laat de planeten bewegen')}
 function solarLayout(){const r=solarCanvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,1.7);if(solarCanvas.width!==Math.round(w*d)||solarCanvas.height!==Math.round(h*d)){solarCanvas.width=Math.round(w*d);solarCanvas.height=Math.round(h*d)}solarCtx.setTransform(d,0,0,d,0,0);const cx=w<580?w*.48:w*.49,cy=h<550?h*.43:h*.52;const maxR=Math.min((w-65)/2,(h-180)/1.09,310);return {w,h,cx,cy,maxR:Math.max(78,maxR)};}
-function solarBody(x,y,r,p,t){
- const c=solarCtx;c.save();
- const glow=c.createRadialGradient(x,y,0,x,y,r*3.1);glow.addColorStop(0,p.color+'80');glow.addColorStop(1,'#00000000');c.fillStyle=glow;c.beginPath();c.arc(x,y,Math.max(18,r*3),0,Math.PI*2);c.fill();
- c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x+r*.4,y+r*.2,r*1.5);g.addColorStop(0,'#ffffffa8');g.addColorStop(.18,p.color);g.addColorStop(.68,p.color);g.addColorStop(1,'#020810');c.fillStyle=g;c.fillRect(x-r-1,y-r-1,2*r+2,2*r+2);
- if(p.name==='Jupiter'||p.name==='Saturnus'){for(let i=-5;i<=5;i++){c.fillStyle=i%2===0?'#f6dfae46':'#8e5c5166';c.fillRect(x-r,y+i*r/5,2*r,r/8)}}
- if(p.name==='Aarde'){c.fillStyle='#4bcc976f';c.beginPath();c.ellipse(x-r*.23,y+r*.07,r*.22,r*.31,.35,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(x+r*.27,y-r*.25,r*.25,r*.17,-.4,0,Math.PI*2);c.fill();}
+// Schematische oppervlaktes: texturen worden hier getekend, het zijn geen satellietopnamen.
+const solarTextures=new Map();
+const solarPalette={
+ Mercurius:[[90,83,76],[168,155,140]],
+ Venus:[[159,128,87],[226,201,156]],
+ Aarde:[[24,66,106],[102,111,72]],
+ Mars:[[111,56,39],[201,132,90]],
+ Jupiter:[[144,105,82],[227,198,161]],
+ Saturnus:[[140,116,82],[218,192,145]],
+ Uranus:[[100,148,154],[179,208,204]],
+ Neptunus:[[51,86,134],[132,159,182]],
+ Zon:[[218,134,48],[255,217,131]]
+};
+function solarNoise(x,y,k){
+ const v=Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453;
+ return v-Math.floor(v);
+}
+function solarGrain(x,y,k){
+ const i=Math.floor(x),j=Math.floor(y);
+ const a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b);
+ const mix=(l,r,t)=>l+(r-l)*t;
+ return mix(mix(solarNoise(i,j,k),solarNoise(i+1,j,k),u),mix(solarNoise(i,j+1,k),solarNoise(i+1,j+1,k),u),v);
+}
+function solarTexture(name){
+ if(solarTextures.has(name))return solarTextures.get(name);
+ const n=104,sprite=document.createElement('canvas');sprite.width=sprite.height=n;
+ const ctx=sprite.getContext('2d'),img=ctx.createImageData(n,n);
+ const palette=solarPalette[name],seed=Object.keys(solarPalette).indexOf(name)+1;
+ const gas=['Jupiter','Saturnus','Uranus','Neptunus'].includes(name);
+ for(let v=0;v<n;v++)for(let u=0;u<n;u++){
+  const X=(u+.5)*2/n-1,Y=(v+.5)*2/n-1,rr=X*X+Y*Y;
+  if(rr>=1)continue;
+  const z=Math.sqrt(1-rr),lat=Math.asin(Y),lon=Math.atan2(X,z);
+  const a=solarGrain(lon*4,lat*4,seed),b=solarGrain(lon*12,lat*13,seed+7),detail=solarGrain(lon*49,lat*46,seed+13);
+  let t=.52+(a-.5)*.62+(b-.5)*.33+(detail-.5)*.16,cloud=0;
+  if(gas){
+   const f=name==='Jupiter'?19:name==='Saturnus'?32:15;
+   const band=lat*f+(a-.5)*1.6;
+   const strength=name==='Jupiter'?.27:name==='Saturnus'?.19:.075;
+   t=.55+strength*Math.sin(band)+strength*.44*Math.sin(band*2.35)+(b-.5)*.17+(detail-.5)*.12;
+  }
+  if(name==='Aarde'){
+   const land=a+(b-.5)*.30> .54;
+   t=land?.84:Math.max(0,(b-.43)*.45);
+   cloud=Math.max(0,solarGrain(lon*7+lat*2,lat*14,94)+(detail-.5)*.17-.52)*1.65;
+  }
+  if(name==='Venus')t=.48+Math.sin(lat*13+2.7*a)*.12+(b-.5)*.22;
+  if(name==='Zon')t=.78+(b-.5)*.32+(detail-.5)*.55;
+  const q=(v*n+u)*4;
+  for(let i=0;i<3;i++){const c=palette[0][i]+(palette[1][i]-palette[0][i])*Math.max(0,Math.min(1,t));img.data[q+i]=c*(1-cloud)+[228,235,237][i]*cloud;}
+  img.data[q+3]=255*Math.min(1,(1-Math.sqrt(rr))*n/2);
+ }
+ ctx.putImageData(img,0,0);solarTextures.set(name,sprite);return sprite;
+}
+function solarRings(c,x,y,r,front){
+ c.save();c.translate(x,y);c.rotate(-.30);
+ const start=front?0:Math.PI;
+ for(const [a,w,color] of [[1.42,.09,'#c5b18c88'],[1.62,.17,'#c7b38fb3'],[1.87,.15,'#d7c6a9c8'],[2.12,.08,'#a9967c9c']]){
+  c.beginPath();c.ellipse(0,0,r*a,r*a*.31,0,start,start+Math.PI);c.strokeStyle=color;c.lineWidth=Math.max(.6,r*w);c.stroke();
+ }
  c.restore();
- if(p.name==='Saturnus'){c.save();c.translate(x,y);c.rotate(-.3);c.beginPath();c.ellipse(0,0,r*2.0,r*.58,0,0,Math.PI*2);c.lineWidth=Math.max(3,r*.33);c.strokeStyle='#e2c794a1';c.stroke();c.beginPath();c.ellipse(0,0,r*2.2,r*.75,0,0,Math.PI*2);c.lineWidth=1.8;c.strokeStyle='#f4e7bc82';c.stroke();c.restore()}
+}
+function solarBody(c,x,y,r,name,lightX,lightY){
+ const rings=name==='Saturnus';
+ if(rings)solarRings(c,x,y,r,false);
+ c.drawImage(solarTexture(name),x-r,y-r,r*2,r*2);
+ c.save();c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.clip();
+ const edge=c.createRadialGradient(x-.10*r,y-.12*r,0,x,y,r);
+ edge.addColorStop(.4,'#050b1100');edge.addColorStop(1,name==='Zon'?'#9b410d58':'#02081365');
+ c.fillStyle=edge;c.fillRect(x-r,y-r,2*r,2*r);
+ if(name!=='Zon'){
+  const dx=lightX-x,dy=lightY-y,d=Math.hypot(dx,dy)||1,lx=dx/d,ly=dy/d;
+  const shade=c.createLinearGradient(x+r*lx,y+r*ly,x-r*lx,y-r*ly);
+  shade.addColorStop(0,'#07101b00');shade.addColorStop(.43,'#07101b07');shade.addColorStop(.75,'#02061177');shade.addColorStop(1,'#01050cc8');
+  c.fillStyle=shade;c.fillRect(x-r,y-r,2*r,2*r);
+ }
+ c.restore();
+ if(rings)solarRings(c,x,y,r,true);
 }
 function drawSolar(){
  if(!solarOpen)return;const {w,h,cx,cy,maxR}=solarLayout();const c=solarCtx;c.fillStyle='#061126';c.fillRect(0,0,w,h);
@@ -1384,9 +1457,11 @@ function drawSolar(){
  const ratio=h<490?.39:.53;solarPoints=[];
  const rad=(i)=>maxR*(.15+.85*Math.pow(i/7,1.04));
  c.setLineDash([2,5]);for(let i=0;i<PLANETS.length;i++){c.beginPath();c.ellipse(cx,cy,rad(i),rad(i)*ratio,0,0,2*Math.PI);c.strokeStyle=i===2?'#74e8e04d':'#5f83a72a';c.lineWidth=i===2?1.5:1;c.stroke()}c.setLineDash([]);
- const sg=c.createRadialGradient(cx,cy,0,cx,cy,66);sg.addColorStop(0,'#ffecbb');sg.addColorStop(.17,'#ffc66ba9');sg.addColorStop(.6,'#ffb14c19');sg.addColorStop(1,'#ffba4f00');c.fillStyle=sg;c.beginPath();c.arc(cx,cy,66,0,2*Math.PI);c.fill();solarBody(cx,cy,17,{color:'#ffcc72',name:'Zon'},0);
+ const sg=c.createRadialGradient(cx,cy,14,cx,cy,33);
+ sg.addColorStop(0,'#ffc47561');sg.addColorStop(1,'#ffc47500');
+ c.fillStyle=sg;c.fillRect(cx-33,cy-33,66,66);solarBody(c,cx,cy,17,'Zon',cx,cy);
  c.fillStyle='#ffdda9';c.textAlign='center';c.font='700 12px system-ui';c.fillText('ZON',cx,cy+33);
- PLANETS.forEach((p,i)=>{const a=p.phase+2*Math.PI*solarTime/p.years,rr=rad(i),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*ratio;const pix=Math.min(18,Math.max(5,5.4*Math.sqrt(p.diam)));solarPoints.push({x,y,pix,index:i});if(solarSelected===i){c.beginPath();c.arc(x,y,pix+8,0,2*Math.PI);c.strokeStyle='#adfff1';c.lineWidth=1.5;c.stroke()}solarBody(x,y,pix,p,solarTime)});
+ PLANETS.forEach((p,i)=>{const a=p.phase+2*Math.PI*solarTime/p.years,rr=rad(i),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*ratio;const pix=Math.min(18,Math.max(5,5.4*Math.sqrt(p.diam)));solarPoints.push({x,y,pix,index:i});if(solarSelected===i){c.beginPath();c.arc(x,y,pix+8,0,2*Math.PI);c.strokeStyle='#adfff1';c.lineWidth=1.5;c.stroke()}solarBody(c,x,y,pix,p.name,cx,cy)});
  // De aanwijzing naar de aarde is alleen zichtbaar als de planeten stilstaan.
  const earth=solarPoints[2];if(earth&&!solarPlaying&&window.innerWidth>740){let {x,y,pix}=earth;let dx=x>cx?-26:26,dy=-33;let tx=x+dx,ty=y+dy;c.strokeStyle='#bcffed';c.lineWidth=1.4;c.beginPath();c.moveTo(x,y-pix-3);c.lineTo(tx,ty+6);c.stroke();c.fillStyle='#e1fff8';c.font='700 12px system-ui';c.textAlign=dx<0?'right':'left';c.fillText('HIER WONEN WIJ',tx,ty)}
  const active=solarPoints[solarSelected],name=$('solarPlanetName');name.hidden=!active;
