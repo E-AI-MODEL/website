@@ -36,7 +36,7 @@ try {
     assert.equal(await page.locator('#boundary').inputValue(),'overlap');
     await page.locator('#reviewed').check();
     await page.getByRole('button',{name:'Controleer de structuur'}).click();
-    await page.getByRole('button',{name:'Download lescheck (.json)'}).waitFor();
+    await page.getByRole('button',{name:'Download EAI-casus (.json)'}).waitFor();
     await page.waitForFunction(()=>!document.querySelector('#download').disabled);
     assert.match(await page.locator('#check-status').innerText(),/geen didactisch oordeel/);
     const [download] = await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);
@@ -44,7 +44,13 @@ try {
     assert.equal(result.claim_type,'none');
     assert.equal(result.evidence_items,undefined);
     assert.equal(result.extensions[0].data.editor_reviewed_draft,true);
+    const [textExport] = await Promise.all([page.waitForEvent('download'),page.locator('#download-text').click()]);
+    const printable = await readFile(await textExport.path(),'utf8');
+    assert.match(printable,/Geplande demonstratie zonder dezelfde AI-hulp/);
+    assert.match(printable,/geen waargenomen bewijs/);
+    assert.match(printable,/Mogelijke overname/);
     await page.locator('#goal').fill('Ander leerdoel.');
+    assert(await page.locator('#download-text').isDisabled());
     assert(await page.locator('#download').isDisabled());
     assert.equal(await page.locator('#core').inputValue(),'');
     assert.equal(await page.locator('#reviewed').isChecked(),false);

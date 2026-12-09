@@ -1,14 +1,18 @@
-import { buildCase, examples, inputKeys, inputs, missingContext, parseSuggestion, suggestionKeys } from './core.mjs';
+import { buildCase, designText, examples, inputKeys, inputs, missingContext, parseSuggestion, suggestionKeys } from './core.mjs';
 
 const $ = id => document.getElementById(id);
 const read = keys => Object.fromEntries(keys.map(key => [key, $(key).value]));
 const assign = (keys, data) => keys.forEach(key => { $(key).value = data[key] ?? ''; });
 const names = {lesson:'de opdracht', goal:'het leerdoel', phase:'de fase', ai:'een concrete AI-handeling (of ‘geen AI’)', core:'de stap van de leerling'};
 let worker, generation = 0, checkedData = null, hasSuggestion = false;
+function setDownloads(disabled) {
+  $('download').disabled = disabled;
+  $('download-text').disabled = disabled;
+}
 function invalidate() {
   $('reviewed').checked = false;
   checkedData = null;
-  $('download').disabled = true;
+  setDownloads(true);
   $('check-status').textContent = '';
 }
 function end() {
@@ -38,7 +42,7 @@ suggestionKeys.forEach(key => $(key).addEventListener('input', () => {
 }));
 $('reviewed').addEventListener('change', () => {
   checkedData = null;
-  $('download').disabled = true;
+  setDownloads(true);
   $('check-status').textContent = 'Controleer opnieuw voordat je downloadt.';
 });
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
@@ -120,7 +124,7 @@ $('suggest').addEventListener('click', () => {
 $('check').addEventListener('click', async () => {
   checkedData = null;
   const values = read(inputKeys), result = read(suggestionKeys), reviewed = $('reviewed').checked;
-  $('download').disabled = true;
+  setDownloads(true);
   const {caseData, missing} = buildCase(values, result, {reviewed});
   if (!caseData) { $('check-status').textContent = 'Nog nodig: ' + issues(missing) + '.'; return; }
   const token = JSON.stringify([values, result, reviewed]);
@@ -130,7 +134,7 @@ $('check').addEventListener('click', async () => {
     if (JSON.stringify([read(inputKeys), read(suggestionKeys), $('reviewed').checked]) !== token) return;
     if (!validate(caseData)) { $('check-status').textContent = 'De casus past niet in de structuur van EAI Standard 0.5.0-candidate.'; return; }
     checkedData = caseData;
-    $('download').disabled = false;
+    setDownloads(false);
     const caveat = !reviewed ? ' De inhoud is nog niet door jou bevestigd.' : '';
     const evidence = !result.evidence.trim() ? ' Een zelfstandige demonstratie ontbreekt nog.' : '';
     $('check-status').textContent = 'De structuur past in het EAI-casusschema. Dit is geen didactisch oordeel.' + caveat + evidence;
@@ -138,12 +142,17 @@ $('check').addEventListener('click', async () => {
     $('check-status').textContent = 'Het casusschema kon niet worden geladen. De structuur is niet gecontroleerd.';
   } finally { $('check').disabled = false; }
 });
-$('download').addEventListener('click', () => {
-  if (!checkedData) return;
-  const file = new Blob([JSON.stringify(checkedData, null, 2) + '\n'], {type:'application/json'});
+function downloadFile(contents, type, filename) {
+  const file = new Blob([contents], {type});
   const url = URL.createObjectURL(file);
   const a = document.createElement('a');
-  a.href = url; a.download = 'eai-lescheck-kandidaatcasus.json';
+  a.href = url; a.download = filename;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('download').addEventListener('click', () => {
+  if (checkedData) downloadFile(JSON.stringify(checkedData, null, 2) + '\n', 'application/json', 'eai-lescheck-kandidaatcasus.json');
+});
+$('download-text').addEventListener('click', () => {
+  if (checkedData) downloadFile(designText(checkedData), 'text/plain;charset=utf-8', 'eai-lesontwerp.txt');
 });

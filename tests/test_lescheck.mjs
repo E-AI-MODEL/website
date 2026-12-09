@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildCase, examples, missingContext, parseSuggestion} from '../assets/lescheck/core.mjs';
+import {buildCase, designText, examples, missingContext, parseSuggestion} from '../assets/lescheck/core.mjs';
 import validate from '../assets/lescheck/case-schema.generated.mjs';
 
 test('alle openbare voorbeelden leveren een geldige EAI-kandidaatcasus', () => {
@@ -49,4 +49,13 @@ test('modeltekst blijft data, onverwachte velden en sturende labels worden niet 
   assert.equal(Object.hasOwn(done,'html'),false);
   assert.throws(() => parseSuggestion('onbruikbare modeltekst'));
   assert.throws(() => parseSuggestion('{"reason":"Ik heb iets ingevuld"}'));
+});
+
+test('leesbare lesversie houdt geplande demonstratie los van waargenomen bewijs', () => {
+  const {caseData} = buildCase(examples.taalGrammatica.input, examples.taalGrammatica.output);
+  const txt = designText(caseData);
+  assert.match(txt,/Concept; inhoud nog niet bekeken/);
+  assert.match(txt,/Mogelijke overname/);
+  assert(txt.includes(examples.taalGrammatica.output.evidence));
+  assert.match(txt,/geen waargenomen bewijs/);
 });

@@ -69,6 +69,29 @@ export function buildCase(value, decision, { reviewed = false } = {}) {
   return { caseData, missing };
 }
 
+export function designText(caseData) {
+  const editor = caseData.extensions[0].data;
+  const boundaryText = {overlap:'Mogelijke overname',support:'De leerling zet de stap zelf',none:'Geen AI in deze fase',unknown:'Nog niet duidelijk'};
+  return [
+    'EAI Lescheck · Lesontwerp',
+    editor.editor_reviewed_draft ? 'Inhoud bekeken door de opsteller.' : 'Concept; inhoud nog niet bekeken.',
+    '',
+    'Opdracht: ' + caseData.context,
+    'Leerdoel: ' + caseData.goal,
+    'Fase: ' + caseData.process_positions[0].label,
+    'Kernhandeling van de leerling: ' + caseData.actors[0].core_actions[0].label,
+    'Beoogde AI-bijdrage: ' + editor.intended_ai_role,
+    'Wat AI uit handen neemt: ' + (editor.proposed_ai_contribution || 'Nog onbekend.'),
+    'Afweging: ' + boundaryText[editor.overlap_judgement],
+    'Toelichting: ' + (editor.rationale || 'Nog in te vullen.'),
+    'Aanpassing of behoud: ' + (editor.design_alternative || 'Nog in te vullen.'),
+    'Geplande demonstratie zonder dezelfde AI-hulp: ' + (editor.planned_independent_demonstration || 'Nog in te vullen.'),
+    '',
+    'Dit is een lesontwerp. Een geplande demonstratie is geen waargenomen bewijs.',
+    ''
+  ].join('\n');
+}
+
 export const examples = Object.freeze({
   bron: {
     input: {
