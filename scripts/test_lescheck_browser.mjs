@@ -1,0 +1,60 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+const root = resolve(process.argv[2] || 'site-build');
+const server = spawn('python3',['-m','http.server','0','--bind','127.0.0.1','--directory',root],{env:{...process.env,PYTHONUNBUFFERED:'1'},stdio:['ignore','pipe','pipe']});
+const [chunk] = await once(server.stdout,'data');
+const port = chunk.toString().match(/port (\d+)/)?.[1];
+assert(port,chunk.toString());
+const site = 'http://127.0.0.1:' + port;
+let browser;
+try {
+  browser = await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage({viewport:{width,height:900},acceptDownloads:true});
+    const errors = [], external = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request=>{if (!request.url().startsWith(site) && !request.url().startsWith('blob:')) external.push(request.url());});
+    await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{configurable:true,value:undefined}));
+    await page.goto(site + '/tools/lescheck/');
+    assert.equal(await page.title(), 'EAI Lescheck · Wie zet de leerstap?');
+    assert(await page.getByRole('button',{name:'Maak lokaal een voorstel'}).isDisabled());
+    assert.match(await page.locator('#model-status').innerText(),/niet beschikbaar/);
+    await page.getByRole('button',{name:'Zelf invullen'}).click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'core');
+    await page.locator('#lesson').fill('Een werkstuk over de Eerste Wereldoorlog.');
+    await page.locator('#ai').fill('AI helpt');
+    await page.getByRole('button',{name:'Controleer de structuur'}).click();
+    assert.match(await page.locator('#check-status').innerText(),/het leerdoel, de fase, een concrete AI-handeling/);
+    assert(await page.locator('#download').isDisabled());
+    await page.getByRole('button',{name:'Taal: formele toon'}).click();
+    assert.equal(await page.locator('#boundary').inputValue(),'support');
+    await page.getByRole('button',{name:'Taal: grammatica'}).click();
+    assert.equal(await page.locator('#boundary').inputValue(),'overlap');
+    await page.locator('#reviewed').check();
+    await page.getByRole('button',{name:'Controleer de structuur'}).click();
+    await page.getByRole('button',{name:'Download lescheck (.json)'}).waitFor();
+    await page.waitForFunction(()=>!document.querySelector('#download').disabled);
+    assert.match(await page.locator('#check-status').innerText(),/geen didactisch oordeel/);
+    const [download] = await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);
+    const result = JSON.parse(await readFile(await download.path(),'utf8'));
+    assert.equal(result.claim_type,'none');
+    assert.equal(result.evidence_items,undefined);
+    assert.equal(result.extensions[0].data.editor_reviewed_draft,true);
+    await page.locator('#goal').fill('Ander leerdoel.');
+    assert(await page.locator('#download').isDisabled());
+    assert.equal(await page.locator('#core').inputValue(),'');
+    assert.equal(await page.locator('#reviewed').isChecked(),false);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(external,[]);
+    await page.close();
+  }
+  console.log('EAI Lescheck: desktop en mobiel, handmatige route, model-fallback, grenzen tussen leerdoelen en schema-export geslaagd.');
+} finally {
+  await browser?.close();
+  server.kill();
+}

@@ -1,0 +1,10 @@
+{
+  "name": "eai-lescheck-schema-generator",
+  "private": true,
+  "scripts": { "build": "node generate-schema.cjs" },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.25.0"
+  }
+}

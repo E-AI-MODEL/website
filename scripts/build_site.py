@@ -2802,7 +2802,7 @@ def build(sources: Path, out: Path) -> None:
     # They belong in the public sitemap even though they are not source index.html files.
     urls.extend(["/nl/model/", "/en/model/"])
     # EAIgit is a public tool with three indexable entry pages.
-    urls.extend(["/tools/eaigit/", "/tools/eaigit/hulp/", "/tools/eaigit/prompts/"])
+    urls.extend(["/tools/eaigit/", "/tools/eaigit/hulp/", "/tools/eaigit/prompts/", "/tools/lescheck/"])
     # Current redesigned aliases are also maintained as page sources. Older
     # article and toolbox pages continue to come from their content/generator.
     for page in repo_root.rglob("*.html"):
@@ -2856,11 +2856,12 @@ def build(sources: Path, out: Path) -> None:
         "tools/eaigit/hulp/index.html",
         "tools/eaigit/prompts/index.html",
         "tools/projecthulp/index.html",
+        "tools/lescheck/index.html",
     )
     for relative in eai_routes:
         source = repo_root / relative
         if not source.is_file():
-            raise FileNotFoundError(f"Missing EAIgit page: {source}")
+            raise FileNotFoundError(f"Missing standalone tool page: {source}")
         destination = out / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
@@ -2869,9 +2870,14 @@ def build(sources: Path, out: Path) -> None:
         "assets/projecthulp/analyse.mjs",
         "assets/projecthulp/inhoudscontrole.mjs",
         "assets/projecthulp/onderzoek-worker.mjs",
+        "assets/lescheck/app.css",
+        "assets/lescheck/app.mjs",
+        "assets/lescheck/core.mjs",
+        "assets/lescheck/model-worker.mjs",
+        "assets/lescheck/case-schema.generated.mjs",
     ):
         if not (out / relative).is_file():
-            raise FileNotFoundError(f"Missing EAIgit browser asset: {relative}")
+            raise FileNotFoundError(f"Missing standalone tool browser asset: {relative}")
     # Publish only the explicit app asset allowlist. Never copy sources/
     # (tools/ict-scan/bronnen), which stay readable through GitHub only.
     ict_scan_source = repo_root / "tools" / "ict-scan"
@@ -2931,6 +2937,8 @@ CLOUDFLARE_EXACT_SOURCE_ROUTES = {
     "/tools/eaigit/",
     "/tools/eaigit/hulp/",
     "/tools/eaigit/prompts/",
+    # Lescheck is a local form: do not inject analytics or external page scripts.
+    "/tools/lescheck/",
     "/tools/wihtml/studio/",
     "/tools/wihtml/voorbeeld/",
     "/tools/abyss/",

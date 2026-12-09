@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Onderzoek welke inhoudelijke stap de leerling zelf zet als je AI gebruikt in een lesopdracht.">
+<title>EAI Lescheck · Wie zet de leerstap?</title>
+<link rel="canonical" href="https://eaimodel.nl/tools/lescheck/">
+<link rel="stylesheet" href="/assets/lescheck/app.css">
+<script type="module" src="/assets/lescheck/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#opdracht">Naar de opdracht</a>
+<header class="mast"><div class="wrap"><a class="brand" href="/nl/tools/">EAI <span>Hulpmiddelen</span></a><span class="edition">Proefversie</span></div></header>
+<main class="wrap">
+<noscript><p>Schakel JavaScript in om dit formulier te gebruiken.</p></noscript>
+<section class="intro" aria-labelledby="titel">
+  <p class="label">EAI Lescheck · Lesontwerp met AI</p>
+  <h1 id="titel">Wie zet de leerstap?</h1>
+  <p>Leg een lesopdracht naast de rol die je AI geeft. Bepaal wat de leerling zelf moet doen en hoe je dat straks ziet.</p>
+  <div class="examples" aria-label="Voorbeeldopdrachten">
+    <strong>Probeer een voorbeeld</strong>
+    <button type="button" class="quiet" data-example="bron">Bronnen vergelijken</button>
+    <button type="button" class="quiet" data-example="oefen">Gericht oefenen</button>
+    <button type="button" class="quiet" data-example="taalDoel">Taal: formele toon</button>
+    <button type="button" class="quiet" data-example="taalGrammatica">Taal: grammatica</button>
+  </div>
+</section>
+<div class="layout">
+  <section class="pane" aria-labelledby="opdracht">
+    <p class="label">01 · Invoer</p><h2 id="opdracht">Jouw opdracht</h2>
+    <label for="lesson">Wat gaan leerlingen doen?</label>
+    <textarea id="lesson" rows="4" maxlength="1600" placeholder="Beschrijf kort de opdracht. Gebruik geen namen of leerlingwerk."></textarea>
+    <label for="goal">Wat moeten ze leren?</label>
+    <textarea id="goal" rows="2" maxlength="520" placeholder="Bijvoorbeeld: verschillen tussen twee bronnen onderbouwen."></textarea>
+    <label for="phase">In welke fase gebeurt dit?</label>
+    <input id="phase" maxlength="120" placeholder="Bijvoorbeeld: zelfstandig oefenen">
+    <label for="ai">Wat doet AI op dat moment?</label>
+    <textarea id="ai" rows="2" maxlength="650" placeholder="Beschrijf een handeling, of schrijf ‘geen AI’."></textarea>
+    <div class="actions">
+      <button type="button" class="primary" id="suggest" aria-describedby="local-note">Maak lokaal een voorstel</button>
+      <button type="button" class="quiet" id="cancel" hidden>Stop</button>
+      <button type="button" class="quiet" id="manual">Zelf invullen</button>
+    </div>
+    <p id="local-note" class="note">Het model draait op je apparaat. Bij het eerste gebruik worden de modelbestanden en software gedownload. Dit is geen aanvraag bij een AI-chatdienst. Geen account of betaalde API nodig. Zonder geschikt WebGPU-apparaat vul je het zelf in.</p>
+    <p id="model-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="pane result" aria-labelledby="uitkomst">
+    <p class="label">02 · Uitkomst</p><h2 id="uitkomst" tabindex="-1">Jouw lescheck</h2>
+    <p class="note" id="origin">Nog geen voorstel. Vul zelf in of probeer een voorbeeld.</p>
+    <label for="core">Welke stap zet de leerling zelf?</label>
+    <textarea id="core" rows="2" maxlength="700" placeholder="Benoem één concrete inhoudelijke stap."></textarea>
+    <label for="contribution">Wat neemt AI uit handen?</label>
+    <textarea id="contribution" rows="2" maxlength="700" placeholder="Beschrijf wat AI doet of ‘nog onbekend’."></textarea>
+    <label for="boundary">Raakt AI daarmee aan het leerdoel?</label>
+    <select id="boundary">
+      <option value="unknown">Nog niet duidelijk</option>
+      <option value="overlap">Mogelijke overname</option>
+      <option value="support">De leerling houdt de stap zelf</option>
+      <option value="none">Hier is geen AI</option>
+    </select>
+    <label for="reason">Waarom?</label>
+    <textarea id="reason" rows="2" maxlength="700" placeholder="Leg het verband tussen het leerdoel en wat AI doet."></textarea>
+    <label for="alternative">Wat zou je aanpassen of behouden?</label>
+    <textarea id="alternative" rows="2" maxlength="700" placeholder="Schrijf één uitvoerbare versie van de opdracht."></textarea>
+    <label for="evidence">Hoe laat de leerling het zonder die hulp zien?</label>
+    <textarea id="evidence" rows="2" maxlength="700" placeholder="Beschrijf wat je bij een volgende opdracht wilt zien."></textarea>
+    <div class="review">
+      <label class="tick"><input type="checkbox" id="reviewed"> Ik heb deze uitkomst inhoudelijk bekeken.</label>
+      <p class="note">Dit is een lesontwerp, geen beoordeling van een leerling. Een geplande demonstratie is nog geen bewijs.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="check" class="quiet">Controleer de structuur</button>
+      <button type="button" id="download" class="quiet" disabled>Download lescheck (.json)</button>
+    </div>
+    <p class="status" id="check-status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Wat controleert deze pagina?</summary>
+      <p>De structuurcontrole kijkt naar de ingevulde context, het doel, de fase en de kernhandeling. Daarna toetst ze het bestand aan het gepinde casusschema. Ze zegt niet of de didactische keuze klopt. Het bestand is een <strong>kandidaatcasus</strong> voor EAI Standard 0.5.0-candidate. Ontwerpnotities zijn apart gemarkeerd; er worden geen leerlingprestaties als bewijs vastgelegd.</p>
+      <a href="https://github.com/E-AI-MODEL/EAI-standard/tree/c5bdfa7e3700bbb1b72bb458cfc7379a83b6b794/implementations/reference-validator">Gebruik de EAI-referentievalidator voor verdere controle</a>.
+    </details>
+  </section>
+</div>
+<footer>Gebaseerd op het <a href="/nl/model/">EAI-model</a>. Je invoer wordt niet bewaard door deze pagina. Download je ontwerp als je het wilt bewaren.</footer>
+</main>
+</body></html>
