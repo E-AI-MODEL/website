@@ -110,9 +110,11 @@ $('suggest').addEventListener('click', () => {
       }
     }
     end();
-    $('model-status').textContent = data.type === 'no-gpu'
-      ? 'Geen geschikte WebGPU-verbinding. Vul de uitkomst zelf in.'
-      : 'Het model kon niet antwoorden. Vul de uitkomst zelf in.';
+    const messages = {
+      'no-gpu':'Geen geschikte WebGPU-verbinding. Vul de uitkomst zelf in.',
+      storage:'De browser heeft te weinig opslagruimte voor de modelbestanden. Je kunt de lescheck zelf invullen.'
+    };
+    $('model-status').textContent = messages[data.type] || 'Het model kon niet antwoorden. Vul de uitkomst zelf in.';
   };
   worker.onerror = () => {
     if (generation !== id) return;

@@ -33,7 +33,7 @@ self.onmessage = async ({data}) => {
     if (typeof text !== 'string' || !text.trim()) throw new Error('Geen modeltekst.');
     // Terminating the worker releases its runtime; never retain lesson text.
     self.postMessage({type:'result',text});
-  } catch {
-    self.postMessage({type:'error'});
+  } catch (error) {
+    self.postMessage({type:error?.name === 'QuotaExceededError' ? 'storage' : 'error'});
   } finally { await engine?.unload?.(); }
 };

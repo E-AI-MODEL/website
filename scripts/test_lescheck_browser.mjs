@@ -59,7 +59,24 @@ try {
     assert.deepEqual(external,[]);
     await page.close();
   }
-  console.log('EAI Lescheck: desktop en mobiel, handmatige route, model-fallback, grenzen tussen leerdoelen en schema-export geslaagd.');
+  // UI fixture only: emulate the storage error produced by a cold WebLLM load.
+  // This is not a GPU or inference test.
+  const limited = await browser.newPage();
+  const externalRequests = [];
+  limited.on('request', request=>{if (!request.url().startsWith(site)) externalRequests.push(request.url());});
+  await limited.addInitScript(()=>Object.defineProperty(navigator,'gpu',{configurable:true,value:{}}));
+  await limited.route('**/assets/lescheck/model-worker.mjs', route => route.fulfill({
+    contentType:'text/javascript', body:"self.onmessage = () => self.postMessage({type:'storage'});"
+  }));
+  await limited.goto(site + '/tools/lescheck/');
+  await limited.getByRole('button',{name:'Bronnen vergelijken'}).click();
+  await limited.locator('#suggest').click();
+  await limited.waitForFunction(()=>document.querySelector('#model-status').textContent.includes('te weinig opslagruimte'));
+  await limited.locator('#manual').click();
+  assert.equal(await limited.evaluate(()=>document.activeElement.id),'core');
+  assert.deepEqual(externalRequests, []);
+  await limited.close();
+  console.log('EAI Lescheck: desktop en mobiel, handmatige route, model-fallback, opslagmelding, grenzen tussen leerdoelen en exports geslaagd.');
 } finally {
   await browser?.close();
   server.kill();
