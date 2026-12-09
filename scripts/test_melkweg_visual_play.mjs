@@ -80,7 +80,11 @@ try {
   await mode('atlas');
   await page.locator('#solarEntry').click();
   assert.equal(await page.locator('#planetChoices .planet-pick').count(),8);
+  const planetMenu=page.locator('#solarDetailToggle');
+  await planetMenu.click();
   await page.locator('#planetChoices .planet-pick').nth(2).click();
+  await planetMenu.click();
+  assert(!(await page.locator('#solarDetails').isVisible()),'Close the planet list before dragging the canvas');
   const labelBefore=await page.locator('#solarYearLabel').innerText();
   const sky=await page.locator('#solarCanvas').boundingBox();
   const cx=sky.width<580?sky.width*.48:sky.width*.49;

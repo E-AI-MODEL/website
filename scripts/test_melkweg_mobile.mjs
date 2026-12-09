@@ -127,6 +127,9 @@ try{
    await page.locator('#solarEntry').click();
    assert(await page.locator('#solarExplorer').isVisible(),'Planeten niet geopend');
    assert.equal(await page.locator('#planetChoices .planet-pick').count(),8);
+   const planetMenu=page.locator('#solarDetailToggle');
+   assert.equal(await planetMenu.getAttribute('aria-expanded'),'false');
+   await planetMenu.click();
    await page.locator('#planetChoices .planet-pick').nth(3).click();
    assert((await page.locator('#planetDetail').textContent()).includes('Mars'));
    await page.locator('#backGalaxy').click();
