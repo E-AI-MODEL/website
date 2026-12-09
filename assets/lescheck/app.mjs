@@ -5,6 +5,9 @@ const read = keys => Object.fromEntries(keys.map(key => [key, $(key).value]));
 const assign = (keys, data) => keys.forEach(key => { $(key).value = data[key] ?? ''; });
 const names = {lesson:'de opdracht', goal:'het leerdoel', phase:'de fase', ai:'een concrete AI-handeling (of ‘geen AI’)', core:'de stap van de leerling'};
 let worker, generation = 0, checkedData = null, hasSuggestion = false;
+let unavailableMessage = navigator.gpu && typeof Worker === 'function'
+  ? ''
+  : 'Lokaal model niet beschikbaar op dit apparaat of in deze browser. Je kunt alles zelf invullen.';
 function setDownloads(disabled) {
   $('download').disabled = disabled;
   $('download-text').disabled = disabled;
@@ -20,14 +23,14 @@ function end() {
   worker = null;
   generation++;
   $('cancel').hidden = true;
-  $('suggest').disabled = !navigator.gpu || typeof Worker !== 'function';
+  $('suggest').disabled = Boolean(unavailableMessage);
 }
 function issues(keys) { return keys.map(key => names[key]).join(', '); }
 function focusResult() { $('uitkomst').focus(); }
 function forget() {
   invalidate();
   end();
-  $('model-status').textContent = '';
+  $('model-status').textContent = unavailableMessage;
   if (!hasSuggestion) return;
   assign(suggestionKeys, {boundary:'unknown'});
   hasSuggestion = false;
@@ -53,7 +56,7 @@ document.querySelectorAll('[data-example]').forEach(button => button.addEventLis
   assign(suggestionKeys, example.output);
   hasSuggestion = true;
   $('origin').textContent = 'Uitgewerkt, fictief voorbeeld. Je kunt alle velden aanpassen.';
-  $('model-status').textContent = '';
+  $('model-status').textContent = unavailableMessage;
   focusResult();
 }));
 $('manual').addEventListener('click', () => {
@@ -65,13 +68,10 @@ $('cancel').addEventListener('click', () => {
   $('model-status').textContent = 'Gestopt. Je kunt zelf verder invullen.';
   $('suggest').focus();
 });
-const gpuReady = !!navigator.gpu && typeof Worker === 'function';
-if (!gpuReady) {
-  $('suggest').disabled = true;
-  $('model-status').textContent = 'Lokaal model niet beschikbaar op dit apparaat of in deze browser. Je kunt alles zelf invullen.';
-}
+$('suggest').disabled = Boolean(unavailableMessage);
+$('model-status').textContent = unavailableMessage;
 $('suggest').addEventListener('click', () => {
-  if (!gpuReady || worker) return;
+  if (unavailableMessage || worker) return;
   const snapshot = inputs(read(inputKeys));
   const missing = missingContext(snapshot);
   if (missing.length) {
@@ -109,12 +109,14 @@ $('suggest').addEventListener('click', () => {
         return;
       }
     }
+    if (data.type === 'no-gpu') {
+      unavailableMessage = 'Geen geschikte WebGPU-verbinding. Vul de uitkomst zelf in.';
+    }
     end();
-    const messages = {
-      'no-gpu':'Geen geschikte WebGPU-verbinding. Vul de uitkomst zelf in.',
-      storage:'De browser heeft te weinig opslagruimte voor de modelbestanden. Je kunt de lescheck zelf invullen.'
-    };
-    $('model-status').textContent = messages[data.type] || 'Het model kon niet antwoorden. Vul de uitkomst zelf in.';
+    const storageMessage = data.type === 'storage'
+      ? 'De browser heeft te weinig opslagruimte voor de modelbestanden. Je kunt de lescheck zelf invullen.'
+      : '';
+    $('model-status').textContent = unavailableMessage || storageMessage || 'Het model kon niet antwoorden. Vul de uitkomst zelf in.';
   };
   worker.onerror = () => {
     if (generation !== id) return;

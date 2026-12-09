@@ -31,6 +31,8 @@ try {
     assert.match(await page.locator('#check-status').innerText(),/het leerdoel, de fase, een concrete AI-handeling/);
     assert(await page.locator('#download').isDisabled());
     await page.getByRole('button',{name:'Taal: formele toon'}).click();
+    assert(await page.locator('#suggest').isDisabled());
+    assert.match(await page.locator('#model-status').innerText(),/niet beschikbaar/);
     assert.equal(await page.locator('#boundary').inputValue(),'support');
     await page.getByRole('button',{name:'Taal: grammatica'}).click();
     assert.equal(await page.locator('#boundary').inputValue(),'overlap');
@@ -59,6 +61,29 @@ try {
     assert.deepEqual(external,[]);
     await page.close();
   }
+  // A GPU API can exist when there is no usable adapter. This test substitutes
+  // only the worker's no-adapter response; it does not exercise model inference.
+  const unadapted = await browser.newPage();
+  const unavailableRequests = [];
+  unadapted.on('request', request=>{if (!request.url().startsWith(site)) unavailableRequests.push(request.url());});
+  await unadapted.addInitScript(()=>Object.defineProperty(navigator,'gpu',{configurable:true,value:{}}));
+  await unadapted.route('**/assets/lescheck/model-worker.mjs', route => route.fulfill({
+    contentType:'text/javascript', body:"self.onmessage = () => self.postMessage({type:'no-gpu'});"
+  }));
+  await unadapted.goto(site + '/tools/lescheck/');
+  await unadapted.getByRole('button',{name:'Bronnen vergelijken'}).click();
+  assert(await unadapted.locator('#suggest').isEnabled());
+  await unadapted.locator('#suggest').click();
+  await unadapted.waitForFunction(()=>document.querySelector('#model-status').textContent.includes('Geen geschikte WebGPU'));
+  assert(await unadapted.locator('#suggest').isDisabled());
+  await unadapted.locator('#goal').fill('Nu met een aangepast leerdoel.');
+  await unadapted.getByRole('button',{name:'Taal: formele toon'}).click();
+  assert.match(await unadapted.locator('#model-status').innerText(),/Geen geschikte WebGPU/);
+  assert(await unadapted.locator('#suggest').isDisabled());
+  await unadapted.locator('#manual').click();
+  assert.equal(await unadapted.evaluate(()=>document.activeElement.id),'core');
+  assert.deepEqual(unavailableRequests, []);
+  await unadapted.close();
   // UI fixture only: emulate the storage error produced by a cold WebLLM load.
   // This is not a GPU or inference test.
   const limited = await browser.newPage();
@@ -72,6 +97,7 @@ try {
   await limited.getByRole('button',{name:'Bronnen vergelijken'}).click();
   await limited.locator('#suggest').click();
   await limited.waitForFunction(()=>document.querySelector('#model-status').textContent.includes('te weinig opslagruimte'));
+  assert(await limited.locator('#suggest').isEnabled());
   await limited.locator('#manual').click();
   assert.equal(await limited.evaluate(()=>document.activeElement.id),'core');
   assert.deepEqual(externalRequests, []);
