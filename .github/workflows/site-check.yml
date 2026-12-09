@@ -176,6 +176,8 @@ jobs:
         run: |
           php tests/test_ict_scan_edit_api.php
           node --test tests/test_ict_scan_assurance_security.mjs
+      - name: Check EAI Lescheck export and educational examples
+        run: node --test tests/test_lescheck.mjs
       - name: Check navigation and page structure
         run: node scripts/check-site.mjs
       - name: Controleer scheiding tussen website- en TOPO-publicatie

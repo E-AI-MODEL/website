@@ -1683,6 +1683,19 @@
       "search_scope": "algemeen"
     },
     {
+      "id": "page:/tools/lescheck/",
+      "url": "/tools/lescheck/",
+      "file": "tools/lescheck/index.html",
+      "title": "EAI Lescheck · Wie zet de leerstap?",
+      "kind": "toepassing",
+      "category": "Hulpmiddelen · Lesmateriaal en prompts maken",
+      "review": "gekoppeld_vanaf_hulpmiddelen",
+      "parent": "page:/tools/",
+      "family": "hulpmiddelen",
+      "in_committed_sitemap": true,
+      "search_scope": "algemeen"
+    },
+    {
       "id": "page:/tools/van-proces-naar-prompt/",
       "url": "/tools/van-proces-naar-prompt/",
       "file": "tools/van-proces-naar-prompt/index.html",
