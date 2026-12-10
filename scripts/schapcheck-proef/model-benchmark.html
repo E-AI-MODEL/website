@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Schapactie classificeren</title>
+<script type="module">
+import {Wllama} from './node_modules/@wllama/wllama/esm/index.js';
+const cases=[
+ ["BASIC","2 voor €4,00"],
+ ["CARD","Met klantenkaart 2 voor €4,00"],
+ ["CARD","2 voor €4,00 op vertoon van je Bonuskaart"],
+ ["CHECK","Kies twee varianten. Goedkoopste voor de helft."],
+ ["CHECK","2 voor €4,00, alleen via app activeren"],
+ ["CHECK","2 voor €4, vanaf zaterdag"],
+ ["CHECK","2 voor €4,00, vraag medewerker naar uitzonderingen"],
+ ["CHECK","2 voor €4,00. Alleen deze prijs als tweede artikel uit dezelfde actiegroep komt."],
+ ["BASIC","Aanbieding: 2 stuks voor €5"],
+ ["CHECK","2 voor €4,00. Niet geldig met de klantenkaart"] ];
+let w;
+try{
+ w=new Wllama({default:'./node_modules/@wllama/wllama/esm/wasm/wllama.wasm'},{suppressNativeLog:true});
+ const blob=await (await fetch('./gemma.gguf')).blob();
+ await w.loadModel([blob],{n_threads:1,n_gpu_layers:0,n_ctx:512});
+ const results=[];
+ for(const [expected,line] of cases){
+  const t=performance.now();
+  const result=await w.createChatCompletion({messages:[{role:'user',content:'Label deze Nederlandse winkelactie. BASIC = vast bundelbedrag zonder extra voorwaarde. CARD = vast bundelbedrag met alleen een verplichte klantenkaart. CHECK = elke andere of onduidelijke actie. Geef uitsluitend BASIC, CARD of CHECK. Schapkaart: '+line}],max_tokens:16,temperature:0,top_k:1});
+  results.push({expected,line,ms:Math.round(performance.now()-t),raw:result.choices[0]?.message?.content??''});
+ }
+ window.shelfResult={bytes:blob.size,results};
+} catch(error){window.shelfResult={error:String(error)};}
+finally{await w?.exit();}
+</script>

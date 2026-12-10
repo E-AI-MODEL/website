@@ -1,0 +1,30 @@
+:root{color-scheme:light;--ink:#152e27;--forest:#18382d;--lime:#edfc9c;--paper:#f5f6ef;--muted:#46594e;font:16px/1.45 system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:37rem;margin:auto;padding:1.2rem clamp(1rem,5vw,2.4rem) 2rem}
+header{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:780;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:.98;letter-spacing:-.075em;margin:1.8rem 0 .7rem;max-width:9ch}
+.intro{max-width:31ch;margin:0 0 1.25rem;color:var(--muted)}
+.capture,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.capture>div{position:relative}
+.capture input{position:absolute;width:1px;height:1px;opacity:0}
+.shutter{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:64px;background:var(--lime);padding:.7rem;border:1px solid var(--ink);border-radius:.7rem;font-weight:760;cursor:pointer}
+.shutter span{font-size:1.35rem}
+.capture>div:focus-within .shutter{outline:3px solid #205f9b;outline-offset:3px}
+.private,#status{font-size:.875rem;color:var(--muted);margin:.55rem 0}
+#status:empty{display:none}
+#answer{margin:1rem 0;background:var(--forest);color:white;border-radius:1rem;padding:1rem}
+#scenario{margin:0;color:var(--lime);font-size:.9rem;font-weight:650}
+h2{font-size:clamp(1.7rem,6.7vw,2.5rem);line-height:1.1;letter-spacing:-.045em;margin:.4rem 0 .8rem}
+.split div{display:grid;border-top:1px solid #8da296;padding:.5rem 0;gap:.2rem}
+.split span{font-size:.82rem}.split strong{font-size:1.12rem;font-variant-numeric:tabular-nums}
+#questions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+button,summary{font:inherit;font-weight:650;cursor:pointer}
+button{color:inherit;background:transparent;border:1px solid currentColor;border-radius:.65rem;min-height:44px;padding:.45rem .68rem}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #247abd;outline-offset:3px}
+#questions button{font-size:.9rem;text-align:left}
+#questions button[aria-pressed=true]{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+details{margin-top:.7rem} summary{padding:.75rem 0}
+details label{display:block;margin:.5rem 0 .24rem}
+textarea{width:100%;border:1px solid #718477;border-radius:.45rem;padding:.5rem;font:inherit;color:inherit;background:white}
+[hidden]{display:none!important}
