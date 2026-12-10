@@ -10,10 +10,14 @@ Doel van deze ronde: een lokaal taalmodel vinden dat op Nederlandse etiketten me
 - [Baby Loes](https://loes.ai/baby/report/en) is een recente, Nederlandstalig gerichte ontwikkeling. De 11,5B totale parameters blijven relevant voor de download, ook al zijn per token minder experts actief. Geen korte route naar de beoogde mobiele browserproef aangetoond.
 - [Qwen3.5 0.8B-nld](https://huggingface.co/alphaedge-ai/Qwen3.5-0.8B-nld-32768) is Nederlandsgerichter gekrompen, maar woordenschatverkleining is geen bewijs van kwaliteitswinst. Fietje 2 Instruct is echt op Nederlands getraind maar licentieert de instructievariant niet-commercieel. Alleen een onderzoeksreferentie.
 
-## Mobility: geen willekeurige bovengrens
+## Mobiel: geen willekeurige bovengrens
 
 - Een [open WebLLM-resultaat op Pixel 8 Pro](https://github.com/mlc-ai/web-llm/issues/759) draait Llama 3.2 3B Q4F16_1 in Chrome Android: ongeveer vijf nieuwe tokens per seconde, meer dan twintig seconden voor een korte respons in die opstelling. Dit toont haalbaarheid, niet bruikbaarheid voor Productscan of Nederlands.
 - Een [gemeten Gemma 3 1B-run op iPhone 17 Pro Max](https://github.com/svenflow/webgpu-gemma/blob/main/README.md) draait via Safari WebGPU met een eigen streamende implementatie. De maker noemt ongeveer 1 GB modeldownload; snel op dit genoemde toestel, niet overdraagbaar op andere toestellen of runtimes.
 - Grotere vergelijkingskandidaat: [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B), met zowel foto- als tekstinvoer en een [browsergerichte ONNX-export](https://huggingface.co/onnx-community/Qwen3.5-2B-ONNX-OPT). De export en demos zijn geen bewezen prestatie voor een echte telefoon. Houd beeld- en tekstprofiel en hun downloadgrootte afzonderlijk.
 
 Vergelijk een compacte en een zwaardere route op dezelfde invoer. Meet eerste bruikbare vraag, warm heropenen, volledige downloads, fout- en weigerpaden en daadwerkelijke mobiele toestellen. Als een geschikte grotere kandidaat aantoonbaar wint, kan die na expliciete toestemming worden gedownload; geen automatische grote download en geen servermodel achter de hand. Eerst een bijdrage aan relevante, toegestane vraag-ID's aantonen. Geen keuze of livegang op basis van deze notitie.
+
+### Gemeten: Qwen3.5 2B tegenover de kleine modellen
+
+De Q4_K_M-versie (1.280.835.840 bytes, [revisie f6d5376](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae)) draaide daadwerkelijk in Chromium 158, wllama 4.0 CPU/WASM, met streaming naar lokale browseropslag. **4/8 correcte vraagletters** bij dezelfde fictieve etiketten, tegenover 3/8 voor Qwen3.5 0.8B en 6/8 voor e5-small. Schone transcriptie geeft dezelfde uitslag. De eerste verwerking per OCR-geval nam in deze desktopopstelling ongeveer 21–22 seconden in de browserworker; herhaalde identieke invoer zat rond 0,9 seconde. Geen externe verzoeken en geen requests met body gemeten. Geen echte telefoonmeting, geen mobiliteitsclaim en geen modelkeuze. Vergelijk hierna met nog ongeziene Nederlandse etiketten en een vooraf vastgelegde, modelvriendelijke antwoordvorm.
