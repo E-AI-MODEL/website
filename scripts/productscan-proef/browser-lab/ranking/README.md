@@ -8,4 +8,17 @@ Het panel bevat twaalf fictieve Nederlandse etiketten uit zes productfamilies, m
 
 Voer MiniCPM5 en een lichter model uit met dezelfde bevroren tekst, ID’s, volgordes en semantisch identieke instructie; houd modeltemplate, revisie, outputlimiet en lokale runtime per kandidaat vast. Rapporteer ruwe uitvoer, ongeldige uitvoer, stabiliteit, onterechte keuzes, download en warme tijd apart. Een ongeldige uitvoer kan de app stil opvangen, maar telt niet als correcte onthouding. De eerste indicatie van meerwaarde vereist meer dan 8/12 gevallen goed in beide volgordes, zonder onterechte selectie of ongeldige uitvoer. Ook dan is een afzonderlijke, niet eerder bekeken praktijkproef met echte verpakkingen en telefoons nodig.
 
-Geen modelmeting, mobiele test of vrijgave in deze commit.
+De oorspronkelijke vastlegging bevatte geen modelmeting. De proeven hieronder zijn geen mobiele test of vrijgave.
+
+## Lokale browserproef
+
+Installeer de ontwikkelafhankelijkheden met `npm ci`. Zet de exact gepinde GGUF-bestanden uit [MODELLEN-VERVOLG.md](../../MODELLEN-VERVOLG.md) en [MODELLEN-NL.md](../../MODELLEN-NL.md) in `models/minicpm5.gguf` en `models/granite-NL.gguf`. Controleer hun SHA-256 vóór de proef. Draai `node local-run.mjs granite-NL` en daarna `node local-run.mjs minicpm5` op de ondersteunde Linux-desktop. De proefserver bindt alleen aan loopback. De browser gebruikt een aparte lokale worker; de runner blokkeert externe browserverzoeken en verzoeken met een body. Dit is een meetopstelling, geen gebruikersdownload of iPhone-proef. Zet modelbestanden en browserprofielen niet in Git.
+
+| Model | Revisie | SHA-256 |
+| --- | --- | --- |
+| MiniCPM5 2B Q4_K_M | `8ad02b786ab81e33d465e1c80562640c55ab2877` | `ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd` |
+| Granite 4.0 h-350M Q5-NL | `16364ec055d52b8023834ce05d36fda5bee6e068` | `a3e4374aae41ab6a827b1360f14b0578b94c6cf71ea9b5de85e7187a46d9b293` |
+
+## Gemeten: eerste browserresultaat
+
+Granite Q5-NL koos in Chromium 158.0.8127.0 (desktop, wllama 4.0, CPU/WASM, één thread, 24 outputtokens) 1/24 keer exact de juiste ID; geen van de 12 gevallen was in beide volgordes goed. Van de 24 antwoorden waren er 14 ongeldig. Op de zes gevallen zonder bewijs koos het geen verkeerde geldige ID, maar het zei ook niet betrouwbaar `GEEN`: een ongeldige uitkomst telt niet als succes. De browserproef zag nul geblokkeerde externe verzoeken en nul geblokkeerde verzoeken met body of muterende methode. Dit is afwijzing voor deze inrichting, niet voor het model in het algemeen.

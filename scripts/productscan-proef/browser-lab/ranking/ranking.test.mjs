@@ -48,5 +48,8 @@ test('referentieregels: geen scorewinst door volgorde', () => {
   assert.equal(s.stable,12);
   assert.equal(s.invalid,0);
   assert.equal(s.abstentionCases,6);
+  assert.equal(s.exact,16);
+  assert.equal(s.both,8);
+  assert.equal(s.falseSelect,0);
 });
 if (process.env.PRINT_BASELINE === '1') console.log(JSON.stringify(score(panel,baseline()),null,2));
