@@ -7,8 +7,14 @@ protocol=sys.argv[4] if len(sys.argv)>4 else 'current'
 with sync_playwright() as pw:
     args=['--no-sandbox']
     if device=='webgpu': args+=['--enable-unsafe-webgpu','--enable-unsafe-swiftshader','--use-angle=swiftshader']
-    browser=pw.chromium.launch(executable_path=os.environ.get('BROWSER_BIN'), args=args)
-    page=browser.new_page()
+    profile=os.environ.get('BROWSER_PROFILE')
+    if profile:
+        ctx=pw.chromium.launch_persistent_context(profile,executable_path=os.environ.get('BROWSER_BIN'),args=args)
+        browser=ctx.browser
+        page=ctx.pages[0] if ctx.pages else ctx.new_page()
+    else:
+        browser=pw.chromium.launch(executable_path=os.environ.get('BROWSER_BIN'),args=args)
+        page=browser.new_page()
     requests=[]; failures=[]
     page.on('request',lambda r:requests.append(dict(url=r.url,method=r.method,post_data=bool(r.post_data))))
     page.on('requestfailed',lambda r: failures.append((r.url,r.failure)))

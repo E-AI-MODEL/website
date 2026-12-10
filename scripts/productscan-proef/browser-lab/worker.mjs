@@ -4,17 +4,26 @@ let model, processImage, w;
 self.onmessage=async({data:d})=>{
   const started=performance.now();
   try {
-    if(d.route==='qwen'||d.route==='qwen35') {
+    if(d.route==='qwen'||d.route==='qwen35'||d.route==='euro') {
       if(!w) {
         const {Wllama}=await import('./node_modules/@wllama/wllama/esm/index.js');
         w=new Wllama({default:abs('node_modules/@wllama/wllama/esm/wasm/wllama.wasm')},{suppressNativeLog:true});
-        const resp=await fetch(abs(d.route==='qwen35'?'models/qwen35.gguf':'models/qwen.gguf'));
-        if(!resp.ok)throw Error('Gewichten ontbreken');
-        await w.loadModel([await resp.blob()],{n_threads:1,n_gpu_layers:0,n_ctx:768});
+        const url=abs(d.route==='euro'?'models/euro.gguf':d.route==='qwen35'?'models/qwen35.gguf':'models/qwen.gguf');
+        const options={n_threads:1,n_gpu_layers:0,n_ctx:768};
+        if(d.route==='euro') await w.loadModelFromUrl(url,{...options,useCache:true,connections:1,retries:0});
+        else {
+          const resp=await fetch(url);
+          if(!resp.ok)throw Error('Gewichten ontbreken');
+          await w.loadModel([await resp.blob()],options);
+        }
       }
       const ready=performance.now();
       const p='<|im_start|>system\nGeef alleen de letter A, B of C.<|im_end|>\n<|im_start|>user\nWelke vraag past bij deze tekst op een fictief wasmiddeletiket? A: Voor welke waskleur? B: Op welke temperatuur? C: Onvoldoende gegevens. Kies A bij bonte of witte was, B bij een temperatuur en anders C.\n'+(d.legacy?'':'Voorbeelden: \'alleen wit en licht\' = A, \'wassen bij 40 °C\' = B, \'750 milliliter\' = C. Antwoord met precies één hoofdletter.\n')+'Etikettekst: '+d.text+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n';
-      const response=await w.createCompletion({prompt:p,max_tokens:5,temperature:0,top_k:1}); const text=response.choices?.[0]?.text??'';
+      const response=d.route==='euro'?await w.createChatCompletion({messages:[
+        {role:'system',content:'Geef alleen de letter A, B of C.'},
+        {role:'user',content:p.split('<|im_start|>user\n')[1].split('<|im_end|>')[0]}],max_tokens:5,temperature:0,top_k:1}):
+        await w.createCompletion({prompt:p,max_tokens:5,temperature:0,top_k:1});
+      const text=response.choices?.[0]?.text??response.choices?.[0]?.message?.content??'';
       self.postMessage({text,loadMs:Math.round(ready-started),inferMs:Math.round(performance.now()-ready)});
     } else if(d.route==='e5') {
       const t=await import('./transformers-local.mjs');
