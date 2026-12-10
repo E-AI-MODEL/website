@@ -96,3 +96,23 @@ test('the approval refresh is fixed and avoids caches, redirects, cookies and us
   for (const bad of ['//example.org/file','/productscan/a?identifier=private','/path#fragment'])
     assert.throws(()=>createApprovalReader(bad,{origin:'https://example.test'}));
 });
+
+test('withdrawal during local ranking also hides the question list',async()=>{
+  const product=await makeProduct();
+  let active=[{gtin,sha256:product.source.sha256}],begin,release;
+  const started=new Promise(resolve=>{begin=resolve;});
+  const ranking=new Promise(resolve=>{release=resolve;});
+  const session=createCaptureSession(await opts({
+    catalogue:[product],
+    readApprovals:async()=>approvals(active),
+    rankQuestions:()=>{begin();return ranking;}
+  }));
+  const pending=session.inspect(photo,{modelConsent:true});
+  await started;
+  active=[];
+  release(['temperatuur']);
+  const result=await pending;
+  assert.equal(result.reason,'bron-niet-actief');
+  assert.deepEqual(result.questions,[]);
+  assert.equal(await session.answer(result,'temperatuur'),null);
+});

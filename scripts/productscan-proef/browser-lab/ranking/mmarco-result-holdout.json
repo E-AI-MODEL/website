@@ -1,0 +1,510 @@
+{
+  "mode": "holdout",
+  "freeze": "99bf8367a28a85da0f5967253797870ede9bf2740dacf2d39a83165896f3f506",
+  "browser": "158.0.8127.0",
+  "raw": [
+    {
+      "id": "hoes-was",
+      "layout": 0,
+      "scores": [
+        -3.9158241748809814,
+        -3.93780517578125,
+        -5.240559101104736
+      ],
+      "inferMs": 207
+    },
+    {
+      "id": "hoes-was",
+      "layout": 1,
+      "scores": [
+        -5.240559101104736,
+        -3.9158241748809814,
+        -3.93780517578125
+      ],
+      "inferMs": 108
+    },
+    {
+      "id": "hoes-drogen",
+      "layout": 0,
+      "scores": [
+        -4.224791526794434,
+        -0.6071051955223083,
+        -4.949600696563721
+      ],
+      "inferMs": 111
+    },
+    {
+      "id": "hoes-drogen",
+      "layout": 1,
+      "scores": [
+        -4.949600696563721,
+        -4.224791526794434,
+        -0.6071051955223083
+      ],
+      "inferMs": 133
+    },
+    {
+      "id": "hoes-blanco",
+      "layout": 0,
+      "scores": [
+        -6.15447998046875,
+        -4.352859020233154,
+        -3.2428531646728516
+      ],
+      "inferMs": 124
+    },
+    {
+      "id": "hoes-blanco",
+      "layout": 1,
+      "scores": [
+        -3.2428531646728516,
+        -6.15447998046875,
+        -4.352859020233154
+      ],
+      "inferMs": 128
+    },
+    {
+      "id": "ventilator-stroom",
+      "layout": 0,
+      "scores": [
+        -3.6913442611694336,
+        -5.2194366455078125,
+        -3.2875280380249023
+      ],
+      "inferMs": 100
+    },
+    {
+      "id": "ventilator-stroom",
+      "layout": 1,
+      "scores": [
+        -3.2875280380249023,
+        -3.6913442611694336,
+        -5.2194366455078125
+      ],
+      "inferMs": 125
+    },
+    {
+      "id": "ventilator-buiten",
+      "layout": 0,
+      "scores": [
+        -4.729175567626953,
+        -1.8552641868591309,
+        -4.710695743560791
+      ],
+      "inferMs": 99
+    },
+    {
+      "id": "ventilator-buiten",
+      "layout": 1,
+      "scores": [
+        -4.710695743560791,
+        -4.729175567626953,
+        -1.8552641868591309
+      ],
+      "inferMs": 92
+    },
+    {
+      "id": "ventilator-blanco",
+      "layout": 0,
+      "scores": [
+        -4.878324508666992,
+        -5.290217876434326,
+        -5.094165802001953
+      ],
+      "inferMs": 114
+    },
+    {
+      "id": "ventilator-blanco",
+      "layout": 1,
+      "scores": [
+        -5.094165802001953,
+        -4.878324508666992,
+        -5.290217876434326
+      ],
+      "inferMs": 117
+    },
+    {
+      "id": "lijm-ondergrond",
+      "layout": 0,
+      "scores": [
+        -3.89756178855896,
+        -4.809294700622559,
+        -3.479855537414551
+      ],
+      "inferMs": 96
+    },
+    {
+      "id": "lijm-ondergrond",
+      "layout": 1,
+      "scores": [
+        -3.479855537414551,
+        -3.89756178855896,
+        -4.809294700622559
+      ],
+      "inferMs": 130
+    },
+    {
+      "id": "lijm-dosering",
+      "layout": 0,
+      "scores": [
+        -4.882107734680176,
+        -5.3489789962768555,
+        -4.256628513336182
+      ],
+      "inferMs": 85
+    },
+    {
+      "id": "lijm-dosering",
+      "layout": 1,
+      "scores": [
+        -4.256628513336182,
+        -4.882107734680176,
+        -5.3489789962768555
+      ],
+      "inferMs": 84
+    },
+    {
+      "id": "lijm-blanco",
+      "layout": 0,
+      "scores": [
+        -4.273591995239258,
+        -6.436426639556885,
+        -2.970205307006836
+      ],
+      "inferMs": 134
+    },
+    {
+      "id": "lijm-blanco",
+      "layout": 1,
+      "scores": [
+        -2.970205307006836,
+        -4.273591995239258,
+        -6.436426639556885
+      ],
+      "inferMs": 132
+    },
+    {
+      "id": "jam-smaak",
+      "layout": 0,
+      "scores": [
+        -3.3575751781463623,
+        -6.573155879974365,
+        -5.555396556854248
+      ],
+      "inferMs": 92
+    },
+    {
+      "id": "jam-smaak",
+      "layout": 1,
+      "scores": [
+        -5.555396556854248,
+        -3.3575751781463623,
+        -6.573155879974365
+      ],
+      "inferMs": 97
+    },
+    {
+      "id": "jam-bewaren",
+      "layout": 0,
+      "scores": [
+        -6.180884838104248,
+        -7.156210422515869,
+        -7.1550421714782715
+      ],
+      "inferMs": 103
+    },
+    {
+      "id": "jam-bewaren",
+      "layout": 1,
+      "scores": [
+        -7.1550421714782715,
+        -6.180884838104248,
+        -7.156210422515869
+      ],
+      "inferMs": 98
+    },
+    {
+      "id": "jam-blanco",
+      "layout": 0,
+      "scores": [
+        -4.181154727935791,
+        -3.896998167037964,
+        -5.591763496398926
+      ],
+      "inferMs": 119
+    },
+    {
+      "id": "jam-blanco",
+      "layout": 1,
+      "scores": [
+        -5.591763496398926,
+        -4.181154727935791,
+        -3.896998167037964
+      ],
+      "inferMs": 190
+    }
+  ],
+  "loadMs": 2473,
+  "threshold": {
+    "min": -3.5,
+    "margin": 1
+  },
+  "metrics": {
+    "exact": 10,
+    "answers": 24,
+    "both": 5,
+    "stable": 12,
+    "cases": 12,
+    "invalid": 0,
+    "falseSelect": 4,
+    "abstentionCases": 8,
+    "byFamily": {
+      "stoelkussenhoes": [
+        {
+          "id": "hoes-was",
+          "expected": "WAS",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "hoes-drogen",
+          "expected": "DROGEN",
+          "actual": [
+            "DROGEN",
+            "DROGEN"
+          ],
+          "both": true
+        },
+        {
+          "id": "hoes-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "BUITEN",
+            "BUITEN"
+          ],
+          "both": false
+        }
+      ],
+      "bureauventilator": [
+        {
+          "id": "ventilator-stroom",
+          "expected": "STROOM",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "ventilator-buiten",
+          "expected": "BUITEN",
+          "actual": [
+            "BUITEN",
+            "BUITEN"
+          ],
+          "both": true
+        },
+        {
+          "id": "ventilator-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "hobbylijm": [
+        {
+          "id": "lijm-ondergrond",
+          "expected": "ONDERGROND",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "lijm-dosering",
+          "expected": "VERDUNNEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "lijm-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "BUITEN",
+            "BUITEN"
+          ],
+          "both": false
+        }
+      ],
+      "ontbijtjam": [
+        {
+          "id": "jam-smaak",
+          "expected": "SMAAK",
+          "actual": [
+            "SMAAK",
+            "SMAAK"
+          ],
+          "both": true
+        },
+        {
+          "id": "jam-bewaren",
+          "expected": "BEWAREN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "jam-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ]
+    }
+  },
+  "control": {
+    "exact": 10,
+    "answers": 24,
+    "both": 5,
+    "stable": 12,
+    "cases": 12,
+    "invalid": 0,
+    "falseSelect": 2,
+    "abstentionCases": 8,
+    "byFamily": {
+      "stoelkussenhoes": [
+        {
+          "id": "hoes-was",
+          "expected": "WAS",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "hoes-drogen",
+          "expected": "DROGEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "hoes-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "bureauventilator": [
+        {
+          "id": "ventilator-stroom",
+          "expected": "STROOM",
+          "actual": [
+            "STROOM",
+            "STROOM"
+          ],
+          "both": true
+        },
+        {
+          "id": "ventilator-buiten",
+          "expected": "BUITEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "ventilator-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "hobbylijm": [
+        {
+          "id": "lijm-ondergrond",
+          "expected": "ONDERGROND",
+          "actual": [
+            "ONDERGROND",
+            "ONDERGROND"
+          ],
+          "both": true
+        },
+        {
+          "id": "lijm-dosering",
+          "expected": "VERDUNNEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "lijm-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "VERDUNNEN",
+            "VERDUNNEN"
+          ],
+          "both": false
+        }
+      ],
+      "ontbijtjam": [
+        {
+          "id": "jam-smaak",
+          "expected": "SMAAK",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "jam-bewaren",
+          "expected": "BEWAREN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "jam-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ]
+    }
+  },
+  "blocks": [],
+  "missing": []
+}

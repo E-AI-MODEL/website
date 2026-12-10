@@ -88,6 +88,10 @@ export function createCaptureSession({scanBarcode,readLabel,catalogue,hosts,rank
       let order;
       if(modelConsent===true&&typeof rankQuestions==='function') {
         try {order=await rankQuestions([...plan.questions]);} catch {/* preserve default order */}
+        if(stale())return stop('vervangen');
+        if(product.source.expiresAt<=now())return stop('bron-verlopen');
+        // A slow local model must never extend the life of a withdrawn source.
+        if(!await currentlyApproved(readApprovals,product,digest,now))return stop('bron-niet-actief');
       }
       if(stale())return stop('vervangen');
       if(product.source.expiresAt<=now())return stop('bron-verlopen');
