@@ -1,0 +1,17 @@
+const known=Object.freeze({
+  label:'Robijn Color',
+  questions:Object.freeze(['kleurwas','temperatuur']),
+});
+const unknown=reason=>Object.freeze({kind:'unknown',reason});
+const tokens=s=>s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
+
+// Front evidence may suggest what to ask. It never grants access to an answer.
+export function classifyFront(read){
+  if(typeof read?.text!=='string'||read.text.length>400||!Number.isFinite(read.confidence)||read.confidence<65)return unknown('etiket-onleesbaar');
+  const words=tokens(read.text);
+  if(words.some(x=>['paracetamol','ibuprofen','aspirine','geneesmiddel','rvg'].includes(x))||/\b\d+\s*mg\b/iu.test(read.text))return unknown('geneesmiddelroute-gesloten');
+  // Require adjacent exact evidence from one OCR pass; no guessing a blurry logo.
+  const excluded=['morgenfris','zwitsal','wasverzachter','capsules','pods','black','wit'];
+  if(words.some(w=>excluded.includes(w))||!words.some((w,i)=>w==='robijn'&&words[i+1]==='color'))return unknown('familie-onbekend');
+  return Object.freeze({kind:'family',label:known.label,questions:known.questions});
+}

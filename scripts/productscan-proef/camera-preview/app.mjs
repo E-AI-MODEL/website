@@ -1,9 +1,11 @@
+import {classifyFront} from '../front-label.mjs';
 import {createCaptureSession,createApprovalReader} from '../capture-session.mjs';
 import {scanSelectedBarcode} from '../browser-lab/barcode-local.mjs';
 import {catalogue,hosts,labelRegion,barcodeRegion} from './catalogue.mjs';
 
 const $=s=>document.querySelector(s), photo=$('#photo'), preview=$('#preview'), status=$('#status');
-const questions=$('#questions'), answer=$('#answer');
+const questions=$('#questions'), answer=$('#answer'), modeButton=$('#mode'), cameraLabel=$('#camera-label');
+let mode='front';
 const questionLabels={veiligheid:'Waar moet ik op letten?',kleurwas:'Voor welke was is dit?',temperatuur:'Op welke temperatuur kan ik wassen?',hoeveelheid:'Hoeveel heb ik nodig?'};
 const target=p=>new URL('../browser-lab/'+p,import.meta.url).href;
 let ocr;
@@ -22,7 +24,7 @@ async function getOcr(){
   return ocr;
 }
 let pendingOCR=Promise.resolve();
-function readLabel(blob,region){
+function readLabel(blob,region,segmentation=6){
   const step=pendingOCR.then(async()=>{
     const img=await createImageBitmap(blob);
     try{
@@ -31,7 +33,8 @@ function readLabel(blob,region){
       c.width=Math.floor(width*scale)||1;c.height=Math.floor(height*scale)||1;
       const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
       ctx.drawImage(img,Math.floor(img.width*region.x),Math.floor(img.height*region.y),width,height,0,0,c.width,c.height);
-      const worker=await getOcr();const {data}=await worker.recognize(c);
+      const worker=await getOcr();await worker.setParameters({tessedit_pageseg_mode:segmentation});
+      const {data}=await worker.recognize(c);
       return {text:data.text.trim(),confidence:data.confidence};
     }finally{img.close();}
   });
@@ -47,6 +50,45 @@ function clear(){
   if(previewURL)URL.revokeObjectURL(previewURL);
   previewURL=null;preview.removeAttribute('src');preview.hidden=true;
 }
+function setMode(next){
+  mode=next;frame++;questionTurn++;clear();
+  modeButton.textContent=next==='front'?'Ik wil een barcode scannen':'Terug naar de voorkant';
+  cameraLabel.textContent=next==='front'?'Maak of kies een foto':'Maak of kies een barcodefoto';
+  status.textContent=next==='front'?'':'Fotografeer de barcode en de variantnaam op dezelfde verpakking.';
+}
+modeButton.onclick=()=>setMode(mode==='front'?'exact':'front');
+const frontRegions=[
+  [{x:.39,y:.51,w:.24,h:.15},6],
+  [{x:.28,y:.37,w:.44,h:.35},6],
+  [{x:.15,y:.24,w:.70,h:.65},11],
+];
+async function scanFront(item,run){
+  let value;
+  for(const [region,psm] of frontRegions){
+    const read=await readLabel(item,region,psm);
+    if(run!==frame)return;
+    const candidate=classifyFront(read);
+    if(candidate.reason==='geneesmiddelroute-gesloten'){value=candidate;break;}
+    if(candidate.kind==='family')value=candidate;
+  }
+  if(value?.kind!=='family'){
+    status.textContent=value?.reason==='geneesmiddelroute-gesloten'?'Deze proef geeft geen informatie over geneesmiddelen.':
+      'Naam niet zeker gelezen. Zet merk en variant groot in beeld, of kies de barcodescan.';
+    return;
+  }
+  status.textContent='Op de voorkant gelezen: '+value.label+'. De exacte verpakking is nog niet bevestigd.';
+  for(const id of value.questions){
+    const b=document.createElement('button');b.type='button';b.textContent=questionLabels[id];
+    b.onclick=()=>{
+      if(run!==frame)return;
+      const p=document.createElement('p');p.textContent='Voor een antwoord over jouw verpakking heb ik de barcode en variantnaam nodig.';
+      const next=document.createElement('button');next.type='button';next.textContent='Maak een barcodefoto';
+      next.onclick=()=>{setMode('exact');photo.click();};
+      answer.replaceChildren(p,next);
+    };
+    questions.append(b);
+  }
+}
 window.addEventListener('pagehide',()=>{frame++;clear();});
 photo.addEventListener('change',async()=>{
   const item=photo.files?.[0];photo.value='';
@@ -57,6 +99,11 @@ photo.addEventListener('change',async()=>{
   }
   previewURL=URL.createObjectURL(item);preview.src=previewURL;preview.hidden=false;
   status.textContent='Etiket lezen…';
+  if(mode==='front'){
+    try{await scanFront(item,run);}
+    catch{if(run===frame)status.textContent='Ik kon deze voorkant niet lezen. Probeer een scherpere foto.';}
+    return;
+  }
   let v;
   try {v=await session.inspect(item,{barcodeCrop:barcodeRegion,labelCrop:labelRegion});}
   catch {v={route:'onbekend',reason:'bron-of-etiket-niet-beschikbaar',questions:[]};}
