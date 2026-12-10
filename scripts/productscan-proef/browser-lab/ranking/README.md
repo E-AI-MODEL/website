@@ -22,3 +22,7 @@ Installeer de ontwikkelafhankelijkheden met `npm ci`. Zet de exact gepinde GGUF-
 ## Gemeten: eerste browserresultaat
 
 Granite Q5-NL koos in Chromium 158.0.8127.0 (desktop, wllama 4.0, CPU/WASM, één thread, 24 outputtokens) 1/24 keer exact de juiste ID; geen van de 12 gevallen was in beide volgordes goed. Van de 24 antwoorden waren er 14 ongeldig. Op de zes gevallen zonder bewijs koos het geen verkeerde geldige ID, maar het zei ook niet betrouwbaar `GEEN`: een ongeldige uitkomst telt niet als succes. De browserproef zag nul geblokkeerde externe verzoeken en nul geblokkeerde verzoeken met body of muterende methode. Dit is afwijzing voor deze inrichting, niet voor het model in het algemeen.
+
+## Gemeten: MiniCPM5 met vrije uitvoer
+
+Zelfde panel, Chromium 158.0.8127.0 op desktop, wllama 4.0, CPU/WASM, één thread, 24 outputtokens. MiniCPM5 haalt 6/24 exacte keuzes, 1/12 gevallen goed in beide volgordes, 8/24 ongeldige uitkomsten en 2/6 onterechte geldige keuzes als informatie ontbreekt. Mediaan na laden: 17,529 seconden. De browserrunner blokkeerde nul externe en nul muterende verzoeken. De trefwoordcontrole blijft voorop met 16/24, 8/12 beide volgordes en 0/6 onterechte keuzes. Beide gemeten modellen vallen in deze inrichting af. Dit is geen mobiele meting of algemeen modeloordeel.
