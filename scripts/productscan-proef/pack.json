@@ -1,0 +1,277 @@
+{
+  "pack": "productscan-proef",
+  "version": "0.1.0",
+  "domain": "Productscan camera- en bronnenproef",
+  "sources": [
+    {
+      "id": "s.scan.identity",
+      "title": "Gepaarde foto- en barcodetests"
+    },
+    {
+      "id": "s.scan.source",
+      "title": "Bundel met etiket en herkomst"
+    },
+    {
+      "id": "s.scan.medicine",
+      "title": "Testset met ontbrekende of tegenstrijdige variant"
+    },
+    {
+      "id": "s.scan.network",
+      "title": "Browsernetwerkmeting op goed en fout pad"
+    },
+    {
+      "id": "s.scan.model",
+      "title": "Vergelijking met en zonder klein model"
+    },
+    {
+      "id": "s.scan.phone",
+      "title": "Metingen op fysieke iPhone en Android"
+    },
+    {
+      "id": "s.scan.approval",
+      "title": "Vrijgavebesluit van eigenaar"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c.scan.route",
+      "title": "Product en bron",
+      "atoms": [
+        "a.scan.identity",
+        "a.scan.source",
+        "a.scan.medicine"
+      ]
+    },
+    {
+      "id": "c.scan.release",
+      "title": "Vrijgavebewijs",
+      "atoms": [
+        "a.scan.network",
+        "a.scan.model",
+        "a.scan.phone",
+        "a.scan.approval"
+      ]
+    }
+  ],
+  "atoms": [
+    {
+      "id": "a.scan.identity",
+      "question": "Levert de proef bij een afwijkend of ontbrekend etiket geen productantwoord op?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.identity"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.source",
+      "question": "Komt elke getoonde vraag overeen met een actuele gecontroleerde bronsectie voor dezelfde variant?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.source"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.medicine",
+      "question": "Kan een onzekere geneesmiddelvariant nooit een inhoudelijk antwoord of gewone productroute krijgen?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.medicine"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.network",
+      "question": "Blijven foto, OCR-tekst en gebruikskeuzes op het toestel, ook wanneer iets mislukt?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.network"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.model",
+      "question": "Levert het lokale model betere tikvragen dan de vaste volgorde zonder merkbare vertraging?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.phone",
+      "question": "Werkt de volledige handeling op echte iPhone en Android binnen de vooraf gekozen tijdgrens?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.phone"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.approval",
+      "question": "Heeft de eigenaar deze productversie voor de EAI-website vrijgegeven?",
+      "type": "yesno",
+      "depends_on": [
+        "a.scan.identity",
+        "a.scan.source",
+        "a.scan.medicine",
+        "a.scan.network",
+        "a.scan.model",
+        "a.scan.phone"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-release-identity",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.identity",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: identity."
+      }
+    },
+    {
+      "id": "R-release-source",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.source",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: source."
+      }
+    },
+    {
+      "id": "R-release-medicine",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.medicine",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: medicine."
+      }
+    },
+    {
+      "id": "R-release-network",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.network",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: network."
+      }
+    },
+    {
+      "id": "R-release-model",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.model",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: model."
+      }
+    },
+    {
+      "id": "R-release-phone",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "atom": "a.scan.phone",
+            "status": {
+              "lte": "claim"
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "warning",
+        "message": "Vrijgave mist gecontroleerd bewijs: phone."
+      }
+    }
+  ]
+}
