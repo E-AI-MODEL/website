@@ -1,4 +1,6 @@
-# EAI Lescheck
+# EAI Lescheck (archief)
+
+Lescheck is niet meer beschikbaar op eaimodel.nl. De oude URL verwijst door naar de hulpmiddelen. De laatste actieve versie staat in [deze commit](https://github.com/E-AI-MODEL/website/tree/50b52ba650fce2a5d7f2c99b0634f8172d526253/tools/lescheck); onderstaande notities beschrijven die versie.
 
 Een ontwerphulpmiddel voor docenten. Opdracht, leerdoel, fase en beoogde AI-handeling staan naast de bewerkbare uitkomst. Kies een fictief voorbeeld, vul zelf in of vraag expliciet een lokaal voorstel. De taalvoorbeelden gebruiken dezelfde AI-handeling met twee verschillende leerdoelen.
 
