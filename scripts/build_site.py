@@ -2803,7 +2803,6 @@ def build(sources: Path, out: Path) -> None:
     urls.extend(["/nl/model/", "/en/model/"])
     # EAIgit is a public tool with three indexable entry pages.
     urls.extend(["/tools/eaigit/", "/tools/eaigit/hulp/", "/tools/eaigit/prompts/"])
-    urls.append("/tools/lescheck/")
     # Current redesigned aliases are also maintained as page sources. Older
     # article and toolbox pages continue to come from their content/generator.
     for page in repo_root.rglob("*.html"):
@@ -2832,7 +2831,7 @@ def build(sources: Path, out: Path) -> None:
         shutil.copyfile(collector, out / "statistieken" / "collect.php")
     # Shared styles and behavior belong to the bilingual redesign as well.
     if (repo_root / "nl").is_dir():
-        shutil.copytree(repo_root / "assets", out / "assets", dirs_exist_ok=True)
+        shutil.copytree(repo_root / "assets", out / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns("lescheck"))
     # Standalone, intentionally unlisted public handoff page, including its 3D asset.
     handoff_site = repo_root / "houseoftalents"
     if handoff_site.is_dir():
@@ -2871,11 +2870,6 @@ def build(sources: Path, out: Path) -> None:
         "assets/projecthulp/analyse.mjs",
         "assets/projecthulp/inhoudscontrole.mjs",
         "assets/projecthulp/onderzoek-worker.mjs",
-        "assets/lescheck/app.css",
-        "assets/lescheck/app.mjs",
-        "assets/lescheck/core.mjs",
-        "assets/lescheck/model-worker.mjs",
-        "assets/lescheck/case-schema.generated.mjs",
     ):
         if not (out / relative).is_file():
             raise FileNotFoundError(f"Missing standalone tool browser asset: {relative}")
@@ -2938,7 +2932,7 @@ CLOUDFLARE_EXACT_SOURCE_ROUTES = {
     "/tools/eaigit/",
     "/tools/eaigit/hulp/",
     "/tools/eaigit/prompts/",
-    # Lescheck is a local form: do not inject analytics or external page scripts.
+    # The retired Lescheck link must not load analytics or application code.
     "/tools/lescheck/",
     "/tools/wihtml/studio/",
     "/tools/wihtml/voorbeeld/",
