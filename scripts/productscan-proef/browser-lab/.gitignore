@@ -1,0 +1,8 @@
+/models/
+/node_modules/
+/transformers-local.mjs
+/front.jpg
+/result-*.json
+/*.log
+/barcode-local.mjs
+/__pycache__/
