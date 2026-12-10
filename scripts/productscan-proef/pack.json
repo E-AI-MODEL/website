@@ -1,6 +1,6 @@
 {
   "pack": "productscan-proef",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "domain": "Productscan camera- en bronnenproef",
   "sources": [
     {
@@ -30,6 +30,14 @@
     {
       "id": "s.scan.approval",
       "title": "Vrijgavebesluit van eigenaar"
+    },
+    {
+      "id": "s.scan.ocr.model",
+      "title": "Gepaarde OCR- en transcriptiecontrole; alleen meetwaarden"
+    },
+    {
+      "id": "s.scan.vision.model",
+      "title": "Gepaarde meting directe foto; alleen meetwaarden"
     }
   ],
   "clusters": [
@@ -47,6 +55,8 @@
       "title": "Vrijgavebewijs",
       "atoms": [
         "a.scan.network",
+        "a.scan.ocr.model",
+        "a.scan.vision.model",
         "a.scan.model",
         "a.scan.phone",
         "a.scan.approval"
@@ -107,8 +117,34 @@
       }
     },
     {
+      "id": "a.scan.ocr.model",
+      "question": "Is de route OCR plus tekstmodel voor dezelfde Nederlandse verpakking gemeten, inclusief vergelijking met nagekeken transcriptie?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.ocr.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1200
+      }
+    },
+    {
+      "id": "a.scan.vision.model",
+      "question": "Is de route foto rechtstreeks naar het beeldmodel op dezelfde Nederlandse verpakking gemeten?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.vision.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1200
+      }
+    },
+    {
       "id": "a.scan.model",
-      "question": "Levert het lokale model betere tikvragen dan de vaste volgorde zonder merkbare vertraging?",
+      "question": "Zijn beide routes vergelijkbaar gemeten, en levert ten minste één route betere vragen dan vaste regels binnen de afgesproken grenzen?",
       "type": "yesno",
       "worker": {
         "runtime": "default",
@@ -116,8 +152,22 @@
           "s.scan.model"
         ],
         "max_context_items": 2,
-        "max_context_chars": 1500
-      }
+        "max_context_chars": 1500,
+        "reads": [
+          {
+            "atom": "a.scan.ocr.model",
+            "as": "ocr_route"
+          },
+          {
+            "atom": "a.scan.vision.model",
+            "as": "beeld_route"
+          }
+        ]
+      },
+      "depends_on": [
+        "a.scan.ocr.model",
+        "a.scan.vision.model"
+      ]
     },
     {
       "id": "a.scan.phone",
@@ -134,7 +184,7 @@
     },
     {
       "id": "a.scan.approval",
-      "question": "Heeft de eigenaar deze productversie voor de EAI-website vrijgegeven?",
+      "question": "Heeft Dot als productowner deze versie voor de EAI-website vrijgegeven na de inhoudelijke, mobiele en privacycontroles?",
       "type": "yesno",
       "depends_on": [
         "a.scan.identity",
