@@ -1,0 +1,62 @@
+{
+  "variant": "qwen",
+  "bytes": 491400032,
+  "localReadMs": 867,
+  "loadMs": 2222,
+  "classification": [
+    {
+      "expected": "nee",
+      "test": "De training gaat vrijdag niet door.",
+      "ms": 6271,
+      "text": "ONZEKER"
+    },
+    {
+      "expected": "ja",
+      "test": "Zaterdag om 11:00 is er training.",
+      "ms": 1302,
+      "text": "ONZEKER"
+    },
+    {
+      "expected": "onzeker",
+      "test": "Misschien is er woensdag training.",
+      "ms": 1152,
+      "text": "ONZEKER"
+    },
+    {
+      "expected": "nee",
+      "test": "Vanmiddag om 17:00 vervalt de bezichtiging.",
+      "ms": 1456,
+      "text": "ONZEKER"
+    },
+    {
+      "expected": "ja",
+      "test": "Ophalen bij ingang B, morgen 10:30.",
+      "ms": 1504,
+      "text": "ONZEKER"
+    },
+    {
+      "expected": "onzeker",
+      "test": "Zondag om 12:00 zou kunnen. Ik bevestig het nog.",
+      "ms": 1619,
+      "text": "ONZEKER"
+    }
+  ],
+  "rewritten": [
+    {
+      "test": "Ik kan vrijdag niet. Zaterdag om 11:00 kan ik wel.",
+      "ms": 5038,
+      "text": "Ik kan vrijdag niet. Zaterdag om 11:00 kan ik wel."
+    },
+    {
+      "test": "Ik weet nog niet of ik kom. Ik laat het woensdag weten.",
+      "ms": 2350,
+      "text": "Ik weet nog niet of ik kom. Ik laat het woensdag weten."
+    },
+    {
+      "test": "Ik haal de sleutel bij ingang B op. Er is geen betaling afgesproken.",
+      "ms": 2905,
+      "text": "Ik haal de sleutel bij ingang B op. Er is geen betaling afgesproken."
+    }
+  ],
+  "externalRequests": []
+}
