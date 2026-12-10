@@ -6,6 +6,8 @@ const tags = {
   multipack: ['Bruiswater 6 × 330 mL', '€ 3,49', '€ 1,76 per L'],
   angle: ['Pasta 500 g', '€ 2,19', '€ 4,38 per kg'],
   glare: ['Koffie 250 g', '€ 4,39', '€ 17,56 per kg'],
+  comparator: ['Rijst 500 g', '€ 3,19', '€ 6,38 per kg'],
+  recovered: ['Rijst 500 g', '€ 3,49', '€ 6,98 per kg'],
   clipped: ['Rijst 500 g', '€ 3,49'],
   uncertain: ['2e halve prijs', 'Actie op verschillende smaken', '€ 2,79'],
 };

@@ -28,3 +28,4 @@ details{margin-top:.7rem} summary{padding:.75rem 0}
 details label{display:block;margin:.5rem 0 .24rem}
 textarea{width:100%;border:1px solid #718477;border-radius:.45rem;padding:.5rem;font:inherit;color:inherit;background:white}
 [hidden]{display:none!important}
+.tag-preview{display:block;width:100%;max-height:12rem;object-fit:contain;object-position:left;margin-bottom:.3rem}

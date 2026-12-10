@@ -46,16 +46,24 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             p.get_by_role("button", name="Per kilo of liter?").click()
             assert "5,38" in p.locator("#sum-b").inner_text()
             assert p.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            p.locator("#first").set_input_files(tag(p, "comparator"))
             p.locator("#second").set_input_files(tag(p, "clipped"))
-            p.get_by_text("De foto was niet duidelijk genoeg.", exact=False).wait_for(timeout=10000)
+            p.get_by_text("maak een nieuwe foto.", exact=False).wait_for(timeout=10000)
+            assert p.locator("#preview-b").is_visible()
+            assert p.locator("#raw-b").get_attribute("readonly") is not None
             assert not p.locator("#answer").is_visible()
+            p.get_by_role("button", name="Opnieuw vergelijken", exact=True).click()
+            assert not p.locator("#answer").is_visible(), "No-op must not approve clipped €3"
+            assert p.locator("#preview-b").is_visible()
+            p.locator("#second").set_input_files(tag(p, "recovered"))
+            p.get_by_role("heading", name="Foto 1 is goedkoper").wait_for(timeout=10000)
             p.locator("#second").set_input_files({"name":"broken.png","mimeType":"image/png","buffer":b"not an image"})
             p.get_by_text("Dat kaartje kon ik niet lezen.", exact=False).wait_for(timeout=15000)
             assert not p.locator("#answer").is_visible()
             p.get_by_role("button", name="Opnieuw", exact=True).click()
             assert not p.locator("#correction").is_visible()
             assert not errors, errors
-            assert all(m == "GET" and url.startswith(origin + "/") and body is None and "?" not in url for m, url, body in seen), seen
+            assert all(m == "GET" and url.startswith((origin + "/", "blob:" + origin + "/")) and body is None and "?" not in url for m, url, body in seen), seen
             print(f"{width}px: capture, scenarios, corrupt image, reset, no outgoing payload after {seconds:.2f}s")
             p.close()
         browser.close()

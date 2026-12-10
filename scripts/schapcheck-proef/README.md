@@ -1,6 +1,6 @@
 # Schapcheck: cameraproef
 
-Twee foto's, één vergelijking. Wie één verpakking koopt, krijgt eerst de totaalprijzen zonder klantenkaart. De tikvragen tonen het effect van twee verpakkingen, de klantenkaart (alleen als op een van de kaartjes een passende actie staat) en de vergelijkbare prijs per kg of liter. Bij een onduidelijk bedrag verschijnt geen winnaar. De foto's en tekst worden niet opgeslagen of geüpload. De pagina opent de camera via de bestandskiezer van het apparaat, niet via een doorlopende camerastream.
+Twee foto's, één vergelijking. Wie één verpakking koopt, krijgt eerst de totaalprijzen zonder klantenkaart. De tikvragen tonen het effect van twee verpakkingen, de klantenkaart (alleen als op een van de kaartjes een passende actie staat) en de vergelijkbare prijs per kg of liter. Bij een onduidelijk bedrag verschijnt geen winnaar. De foto blijft zichtbaar; bij lage leeszekerheid is een nieuwe foto nodig. Opnieuw vergelijken zonder nieuwe foto heft dit niet op. Een afgekapt bedrag zoals €3 telt niet als volledige prijs; €3,00 en €3,- wel. De foto's en tekst worden niet opgeslagen of geüpload. De pagina opent de camera via de bestandskiezer van het apparaat, niet via een doorlopende camerastream.
 
 ## Proef draaien
 

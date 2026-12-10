@@ -18,15 +18,19 @@ function render() {
   const rows=Object.values(state);
   const started=rows.filter(s=>s.stage!=='empty');
   $('correction').hidden=!started.length || started.some(s=>s.stage==='busy');
+  for(const k of ['a','b']) $('raw-'+k).readOnly=state[k].stage!=='read'||state[k].confidence<86;
   const err=started.find(s=>s.stage==='error');
   const busy=rows.some(s=>s.stage==='busy');
   if(busy) return $('status').textContent='Kaartje lezen…';
-  if(err) return $('status').textContent='Dat kaartje kon ik niet lezen. Probeer een scherpere foto of vul de prijs hieronder in.';
+  if(err) return $('status').textContent='Dat kaartje kon ik niet lezen. Maak een nieuwe foto van het hele kaartje.';
   if(started.length===1) return $('status').textContent='Maak nu een foto van het andere kaartje.';
   if(!started.length) return $('status').textContent='';
   const [a,b]=rows.map(s=>parseTag(s.text));
-  if(rows.some(s=>s.confidence<86)) {
-    $('correction').open=true; return $('status').textContent='Controleer de gelezen bedragen. De foto was niet duidelijk genoeg.';
+  const unclear=rows.map((s,i)=>s.confidence<86 ? i+1 : null).filter(Boolean);
+  if(unclear.length) {
+    $('correction').open=true;
+    const label=unclear.length===2?'Foto 1 en 2':'Foto '+unclear[0];
+    return $('status').textContent=label+': maak een nieuwe foto. Zorg dat het hele bedrag zichtbaar is.';
   }
   const opts={one:{count:1},two:{count:2},card:{count:2,card:true},unit:{count:1,basis:'unit'}};
   const base=compare(a,b,opts.one);
@@ -76,18 +80,31 @@ async function consume(key,file,s,seq) {
 }
 for(const [id,key] of [['first','a'],['second','b']]) $(id).onchange=e=>{
   const file=e.target.files?.[0]; e.target.value=''; if(!file) return;
-  const s=state[key],seq=++s.seq; s.stage='busy'; s.text=''; $('raw-'+key).value=''; question='one';render();
+  const s=state[key],seq=++s.seq;
+  if(s.preview) URL.revokeObjectURL(s.preview);
+  s.preview=URL.createObjectURL(file);
+  const img=$('preview-'+key);
+  img.hidden=false; img.src=s.preview;
+  s.stage='busy'; s.text=''; s.confidence=0; $('raw-'+key).value=''; question='one';render();
   queue=queue.then(()=>consume(key,file,s,seq));
 };
 $('apply').onclick=()=>{
   for(const k of ['a','b']) {
-    const s=state[k]; s.text=$('raw-'+k).value.trim();
-    s.stage=s.text?'read':'empty'; s.confidence=100;
+    const s=state[k];
+    if(s.stage==='read' && s.confidence>=86) {
+      const updated=$('raw-'+k).value.trim();
+      if(updated) s.text=updated;
+      else $('raw-'+k).value=s.text;
+    }
   }
   $('correction').open=false; render();
 };
 $('clear').onclick=()=>{
-  for(const k of ['a','b']) { state[k].seq++; state[k]=blank(); $('raw-'+k).value=''; }
+  for(const k of ['a','b']) {
+    if(state[k].preview) URL.revokeObjectURL(state[k].preview);
+    const img=$('preview-'+k); img.removeAttribute('src'); img.hidden=true;
+    state[k].seq++; state[k]=blank(); $('raw-'+k).value='';
+  }
   question='one'; $('correction').open=false; render(); $('first').focus();
 };
 render();

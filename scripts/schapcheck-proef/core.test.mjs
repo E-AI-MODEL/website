@@ -45,3 +45,9 @@ test('Dutch unit words and decimal metric quantities normalize without floating-
   assert.equal(parseTag('1,5 liter\n€1,79').quantity,1500);
   assert.equal(parseTag('€1,50\n0,4 liter').priceCents,150);
 });
+
+test('a bare whole euro amount may be a clipped decimal', () => {
+  assert.equal(parseTag('500 g\n€3').priceCents, null);
+  assert.equal(parseTag('500 g\n€3,-').priceCents, 300);
+  assert.equal(parseTag('500 g\n€3,00').priceCents, 300);
+});

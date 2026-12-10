@@ -1,4 +1,4 @@
-const MONEY = /(?:€[ \t]*\d{1,5}(?:[.,]\d{2}|,-)?|\b\d{1,5}(?:[.,]\d{2}|,-)[ \t]*€?)/g;
+const MONEY = /(?:€[ \t]*\d{1,5}(?:[.,]\d{2}|,-)|\b\d{1,5}(?:[.,]\d{2}|,-)[ \t]*€?)/g;
 const PER_UNIT = /(?:\/|per\s+)(?:\s*)(?:\d+\s*)?(?:kg|gram|g|liter|ltr|l|ml|cl|stuks?|stuk|fles)\b|(?:prijs\s+per|kiloprijs|literprijs)\b/i;
 const ACTION = /\b(?:actie|aanbieding|bonus|voordeel(?:actie)?|combin(?:eer|atie)|gratis|korting|mix|multibuy)\b|\b\d+\s*\+\s*\d+|\b\d+\s+voor\b|\b\d+e\s+(?:halve\s+prijs|gratis)\b|%/i;
 const CARD = /\b(?:bonuskaart|bonuspas|klantenkaart|klantenpas|voordeelpas|jumbo\s+extra.s|lidl\s+plus|pluskaart|pluspas)\b/i;
