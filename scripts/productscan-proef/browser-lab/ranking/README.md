@@ -26,3 +26,15 @@ Granite Q5-NL koos in Chromium 158.0.8127.0 (desktop, wllama 4.0, CPU/WASM, éé
 ## Gemeten: MiniCPM5 met vrije uitvoer
 
 Zelfde panel, Chromium 158.0.8127.0 op desktop, wllama 4.0, CPU/WASM, één thread, 24 outputtokens. MiniCPM5 haalt 6/24 exacte keuzes, 1/12 gevallen goed in beide volgordes, 8/24 ongeldige uitkomsten en 2/6 onterechte geldige keuzes als informatie ontbreekt. Mediaan na laden: 17,529 seconden. De browserrunner blokkeerde nul externe en nul muterende verzoeken. De trefwoordcontrole blijft voorop met 16/24, 8/12 beide volgordes en 0/6 onterechte keuzes. Beide gemeten modellen vallen in deze inrichting af. Dit is geen mobiele meting of algemeen modeloordeel.
+
+## Diagnose: alleen toegestane ID's laten genereren
+
+`node local-run.mjs granite-NL bounded --resume` (of `minicpm5`) laat de runtime alleen de drie ID’s en `GEEN` produceren. Beide volgordes krijgen dezelfde grammatica. De runner legt antwoorden tussentijds vast en combineert geen verschillende proefbestanden of gewichten. Herinitialisatie blijft apart zichtbaar in de meetgegevens.
+
+| Route op hetzelfde panel | Correct | Goed in beide volgordes | Ongeldig | Onterechte selectie zonder bewijs | Warme mediaan |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Vaste trefwoordregels | 16/24 | 8/12 | 0/24 | 0/6 | Niet gemeten |
+| MiniCPM5 met begrenzing | 9/24 | 2/12 | 0/24 | 3/6 | 14,113 s |
+| Granite Q5-NL met begrenzing | 3/24 | 1/12 | 0/24 | 3/6 | 3,239 s |
+
+De grammatica elimineert ongeldige uitvoer, maar zorgt niet dat het model een relevante vraag kiest of betrouwbaar afziet van een keuze. Beide modellen vallen in deze inrichting ook met begrenzing af. Desktop Chromium 158, wllama 4.0, CPU/WASM, één thread, maximaal 12 tokens. Nul externe of muterende browserverzoeken geblokkeerd. Zelfde fictieve panel als de vrije proef en dus geen nieuwe onafhankelijke toets. Niets gepubliceerd.

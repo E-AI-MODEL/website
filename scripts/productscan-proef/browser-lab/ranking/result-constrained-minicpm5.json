@@ -1,0 +1,335 @@
+{
+  "model": "minicpm5",
+  "browser": "158.0.8127.0",
+  "mode": "bounded",
+  "segments": 1,
+  "runtime": "wllama 4.0.0 CPU/WASM",
+  "records": [
+    {
+      "id": "reiniger-a",
+      "layout": 0,
+      "text": "ONDERGROND",
+      "loadMs": 5475,
+      "inferMs": 32262,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 14046,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 0,
+      "text": "ONDERGROND",
+      "loadMs": 0,
+      "inferMs": 19116,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 14113,
+      "segment": 1
+    },
+    {
+      "id": "haak-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 19653,
+      "segment": 1
+    },
+    {
+      "id": "haak-a",
+      "layout": 1,
+      "text": "ONDERGROND",
+      "loadMs": 0,
+      "inferMs": 14077,
+      "segment": 1
+    },
+    {
+      "id": "haak-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 18531,
+      "segment": 1
+    },
+    {
+      "id": "haak-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 14009,
+      "segment": 1
+    },
+    {
+      "id": "siroop-a",
+      "layout": 0,
+      "text": "SMAAK",
+      "loadMs": 0,
+      "inferMs": 20436,
+      "segment": 1
+    },
+    {
+      "id": "siroop-a",
+      "layout": 1,
+      "text": "BEWAREN",
+      "loadMs": 0,
+      "inferMs": 13692,
+      "segment": 1
+    },
+    {
+      "id": "siroop-b",
+      "layout": 0,
+      "text": "SMAAK",
+      "loadMs": 0,
+      "inferMs": 20029,
+      "segment": 1
+    },
+    {
+      "id": "siroop-b",
+      "layout": 1,
+      "text": "BEWAREN",
+      "loadMs": 0,
+      "inferMs": 13868,
+      "segment": 1
+    },
+    {
+      "id": "lamp-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 18955,
+      "segment": 1
+    },
+    {
+      "id": "lamp-a",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 13570,
+      "segment": 1
+    },
+    {
+      "id": "lamp-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 17931,
+      "segment": 1
+    },
+    {
+      "id": "lamp-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 13447,
+      "segment": 1
+    },
+    {
+      "id": "molen-a",
+      "layout": 0,
+      "text": "MAALSTAND",
+      "loadMs": 0,
+      "inferMs": 18864,
+      "segment": 1
+    },
+    {
+      "id": "molen-a",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 12889,
+      "segment": 1
+    },
+    {
+      "id": "molen-b",
+      "layout": 0,
+      "text": "MAALSTAND",
+      "loadMs": 0,
+      "inferMs": 18299,
+      "segment": 1
+    },
+    {
+      "id": "molen-b",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 12587,
+      "segment": 1
+    },
+    {
+      "id": "tas-a",
+      "layout": 0,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 17199,
+      "segment": 1
+    },
+    {
+      "id": "tas-a",
+      "layout": 1,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 12261,
+      "segment": 1
+    },
+    {
+      "id": "tas-b",
+      "layout": 0,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 16100,
+      "segment": 1
+    },
+    {
+      "id": "tas-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 12483,
+      "segment": 1
+    }
+  ],
+  "score": {
+    "exact": 9,
+    "answers": 24,
+    "both": 2,
+    "stable": 3,
+    "cases": 12,
+    "invalid": 0,
+    "falseSelect": 3,
+    "abstentionCases": 6,
+    "byFamily": {
+      "houtreiniger": [
+        {
+          "id": "reiniger-a",
+          "expected": "ONDERGROND",
+          "actual": [
+            "ONDERGROND",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "reiniger-b",
+          "expected": "VERDUNNEN",
+          "actual": [
+            "ONDERGROND",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "plakhaak": [
+        {
+          "id": "haak-a",
+          "expected": "BUITEN",
+          "actual": [
+            "GEEN",
+            "ONDERGROND"
+          ],
+          "both": false
+        },
+        {
+          "id": "haak-b",
+          "expected": "BELASTING",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "vruchtensiroop": [
+        {
+          "id": "siroop-a",
+          "expected": "BEWAREN",
+          "actual": [
+            "SMAAK",
+            "BEWAREN"
+          ],
+          "both": false
+        },
+        {
+          "id": "siroop-b",
+          "expected": "GEEN",
+          "actual": [
+            "SMAAK",
+            "BEWAREN"
+          ],
+          "both": false
+        }
+      ],
+      "leeslamp": [
+        {
+          "id": "lamp-a",
+          "expected": "STROOM",
+          "actual": [
+            "GEEN",
+            "STROOM"
+          ],
+          "both": false
+        },
+        {
+          "id": "lamp-b",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "handkoffiemolen": [
+        {
+          "id": "molen-a",
+          "expected": "MAALSTAND",
+          "actual": [
+            "MAALSTAND",
+            "STROOM"
+          ],
+          "both": false
+        },
+        {
+          "id": "molen-b",
+          "expected": "REINIGEN",
+          "actual": [
+            "MAALSTAND",
+            "STROOM"
+          ],
+          "both": false
+        }
+      ],
+      "lunchtas": [
+        {
+          "id": "tas-a",
+          "expected": "WAS",
+          "actual": [
+            "WAS",
+            "WAS"
+          ],
+          "both": true
+        },
+        {
+          "id": "tas-b",
+          "expected": "GEEN",
+          "actual": [
+            "WAS",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ]
+    }
+  },
+  "externalRequestsBlocked": 0,
+  "bodyOrMutatingRequestsBlocked": 0
+}

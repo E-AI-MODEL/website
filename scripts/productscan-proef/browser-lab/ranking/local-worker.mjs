@@ -1,6 +1,6 @@
 let model, currentRoute;
 const abs = path => new URL(path, import.meta.url).href;
-self.onmessage = async ({data:{route,system,user}}) => {
+self.onmessage = async ({data:{route,system,user,grammar}}) => {
   const started=performance.now();
   try {
     if (!['minicpm5','granite-NL'].includes(route)) throw Error('Onbekend model');
@@ -15,7 +15,8 @@ self.onmessage = async ({data:{route,system,user}}) => {
     }
     if(currentRoute!==route) throw Error('Gebruik een aparte worker per model');
     const ready=performance.now();
-    const opts={max_tokens:24,temperature:0,top_k:1};
+    if (grammar !== undefined && (typeof grammar !== 'string' || grammar.length > 200)) throw Error('Ongeldige uitvoergrammatica');
+    const opts={max_tokens:grammar?12:24,temperature:0,top_k:1,...(grammar?{grammar}:{})};
     const result=route==='granite-NL'? await model.createChatCompletion({messages:[{role:'system',content:system},{role:'user',content:user}],...opts}) :
       await model.createCompletion({prompt:'<|im_start|>system\n'+system+'<|im_end|>\n<|im_start|>user\n'+user+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n',...opts});
     const text=result.choices?.[0]?.text??result.choices?.[0]?.message?.content??'';

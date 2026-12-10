@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {layouts, prompt, rules, parse, score} from './ranking.mjs';
+import {layouts, prompt, rules, parse, score, grammarFor} from './ranking.mjs';
 const panel = JSON.parse(readFileSync(new URL('./panel.json', import.meta.url)));
 const baseline = () => panel.cases.flatMap(c => layouts(c.options).map((options, layout) => ({id:c.id, layout, text:rules(c.label,options)})));
 
@@ -53,3 +53,11 @@ test('referentieregels: geen scorewinst door volgorde', () => {
   assert.equal(s.falseSelect,0);
 });
 if (process.env.PRINT_BASELINE === '1') console.log(JSON.stringify(score(panel,baseline()),null,2));
+
+test('uitvoergrammatica staat alleen de aangeboden ID’s en GEEN toe', () => {
+  const [a,b]=layouts(['BUITEN','REINIGEN','WAS']);
+  assert.equal(grammarFor(a), 'root ::= "BUITEN" | "GEEN" | "REINIGEN" | "WAS"');
+  assert.equal(grammarFor(a), grammarFor(b));
+  assert.throws(()=>grammarFor(['BUITEN','GEEN','WAS']),/verschillende/);
+  assert.throws(()=>grammarFor(['BUITEN','" | .*','WAS']),/bekende/);
+});

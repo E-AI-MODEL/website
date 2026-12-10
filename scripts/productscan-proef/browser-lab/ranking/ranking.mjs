@@ -68,3 +68,11 @@ export function score(panel, results) {
   }
   return {exact, answers:panel.cases.length * 2, both, stable, cases:panel.cases.length, invalid, falseSelect, abstentionCases, byFamily};
 }
+
+// Gelijke grammatica voor beide volgordes; de keuze moet uit de tekst komen.
+export function grammarFor(options) {
+  const values = [...options, NONE].sort();
+  if (values.length !== 4 || new Set(values).size !== values.length || !values.every(id => /^[A-Z_]{1,24}$/.test(id)))
+    throw new Error('Gebruik vier verschillende, bekende vraag-ID’s');
+  return 'root ::= ' + values.map(value => JSON.stringify(value)).join(' | ');
+}
