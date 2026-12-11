@@ -115,8 +115,8 @@ jobs:
           # root .htaccess remains excluded from the site-wide mirror.
           mkdir -p /tools/ict-scan
           put candidate/site-build/tools/ict-scan/.htaccess -o /tools/ict-scan/.htaccess
-          # TOPO is published independently and cannot be overwritten by a whole-site deploy.
-          mirror -R --parallel=3 --verbose --exclude-glob topo/ --exclude-glob 'topo/**' --exclude-glob assets/ --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .htaccess --exclude-glob cgi-bin/ --exclude-glob .well-known/ candidate/site-build/ /
+          # TOPO and NGBSE are published independently and cannot be overwritten by a whole-site deploy.
+          mirror -R --parallel=3 --verbose --exclude-glob topo/ --exclude-glob 'topo/**' --exclude-glob ngbse/ --exclude-glob 'ngbse/**' --exclude-glob assets/ --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .htaccess --exclude-glob cgi-bin/ --exclude-glob .well-known/ candidate/site-build/ /
           # The general mirror intentionally preserves unrelated server files.
           # Remove only the explicitly retired standalone projectile directory.
           rm -r -f /tools/science-observatory/labs/schuine-worp

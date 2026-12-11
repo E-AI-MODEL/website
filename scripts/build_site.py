@@ -2809,7 +2809,7 @@ def build(sources: Path, out: Path) -> None:
         relative = page.relative_to(repo_root)
         # TOPO has its own complete publication path; the generic site build must not copy
         # an isolated TOPO landing page without its settings, map and data files.
-        if relative.parts[0] in {"content", "nl", "en", "site-build", "topo"}:
+        if relative.parts[0] in {"content", "nl", "en", "site-build", "topo", "ngbse"}:
             continue
         # tools/index.html is generated above from the current Tools catalogue.
         # The old refreshed output must not overwrite that newly built page.
