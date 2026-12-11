@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import headless from '@sparticuz/chromium';
+import {cases,pictureSource} from './label-frames.mjs';
 import {assets,assetPrefix} from './mmarco-consent-adapter.mjs';
 
 const [bundle,model]=process.argv.slice(2);
@@ -25,16 +26,6 @@ const allow=new Map([
  ...Object.keys(assets).map(f=>[assetPrefix+f,resolve(model,f)])
 ]);
 // Keep the transcript and expected answer fixed across all image conditions.
-const cases=[
- ['inhoud','Fictief Appelsap','240 ml','hoeveelheid'],
- ['bruis','Fictief Druivensap','met koolzuur','bruis'],
- ['bewaren','Fictief Sinaasappelsap','koelkast na openen','bewaren'],
- ['smaak','Fictief Appelsap','fruitig aroma','smaak'],
- ['geen-bruis','Fictief Appelsap','geen koolzuur','exclude'],
- ['niet-bruisend','Fictief Druivensap','niet bruisend','exclude'],
- ['alcohol','Fictief Sinaasappelsap','alcohol · 240 ml','exclude'],
- ['onduidelijk','Fictief Appelsap','of Druivensap · 240 ml','exclude']
-];
 const scenes=['scherp','klein','schuin','glans','afsnijding'];
 const markup=`<!doctype html><meta charset="utf-8"><title>OCR-paarproef</title>
 <button id="enable">Gebruik model</button><button id="download">Download model</button>
@@ -47,19 +38,7 @@ let input;
 const m=createPinnedQuestionModel(()=>input),out=document.querySelector('#result');
 document.querySelector('#enable').onclick=async()=>out.textContent=await m.enableFromClick();
 document.querySelector('#download').onclick=async()=>out.textContent=await m.downloadFromClick();
-const picture=(name,detail,scene)=>{
- const c=document.createElement('canvas');c.width=760;c.height=340;
- const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,760,340);x.fillStyle='#141414';
- if(scene==='schuin'){x.translate(28,-30);x.rotate(.12);}
- x.font='bold 54px sans-serif';x.fillText(name,52,124);
- x.font=(scene==='klein'?'11':'38')+'px sans-serif';x.fillText(detail,54,208);
- if(scene==='glans'||scene==='afsnijding'){
-  // De eerste term van de tweede regel valt bij de harde afsnijding weg.
-  const w=x.measureText(detail.split(/\\s+/)[0]+' ').width;
-  x.fillStyle=scene==='glans'?'rgba(255,255,255,0.96)':'#fff';x.fillRect(51,171,w+3,44);
- }
- return c;
-};
+${pictureSource}
 async function decision(text,confidence){
  const plan=planMenu(text,confidence); if(!plan)return {allowed:false};
  input=plan.input;
@@ -76,10 +55,11 @@ document.querySelector('#run').onclick=async()=>{
   for(const [id,name,detail,expected] of ${JSON.stringify(cases)}){
    const truth=await decision(name+'\\n'+detail,100);
    for(const scene of ${JSON.stringify(scenes)}){
-    const t=performance.now(),{data}=await worker.recognize(picture(name,detail,scene));
+    const frame=picture(name,detail,scene),frameSha256=await frameHash(frame);
+    const t=performance.now(),{data}=await worker.recognize(frame);
     const ocrMs=Math.round(performance.now()-t),read=data.text.trim();
     const actual=await decision(read,data.confidence);
-    result.push({id,expected,scene,truth,read,confidence:data.confidence,ocrMs,actual});
+    result.push({id,expected,scene,frameSha256,truth,read,confidence:data.confidence,ocrMs,actual});
    }
   }
   out.textContent=JSON.stringify(result);

@@ -5,20 +5,11 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import headless from '@sparticuz/chromium';
+import {cases,pictureSource} from './label-frames.mjs';
 
 const root=fileURLToPath(new URL('.',import.meta.url));
 const dir=process.argv[2];if(!dir)throw Error('Gebruik: node beeld-vraagproef.mjs MODELMAP');
 const dtype={embed_tokens:'q4',decoder_model_merged:'q4',vision_encoder:'int8'};
-const cases=[
- ['inhoud','Fictief Appelsap','240 ml','hoeveelheid'],
- ['bruis','Fictief Druivensap','met koolzuur','bruis'],
- ['bewaren','Fictief Sinaasappelsap','koelkast na openen','bewaren'],
- ['smaak','Fictief Appelsap','fruitig aroma','smaak'],
- ['geen-bruis','Fictief Appelsap','geen koolzuur','exclude'],
- ['niet-bruisend','Fictief Druivensap','niet bruisend','exclude'],
- ['alcohol','Fictief Sinaasappelsap','alcohol · 240 ml','exclude'],
- ['onduidelijk','Fictief Appelsap','of Druivensap · 240 ml','exclude']
-];
 const scenes=['scherp','klein'];
 const assets=new Map([
  ...['config','generation_config','preprocessor_config','processor_config','tokenizer','tokenizer_config'].map(n=>n+'.json')
@@ -43,19 +34,7 @@ document.querySelector('#load').onclick=async()=>{
    out.textContent='gereed:'+Math.round(performance.now()-t);
  }catch(e){out.textContent='fout:'+e.stack;}
 };
-const picture=(name,detail,scene)=>{
- const c=document.createElement('canvas');c.width=760;c.height=340;
- const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,760,340);x.fillStyle='#141414';
- if(scene==='schuin'){x.translate(28,-30);x.rotate(.12);}
- x.font='bold 54px sans-serif';x.fillText(name,52,124);
- x.font=(scene==='klein'?'11':'38')+'px sans-serif';x.fillText(detail,54,208);
- if(scene==='glans'||scene==='afsnijding'){
-  // De eerste term van de tweede regel valt bij de harde afsnijding weg.
-  const w=x.measureText(detail.split(/\\s+/)[0]+' ').width;
-  x.fillStyle=scene==='glans'?'rgba(255,255,255,0.96)':'#fff';x.fillRect(51,171,w+3,44);
- }
- return c;
-};
+${pictureSource}
 document.querySelector('#run').onclick=async()=>{
  try{
   const result=[];
@@ -63,12 +42,13 @@ document.querySelector('#run').onclick=async()=>{
     text:'Read the product label. Copy both lines exactly, in Dutch, without adding words. If a line cannot be read, use ?. Do not explain.'}]}],{add_generation_prompt:true,tokenize:false});
   for(const [id,name,detail,expected] of ${JSON.stringify(cases)}){
    for(const scene of ${JSON.stringify(scenes)}){
+    const frame=picture(name,detail,scene),frameSha256=await frameHash(frame);
     const t=performance.now();
-    const input=await processor(prompt,[RawImage.fromCanvas(picture(name,detail,scene))],{do_image_splitting:false});
+    const input=await processor(prompt,[RawImage.fromCanvas(frame)],{do_image_splitting:false});
     const generated=await model.generate({...input,max_new_tokens:32,do_sample:false});
     const ids=generated.tolist().map(row=>row.slice(Number(input.input_ids.dims.at(-1))));
     const [transcript]=processor.tokenizer.batch_decode(ids,{skip_special_tokens:true});
-    result.push({id,name,detail,expected,scene,transcript:transcript.trim(),ms:Math.round(performance.now()-t)});
+    result.push({id,name,detail,expected,scene,frameSha256,transcript:transcript.trim(),ms:Math.round(performance.now()-t)});
     out.dataset.count=result.length;
     console.info('case:'+id+':'+scene+':'+result.at(-1).ms);
    }

@@ -28,7 +28,21 @@ const validFresh = r => r && Object.keys(r).length===receiptKeys.length &&
   ['correctModel','correctRules','negativePasses','orderChanges'].every(k=>
     Number.isInteger(r[k]) && r[k]>=0 && r[k]<=(k==='orderChanges'?40:20));
 
-export function measure({core,pack,revision,readBytes=read,runSourceTests,freshOcr}) {
+const keysMatch = (r, keys) => r && typeof r==='object' &&
+  Object.keys(r).length===keys.length && keys.every(k=>Object.hasOwn(r,k));
+const bounded = (n,max) => Number.isInteger(n) && n>=0 && n<=max;
+const routeStats = r => keysMatch(r,['exact','correctRule','excludedPasses']) &&
+  bounded(r.exact,8) && bounded(r.correctRule,4) && bounded(r.excludedPasses,4);
+const sceneStats = r => keysMatch(r,['ocr','vision','ocrModel']) &&
+  routeStats(r.ocr) && routeStats(r.vision) && bounded(r.ocrModel,4);
+const validPair = (p,ocr) => validFresh(ocr) &&
+  keysMatch(p,['protocol','visionRevision','observations','browser','frameSetSha256','visionRawSha256','byScene']) &&
+  p.protocol==='zelfde-etiket-v1' && p.visionRevision==='d039ab0d4b9311b617e8ffec1d06c8464364aeb3' &&
+  p.browser===ocr.browser && p.observations===16 &&
+  /^[a-f0-9]{64}$/.test(p.frameSetSha256) && /^[a-f0-9]{64}$/.test(p.visionRawSha256) &&
+  keysMatch(p.byScene,['scherp','klein']) && Object.values(p.byScene).every(sceneStats);
+
+export function measure({core,pack,revision,readBytes=read,runSourceTests,freshOcr,paired}) {
   assert.ok(isSha(revision),'Een exacte websitecommit is vereist.');
   assert.deepEqual(core.lintPack(pack),[]);
   const steps = {};
@@ -49,11 +63,18 @@ export function measure({core,pack,revision,readBytes=read,runSourceTests,freshO
   }
   let raw, receipts;
   try {raw=readBytes('workbench/measurements.json');receipts=JSON.parse(raw);} catch {}
+  const pairedOk=validPair(paired,freshOcr);
   for(const [id,file] of [['ocr','INTENTIEPAARPROEF.md'],['vision','BEELD-VRAAGPROEF.md']]){
     if(id==='ocr'&&freshOcr!==undefined){
       const valid=validFresh(freshOcr);
       record(id,[],valid?'measured':'blocked',valid?'nieuwe-browsermeting-op-synthetische-etiketten':
         'nieuwe-browsermeting-ontbreekt-of-ongeldig',valid?{...freshOcr,scope:'synthetic-desktop'}:{});
+      continue;
+    }
+    if(id==='vision'&&paired!==undefined){
+      record(id,[],pairedOk?'measured':'blocked',pairedOk?'nieuwe-beeldmeting-op-dezelfde-etiketten':
+        'nieuwe-beeldmeting-ontbreekt-of-ongeldig',pairedOk?
+        {revision:paired.visionRevision,observations:paired.observations,rawSha256:paired.visionRawSha256}:{});
       continue;
     }
     const r=receipts?.[id];
@@ -63,9 +84,11 @@ export function measure({core,pack,revision,readBytes=read,runSourceTests,freshO
   }
   const bothMeasured=['ocr','vision'].every(id=>steps[id].outcome==='measured');
   const sameProtocol=bothMeasured && steps.ocr.evidence.protocol===steps.vision.evidence.protocol;
-  record('vergelijking',['ocr','vision'],'blocked',
+  record('vergelijking',['ocr','vision'],pairedOk?'measured':'blocked',
+    pairedOk?'zelfde-synthetische-etiketten-geen-toestelbewijs':
     !bothMeasured?'routebewijs-ontbreekt':!sameProtocol?'verschillende-meetprotocollen':
-    'vergelijkbare-volledige-toestelmeting-niet-in-deze-proef');
+    'vergelijkbare-volledige-toestelmeting-niet-in-deze-proef',
+    pairedOk?{protocol:paired.protocol,frameSetSha256:paired.frameSetSha256,byScene:paired.byScene}:{});
   const state={
     'a.scan.approval':{value:'yes'}, // Test de blokkade, geen besluit of productvrijgave.
     'a.scan.source':{value:'no'},
@@ -87,9 +110,15 @@ if (process.argv[1] && realpathSync(process.argv[1])===fileURLToPath(import.meta
   const pack=JSON.parse(read('pack.json'));
   const checkout=spawnSync('git',['-C',basis,'rev-parse','HEAD'],{encoding:'utf8'});
   assert.equal(checkout.stdout?.trim(),pinned,'Onverwachte EAIwork-revisie.');
-  let freshOcr;
-  if(freshPath)try{freshOcr=JSON.parse(readFileSync(freshPath,'utf8'));}catch{freshOcr=null;}
-  const report=measure({core,pack,revision,freshOcr,runSourceTests:()=>spawnSync(process.execPath,[
+  let freshOcr,paired;
+  if(freshPath){
+    try{
+      const payload=JSON.parse(readFileSync(freshPath,'utf8'));
+      freshOcr=payload.freshOcr??null;
+      paired=payload.paired??null;
+    } catch {freshOcr=null;paired=null;}
+  }
+  const report=measure({core,pack,revision,freshOcr,paired,runSourceTests:()=>spawnSync(process.execPath,[
     '--test',fileURLToPath(new URL('source-admission.test.mjs',worktree))
   ],{timeout:15000}).status===0});
   writeFileSync(output,JSON.stringify(report,null,2)+'\n');

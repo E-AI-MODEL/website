@@ -58,3 +58,15 @@ test('mislukte nieuwe inferentie valt niet stil terug op oude resultaten',()=>{
     assert.deepEqual(r.steps.ocr.evidence,{});
   }
 });
+test('gelijke synthetische beelden leveren een vergelijking op, geen vrijgave',()=>{
+  const counts={exact:0,correctRule:0,excludedPasses:0};
+  const scene={ocr:{...counts,exact:8},vision:counts,ocrModel:3};
+  const paired={protocol:'zelfde-etiket-v1',visionRevision:'d039ab0d4b9311b617e8ffec1d06c8464364aeb3',
+    observations:16,browser:fresh.browser,frameSetSha256:'d'.repeat(64),visionRawSha256:'e'.repeat(64),
+    byScene:{scherp:scene,klein:scene}};
+  const r=measure({...options,freshOcr:fresh,paired});
+  assert.equal(r.steps.vergelijking.outcome,'measured');
+  assert.equal(r.steps.vrijgavecontrole.outcome,'blocked');
+  assert.equal(measure({...options,freshOcr:fresh,paired:{...paired,browser:'1.0'}}).steps.vision.outcome,'blocked');
+  assert.equal(measure({...options,freshOcr:fresh,paired:null}).steps.vision.outcome,'blocked');
+});
