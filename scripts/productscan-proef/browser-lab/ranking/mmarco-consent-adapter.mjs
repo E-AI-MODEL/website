@@ -27,7 +27,7 @@ export function createPinnedQuestionModel(resolveInput) {
   return createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score:scorePairs});
 }
 
-export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score,onSyntheticScores}) {
+export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score,onSyntheticScores,ephemeralFixtureFiles=[],tokenizerExport='XLMRobertaTokenizer',configure}) {
   if(typeof resolveInput!=='function')throw new TypeError('Lokale invoerresolver vereist');
   async function prepare({signal},allowDownload) {
     const cache=await caches.open(cacheName), payload=Object.create(null);
@@ -44,18 +44,21 @@ export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cac
         bytes=await verified(response,spec);
         if(!bytes)throw Error('Modelbestand wijkt af');
         signal.throwIfAborted();
-        await cache.put(path,new Response(bytes));
+        if(!ephemeralFixtureFiles.includes(file))await cache.put(path,new Response(bytes));
       }
       payload[file]=bytes;
     }
     signal.throwIfAborted();
-    const [{XLMRobertaTokenizer},ort]=await Promise.all([
+    const [tokenizers,ort]=await Promise.all([
       import('/node_modules/@huggingface/transformers/dist/transformers.min.js'),
       import(runtime+'ort.wasm.min.mjs'),
     ]);
     ort.env.wasm.numThreads=1;
     ort.env.wasm.wasmPaths=location.origin+runtime;
-    const tokenize=new XLMRobertaTokenizer(decode(payload['tokenizer.json']),decode(payload['tokenizer_config.json']));
+    const Tokenizer=tokenizers[tokenizerExport];
+    if(typeof Tokenizer!=='function')throw Error('Tokenizer ontbreekt');
+    const config=configure?.(decode(payload['config.json']));
+    const tokenize=new Tokenizer(decode(payload['tokenizer.json']),decode(payload['tokenizer_config.json']));
     signal.throwIfAborted();
     const model=await ort.InferenceSession.create(payload['onnx/model_int8.onnx'],{executionProviders:['wasm']});
     return {
@@ -64,7 +67,7 @@ export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cac
         if(!resolved||typeof resolved.label!=='string'||!resolved.label.trim()||resolved.label.length>300||
            !resolved.questions||ids.length<2||ids.length>6||new Set(ids).size!==ids.length||
            ids.some(id=>!Object.hasOwn(resolved.questions,id)||typeof resolved.questions[id]!=='string'||resolved.questions[id].length>120))return null;
-        const scores=await score({ids,resolved,tokenize,model,ort});
+        const scores=await score({ids,resolved,tokenize,model,ort,config});
         if(!Array.isArray(scores))return null;
         if(scores.length!==ids.length||scores.some(x=>!Number.isFinite(x)))return null;
         if(onSyntheticScores)onSyntheticScores(ids.map((id,i)=>[id,scores[i]]));
