@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,35 @@ from check_website_register import (check, extract_physics, extract_math, extrac
                                     extract_gravity, extract_sport_modes, extract_process_modes,
                                     extract_game, extract_studio, extract_wihtml_slide_types,
                                     extract_eaiwork_views, extract_eaimesh_focus)
+
+from check_website_register import all_html, visible_pages, website_fixture_files
+
+
+class WebsiteTestFixtureTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.manifest = self.root / "catalog/website-test-fixtures.json"
+        self.manifest.parent.mkdir()
+        self.fixture = "scripts/productscan-proef/camera-preview/index.html"
+        self.public = "nl/index.html"
+        for name in (self.fixture,self.public):
+            file = self.root / name
+            file.parent.mkdir(parents=True)
+            file.touch()
+
+    def test_only_declared_fixture_is_excluded_from_pages(self):
+        self.manifest.write_text(json.dumps([self.fixture]))
+        fixture_files = website_fixture_files(self.root)
+        self.assertEqual(visible_pages(self.root)-fixture_files, {self.public})
+        self.assertEqual(all_html(self.root), {self.public,self.fixture})
+
+    def test_public_page_cannot_be_hidden_even_with_traversal(self):
+        for other in (self.public,"scripts/productscan-proef/../../nl/index.html",self.fixture):
+            self.manifest.write_text(json.dumps([self.fixture,other]))
+            with self.assertRaises(ValueError):
+                website_fixture_files(self.root)
 
 
 class WebsiteRegisterTests(unittest.TestCase):
