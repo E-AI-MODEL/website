@@ -1,0 +1,51 @@
+name: Productscan · ketenproef
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/productscan-workbench.yml'
+      - 'scripts/productscan-proef/**'
+
+permissions:
+  contents: read
+
+jobs:
+  workbench:
+    if: github.event.pull_request.number == 450 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Exacte websitecommit ophalen
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: website
+          persist-credentials: false
+      - name: Vastgezette EAIwork-code ophalen
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: E-AI-MODEL/EAIwork-
+          ref: 6a353db7cd484f583e5aba51d1e456b8c08fdf0e
+          path: eaiwork
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test blokkades en voer de keten tweemaal uit
+        env:
+          WEBSITE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C website rev-parse HEAD)" = "$WEBSITE_COMMIT"
+          export PRODUCTSCAN_EAIWORK="$PWD/eaiwork"
+          base=website/scripts/productscan-proef/workbench
+          node --test "$base/chain.test.mjs"
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-keten.json
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-herhaal.json
+          cmp productscan-keten.json productscan-herhaal.json
+      - name: Bewaar meetuitkomsten en redenen voor blokkades
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: productscan-keten-${{ github.run_attempt }}
+          path: productscan-keten.json
+          if-no-files-found: error
+          retention-days: 7

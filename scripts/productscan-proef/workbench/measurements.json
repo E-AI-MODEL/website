@@ -1,0 +1,20 @@
+{
+  "ocr": {
+    "revision": "146b8ffe5402b02afc465ffecc56b33d79c7bdb9",
+    "protocol": "intentiepaar-v1",
+    "model": "mMARCO MiniLM",
+    "proof": "INTENTIEPAARPROEF.md",
+    "rawSha256": "02476237ed9ebbe4692558ba6ebe1e846d92fc72cf3d87f8c014545afae6c366",
+    "scope": "synthetic-desktop",
+    "observations": 15
+  },
+  "vision": {
+    "revision": "8ebd2d84cf24747730624a54551d3e2813a477e1",
+    "protocol": "beeldvraag-v1",
+    "model": "SmolVLM-256M",
+    "proof": "BEELD-VRAAGPROEF.md",
+    "rawSha256": "c927a522427ad0ab0f403e96e46688974cddb20a261c09861a383583723772a3",
+    "scope": "synthetic-desktop",
+    "observations": 16
+  }
+}
