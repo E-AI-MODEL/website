@@ -10,9 +10,11 @@ import {assets,assetPrefix,cacheName} from './mmarco-consent-adapter.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url));
 const modelRoot=resolve(process.argv[2]??resolve(root,'models/mmarco'));
 const downloads=[],unexpected=[],missing=[];
+const scanMode=process.env.PRODUCTSCAN_FRONT==='1';
 let corrupt=false;
 const runtime='/node_modules/onnxruntime-web/dist/';
 const allowed=new Map([
+ ['/front-question-probe.mjs',['front-question-probe.mjs','text/javascript']],
  ['/model-consent.mjs',['model-consent.mjs','text/javascript']],
  ['/mmarco-consent-adapter.mjs',['mmarco-consent-adapter.mjs','text/javascript']],
  ['/node_modules/@huggingface/transformers/dist/transformers.min.js',['node_modules/@huggingface/transformers/dist/transformers.min.js','text/javascript']],
@@ -24,10 +26,24 @@ const markup=`<!doctype html><meta charset=utf-8><title>Lokale modelproef</title
 <button id="ask">Kies de vraag</button><output id="result">uit</output>
 <script type="module">
 import {createFixtureModel} from '/mmarco-consent-adapter.mjs';
-const m=createFixtureModel(),out=document.querySelector('#result');
+import {createPinnedQuestionModel} from '/mmarco-consent-adapter.mjs';
+import {cases,drinkQuestionInput,clueOrder} from '/front-question-probe.mjs';
+let input=null;
+const probe=createPinnedQuestionModel(()=>input);
+const m=${scanMode} ? probe : createFixtureModel(),out=document.querySelector('#result');
 document.querySelector('#enable').onclick=async()=>out.textContent=await m.enableFromClick();
 document.querySelector('#download').onclick=async()=>out.textContent=await m.downloadFromClick();
-document.querySelector('#ask').onclick=async()=>out.textContent=JSON.stringify(await m.rank(['kabel','materiaal']));
+document.querySelector('#ask').onclick=async()=>{
+ if(!${scanMode}){out.textContent=JSON.stringify(await m.rank(['kabel','materiaal']));return;}
+ const result=[];
+ for(const [text,confidence,expected] of cases){
+   input=drinkQuestionInput(text,confidence);
+   const ids=input?Object.keys(input.questions):[];
+   const a=ids.length?await m.rank(ids):null,b=ids.length?await m.rank([...ids].reverse()):null;
+   result.push([expected,ids[0]??null,a?.[0]??null,b?.[0]??null,input?clueOrder(text,ids):null]);
+ }
+ out.textContent=JSON.stringify(result);
+};
 </script>`;
 const server=http.createServer((req,res)=>{
  if(req.method!=='GET'||req.headers['content-length']||req.headers['transfer-encoding'])return res.writeHead(405).end();
@@ -70,6 +86,24 @@ try{
    return Math.round(performance.now()-start);
  }
  await page.goto(origin);
+ if(scanMode){
+   await click('enable','download-nodig');
+   assert.equal(downloads.length,0);
+   const coldMs=await click('download','gereed');
+   const start=performance.now();
+   await page.locator('#ask').click();
+   await page.waitForFunction(()=>document.querySelector('#result').textContent.startsWith('[['),{},{timeout:60000});
+   const result=JSON.parse(await out.textContent());
+   assert.equal(result.length,14);
+   assert.ok(result.slice(0,8).every(row=>row[2]&&row[3]));
+   assert.ok(result.slice(8).every(row=>row.every(x=>x===null)));
+   assert.deepEqual(downloads,Object.keys(assets));
+   assert.deepEqual(unexpected,[]);
+   assert.deepEqual(missing,[]);
+   console.log(JSON.stringify({browser:browser.version(),coldMs,evalMs:Math.round(performance.now()-start),
+     fixed:result.filter(([e,f])=>e===f).length, forward:result.filter(([e,,a])=>e===a).length,
+     reversed:result.filter(([e,,,b])=>e===b).length, clue:result.filter(([e,,,,c])=>e===c).length, result,downloads,unexpected}));
+ } else {
  await click('ask','null');
  await click('enable','download-nodig');
  assert.equal(downloads.length,0);
@@ -97,4 +131,5 @@ try{
  assert.deepEqual(unexpected,[]);
  assert.deepEqual(missing,[]);
  console.log(JSON.stringify({browser:browser.version(),coldMs,coldRankMs,warmMs,downloads,unexpected,missing}));
+ }
 }finally{await browser?.close();server.closeAllConnections();server.close();}

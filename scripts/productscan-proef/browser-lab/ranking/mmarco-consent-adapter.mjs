@@ -22,8 +22,9 @@ async function verified(response,[size,sha]) {
   return Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')===sha?bytes:null;
 }
 
-// Alleen de fictieve materiaalvraag uit de browserproef; geen scaninvoer.
-export function createFixtureModel() {
+// De resolver levert uitsluitend lokale tekst en een vaste vraagset. Geen zoekrequests.
+export function createPinnedQuestionModel(resolveInput) {
+  if(typeof resolveInput!=='function')throw new TypeError('Lokale invoerresolver vereist');
   async function prepare({signal},allowDownload) {
     const cache=await caches.open(cacheName), payload=Object.create(null);
     const files=Object.entries(assets);
@@ -55,8 +56,11 @@ export function createFixtureModel() {
     const model=await ort.InferenceSession.create(payload['onnx/model_int8.onnx'],{executionProviders:['wasm']});
     return {
       async rank(ids){
-        if(ids.length!==2||new Set(ids).size!==2||ids.some(id=>!Object.hasOwn(questions,id)))return null;
-        const inputs=tokenize(ids.map(id=>questions[id]),{text_pair:ids.map(()=>label),padding:true,truncation:true,max_length:128});
+        const resolved=resolveInput();
+        if(!resolved||typeof resolved.label!=='string'||!resolved.label.trim()||resolved.label.length>300||
+           !resolved.questions||ids.length<2||ids.length>6||new Set(ids).size!==ids.length||
+           ids.some(id=>!Object.hasOwn(resolved.questions,id)||typeof resolved.questions[id]!=='string'||resolved.questions[id].length>120))return null;
+        const inputs=tokenize(ids.map(id=>resolved.questions[id]),{text_pair:ids.map(()=>resolved.label),padding:true,truncation:true,max_length:128});
         const feed=Object.fromEntries(model.inputNames.map(name=>{
           const i=inputs[name];if(!i)throw Error('Onverwachte modelinvoer');
           return [name,new ort.Tensor(i.type,i.data,i.dims)];
@@ -75,3 +79,5 @@ export function createFixtureModel() {
     dispose: m=>m.release()
   });
 }
+
+export const createFixtureModel=()=>createPinnedQuestionModel(()=>({label,questions}));
