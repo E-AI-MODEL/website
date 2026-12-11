@@ -60,17 +60,26 @@ try{
  const home=await page.goto(origin+'/'+manifest.entry);
  assert.equal(home.status(),200);
  assert.equal(home.headers()['content-security-policy'],headers['content-security-policy']);
- const front=await page.evaluate(()=>{
+ const photoFor=words=>page.evaluate(words=>{
    const c=document.createElement('canvas');c.width=1200;c.height=1000;
    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-   ctx.font='48px sans-serif';ctx.fillStyle='#000';ctx.textAlign='center';ctx.fillText('Robijn Color',600,608);
+   ctx.font='48px sans-serif';ctx.fillStyle='#000';ctx.textAlign='center';ctx.fillText(words,600,608);
    return c.toDataURL('image/png').split(',')[1];
- });
+ },words);
+ const front=await photoFor('Robijn Color');
  const choose=(name,data)=>page.locator('#photo').setInputFiles({name:name+'.png',mimeType:'image/png',buffer:Buffer.from(data,'base64')});
  await choose('synthetisch-front',front);
  await page.getByText('Gelezen: Robijn Color',{exact:false}).waitFor();
  assert.equal(await page.locator('#questions button').count(),0);
  assert.ok(received.some(p=>p.endsWith('nld.traineddata.gz')));
+ for(const [sample,result] of [['Neutral Colour Wash','Neutral Kleur'],['Neutral White Wash','Neutral Wit']]){
+   await choose('synthetisch-neutral',await photoFor(sample));
+   await page.getByText('Gelezen: '+result,{exact:false}).waitFor({timeout:12000});
+   assert.equal(await page.locator('#questions button').count(),0);
+ }
+ await choose('synthetisch-tegenstrijdig',await photoFor('Neutral White Wash Colour'));
+ await page.getByText('Naam niet zeker gelezen.',{exact:false}).waitFor({timeout:12000});
+ assert.equal(await page.locator('#questions button').count(),0);
  const ean=await page.evaluate(()=>{
    const code='2012345678903';
    const left=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
