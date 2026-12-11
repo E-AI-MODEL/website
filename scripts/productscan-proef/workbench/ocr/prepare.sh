@@ -14,7 +14,12 @@ mkdir -p ocr/browser-lab/models model/onnx
 ln -s "$PWD/node_modules" ocr/browser-lab/node_modules
 download() {
   local url="$1" path="$2" sha="$3" cap="$4"
-  curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize "$cap" "$url" -o "$path"
+  printf 'Haal gecontroleerd proefbestand op: %s\n' "$path"
+  # Redirect response bodies for tiny model configs can exceed the final file.
+  # Keep a bounded transfer and enforce the exact final byte count and hash.
+  local limit=$((cap+16384))
+  curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize "$limit" "$url" -o "$path"
+  test "$(wc -c < "$path")" -eq "$cap"
   printf '%s  %s\n' "$sha" "$path" | sha256sum --check --status
 }
 lang=https://cdn.jsdelivr.net/npm/@tesseract.js-data/nld@1.0.0/4.0.0_best_int/nld.traineddata.gz
