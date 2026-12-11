@@ -8,6 +8,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 
 SHARED_THEORY7_UPLOADS = (
     "deploy-theory7.yml",
+    "deploy-ngbse-theory7.yml",
     "deploy-zhang-review-rapid.yml",
     "deploy-analytics-dashboard.yml",
     "deploy-eaiwork-theory7.yml",
@@ -26,6 +27,27 @@ class PublicationOwnershipTests(unittest.TestCase):
                     source,
                     r"(?m)^\s*concurrency:\s*\n\s+group:\s*theory7-production\s*\n\s+cancel-in-progress:\s*false",
                 )
+
+    def test_ngbse_has_separate_publication_ownership(self):
+        general = (WORKFLOWS / "deploy-theory7.yml").read_text()
+        self.assertIn("--exclude-glob ngbse/ --exclude-glob 'ngbse/**'", general)
+        builder = (ROOT / "scripts" / "build_site.py").read_text()
+        self.assertIn('if relative.parts[0] in {"content", "nl", "en", "site-build", "topo", "ngbse"}:', builder)
+        source = (WORKFLOWS / "deploy-ngbse-theory7.yml").read_text()
+        events = source.split("\non:\n", 1)[1].split("\npermissions:\n", 1)[0]
+        self.assertIn("workflow_dispatch:", events)
+        self.assertNotIn("  push:", events)
+        self.assertNotIn("  workflow_run:", events)
+        self.assertIn("environment: theory7-herstel", source)
+        self.assertIn("github.ref == 'refs/heads/main'", source)
+        self.assertIn("scripts/ngbse_publication.py prepare", source)
+        self.assertIn("scripts/ngbse_publication.py verify", source)
+        self.assertIn("scripts/ngbse_publication.py live", source)
+        self.assertIn("put package/ngbse/index.html -o /ngbse/index.html", source)
+        self.assertNotIn("mirror -R", source)
+        self.assertNotIn("--delete", source)
+        self.assertLess(source.index("scripts/ngbse_publication.py verify"),
+                        source.index("FTP_PASSWORD:"))
 
     def test_build_job_never_pushes_generated_pages_to_main(self):
         source = (WORKFLOWS / "build-site.yml").read_text(encoding="utf-8")

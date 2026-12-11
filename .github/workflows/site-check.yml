@@ -180,8 +180,10 @@ jobs:
         run: node --test tests/test_lescheck.mjs
       - name: Check navigation and page structure
         run: node scripts/check-site.mjs
-      - name: Controleer scheiding tussen website- en TOPO-publicatie
-        run: python3 -m unittest discover -s tests -p 'test_publication_ownership.py' -v
+      - name: Controleer afzonderlijke publicatieroutes
+        run: |
+          python3 -m unittest discover -s tests -p 'test_publication_ownership.py' -v
+          python3 -m unittest discover -s tests -p 'test_ngbse_publication.py' -v
       - name: Check Science Observatory and observatory navigation
         run: node --test tests/test_science_observatory_navigation.mjs
       - name: Check physics reference values and drawings

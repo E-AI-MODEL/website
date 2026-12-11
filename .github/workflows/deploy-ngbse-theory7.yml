@@ -1,0 +1,104 @@
+name: Publiceer NGBSE afzonderlijk
+on:
+  workflow_dispatch:
+    inputs:
+      release_commit:
+        description: Volledige commit-SHA van publication/ngbse
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RELEASE_COMMIT: ${{ inputs.release_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests -p 'test_ngbse_publication.py' -v
+      - run: python3 scripts/ngbse_publication.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ngbse-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: package/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: prepare
+    if: github.ref == 'refs/heads/main'
+    environment: theory7-herstel
+    concurrency:
+      group: theory7-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RELEASE_COMMIT: ${{ inputs.release_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Controleer toestemming van de eigenaar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg id "$OWNER_ID" 'any(.[]; .state == "approved" and (.user.id|tostring) == $id and any(.environments[]; .name == "theory7-herstel"))'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ngbse-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: package/
+      - name: Installeer FTPS en de bestaande HTML-verificatie
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp openssl
+          python -m pip install beautifulsoup4
+      - name: Controleer Theory7-certificaat
+        env:
+          HOST: web0102.theory7.net
+        run: |
+          set -euo pipefail
+          expected="4D:F5:15:4C:F3:11:5E:5B:DD:91:BD:5F:BD:0F:0E:A7:35:71:5C:32"
+          actual="$(openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2)"
+          test "$actual" = "$expected"
+      - name: Controleer exacte pakketbytes en huidige branches
+        run: python3 scripts/ngbse_publication.py verify
+      - name: Publiceer uitsluitend de NGBSE-pagina
+        env:
+          HOST: web0102.theory7.net
+          FTP_USER: ${{ secrets.THEORY7_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.THEORY7_FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$FTP_USER" && test -n "$FTP_PASSWORD"
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$HOST:21" <<'EOF'
+          set cmd:fail-exit yes
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set ssl:check-hostname true
+          set net:timeout 20
+          set net:max-retries 1
+          set xfer:use-temp-file yes
+          mkdir -p /ngbse
+          put package/ngbse/index.html -o /ngbse/index.html
+          bye
+          EOF
+      - name: Controleer de daadwerkelijk gepubliceerde pagina
+        run: python3 scripts/ngbse_publication.py live
