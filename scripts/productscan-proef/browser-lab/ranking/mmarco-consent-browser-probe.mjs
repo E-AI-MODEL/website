@@ -128,8 +128,41 @@ try{
  await click('download','gereed');
  await click('ask','["materiaal","kabel"]');
  assert.deepEqual(downloads,[...Object.keys(assets),'onnx/model_int8.onnx','onnx/model_int8.onnx']);
+ // Exercise real CacheStorage plus one injected storage exception. Do not
+ // overwrite older versions or trigger an unsolicited repeat download.
+ await page.evaluate(async({cacheName,modelPath})=>{
+   const cache=await caches.open(cacheName);
+   await cache.delete(modelPath);
+   const other=await caches.open('other-site-tool');
+   await other.put('/other-site-value',new Response('keep'));
+ },{cacheName,modelPath});
+ await page.reload();
+ await page.evaluate(path=>{
+   const original=Cache.prototype.put;
+   window.undoSimulatedQuota=()=>{Cache.prototype.put=original;};
+   Cache.prototype.put=function(key,response){
+     if(key===path)throw new DOMException('Synthetic quota signal','QuotaExceededError');
+     return original.call(this,key,response);
+   };
+ },modelPath);
+ await click('enable','download-nodig');
+ assert.equal(downloads.length,5);
+ await click('download','opslag-vol');
+ assert.equal(downloads.length,6);
+ await click('ask','null');
+ await click('enable','opslag-vol');
+ assert.equal(downloads.length,6);
+ assert.equal(await page.evaluate(async({cacheName,modelPath})=>{
+   const cache=await caches.open(cacheName), other=await caches.open('other-site-tool');
+   return !await cache.match(modelPath)&&!!await cache.match('/productscan-modelproef/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json')&&
+     await (await other.match('/other-site-value')).text()==='keep';
+ },{cacheName,modelPath}),true);
+ await page.evaluate(()=>window.undoSimulatedQuota());
+ await click('download','gereed');
+ await click('ask','["materiaal","kabel"]');
+ assert.equal(downloads.length,7);
  assert.deepEqual(unexpected,[]);
  assert.deepEqual(missing,[]);
- console.log(JSON.stringify({browser:browser.version(),coldMs,coldRankMs,warmMs,downloads,unexpected,missing}));
+ console.log(JSON.stringify({browser:browser.version(),coldMs,coldRankMs,warmMs,downloads,unexpected,missing,quotaRecovered:true}));
  }
 }finally{await browser?.close();server.closeAllConnections();server.close();}

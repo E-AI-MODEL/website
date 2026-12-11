@@ -1,4 +1,4 @@
-import {createLocalModelSession} from './model-consent.mjs';
+import {createLocalModelSession,ModelStorageError} from './model-consent.mjs';
 
 export const revision='1427fd652930e4ba29e8149678df786c240d8825';
 export const assetPrefix='/productscan-modelproef/'+revision+'/';
@@ -13,6 +13,9 @@ const runtime='/node_modules/onnxruntime-web/dist/';
 const label='De houder is gemaakt van roestvrij staal. Laat na afloop volledig afkoelen.';
 const questions=Object.freeze({materiaal:'Van welk materiaal is de houder?',kabel:'Hoe lang is de stroomkabel?'});
 const decode=bytes=>JSON.parse(new TextDecoder().decode(bytes));
+async function storage(operation){
+  try{return await operation();}catch(cause){throw new ModelStorageError(cause);}
+}
 
 async function verified(response,[size,sha]) {
   if(!response?.ok||response.status!==200)return null;
@@ -30,21 +33,21 @@ export function createPinnedQuestionModel(resolveInput) {
 export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score,onSyntheticScores,ephemeralFixtureFiles=[],tokenizerExport='XLMRobertaTokenizer',configure}) {
   if(typeof resolveInput!=='function')throw new TypeError('Lokale invoerresolver vereist');
   async function prepare({signal},allowDownload) {
-    const cache=await caches.open(cacheName), payload=Object.create(null);
+    const cache=await storage(()=>caches.open(cacheName)), payload=Object.create(null);
     const files=Object.entries(assets);
     // Ontbrekende bestanden eerst vaststellen; cachemodus haalt niets op.
-    if(!allowDownload)for(const [file] of files)if(!await cache.match(assetPrefix+file))return null;
+    if(!allowDownload)for(const [file] of files)if(!await storage(()=>cache.match(assetPrefix+file)))return null;
     for(const [file,spec] of files) {
       signal.throwIfAborted();
       const path=assetPrefix+file;
-      let bytes=await verified(await cache.match(path),spec);
+      let bytes=await verified(await storage(()=>cache.match(path)),spec);
       if(!bytes){
         if(!allowDownload)return null;
         const response=await fetch(path,{signal,credentials:'omit',cache:'no-store',redirect:'error'});
         bytes=await verified(response,spec);
         if(!bytes)throw Error('Modelbestand wijkt af');
         signal.throwIfAborted();
-        if(!ephemeralFixtureFiles.includes(file))await cache.put(path,new Response(bytes));
+        if(!ephemeralFixtureFiles.includes(file))await storage(()=>cache.put(path,new Response(bytes)));
       }
       payload[file]=bytes;
     }

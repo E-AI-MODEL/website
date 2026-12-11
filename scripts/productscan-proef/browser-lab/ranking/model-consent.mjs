@@ -1,3 +1,12 @@
+// Storage failure is distinct from a missing file, bad response or rejected model.
+export class ModelStorageError extends Error {
+  constructor(cause) {
+    super('Browseropslag voor het model is niet beschikbaar',{cause});
+    this.name='ModelStorageError';
+    this.status=cause?.name==='QuotaExceededError'?'opslag-vol':'opslag-niet-beschikbaar';
+  }
+}
+
 // Lifecycle for one pinned local model revision. The runtime adapter owns I/O;
 // prepareCached must not fetch, and downloadAndPrepare runs only after a click.
 export function createLocalModelSession({prepareCached,downloadAndPrepare,dispose=()=>{}}) {
@@ -19,9 +28,9 @@ export function createLocalModelSession({prepareCached,downloadAndPrepare,dispos
       model=value;
       state='gereed';
       return state;
-    }).catch(()=>{
+    }).catch(error=>{
       if(controller!==run||run.signal.aborted)return 'uit';
-      state='mislukt';
+      state=error instanceof ModelStorageError?error.status:'mislukt';
       return state;
     }).finally(()=>{if(controller===run){task=null;controller=null;}});
     return task;
@@ -35,7 +44,7 @@ export function createLocalModelSession({prepareCached,downloadAndPrepare,dispos
     },
     downloadFromClick() {
       if(task)return task;
-      if(state!=='download-nodig'&&state!=='mislukt')return Promise.resolve(state);
+      if(!['download-nodig','mislukt','opslag-vol','opslag-niet-beschikbaar'].includes(state))return Promise.resolve(state);
       return begin(downloadAndPrepare);
     },
     async rank(ids) {
@@ -55,3 +64,4 @@ export function createLocalModelSession({prepareCached,downloadAndPrepare,dispos
     },
   });
 }
+
