@@ -1,6 +1,6 @@
 {
   "pack": "productscan-proef",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "domain": "Productscan camera- en bronnenproef",
   "sources": [
     {
@@ -206,16 +206,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.identity",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.identity",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: identity."
+        "flag": "critical",
+        "message": "Niet vrijgeven: productherkenning heeft geen voldoende onderbouwd positief resultaat."
       }
     },
     {
@@ -227,16 +230,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.source",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.source",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: source."
+        "flag": "critical",
+        "message": "Niet vrijgeven: broncontrole heeft geen voldoende onderbouwd positief resultaat."
       }
     },
     {
@@ -248,16 +254,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.medicine",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.medicine",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: medicine."
+        "flag": "critical",
+        "message": "Niet vrijgeven: weigeren van de geneesmiddelroute heeft geen voldoende onderbouwd positief resultaat."
       }
     },
     {
@@ -269,16 +278,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.network",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.network",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: network."
+        "flag": "critical",
+        "message": "Niet vrijgeven: browserprivacy heeft geen voldoende onderbouwd positief resultaat."
       }
     },
     {
@@ -290,16 +302,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.model",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.model",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: model."
+        "flag": "critical",
+        "message": "Niet vrijgeven: aantoonbare modelmeerwaarde heeft geen voldoende onderbouwd positief resultaat."
       }
     },
     {
@@ -311,16 +326,19 @@
             "value": "yes"
           },
           {
-            "atom": "a.scan.phone",
-            "status": {
-              "lte": "claim"
+            "not": {
+              "atom": "a.scan.phone",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
             }
           }
         ]
       },
       "then": {
-        "flag": "warning",
-        "message": "Vrijgave mist gecontroleerd bewijs: phone."
+        "flag": "critical",
+        "message": "Niet vrijgeven: proef op echte telefoons heeft geen voldoende onderbouwd positief resultaat."
       }
     }
   ]
