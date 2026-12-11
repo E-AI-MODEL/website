@@ -38,7 +38,7 @@ jobs:
           test "$(git -C website rev-parse HEAD)" = "$WEBSITE_COMMIT"
           export PRODUCTSCAN_EAIWORK="$PWD/eaiwork"
           base=website/scripts/productscan-proef/workbench
-          node --test "$base/chain.test.mjs" "$base/ocr-runner.test.mjs" "$base/paired-runner.test.mjs"
+          node --test "$base/chain.test.mjs" "$base/ocr-runner.test.mjs" "$base/paired-runner.test.mjs" "$base/eaiwork-handoff.test.mjs"
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
           receipt="$scratch/ocr-result.json"
@@ -52,11 +52,17 @@ jobs:
           cmp productscan-keten.json productscan-herhaal.json
           test "$measured" -eq 1
           node --input-type=module -e 'import {readFileSync} from "node:fs"; if(JSON.parse(readFileSync("productscan-keten.json")).steps.vergelijking.reason!=="zelfde-synthetische-etiketten-geen-toestelbewijs") process.exit(1);'
+      - name: Laat EAIwork het gevalideerde bewijs registreren
+        env:
+          WEBSITE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: node website/scripts/productscan-proef/workbench/eaiwork-handoff.mjs eaiwork productscan-keten.json productscan-eaiwork-ontvangst.json
       - name: Bewaar meetuitkomsten en redenen voor blokkades
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: productscan-keten-${{ github.run_attempt }}
-          path: productscan-keten.json
+          path: |
+            productscan-keten.json
+            productscan-eaiwork-ontvangst.json
           if-no-files-found: error
           retention-days: 7
