@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyFront} from './front-label.mjs';
+import {classifyFront,hasReadableFrontText} from './front-label.mjs';
 test('exacte voornaam geeft alleen vraag-ID’s; geen variant, antwoord of bron',()=>{
   const front=classifyFront({text:'Robijn\nColor\nwasmiddel',confidence:91});
   assert.deepEqual(front,{kind:'family',label:'Robijn Color',questions:['kleurwas','temperatuur']});
@@ -33,4 +33,13 @@ test('neutral is geen variantbewijs bij één woord, tegenstrijdige tekst of afw
     assert.equal(classifyFront({text,confidence:99}).kind,'unknown',text);
   }
   assert.equal(classifyFront({text:'Neutral Colour Wash',confidence:64.9}).kind,'unknown');
+});
+
+
+test('leesbare tekst bewijst geen variant en sluit barcodes zonder woorden uit',()=>{
+  assert.equal(hasReadableFrontText({text:'Proefmerk Appelsap',confidence:91}),true);
+  assert.equal(classifyFront({text:'Proefmerk Appelsap',confidence:91}).kind,'unknown');
+  for(const [text,confidence] of [['08710447487990',98],['Il I 1 I',98],['Sap Sap',99],['Proefmerk Appelsap',64],['x'.repeat(401),99]]){
+    assert.equal(hasReadableFrontText({text,confidence}),false);
+  }
 });

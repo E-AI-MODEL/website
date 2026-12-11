@@ -23,7 +23,9 @@ const fakeBarcode=`export async function scanSelectedBarcode(file){
    {status:'gelezen',gtin:file.name.startsWith('other')?'2012345678910':'2012345678903'};
 }`;
 const fakeOCR=`globalThis.Tesseract={createWorker:async()=>({setParameters:async()=>{},recognize:async()=>({data:{
-  text:globalThis.fixturePhoto.startsWith('front')?'Robijn Color':
+  text:globalThis.fixturePhoto.startsWith('front-unknown')?'Proefmerk appelsap':
+    globalThis.fixturePhoto.startsWith('front-med')?'Paracetamol 500 mg':
+    globalThis.fixturePhoto.startsWith('front')?'Robijn Color':
     globalThis.fixturePhoto.startsWith('wrong')?'proefmerk kleur 24':'proefmerk kleur 22',confidence:98}})})};`;
 const server=http.createServer(async(req,res)=>{
   try{
@@ -88,9 +90,14 @@ try{
     await choose('exact'); await waiting('Wat wil je weten?');
     await choose('wrong'); await waiting('komen niet overeen');
     assert.equal(await page.locator('#questions button').count(),0);
-    await choose('other'); await waiting('niet voor één verpakking');
+    await choose('other'); await waiting('Barcode gelezen, product niet in de lijst');
     assert.equal(await page.locator('#questions button').count(),0);
-    results.push({width,scenarios:['one-scan-source','withdrawn','front-no-false-questions','explicit-barcode-follow-up','mismatched-label','unknown-code']});
+    await page.getByRole('button',{name:'Terug naar vrije foto'}).click();
+    await choose('other'); await waiting('Tekst gelezen, product niet bevestigd');
+    await choose('front-unknown'); await waiting('Tekst gelezen, product niet bevestigd');
+    await choose('front-med'); await waiting('geen informatie over geneesmiddelen');
+    assert.equal(await page.locator('#questions button, #answer a').count(),0);
+    results.push({width,scenarios:['one-scan-source','withdrawn','front-no-false-questions','explicit-barcode-follow-up','mismatched-label','unknown-code-exact','unknown-code-with-local-text','unknown-front-with-local-text','closed-medicine-route']});
     await context.close();
   }
   assert.deepEqual(faults,[]);

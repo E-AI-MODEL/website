@@ -1,4 +1,4 @@
-import {classifyFront} from '../front-label.mjs';
+import {classifyFront,hasReadableFrontText} from '../front-label.mjs';
 import {createCaptureSession,createApprovalReader} from '../capture-session.mjs';
 import {scanSelectedBarcode} from '../browser-lab/barcode-local.mjs';
 import {catalogue,hosts,labelRegion,barcodeRegion} from './catalogue.mjs';
@@ -62,18 +62,25 @@ const frontRegions=[
   [{x:.28,y:.37,w:.44,h:.35},6],
   [{x:.15,y:.24,w:.70,h:.65},11],
 ];
-async function scanFront(item,run){
-  let value;
+async function scanFront(item,run,{unknownBarcode=false}={}){
+  let value,readable=false;
   for(const [region,psm] of frontRegions){
     const read=await readLabel(item,region,psm);
     if(run!==frame)return;
+    readable ||= hasReadableFrontText(read);
     const candidate=classifyFront(read);
     if(candidate.reason==='geneesmiddelroute-gesloten'){value=candidate;break;}
     if(candidate.kind==='family')value=candidate;
   }
   if(value?.kind!=='family'){
     status.textContent=value?.reason==='geneesmiddelroute-gesloten'?'Deze proef geeft geen informatie over geneesmiddelen.':
+      readable?'Tekst gelezen, product niet bevestigd. Ik toon geen antwoord.':
+      unknownBarcode?'Barcode gelezen, product niet in de lijst. Ik kon de tekst niet lezen.':
       'Naam niet zeker gelezen. Zet merk en variant groot in beeld, of kies de barcodescan.';
+    return;
+  }
+  if(unknownBarcode){
+    status.textContent='Gelezen: '+value.label+'. Deze barcode staat niet in de productlijst. Ik toon geen antwoord.';
     return;
   }
   status.textContent='Gelezen: '+value.label+'. Zet de barcode en de variantnaam op één foto om antwoorden te zien.';
@@ -96,13 +103,14 @@ photo.addEventListener('change',async()=>{
   catch {v={route:'onbekend',reason:'bron-of-etiket-niet-beschikbaar',questions:[]};}
   if(run!==frame)return;
   if(v.route!=='wasmiddel'){
-    if(v.reason==='barcode-onleesbaar'&&mode==='auto'){
-      try{await scanFront(item,run);}
+    if(mode==='auto'&&['barcode-onleesbaar','barcode-onbekend'].includes(v.reason)){
+      try{await scanFront(item,run,{unknownBarcode:v.reason==='barcode-onbekend'});}
       catch{if(run===frame)status.textContent='Ik kon deze foto niet lezen. Zet de barcode en de variantnaam op één scherpe foto.';}
       return;
     }
     const messages={
       'barcode-onleesbaar':'Ik lees de barcode niet. Zet de barcode en de variantnaam op één scherpe foto.',
+      'barcode-onbekend':'Barcode gelezen, product niet in de lijst.',
       'variant-niet-eenduidig':'Deze barcode staat niet voor één verpakking in mijn productlijst.',
       'etiket-komt-niet-overeen':'De barcode en variantnaam komen niet overeen met de gegevens die ik heb.',
       'bron-niet-actief':'De gecontroleerde bron is nu niet beschikbaar. Probeer het later opnieuw.',

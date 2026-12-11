@@ -78,7 +78,7 @@ try{
    assert.equal(await page.locator('#questions button').count(),0);
  }
  await choose('synthetisch-tegenstrijdig',await photoFor('Neutral White Wash Colour'));
- await page.getByText('Naam niet zeker gelezen.',{exact:false}).waitFor({timeout:12000});
+ await page.getByText('Tekst gelezen, product niet bevestigd.',{exact:false}).waitFor({timeout:12000});
  assert.equal(await page.locator('#questions button').count(),0);
  const ean=await page.evaluate(()=>{
    const code='2012345678903';
@@ -88,13 +88,19 @@ try{
    const parity='LLGGLG';
    const bars='101'+[...code.slice(1,7)].map((d,i)=>parity[i]==='L'?left[d]:mirror(left[d])).join('')
       +'01010'+[...code.slice(7)].map(d=>flip(left[d])).join('')+'101';
-   const c=document.createElement('canvas');c.width=700;c.height=300;
-   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,700,300);ctx.fillStyle='#000';
-   for(let i=0;i<bars.length;i++) if(bars[i]==='1')ctx.fillRect(65+6*i,60,6,180);
+   const c=document.createElement('canvas');c.width=1200;c.height=1000;
+   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';
+   for(let i=0;i<bars.length;i++) if(bars[i]==='1')ctx.fillRect(315+6*i,350,6,140);
+   ctx.font='48px sans-serif';ctx.textAlign='center';ctx.fillText('Proefmerk Appelsap',600,608);
    return c.toDataURL('image/png').split(',')[1];
  });
  await choose('synthetische-barcode',ean);
- await page.getByText('Deze barcode staat niet voor één verpakking',{exact:false}).waitFor();
+ await page.getByText('Tekst gelezen, product niet bevestigd.',{exact:false}).waitFor({timeout:12000});
+ assert.equal(await page.getByText('Proefmerk Appelsap',{exact:false}).count(),0);
+ assert.equal(await page.locator('#answer a').count(),0);
+ await page.getByRole('button',{name:'Direct naar de barcode'}).click();
+ await choose('synthetische-barcode-exact',ean);
+ await page.getByText('Barcode gelezen, product niet in de lijst.',{exact:true}).waitFor({timeout:12000});
  assert.equal(await page.locator('#questions button').count(),0);
  assert.deepEqual(unexpected,[]);
  assert.equal((await fetch(origin+'/browser-lab/asset-manifest.json')).status,404);

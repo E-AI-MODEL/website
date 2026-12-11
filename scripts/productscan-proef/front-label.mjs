@@ -9,6 +9,13 @@ const neutral = Object.freeze({
 const unknown=reason=>Object.freeze({kind:'unknown',reason});
 const tokens=s=>s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
 
+// A readable excerpt is not a product match. Do not retain or show the raw OCR.
+export function hasReadableFrontText(read){
+  if(typeof read?.text!=='string'||read.text.length>400||
+     !Number.isFinite(read.confidence)||read.confidence<65)return false;
+  return new Set(tokens(read.text).filter(w=>/^\p{L}{3,}$/u.test(w))).size>=2;
+}
+
 // Front evidence may suggest what to ask. It never grants access to an answer.
 export function classifyFront(read){
   if(typeof read?.text!=='string'||read.text.length>400||!Number.isFinite(read.confidence)||read.confidence<65)return unknown('etiket-onleesbaar');

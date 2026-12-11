@@ -65,6 +65,7 @@ export function createCaptureSession({scanBarcode,readLabel,catalogue,hosts,rank
       try {decoded=await scanBarcode(photo,barcodeCrop);} catch{return stop('barcode-onleesbaar');}
       if(stale()||decoded?.status!=='gelezen'||typeof decoded.gtin!=='string')return stop('barcode-onleesbaar');
       const matches=records.filter(x=>x?.gtin===decoded.gtin);
+      if(!matches.length)return stop('barcode-onbekend');
       if(matches.length!==1)return stop('variant-niet-eenduidig');
       const product=matches[0];
       if(product.category==='geneesmiddel')return stop('geneesmiddelroute-gesloten');
