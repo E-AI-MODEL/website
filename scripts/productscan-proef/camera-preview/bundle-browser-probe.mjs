@@ -161,9 +161,13 @@ try{
  }else{
    const ean=await makeEAN('Proefmerk Appelsap');
    await choose('synthetische-barcode',ean);
-   await page.getByText('Tekst gelezen, product niet bevestigd.',{exact:false}).waitFor({timeout:12000});
+   await page.getByText('Op het etiket gelezen: appelsap. Product niet bevestigd. Geen antwoord beschikbaar.',{exact:true}).waitFor({timeout:12000});
    assert.equal(await page.getByText('Proefmerk Appelsap',{exact:false}).count(),0);
-   assert.equal(await page.locator('#answer a').count(),0);
+   assert.equal(await page.locator('#questions button, #answer a, #answer p').count(),0);
+   await choose('synthetisch-onleesbaar',await photoFor(''));
+   await page.getByText('Naam niet zeker gelezen.',{exact:false}).waitFor({timeout:12000});
+   assert.equal(await page.getByText('Op het etiket gelezen:',{exact:false}).count(),0);
+   assert.equal(await page.locator('#questions button, #answer a, #answer p').count(),0);
    await page.getByRole('button',{name:'Direct naar de barcode'}).click();
    await choose('synthetische-barcode-exact',ean);
    await page.getByText('Barcode gelezen, product niet in de lijst.',{exact:true}).waitFor({timeout:12000});

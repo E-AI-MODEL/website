@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyFront,hasReadableFrontText} from './front-label.mjs';
+import {classifyFront,hasReadableFrontText,readFrontCue} from './front-label.mjs';
 test('exacte voornaam geeft alleen vraag-ID’s; geen variant, antwoord of bron',()=>{
   const front=classifyFront({text:'Robijn\nColor\nwasmiddel',confidence:91});
   assert.deepEqual(front,{kind:'family',label:'Robijn Color',questions:['kleurwas','temperatuur']});
@@ -42,4 +42,12 @@ test('leesbare tekst bewijst geen variant en sluit barcodes zonder woorden uit',
   for(const [text,confidence] of [['08710447487990',98],['Il I 1 I',98],['Sap Sap',99],['Proefmerk Appelsap',64],['x'.repeat(401),99]]){
     assert.equal(hasReadableFrontText({text,confidence}),false);
   }
+});
+
+test('onbevestigde cue is beperkt tot een letterlijk gelezen drankaanduiding',()=>{
+  const read=(text,confidence=98)=>readFrontCue({text,confidence});
+  assert.equal(read('Testmerk Appelsap 330 ml'),'appelsap');
+  for(const sample of ['Appelsap','Appelsap smaak','Geen appelsap','Testmerk appel sap',
+    'Geneesmiddel met appelsap','Testmerk appelsap 500 mg','Merknaam Druivensap'])assert.equal(read(sample),null,sample);
+  assert.equal(read('Testmerk Appelsap',84),null);
 });

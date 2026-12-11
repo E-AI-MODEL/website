@@ -37,3 +37,14 @@ export function classifyFront(read){
   if(words.some(w=>excluded.includes(w))||!words.some((w,i)=>w==='robijn'&&words[i+1]==='color'))return unknown('familie-onbekend');
   return Object.freeze({kind:'family',label:known.label,questions:known.questions});
 }
+
+// A fixed observation, not a match. Allow only a cue directly read from the
+// wider crop, never the OCR transcript, a name, or a proposed answer.
+export function readFrontCue(read){
+  if(!hasReadableFrontText(read)||read.confidence<85)return null;
+  const words=tokens(read.text);
+  const excluded=['geen','niet','zonder','smaak','aroma','siroop','concentraat',
+    'geneesmiddel','paracetamol','ibuprofen','aspirine','rvg'];
+  if(words.some(w=>excluded.includes(w))||/\b\d+\s*mg\b/iu.test(read.text))return null;
+  return words.includes('appelsap')?'appelsap':null;
+}

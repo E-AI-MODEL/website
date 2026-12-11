@@ -1,4 +1,4 @@
-import {classifyFront,hasReadableFrontText} from '../front-label.mjs';
+import {classifyFront,hasReadableFrontText,readFrontCue} from '../front-label.mjs';
 import {createCaptureSession,createApprovalReader} from '../capture-session.mjs';
 import {scanSelectedBarcode} from '../browser-lab/barcode-local.mjs';
 import {catalogue,hosts,labelRegion,barcodeRegion} from './catalogue.mjs';
@@ -63,17 +63,19 @@ const frontRegions=[
   [{x:.15,y:.24,w:.70,h:.65},11],
 ];
 async function scanFront(item,run,{unknownBarcode=false}={}){
-  let value,readable=false;
+  let value,readable=false,observedCue=null;
   for(const [region,psm] of frontRegions){
     const read=await readLabel(item,region,psm);
     if(run!==frame)return;
     readable ||= hasReadableFrontText(read);
+    if(region===frontRegions.at(-1)[0])observedCue=readFrontCue(read);
     const candidate=classifyFront(read);
     if(candidate.reason==='geneesmiddelroute-gesloten'){value=candidate;break;}
     if(candidate.kind==='family')value=candidate;
   }
   if(value?.kind!=='family'){
     status.textContent=value?.reason==='geneesmiddelroute-gesloten'?'Deze proef geeft geen informatie over geneesmiddelen.':
+      observedCue?'Op het etiket gelezen: '+observedCue+'. Product niet bevestigd. Geen antwoord beschikbaar.':
       readable?'Tekst gelezen, product niet bevestigd. Ik toon geen antwoord.':
       unknownBarcode?'Barcode gelezen, product niet in de lijst. Ik kon de tekst niet lezen.':
       'Naam niet zeker gelezen. Zet merk en variant groot in beeld, of kies de barcodescan.';
