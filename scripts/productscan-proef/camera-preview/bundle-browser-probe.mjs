@@ -3,11 +3,13 @@ import fs from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import headless from '@sparticuz/chromium';
 
 if(!process.argv[2])throw Error('Gebruik: node bundle-browser-probe.mjs PROEFBUNDELMAP');
 const root=resolve(process.argv[2]);
+const engine=process.argv[3]??'chromium';
+if(!['chromium','webkit'].includes(engine))throw Error('Kies chromium of webkit');
 const manifest=JSON.parse(await fs.readFile(resolve(root,'preview-files.json'),'utf8'));
 const assets=new Map();
 for(const entry of manifest.files){
@@ -21,6 +23,7 @@ for(const entry of manifest.files){
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css',
  '.json':'application/json','.wasm':'application/wasm','.txt':'text/plain'};
 const received=[],unexpected=[];
+let localBlobs=0;
 const headers={
  'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff',
  'x-robots-tag':'noindex, nofollow',
@@ -39,10 +42,13 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
- browser=await chromium.launch({executablePath:await headless.executablePath(),args:[...headless.args,'--disable-dev-shm-usage']});
+ browser=engine==='webkit'?await webkit.launch({executablePath:webkit.executablePath()}):await chromium.launch({executablePath:await headless.executablePath(),args:[...headless.args,'--disable-dev-shm-usage']});
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  await context.route('**/*',route=>{
    const r=route.request(),u=new URL(r.url());
+   if(u.protocol==='blob:'&&u.origin===origin&&r.method()==='GET'&&!r.postData()){
+     localBlobs++;return route.continue();
+   }
    if(u.origin!==origin||u.search||!assets.has(u.pathname)||!['GET','HEAD'].includes(r.method())||r.postData()){
      unexpected.push([u.hostname,u.pathname,r.method()]);return route.abort();
    }
@@ -85,7 +91,7 @@ try{
  assert.equal((await fetch(origin+'/browser-lab/asset-manifest.json')).status,404);
  assert.equal((await fetch(origin+'/'+manifest.entry+'?probe=fixture')).status,404);
  await context.close();
- console.log(JSON.stringify({browser:browser.version(),assets:assets.size,fetched:[...new Set(received)],unexpected}));
+ console.log(JSON.stringify({engine,browser:browser.version(),assets:assets.size,fetched:[...new Set(received)],localBlobs,unexpected}));
 }finally{
  await browser?.close();server.closeAllConnections();server.close();
 }
