@@ -5,13 +5,16 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import headless from '@sparticuz/chromium';
-import {assets,assetPrefix,cacheName} from './mmarco-consent-adapter.mjs';
+const variant=process.argv[3]??'mmarco';
+if(!['mmarco','questions','examples'].includes(variant))throw Error('Kies mmarco, questions of examples');
+const {assets,assetPrefix}=await import(variant==='mmarco'?'./mmarco-consent-adapter.mjs':'./e5-question-adapter.mjs');
 
 const root=fileURLToPath(new URL('.',import.meta.url));
 const modelRoot=resolve(process.argv[2]??resolve(root,'models/mmarco'));
 const downloads=[],unexpected=[],missing=[];
 const runtime='/node_modules/onnxruntime-web/dist/';
 const allowed=new Map([
+ ['/e5-question-adapter.mjs',['e5-question-adapter.mjs','text/javascript']],
  ['/front-question-probe.mjs',['front-question-probe.mjs','text/javascript']],
  ...['question-menu','question-menu-cases'].map(n=>['/'+n+'.mjs',[n+'.mjs','text/javascript']]),
  ['/model-consent.mjs',['model-consent.mjs','text/javascript']],
@@ -28,7 +31,9 @@ import {createPinnedQuestionModel} from '/mmarco-consent-adapter.mjs';
 import {menu,planMenu,questionMenu} from '/question-menu.mjs';
 import {cases} from '/question-menu-cases.mjs';
 let input;
-const m=createPinnedQuestionModel(()=>input),out=document.querySelector('#result');
+const variant=${JSON.stringify(variant)};
+const m=variant==='mmarco'?createPinnedQuestionModel(()=>input):
+   (await import('/e5-question-adapter.mjs')).createE5QuestionModel(()=>input,variant),out=document.querySelector('#result');
 document.querySelector('#enable').onclick=async()=>out.textContent=await m.enableFromClick();
 document.querySelector('#download').onclick=async()=>out.textContent=await m.downloadFromClick();
 document.querySelector('#ask').onclick=async()=>{
@@ -108,6 +113,6 @@ try{
  assert.deepEqual(downloads,Object.keys(assets));
  assert.deepEqual(unexpected,[]);
  assert.deepEqual(missing,[]);
- console.log(JSON.stringify({browser:browser.version(),coldMs,evalMs:Math.round(performance.now()-start),
+ console.log(JSON.stringify({variant,browser:browser.version(),coldMs,evalMs:Math.round(performance.now()-start),
    orderChanges:result.filter(r=>r.model[0]!==r.reverse[0]).length,scores,result}));
 }finally{await browser?.close();server.closeAllConnections();server.close();}

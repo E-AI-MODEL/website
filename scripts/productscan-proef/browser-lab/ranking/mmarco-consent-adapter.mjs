@@ -24,6 +24,10 @@ async function verified(response,[size,sha]) {
 
 // De resolver levert uitsluitend lokale tekst en een vaste vraagset. Geen zoekrequests.
 export function createPinnedQuestionModel(resolveInput) {
+  return createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score:scorePairs});
+}
+
+export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score}) {
   if(typeof resolveInput!=='function')throw new TypeError('Lokale invoerresolver vereist');
   async function prepare({signal},allowDownload) {
     const cache=await caches.open(cacheName), payload=Object.create(null);
@@ -60,13 +64,8 @@ export function createPinnedQuestionModel(resolveInput) {
         if(!resolved||typeof resolved.label!=='string'||!resolved.label.trim()||resolved.label.length>300||
            !resolved.questions||ids.length<2||ids.length>6||new Set(ids).size!==ids.length||
            ids.some(id=>!Object.hasOwn(resolved.questions,id)||typeof resolved.questions[id]!=='string'||resolved.questions[id].length>120))return null;
-        const inputs=tokenize(ids.map(id=>resolved.questions[id]),{text_pair:ids.map(()=>resolved.label),padding:true,truncation:true,max_length:128});
-        const feed=Object.fromEntries(model.inputNames.map(name=>{
-          const i=inputs[name];if(!i)throw Error('Onverwachte modelinvoer');
-          return [name,new ort.Tensor(i.type,i.data,i.dims)];
-        }));
-        const output=await model.run(feed);
-        const scores=Array.from(output[model.outputNames[0]].data);
+        const scores=await score({ids,resolved,tokenize,model,ort});
+        if(!Array.isArray(scores))return null;
         if(scores.length!==ids.length||scores.some(x=>!Number.isFinite(x)))return null;
         return [...ids].sort((a,b)=>scores[ids.indexOf(b)]-scores[ids.indexOf(a)]);
       },
@@ -81,3 +80,13 @@ export function createPinnedQuestionModel(resolveInput) {
 }
 
 export const createFixtureModel=()=>createPinnedQuestionModel(()=>({label,questions}));
+
+async function scorePairs({ids,resolved,tokenize,model,ort}) {
+        const inputs=tokenize(ids.map(id=>resolved.questions[id]),{text_pair:ids.map(()=>resolved.label),padding:true,truncation:true,max_length:128});
+        const feed=Object.fromEntries(model.inputNames.map(name=>{
+          const i=inputs[name];if(!i)throw Error('Onverwachte modelinvoer');
+          return [name,new ort.Tensor(i.type,i.data,i.dims)];
+        }));
+        const output=await model.run(feed);
+        return Array.from(output[model.outputNames[0]].data);
+}
