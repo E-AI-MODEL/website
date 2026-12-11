@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - name: Test blokkades en voer de keten tweemaal uit
+      - name: Meet OCR en taalmodel opnieuw en toets de overdracht
         env:
           WEBSITE_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: |
@@ -38,11 +38,22 @@ jobs:
           test "$(git -C website rev-parse HEAD)" = "$WEBSITE_COMMIT"
           export PRODUCTSCAN_EAIWORK="$PWD/eaiwork"
           base=website/scripts/productscan-proef/workbench
-          node --test "$base/chain.test.mjs"
-          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-keten.json
-          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-herhaal.json
+          node --test "$base/chain.test.mjs" "$base/ocr-runner.test.mjs"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          receipt="$scratch/ocr-result.json"
+          measured=0
+          if bash -e "$base/ocr/prepare.sh" "$scratch" &&
+             node "$base/ocr-runner.mjs" "$scratch/ocr-vraagproef.mjs" "$scratch/ocr" "$scratch/model" "$receipt"; then
+            measured=1
+          fi
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-keten.json "$receipt"
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-herhaal.json "$receipt"
           cmp productscan-keten.json productscan-herhaal.json
+          test "$measured" -eq 1
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; if(JSON.parse(readFileSync("productscan-keten.json")).steps.ocr.reason!=="nieuwe-browsermeting-op-synthetische-etiketten") process.exit(1);'
       - name: Bewaar meetuitkomsten en redenen voor blokkades
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: productscan-keten-${{ github.run_attempt }}

@@ -18,7 +18,17 @@ const isReceipt = (r, proof) => r && Object.keys(r).length===inputs.length &&
   Number.isSafeInteger(r.observations) && r.observations>0 &&
   [r.protocol,r.model].every(s=>typeof s==='string' && /^[a-z0-9 .-]{1,60}$/i.test(s));
 
-export function measure({core,pack,revision,readBytes=read,runSourceTests}) {
+const receiptKeys=['protocol','modelRevision','browser','observations','positiveCases','negativeCases',
+  'correctModel','correctRules','negativePasses','orderChanges','rawSha256'];
+const validFresh = r => r && Object.keys(r).length===receiptKeys.length &&
+  receiptKeys.every(k=>Object.hasOwn(r,k)) && r.protocol==='ocr-vraagproef-v1' &&
+  r.modelRevision==='1427fd652930e4ba29e8149678df786c240d8825' &&
+  /^[0-9.]{3,30}$/.test(r.browser) && /^[a-f0-9]{64}$/.test(r.rawSha256) &&
+  r.observations===40 && r.positiveCases===20 && r.negativeCases===20 &&
+  ['correctModel','correctRules','negativePasses','orderChanges'].every(k=>
+    Number.isInteger(r[k]) && r[k]>=0 && r[k]<=(k==='orderChanges'?40:20));
+
+export function measure({core,pack,revision,readBytes=read,runSourceTests,freshOcr}) {
   assert.ok(isSha(revision),'Een exacte websitecommit is vereist.');
   assert.deepEqual(core.lintPack(pack),[]);
   const steps = {};
@@ -40,6 +50,12 @@ export function measure({core,pack,revision,readBytes=read,runSourceTests}) {
   let raw, receipts;
   try {raw=readBytes('workbench/measurements.json');receipts=JSON.parse(raw);} catch {}
   for(const [id,file] of [['ocr','INTENTIEPAARPROEF.md'],['vision','BEELD-VRAAGPROEF.md']]){
+    if(id==='ocr'&&freshOcr!==undefined){
+      const valid=validFresh(freshOcr);
+      record(id,[],valid?'measured':'blocked',valid?'nieuwe-browsermeting-op-synthetische-etiketten':
+        'nieuwe-browsermeting-ontbreekt-of-ongeldig',valid?{...freshOcr,scope:'synthetic-desktop'}:{});
+      continue;
+    }
     const r=receipts?.[id];
     record(id,[],isReceipt(r,file)?'measured':'blocked',isReceipt(r,file)?
       'eerder-gemeten-geen-nieuwe-inferentie':'meetbewijs-ontbreekt-of-ongeldig',
@@ -65,13 +81,15 @@ export function measure({core,pack,revision,readBytes=read,runSourceTests}) {
 }
 
 if (process.argv[1] && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const [basis,revision,output]=process.argv.slice(2);
+  const [basis,revision,output,freshPath]=process.argv.slice(2);
   if(!basis||!output)throw Error('Gebruik: node workbench/chain.mjs EAIWORK_CHECKOUT WEBSITE_COMMIT RESULTAAT_JSON');
   const core=await import(pathToFileURL(resolve(basis,'packages/core/src/index.ts')));
   const pack=JSON.parse(read('pack.json'));
   const checkout=spawnSync('git',['-C',basis,'rev-parse','HEAD'],{encoding:'utf8'});
   assert.equal(checkout.stdout?.trim(),pinned,'Onverwachte EAIwork-revisie.');
-  const report=measure({core,pack,revision,runSourceTests:()=>spawnSync(process.execPath,[
+  let freshOcr;
+  if(freshPath)try{freshOcr=JSON.parse(readFileSync(freshPath,'utf8'));}catch{freshOcr=null;}
+  const report=measure({core,pack,revision,freshOcr,runSourceTests:()=>spawnSync(process.execPath,[
     '--test',fileURLToPath(new URL('source-admission.test.mjs',worktree))
   ],{timeout:15000}).status===0});
   writeFileSync(output,JSON.stringify(report,null,2)+'\n');
