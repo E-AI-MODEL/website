@@ -2948,6 +2948,8 @@ CLOUDFLARE_ANALYTICS_EXCLUDED = {
     "leif", "houseoftalents", "admin", "beheer", "login", "logout",
     "auth", "private", "backoffice", "account", "accounts", "profile",
     "profiel", "continue", "multitenant", "dossier", "html-galerij",
+    # Productscan processes photos locally and does not use either site tracker.
+    "productscan",
 }
 
 
