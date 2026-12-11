@@ -34,9 +34,9 @@ function pooled(outputs,mask){
 }
 const similarity=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 
-export function createE5QuestionModel(resolveInput,variant){
+export function createE5QuestionModel(resolveInput,variant,onSyntheticScores){
   let passages;
-  return createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,async score({ids,resolved,tokenize,model,ort}){
+  return createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,onSyntheticScores,async score({ids,resolved,tokenize,model,ort}){
     async function encode(strings){
       const inputs=tokenize(strings,{padding:true,truncation:true,max_length:128,return_token_type_ids:true});
       const feed=Object.fromEntries(model.inputNames.map(name=>{

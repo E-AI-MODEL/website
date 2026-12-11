@@ -27,7 +27,7 @@ export function createPinnedQuestionModel(resolveInput) {
   return createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score:scorePairs});
 }
 
-export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score}) {
+export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cacheName,score,onSyntheticScores}) {
   if(typeof resolveInput!=='function')throw new TypeError('Lokale invoerresolver vereist');
   async function prepare({signal},allowDownload) {
     const cache=await caches.open(cacheName), payload=Object.create(null);
@@ -67,6 +67,7 @@ export function createVerifiedQuestionModel(resolveInput,{assets,assetPrefix,cac
         const scores=await score({ids,resolved,tokenize,model,ort});
         if(!Array.isArray(scores))return null;
         if(scores.length!==ids.length||scores.some(x=>!Number.isFinite(x)))return null;
+        if(onSyntheticScores)onSyntheticScores(ids.map((id,i)=>[id,scores[i]]));
         return [...ids].sort((a,b)=>scores[ids.indexOf(b)]-scores[ids.indexOf(a)]);
       },
       release:()=>model.release()
