@@ -4,8 +4,12 @@ cd "$(dirname "$0")"
 model="${1:-}"
 case "$model" in qwen|qwen35|euro|e5|vision|ocr-only) ;; *) echo "Gebruik: bash prepare.sh qwen|qwen35|euro|e5|vision|ocr-only" >&2; exit 2;; esac
 export npm_config_cache="${npm_config_cache:-${TMPDIR:-/tmp}/productscan-npm}"
-npm install --ignore-scripts --no-save @huggingface/transformers@3.8.1 @wllama/wllama@4.0.0 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @zxing/library@0.21.3 esbuild@0.25.0
-node_modules/.bin/esbuild node_modules/@huggingface/transformers/dist/transformers.web.js --bundle --platform=browser --format=esm --outfile=transformers-local.mjs
+if [[ "$model" == "ocr-only" ]]; then
+  npm install --prefix "$PWD" --ignore-scripts --no-save tesseract.js@6.0.1 tesseract.js-core@6.0.0 @zxing/library@0.21.3 esbuild@0.25.0
+else
+  npm install --prefix "$PWD" --ignore-scripts --no-save @huggingface/transformers@3.8.1 @wllama/wllama@4.0.0 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @zxing/library@0.21.3 esbuild@0.25.0
+  node_modules/.bin/esbuild node_modules/@huggingface/transformers/dist/transformers.web.js --bundle --platform=browser --format=esm --outfile=transformers-local.mjs
+fi
 node_modules/.bin/esbuild barcode-scan.mjs --bundle --platform=browser --format=esm --outfile=barcode-local.mjs
 python3 - "$model" <<'PY'
 import concurrent.futures, hashlib, json, os, pathlib, subprocess, sys

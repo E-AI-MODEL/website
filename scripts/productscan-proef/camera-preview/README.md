@@ -1,18 +1,16 @@
-# Camera-interface: besloten proef
 
-Als barcode en variantnaam in één foto leesbaar zijn, gaat de gebruiker direct naar de vragen. Herkent de proef alleen de voorkant, dan toont ze de herkende naam en één vervolgknop, geen vragen die nog niets kunnen beantwoorden. Het vervolg gebruikt één nieuwe foto met barcode en variantnaam. De eerder herkende naam telt nooit als bewijs bij de tweede scan. De camera-adapters werken lokaal; de vaste bronlijst wordt op hetzelfde domein gelezen zonder product-, foto- of gebruikersinformatie in het verzoek. Er is hier nog geen bijbehorende modeldownloadknop: de modellen draaien in de afzonderlijke browserproef, want er is nog geen winnaar.
+## Afgebakende bundel voor een besloten toestelproef
 
-De meegeleverde catalogus is leeg. Testgegevens horen alleen in een isolatiekopie en zijn geen productgegevens. Laat `barcode-local.mjs` en de OCR-bestanden voorbereiden via `../browser-lab/prepare.sh ocr-only`. Serveer op de proefserver met `connect-src 'self'`; gebruik geen publieke uitrol voor dit concept. De publieke Robijn-afbeelding is niet in Git opgeslagen.
+Serveer niet de hele werkmap. Maak een nieuwe doelmap met alleen de interface, twee lokale herkenners en de lege productlijst:
 
-## Getest op desktop-Chromium 158
+```sh
+bash browser-lab/prepare.sh ocr-only
+node camera-preview/make-preview-bundle.mjs /pad/naar/nieuwe-proefmap
+node camera-preview/bundle-browser-probe.mjs /pad/naar/nieuwe-proefmap
+```
 
-Op 390 en 1280 pixels daadwerkelijk doorgeklikt. Zonder leesbare barcode geeft de echte Robijn-voorkant geen vragen. Met een volledig fictieve heldere EAN- en etiketfixture opent de tikvraag de goedgekeurde fictieve bron. Nadat de aparte bronlijst is bijgewerkt, weigert dezelfde reeds geopende sessie een nieuwe tik en verwijdert ze de vragen. Beide maten: nul externe HTTP-verzoeken en nul verzoeken met een body gemeten. Dit zijn geen telefoontoetsen en geen controle van echte inhoudelijke productantwoorden.
+Voer dit uit vanuit `scripts/productscan-proef`. De laatste regel gebruikt Playwright en `@sparticuz/chromium`, zoals de eerdere browsertests. De doelmap bevat geen foto's, modelgewichten voor vraagselectie, ruwe projectmetingen of echte productantwoorden. Het manifest bevat grootte en SHA-256 per bestand. De OCR-voorbereiding gebruikt de eigen map voor npm en installeert geen taalmodelbibliotheek in `ocr-only`-modus.
 
-Claude deed een onafhankelijke beoordeling met samenvattingen van de broncode, niet met volledige bron of browserbewijs. De controle dat een ingetrokken bundel in een warme sessie nog kon gelden tot zijn afloopdatum is als concrete regressie verwerkt: de vaste bronlijst wordt vóór het tonen van vragen en bij de tik gecontroleerd. De twee adapters krijgen dezelfde onveranderlijke beeldopname; conflicterende varianttekst weigert. Een SHA-256-check is geen vervanging van bronbeoordeling of een gemeten privacycontrole. 
+De gebouwde bundel bevatte 19 runtime- en licentiebestanden (17.873.774 bytes, exclusief het manifest). Chromium 158.0.8127.0 gebruikte twaalf verschillende bestanden voor de eerste geslaagde OCR-leesproef en het scannen van een fictieve EAN. Daarbij waren de OCR en barcodelezer echt, de twee afbeeldingen door de test gegenereerd. Het model was niet aangesloten. De herkenbare voorkant opende alleen de vervolgstap en de leesbare onbekende barcode gaf geen antwoord. Geen onverwacht netwerkverzoek. De loopback-test serveert uitsluitend bestanden uit het manifest en weigert queryparameters en bodies; het is geen hostconfiguratie voor productie.
 
-
-## Eén foto waar het kan
-
-`flow-probe.mjs` doorloopt op desktop-Chromium de bediening op 390 en 1280 pixels. Per breedte: direct van één foto naar het bronantwoord, intrekking bij een nieuwe tik, alleen een vervolgknop bij herkenning van de voorkant, opnieuw scannen, afwijkende variantnaam en onbekende barcode. Alle twaalf scenario's slaagden, zonder onverwachte HTTP-verzoeken of browserfouten.
-
-Draai `node scripts/productscan-proef/camera-preview/flow-probe.mjs` met dezelfde Playwright- en Chromium-afhankelijkheden als in het rankinglab. De tests voeren de echte interface en broncontrole uit, maar vervangen de twee herkenners en catalogus door testdubbels. De test meet dus geen cameratoegang, daadwerkelijke herkenning, snelheid op een telefoon of privacy van een echt model. Er is niets aan de live site gewijzigd.
+Voor fysieke telefoons is nog een afgeschermde HTTPS-host nodig. Controleer zonder sessie niet alleen de HTML, maar ook elke runtime-URL en de bronlijst. De lege bundel is geschikt voor een technische foto-, barcode- en OCR-proef, niet voor een inhoudelijke productproef. Let op: een toegangslaag die voor de bronlijst een sessiecookie vereist, is niet zonder meer compatibel. De productieachtige bronlezer stuurt bij `approved.json` bewust geen cookies en volgt geen redirects. Maak die lijst daarom niet openbaar als noodoplossing. Voor een inhoudelijke besloten proef moet vooraf worden getest hoe die broncontrole onder de toegangslaag werkt.
