@@ -12,3 +12,25 @@ test('gokwerk, lage OCR-zekerheid, lookalikes, variantconflicten en geneesmiddel
   }
   assert.equal(classifyFront({text:'Robijn Color',confidence:64.9}).kind,'unknown');
 });
+
+test('Neutral toont uitsluitend een naam bij leesbare variantaanduiding',()=>{
+  for(const [text,label] of [
+    ['Neutral 0%\nColour Wash','Neutral Kleur'],
+    ['Neutral Vloeibaar Wasmiddel Kleur','Neutral Kleur'],
+    ['Neutral White Wash','Neutral Wit'],
+    ['Neutral Vloeibaar Wasmiddel Wit','Neutral Wit']
+  ]){
+    const value=classifyFront({text,confidence:91});
+    assert.deepEqual(value,{kind:'family',label,questions:[]});
+    assert.ok(Object.isFrozen(value)&&Object.isFrozen(value.questions));
+  }
+});
+test('neutral is geen variantbewijs bij één woord, tegenstrijdige tekst of afwijkende verpakking',()=>{
+  for(const text of ['Neutral', 'Neutral Vloeibaar Wasmiddel', 'NeutraI Colour Wash',
+    'Neutral Colour White Wash', 'Neutral White Wash Colour',
+    'Neutral Colour Wash White Wash', 'Neutral Robijn Colour Wash', 'Neutral Colour Wash navulling',
+    'Neutral White Wash wasverzachter','Neutral Colour Wash 500 mg']){
+    assert.equal(classifyFront({text,confidence:99}).kind,'unknown',text);
+  }
+  assert.equal(classifyFront({text:'Neutral Colour Wash',confidence:64.9}).kind,'unknown');
+});

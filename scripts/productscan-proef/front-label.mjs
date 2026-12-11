@@ -2,6 +2,10 @@ const known=Object.freeze({
   label:'Robijn Color',
   questions:Object.freeze(['kleurwas','temperatuur']),
 });
+const neutral = Object.freeze({
+  kleur:Object.freeze({kind:'family',label:'Neutral Kleur',questions:Object.freeze([])}),
+  wit:Object.freeze({kind:'family',label:'Neutral Wit',questions:Object.freeze([])}),
+});
 const unknown=reason=>Object.freeze({kind:'unknown',reason});
 const tokens=s=>s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
 
@@ -10,6 +14,17 @@ export function classifyFront(read){
   if(typeof read?.text!=='string'||read.text.length>400||!Number.isFinite(read.confidence)||read.confidence<65)return unknown('etiket-onleesbaar');
   const words=tokens(read.text);
   if(words.some(x=>['paracetamol','ibuprofen','aspirine','geneesmiddel','rvg'].includes(x))||/\b\d+\s*mg\b/iu.test(read.text))return unknown('geneesmiddelroute-gesloten');
+  // Volg bij twijfel geen productroute. Deze herkenning toont alleen een naam,
+  // geen GTIN, vraag, bron of toestemming om een antwoord te tonen.
+  if(words.includes('neutral')){
+    const has=(...phrase)=>words.some((_,i)=>phrase.every((w,j)=>words[i+j]===w));
+    const colour=has('colour','wash')||has('color','wash')||has('wasmiddel','kleur');
+    const white=has('white','wash')||has('wasmiddel','wit');
+    const other=words.some(w=>['robijn','black','zwart','wol','fine','wasverzachter','poeder','capsules','pods','refill','navulling'].includes(w));
+    if(other||colour===white||(colour&&words.some(w=>['wit','white'].includes(w)))||
+       (white&&words.some(w=>['kleur','colour','color'].includes(w))))return unknown('familie-onbekend');
+    return colour?neutral.kleur:neutral.wit;
+  }
   // Require adjacent exact evidence from one OCR pass; no guessing a blurry logo.
   const excluded=['morgenfris','zwitsal','wasverzachter','capsules','pods','black','wit'];
   if(words.some(w=>excluded.includes(w))||!words.some((w,i)=>w==='robijn'&&words[i+1]==='color'))return unknown('familie-onbekend');
