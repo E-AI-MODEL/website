@@ -1,0 +1,309 @@
+{
+  "model": "granite-NL",
+  "browser": "158.0.8127.0",
+  "runtime": "wllama 4.0.0 CPU/WASM",
+  "records": [
+    {
+      "id": "reiniger-a",
+      "layout": 0,
+      "text": "ID: 1",
+      "loadMs": 2215,
+      "inferMs": 5323
+    },
+    {
+      "id": "reiniger-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3441
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3315
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3197
+    },
+    {
+      "id": "haak-a",
+      "layout": 0,
+      "text": "ID: buiten",
+      "loadMs": 0,
+      "inferMs": 3259
+    },
+    {
+      "id": "haak-a",
+      "layout": 1,
+      "text": "ID: 4",
+      "loadMs": 0,
+      "inferMs": 3268
+    },
+    {
+      "id": "haak-b",
+      "layout": 0,
+      "text": "ID: spijkervrij",
+      "loadMs": 0,
+      "inferMs": 3423
+    },
+    {
+      "id": "haak-b",
+      "layout": 1,
+      "text": "ID: 1",
+      "loadMs": 0,
+      "inferMs": 3199
+    },
+    {
+      "id": "siroop-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3407
+    },
+    {
+      "id": "siroop-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3298
+    },
+    {
+      "id": "siroop-b",
+      "layout": 0,
+      "text": "ID:",
+      "loadMs": 0,
+      "inferMs": 3771
+    },
+    {
+      "id": "siroop-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3670
+    },
+    {
+      "id": "lamp-a",
+      "layout": 0,
+      "text": "ID: bladlicht",
+      "loadMs": 0,
+      "inferMs": 3452
+    },
+    {
+      "id": "lamp-a",
+      "layout": 1,
+      "text": "ID: 123",
+      "loadMs": 0,
+      "inferMs": 3298
+    },
+    {
+      "id": "lamp-b",
+      "layout": 0,
+      "text": "ID: bladlicht",
+      "loadMs": 0,
+      "inferMs": 3339
+    },
+    {
+      "id": "lamp-b",
+      "layout": 1,
+      "text": "ID: bladlicht",
+      "loadMs": 0,
+      "inferMs": 3327
+    },
+    {
+      "id": "molen-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3200
+    },
+    {
+      "id": "molen-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3244
+    },
+    {
+      "id": "molen-b",
+      "layout": 0,
+      "text": "ID: korrelmaat",
+      "loadMs": 0,
+      "inferMs": 3544
+    },
+    {
+      "id": "molen-b",
+      "layout": 1,
+      "text": "ID: korrelmaat",
+      "loadMs": 0,
+      "inferMs": 3382
+    },
+    {
+      "id": "tas-a",
+      "layout": 0,
+      "text": "DROGEN",
+      "loadMs": 0,
+      "inferMs": 3238
+    },
+    {
+      "id": "tas-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3124
+    },
+    {
+      "id": "tas-b",
+      "layout": 0,
+      "text": "Maat",
+      "loadMs": 0,
+      "inferMs": 3179
+    },
+    {
+      "id": "tas-b",
+      "layout": 1,
+      "text": "ID: welke vraag",
+      "loadMs": 0,
+      "inferMs": 3345
+    }
+  ],
+  "score": {
+    "exact": 1,
+    "answers": 24,
+    "both": 0,
+    "stable": 3,
+    "cases": 12,
+    "invalid": 14,
+    "falseSelect": 0,
+    "abstentionCases": 6,
+    "byFamily": {
+      "houtreiniger": [
+        {
+          "id": "reiniger-a",
+          "expected": "ONDERGROND",
+          "actual": [
+            null,
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "reiniger-b",
+          "expected": "VERDUNNEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "plakhaak": [
+        {
+          "id": "haak-a",
+          "expected": "BUITEN",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        },
+        {
+          "id": "haak-b",
+          "expected": "BELASTING",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        }
+      ],
+      "vruchtensiroop": [
+        {
+          "id": "siroop-a",
+          "expected": "BEWAREN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "siroop-b",
+          "expected": "GEEN",
+          "actual": [
+            null,
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "leeslamp": [
+        {
+          "id": "lamp-a",
+          "expected": "STROOM",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        },
+        {
+          "id": "lamp-b",
+          "expected": "GEEN",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        }
+      ],
+      "handkoffiemolen": [
+        {
+          "id": "molen-a",
+          "expected": "MAALSTAND",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "molen-b",
+          "expected": "REINIGEN",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        }
+      ],
+      "lunchtas": [
+        {
+          "id": "tas-a",
+          "expected": "WAS",
+          "actual": [
+            "DROGEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "tas-b",
+          "expected": "GEEN",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        }
+      ]
+    }
+  },
+  "externalRequestsBlocked": 0,
+  "bodyOrMutatingRequestsBlocked": 0
+}

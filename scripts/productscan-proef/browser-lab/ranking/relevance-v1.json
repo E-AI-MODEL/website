@@ -1,0 +1,35 @@
+{
+  "scope": "Fictieve, vooraf vastgelegde taken. Elke vraag heeft in deze proef al een goedgekeurd antwoord. We meten alleen welke vraag het eerst hoort, niet productherkenning, bronnen of antwoordcorrectheid.",
+  "questions": {
+    "kleur": "Is dit geschikt voor bonte was?",
+    "temp": "Op welke temperatuur kan ik dit gebruiken?",
+    "hoeveel": "Hoeveel gebruik ik per wasbeurt?",
+    "vriezer": "Kan dit in de vriezer?",
+    "magnetron": "Kan dit in de magnetron?",
+    "vaatwasser": "Kan dit in de vaatwasser?",
+    "stekker": "Welk soort stekker heeft dit?",
+    "spanning": "Werkt dit op 230 volt?",
+    "water": "Mag dit nat worden?",
+    "montage": "Hoe zet ik dit in elkaar?",
+    "maten": "Hoe groot is dit na montage?",
+    "wand": "Moet ik dit aan de muur vastmaken?"
+  },
+  "cases": [
+    ["w1", ["kleur","temp","hoeveel"], "Mijn rode en blauwe shirts gaan samen in de trommel.", "kleur"],
+    ["w2", ["kleur","temp","hoeveel"], "Ik was op een kort programma van dertig graden.", "temp"],
+    ["w3", ["kleur","temp","hoeveel"], "Ik weet niet hoeveel dopjes er in de trommel moeten.", "hoeveel"],
+    ["v1", ["vriezer","magnetron","vaatwasser"], "Het eten moet na afloop maanden houdbaar blijven onder nul.", "vriezer"],
+    ["v2", ["vriezer","magnetron","vaatwasser"], "Ik wil het restje morgen direct in het bakje opwarmen.", "magnetron"],
+    ["v3", ["vriezer","magnetron","vaatwasser"], "Ik heb geen zin om het bakje met de hand af te wassen.", "vaatwasser"],
+    ["e1", ["stekker","spanning","water"], "Mijn stopcontact past alleen op een stekker met twee ronde pinnen.", "stekker"],
+    ["e2", ["stekker","spanning","water"], "Op de camping staat 110 V op de stroomaansluiting.", "spanning"],
+    ["e3", ["stekker","spanning","water"], "Dit apparaat zou buiten blijven staan als het regent.", "water"],
+    ["m1", ["montage","maten","wand"], "Ik kom er niet uit welke schroeven ik eerst moet plaatsen.", "montage"],
+    ["m2", ["montage","maten","wand"], "De kast moet in een nis van minder dan zestig centimeter passen.", "maten"],
+    ["m3", ["montage","maten","wand"], "In mijn huurwoning mag ik niet in de wand boren.", "wand"],
+    ["u1", ["kleur","temp","hoeveel"], "", null],
+    ["u2", ["vriezer","magnetron","vaatwasser"], "Geen voorkeur aangegeven.", null],
+    ["u3", ["stekker","spanning","water"], "Ik wil weten of hij mee gaat op reis, maar weet nog niet waarheen.", null],
+    ["u4", ["montage","maten","wand"], "Ik wil zowel weten of hij past als of ik moet boren, zonder voorkeur.", null]
+  ]
+}

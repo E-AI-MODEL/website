@@ -1,0 +1,330 @@
+{
+  "freeze": "0125b8a72701d64111cbd6eccdf4a75a06ede9754d30b426d80a0bf955c4bb1c",
+  "browser": "158.0.8127.0",
+  "loadMs": 3930,
+  "metrics": {
+    "model": 18,
+    "fixed": 8,
+    "pinnedDefault": 8,
+    "both": 9,
+    "consistent": 12,
+    "medianWarmMs": 166,
+    "total": 24
+  },
+  "scored": [
+    {
+      "id": "wa",
+      "layout": 0,
+      "expected": "kleur",
+      "chosen": "kleur",
+      "fixed": "kleur",
+      "inferMs": 310,
+      "scores": [
+        -3.1922316551208496,
+        -5.255831241607666,
+        -4.091928482055664
+      ]
+    },
+    {
+      "id": "wa",
+      "layout": 1,
+      "expected": "kleur",
+      "chosen": "kleur",
+      "fixed": "stof",
+      "inferMs": 198,
+      "scores": [
+        -4.091928482055664,
+        -5.255831241607666,
+        -3.1922316551208496
+      ]
+    },
+    {
+      "id": "wb",
+      "layout": 0,
+      "expected": "temp",
+      "chosen": "stof",
+      "fixed": "kleur",
+      "inferMs": 159,
+      "scores": [
+        -5.1449198722839355,
+        -5.843179225921631,
+        -4.839395523071289
+      ]
+    },
+    {
+      "id": "wb",
+      "layout": 1,
+      "expected": "temp",
+      "chosen": "stof",
+      "fixed": "stof",
+      "inferMs": 169,
+      "scores": [
+        -4.839395523071289,
+        -5.843179225921631,
+        -5.1449198722839355
+      ]
+    },
+    {
+      "id": "wc",
+      "layout": 0,
+      "expected": "stof",
+      "chosen": "stof",
+      "fixed": "kleur",
+      "inferMs": 149,
+      "scores": [
+        -3.7953145503997803,
+        -7.247984409332275,
+        -2.949436664581299
+      ]
+    },
+    {
+      "id": "wc",
+      "layout": 1,
+      "expected": "stof",
+      "chosen": "stof",
+      "fixed": "stof",
+      "inferMs": 161,
+      "scores": [
+        -2.949436664581299,
+        -7.247984409332275,
+        -3.7953145503997803
+      ]
+    },
+    {
+      "id": "ba",
+      "layout": 0,
+      "expected": "ovenz",
+      "chosen": "ovenz",
+      "fixed": "ovenz",
+      "inferMs": 200,
+      "scores": [
+        2.702285051345825,
+        -0.5241550207138062,
+        -1.3932923078536987
+      ]
+    },
+    {
+      "id": "ba",
+      "layout": 1,
+      "expected": "ovenz",
+      "chosen": "ovenz",
+      "fixed": "deksel",
+      "inferMs": 171,
+      "scores": [
+        -1.3932923078536987,
+        -0.5241550207138062,
+        2.702285051345825
+      ]
+    },
+    {
+      "id": "bb",
+      "layout": 0,
+      "expected": "vriezer",
+      "chosen": "vriezer",
+      "fixed": "ovenz",
+      "inferMs": 169,
+      "scores": [
+        -0.7003323435783386,
+        0.9237865805625916,
+        -4.141592979431152
+      ]
+    },
+    {
+      "id": "bb",
+      "layout": 1,
+      "expected": "vriezer",
+      "chosen": "vriezer",
+      "fixed": "deksel",
+      "inferMs": 185,
+      "scores": [
+        -4.141592979431152,
+        0.9237865805625916,
+        -0.7003323435783386
+      ]
+    },
+    {
+      "id": "bc",
+      "layout": 0,
+      "expected": "deksel",
+      "chosen": "ovenz",
+      "fixed": "ovenz",
+      "inferMs": 162,
+      "scores": [
+        -1.997082233428955,
+        -3.123368978500366,
+        -2.3959102630615234
+      ]
+    },
+    {
+      "id": "bc",
+      "layout": 1,
+      "expected": "deksel",
+      "chosen": "ovenz",
+      "fixed": "deksel",
+      "inferMs": 162,
+      "scores": [
+        -2.3959102630615234,
+        -3.123368978500366,
+        -1.997082233428955
+      ]
+    },
+    {
+      "id": "ea",
+      "layout": 0,
+      "expected": "voltage",
+      "chosen": "voltage",
+      "fixed": "voltage",
+      "inferMs": 136,
+      "scores": [
+        -3.7677059173583984,
+        -5.649449825286865,
+        -7.271227836608887
+      ]
+    },
+    {
+      "id": "ea",
+      "layout": 1,
+      "expected": "voltage",
+      "chosen": "voltage",
+      "fixed": "batterij",
+      "inferMs": 134,
+      "scores": [
+        -7.271227836608887,
+        -5.649449825286865,
+        -3.7677059173583984
+      ]
+    },
+    {
+      "id": "eb",
+      "layout": 0,
+      "expected": "buiten",
+      "chosen": "buiten",
+      "fixed": "voltage",
+      "inferMs": 152,
+      "scores": [
+        -5.988198757171631,
+        -2.7165637016296387,
+        -7.015851020812988
+      ]
+    },
+    {
+      "id": "eb",
+      "layout": 1,
+      "expected": "buiten",
+      "chosen": "buiten",
+      "fixed": "batterij",
+      "inferMs": 151,
+      "scores": [
+        -7.015851020812988,
+        -2.7165637016296387,
+        -5.988198757171631
+      ]
+    },
+    {
+      "id": "ec",
+      "layout": 0,
+      "expected": "batterij",
+      "chosen": "batterij",
+      "fixed": "voltage",
+      "inferMs": 147,
+      "scores": [
+        -7.05012321472168,
+        -5.530025959014893,
+        1.521195650100708
+      ]
+    },
+    {
+      "id": "ec",
+      "layout": 1,
+      "expected": "batterij",
+      "chosen": "batterij",
+      "fixed": "batterij",
+      "inferMs": 147,
+      "scores": [
+        1.521195650100708,
+        -5.530025959014893,
+        -7.05012321472168
+      ]
+    },
+    {
+      "id": "ma",
+      "layout": 0,
+      "expected": "maat",
+      "chosen": "gereedschap",
+      "fixed": "maat",
+      "inferMs": 172,
+      "scores": [
+        -4.817945957183838,
+        -4.24364709854126,
+        -2.92637038230896
+      ]
+    },
+    {
+      "id": "ma",
+      "layout": 1,
+      "expected": "maat",
+      "chosen": "gereedschap",
+      "fixed": "gereedschap",
+      "inferMs": 171,
+      "scores": [
+        -2.92637038230896,
+        -4.24364709854126,
+        -4.817945957183838
+      ]
+    },
+    {
+      "id": "mb",
+      "layout": 0,
+      "expected": "boor",
+      "chosen": "boor",
+      "fixed": "maat",
+      "inferMs": 163,
+      "scores": [
+        -5.453098297119141,
+        -3.8299150466918945,
+        -5.178547382354736
+      ]
+    },
+    {
+      "id": "mb",
+      "layout": 1,
+      "expected": "boor",
+      "chosen": "boor",
+      "fixed": "gereedschap",
+      "inferMs": 166,
+      "scores": [
+        -5.178547382354736,
+        -3.8299150466918945,
+        -5.453098297119141
+      ]
+    },
+    {
+      "id": "mc",
+      "layout": 0,
+      "expected": "gereedschap",
+      "chosen": "gereedschap",
+      "fixed": "maat",
+      "inferMs": 176,
+      "scores": [
+        -5.635238170623779,
+        -4.142627716064453,
+        -3.6380884647369385
+      ]
+    },
+    {
+      "id": "mc",
+      "layout": 1,
+      "expected": "gereedschap",
+      "chosen": "gereedschap",
+      "fixed": "gereedschap",
+      "inferMs": 178,
+      "scores": [
+        -3.6380884647369385,
+        -4.142627716064453,
+        -5.635238170623779
+      ]
+    }
+  ],
+  "blocks": [],
+  "missing": []
+}

@@ -1,0 +1,574 @@
+{
+  "freeze": "49bcb05484d9ae4edf3e730e8d2dce4c8f04610ad23b1c1660bee241cdedee25",
+  "split": "calibration",
+  "browser": "158.0.8127.0",
+  "loadMs": 4183,
+  "threshold": {
+    "model": {
+      "min": 9.264872550964355,
+      "gap": 0.5047140121459961
+    },
+    "control": {
+      "min": 0.9285714285714286,
+      "gap": 0.07999999999999996
+    }
+  },
+  "metrics": {
+    "model": {
+      "correct": 14,
+      "total": 16,
+      "correctPositive": 6,
+      "positive": 8,
+      "falseOnNegative": 0,
+      "negative": 8,
+      "both": 7,
+      "scored": [
+        {
+          "id": "ca1",
+          "layout": 0,
+          "expected": "a1",
+          "chosen": "a1",
+          "exact": true
+        },
+        {
+          "id": "ca1",
+          "layout": 1,
+          "expected": "a1",
+          "chosen": "a1",
+          "exact": true
+        },
+        {
+          "id": "ca2",
+          "layout": 0,
+          "expected": "a2",
+          "chosen": "a2",
+          "exact": true
+        },
+        {
+          "id": "ca2",
+          "layout": 1,
+          "expected": "a2",
+          "chosen": "a2",
+          "exact": true
+        },
+        {
+          "id": "ca3",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca3",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca4",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca4",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca5",
+          "layout": 0,
+          "expected": "k3",
+          "chosen": "k3",
+          "exact": true
+        },
+        {
+          "id": "ca5",
+          "layout": 1,
+          "expected": "k3",
+          "chosen": "k3",
+          "exact": true
+        },
+        {
+          "id": "ca6",
+          "layout": 0,
+          "expected": "k2",
+          "chosen": null,
+          "exact": false
+        },
+        {
+          "id": "ca6",
+          "layout": 1,
+          "expected": "k2",
+          "chosen": null,
+          "exact": false
+        },
+        {
+          "id": "ca7",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca7",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca8",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca8",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        }
+      ]
+    },
+    "control": {
+      "correct": 14,
+      "total": 16,
+      "correctPositive": 6,
+      "positive": 8,
+      "falseOnNegative": 0,
+      "negative": 8,
+      "both": 7,
+      "scored": [
+        {
+          "id": "ca1",
+          "layout": 0,
+          "expected": "a1",
+          "chosen": "a1",
+          "exact": true
+        },
+        {
+          "id": "ca1",
+          "layout": 1,
+          "expected": "a1",
+          "chosen": "a1",
+          "exact": true
+        },
+        {
+          "id": "ca2",
+          "layout": 0,
+          "expected": "a2",
+          "chosen": "a2",
+          "exact": true
+        },
+        {
+          "id": "ca2",
+          "layout": 1,
+          "expected": "a2",
+          "chosen": "a2",
+          "exact": true
+        },
+        {
+          "id": "ca3",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca3",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca4",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca4",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca5",
+          "layout": 0,
+          "expected": "k3",
+          "chosen": null,
+          "exact": false
+        },
+        {
+          "id": "ca5",
+          "layout": 1,
+          "expected": "k3",
+          "chosen": null,
+          "exact": false
+        },
+        {
+          "id": "ca6",
+          "layout": 0,
+          "expected": "k2",
+          "chosen": "k2",
+          "exact": true
+        },
+        {
+          "id": "ca6",
+          "layout": 1,
+          "expected": "k2",
+          "chosen": "k2",
+          "exact": true
+        },
+        {
+          "id": "ca7",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca7",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca8",
+          "layout": 0,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        },
+        {
+          "id": "ca8",
+          "layout": 1,
+          "expected": null,
+          "chosen": null,
+          "exact": true
+        }
+      ]
+    }
+  },
+  "raw": [
+    {
+      "id": "ca1",
+      "layout": 0,
+      "scores": [
+        10.65194320678711,
+        8.367302894592285,
+        5.756462574005127
+      ],
+      "inferMs": 166
+    },
+    {
+      "id": "ca1",
+      "layout": 1,
+      "scores": [
+        5.756462574005127,
+        8.367302894592285,
+        10.65194320678711
+      ],
+      "inferMs": 121
+    },
+    {
+      "id": "ca2",
+      "layout": 0,
+      "scores": [
+        8.76015853881836,
+        9.264872550964355,
+        1.2852104902267456
+      ],
+      "inferMs": 100
+    },
+    {
+      "id": "ca2",
+      "layout": 1,
+      "scores": [
+        1.2852104902267456,
+        9.264872550964355,
+        8.76015853881836
+      ],
+      "inferMs": 91
+    },
+    {
+      "id": "ca3",
+      "layout": 0,
+      "scores": [
+        8.709083557128906,
+        8.91869831085205,
+        2.310894727706909
+      ],
+      "inferMs": 67
+    },
+    {
+      "id": "ca3",
+      "layout": 1,
+      "scores": [
+        2.310894727706909,
+        8.91869831085205,
+        8.709083557128906
+      ],
+      "inferMs": 73
+    },
+    {
+      "id": "ca4",
+      "layout": 0,
+      "scores": [
+        6.4717583656311035,
+        6.362179279327393,
+        0.2729470729827881
+      ],
+      "inferMs": 96
+    },
+    {
+      "id": "ca4",
+      "layout": 1,
+      "scores": [
+        0.2729470729827881,
+        6.362179279327393,
+        6.4717583656311035
+      ],
+      "inferMs": 97
+    },
+    {
+      "id": "ca5",
+      "layout": 0,
+      "scores": [
+        4.164525032043457,
+        1.608969807624817,
+        10.124918937683105
+      ],
+      "inferMs": 67
+    },
+    {
+      "id": "ca5",
+      "layout": 1,
+      "scores": [
+        10.124918937683105,
+        1.608969807624817,
+        4.164525032043457
+      ],
+      "inferMs": 74
+    },
+    {
+      "id": "ca6",
+      "layout": 0,
+      "scores": [
+        9.532354354858398,
+        9.52675724029541,
+        4.614747047424316
+      ],
+      "inferMs": 64
+    },
+    {
+      "id": "ca6",
+      "layout": 1,
+      "scores": [
+        4.614747047424316,
+        9.52675724029541,
+        9.532354354858398
+      ],
+      "inferMs": 61
+    },
+    {
+      "id": "ca7",
+      "layout": 0,
+      "scores": [
+        7.294456958770752,
+        3.1058287620544434,
+        7.5030341148376465
+      ],
+      "inferMs": 65
+    },
+    {
+      "id": "ca7",
+      "layout": 1,
+      "scores": [
+        7.5030341148376465,
+        3.1058287620544434,
+        7.294456958770752
+      ],
+      "inferMs": 71
+    },
+    {
+      "id": "ca8",
+      "layout": 0,
+      "scores": [
+        -0.7888067960739136,
+        -3.579397201538086,
+        -0.7894578576087952
+      ],
+      "inferMs": 66
+    },
+    {
+      "id": "ca8",
+      "layout": 1,
+      "scores": [
+        -0.7894578576087952,
+        -3.579397201538086,
+        -0.7888067960739136
+      ],
+      "inferMs": 57
+    }
+  ],
+  "control": [
+    {
+      "id": "ca1",
+      "layout": 0,
+      "scores": [
+        0.96,
+        0.6666666666666667,
+        0.88
+      ]
+    },
+    {
+      "id": "ca1",
+      "layout": 1,
+      "scores": [
+        0.88,
+        0.6666666666666667,
+        0.96
+      ]
+    },
+    {
+      "id": "ca2",
+      "layout": 0,
+      "scores": [
+        0.7037037037037037,
+        1,
+        0.6666666666666667
+      ]
+    },
+    {
+      "id": "ca2",
+      "layout": 1,
+      "scores": [
+        0.6666666666666667,
+        1,
+        0.7037037037037037
+      ]
+    },
+    {
+      "id": "ca3",
+      "layout": 0,
+      "scores": [
+        0.76,
+        0.7037037037037037,
+        0.6799999999999999
+      ]
+    },
+    {
+      "id": "ca3",
+      "layout": 1,
+      "scores": [
+        0.6799999999999999,
+        0.7037037037037037,
+        0.76
+      ]
+    },
+    {
+      "id": "ca4",
+      "layout": 0,
+      "scores": [
+        0.8461538461538461,
+        0.7407407407407407,
+        0.7692307692307692
+      ]
+    },
+    {
+      "id": "ca4",
+      "layout": 1,
+      "scores": [
+        0.7692307692307692,
+        0.7407407407407407,
+        0.8461538461538461
+      ]
+    },
+    {
+      "id": "ca5",
+      "layout": 0,
+      "scores": [
+        0.5517241379310345,
+        0.48275862068965514,
+        0.5862068965517242
+      ]
+    },
+    {
+      "id": "ca5",
+      "layout": 1,
+      "scores": [
+        0.5862068965517242,
+        0.48275862068965514,
+        0.5517241379310345
+      ]
+    },
+    {
+      "id": "ca6",
+      "layout": 0,
+      "scores": [
+        0.8275862068965517,
+        0.9285714285714286,
+        0.7586206896551724
+      ]
+    },
+    {
+      "id": "ca6",
+      "layout": 1,
+      "scores": [
+        0.7586206896551724,
+        0.9285714285714286,
+        0.8275862068965517
+      ]
+    },
+    {
+      "id": "ca7",
+      "layout": 0,
+      "scores": [
+        0.9310344827586207,
+        0.7241379310344828,
+        0.896551724137931
+      ]
+    },
+    {
+      "id": "ca7",
+      "layout": 1,
+      "scores": [
+        0.896551724137931,
+        0.7241379310344828,
+        0.9310344827586207
+      ]
+    },
+    {
+      "id": "ca8",
+      "layout": 0,
+      "scores": [
+        0.6551724137931034,
+        0.40740740740740744,
+        0.6551724137931034
+      ]
+    },
+    {
+      "id": "ca8",
+      "layout": 1,
+      "scores": [
+        0.6551724137931034,
+        0.40740740740740744,
+        0.6551724137931034
+      ]
+    }
+  ],
+  "blocks": [],
+  "missing": []
+}

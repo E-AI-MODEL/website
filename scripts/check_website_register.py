@@ -48,6 +48,17 @@ def all_html(root: Path) -> set[str]:
     }
 
 
+def website_fixture_files(root: Path) -> set[str]:
+    """Inventory HTML under the two Productscan labs without declaring public URLs."""
+    fixtures = load(root / "catalog/website-test-fixtures.json")
+    pattern = r"scripts/(?:productscan-proef|schapcheck-proef)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+[.]html"
+    if not isinstance(fixtures, list) or not all(
+        isinstance(p, str) and re.fullmatch(pattern, p) for p in fixtures
+    ) or len(fixtures) != len(set(fixtures)):
+        raise ValueError("HTML-proefregister: verwacht unieke paden binnen de twee proefmappen")
+    return set(fixtures)
+
+
 def extract_physics(root: Path) -> set[str]:
     content = read(root / "content/science-observatory/labs/natuurkunde.html")
     head, separator, _ = content.partition("const labSpecs = [")
@@ -358,7 +369,12 @@ def check(root: Path, register: dict, taxonomy: dict) -> list[str]:
     except OSError as exc:
         errors.append(f"Sitemap: bestand niet leesbaar: {exc}")
 
-    actual_page_files = visible_pages(root)
+    try:
+        fixture_files = website_fixture_files(root)
+    except (OSError, ValueError) as exc:
+        errors.append(f"HTML-proefregister: {exc}")
+        fixture_files = set()
+    actual_page_files = visible_pages(root) - fixture_files
     registered_page_files = {p["file"] for p in pages if p.get("file")}
     if actual_page_files != registered_page_files:
         errors.append("Pagina-inventaris wijkt af; niet opgenomen: "
@@ -366,7 +382,10 @@ def check(root: Path, register: dict, taxonomy: dict) -> list[str]:
                       + "; niet meer gevonden: " + repr(sorted(registered_page_files - actual_page_files)))
 
     actual_html_files = all_html(root)
-    tracked_html_files = registered_page_files | {s["path"] for s in sources}
+    registered_sources = {s["path"] for s in sources}
+    if fixture_files & (registered_page_files | registered_sources):
+        errors.append("HTML-proefregister: proefbestand dubbel geregistreerd als websitebestand")
+    tracked_html_files = registered_page_files | registered_sources | fixture_files
     if actual_html_files != tracked_html_files:
         errors.append("HTML-inventaris wijkt af; niet opgenomen: "
                       + repr(sorted(actual_html_files - tracked_html_files))

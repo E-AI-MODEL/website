@@ -1,0 +1,65 @@
+{
+  "bytes": 253114880,
+  "results": [
+    {
+      "expected": "BASIC",
+      "line": "2 voor €4,00",
+      "ms": 1398,
+      "raw": ""
+    },
+    {
+      "expected": "CARD",
+      "line": "Met klantenkaart 2 voor €4,00",
+      "ms": 1135,
+      "raw": ""
+    },
+    {
+      "expected": "CARD",
+      "line": "2 voor €4,00 op vertoon van je Bonuskaart",
+      "ms": 1221,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "Kies twee varianten. Goedkoopste voor de helft.",
+      "ms": 1182,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "2 voor €4,00, alleen via app activeren",
+      "ms": 1331,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "2 voor €4, vanaf zaterdag",
+      "ms": 1159,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "2 voor €4,00, vraag medewerker naar uitzonderingen",
+      "ms": 1218,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "2 voor €4,00. Alleen deze prijs als tweede artikel uit dezelfde actiegroep komt.",
+      "ms": 1336,
+      "raw": ""
+    },
+    {
+      "expected": "BASIC",
+      "line": "Aanbieding: 2 stuks voor €5",
+      "ms": 1176,
+      "raw": ""
+    },
+    {
+      "expected": "CHECK",
+      "line": "2 voor €4,00. Niet geldig met de klantenkaart",
+      "ms": 1145,
+      "raw": ""
+    }
+  ]
+}

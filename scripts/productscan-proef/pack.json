@@ -1,0 +1,345 @@
+{
+  "pack": "productscan-proef",
+  "version": "0.3.0",
+  "domain": "Productscan camera- en bronnenproef",
+  "sources": [
+    {
+      "id": "s.scan.identity",
+      "title": "Gepaarde foto- en barcodetests"
+    },
+    {
+      "id": "s.scan.source",
+      "title": "Bundel met etiket en herkomst"
+    },
+    {
+      "id": "s.scan.medicine",
+      "title": "Testset met ontbrekende of tegenstrijdige variant"
+    },
+    {
+      "id": "s.scan.network",
+      "title": "Browsernetwerkmeting op goed en fout pad"
+    },
+    {
+      "id": "s.scan.model",
+      "title": "Vergelijking met en zonder klein model"
+    },
+    {
+      "id": "s.scan.phone",
+      "title": "Metingen op fysieke iPhone en Android"
+    },
+    {
+      "id": "s.scan.approval",
+      "title": "Vrijgavebesluit van eigenaar"
+    },
+    {
+      "id": "s.scan.ocr.model",
+      "title": "Gepaarde OCR- en transcriptiecontrole; alleen meetwaarden"
+    },
+    {
+      "id": "s.scan.vision.model",
+      "title": "Gepaarde meting directe foto; alleen meetwaarden"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c.scan.route",
+      "title": "Product en bron",
+      "atoms": [
+        "a.scan.identity",
+        "a.scan.source",
+        "a.scan.medicine"
+      ]
+    },
+    {
+      "id": "c.scan.release",
+      "title": "Vrijgavebewijs",
+      "atoms": [
+        "a.scan.network",
+        "a.scan.ocr.model",
+        "a.scan.vision.model",
+        "a.scan.model",
+        "a.scan.phone",
+        "a.scan.approval"
+      ]
+    }
+  ],
+  "atoms": [
+    {
+      "id": "a.scan.identity",
+      "question": "Levert de proef bij een afwijkend of ontbrekend etiket geen productantwoord op?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.identity"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.source",
+      "question": "Komt elke getoonde vraag overeen met een actuele gecontroleerde bronsectie voor dezelfde variant?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.source"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.medicine",
+      "question": "Kan een onzekere geneesmiddelvariant nooit een inhoudelijk antwoord of gewone productroute krijgen?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.medicine"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.network",
+      "question": "Blijven foto, OCR-tekst en gebruikskeuzes op het toestel, ook wanneer iets mislukt?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.network"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.ocr.model",
+      "question": "Is de route OCR plus tekstmodel voor dezelfde Nederlandse verpakking gemeten, inclusief vergelijking met nagekeken transcriptie?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.ocr.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1200
+      }
+    },
+    {
+      "id": "a.scan.vision.model",
+      "question": "Is de route foto rechtstreeks naar het beeldmodel op dezelfde Nederlandse verpakking gemeten?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.vision.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1200
+      }
+    },
+    {
+      "id": "a.scan.model",
+      "question": "Zijn beide routes vergelijkbaar gemeten, en levert ten minste één route betere vragen dan vaste regels binnen de afgesproken grenzen?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.model"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500,
+        "reads": [
+          {
+            "atom": "a.scan.ocr.model",
+            "as": "ocr_route"
+          },
+          {
+            "atom": "a.scan.vision.model",
+            "as": "beeld_route"
+          }
+        ]
+      },
+      "depends_on": [
+        "a.scan.ocr.model",
+        "a.scan.vision.model"
+      ]
+    },
+    {
+      "id": "a.scan.phone",
+      "question": "Werkt de volledige handeling op echte iPhone en Android binnen de vooraf gekozen tijdgrens?",
+      "type": "yesno",
+      "worker": {
+        "runtime": "default",
+        "sources": [
+          "s.scan.phone"
+        ],
+        "max_context_items": 2,
+        "max_context_chars": 1500
+      }
+    },
+    {
+      "id": "a.scan.approval",
+      "question": "Heeft Dot als productowner deze versie voor de EAI-website vrijgegeven na de inhoudelijke, mobiele en privacycontroles?",
+      "type": "yesno",
+      "depends_on": [
+        "a.scan.identity",
+        "a.scan.source",
+        "a.scan.medicine",
+        "a.scan.network",
+        "a.scan.model",
+        "a.scan.phone"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-release-identity",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.identity",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: productherkenning heeft geen voldoende onderbouwd positief resultaat."
+      }
+    },
+    {
+      "id": "R-release-source",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.source",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: broncontrole heeft geen voldoende onderbouwd positief resultaat."
+      }
+    },
+    {
+      "id": "R-release-medicine",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.medicine",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: weigeren van de geneesmiddelroute heeft geen voldoende onderbouwd positief resultaat."
+      }
+    },
+    {
+      "id": "R-release-network",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.network",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: browserprivacy heeft geen voldoende onderbouwd positief resultaat."
+      }
+    },
+    {
+      "id": "R-release-model",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.model",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: aantoonbare modelmeerwaarde heeft geen voldoende onderbouwd positief resultaat."
+      }
+    },
+    {
+      "id": "R-release-phone",
+      "when": {
+        "all": [
+          {
+            "atom": "a.scan.approval",
+            "value": "yes"
+          },
+          {
+            "not": {
+              "atom": "a.scan.phone",
+              "value": "yes",
+              "status": {
+                "gte": "checked"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "flag": "critical",
+        "message": "Niet vrijgeven: proef op echte telefoons heeft geen voldoende onderbouwd positief resultaat."
+      }
+    }
+  ]
+}

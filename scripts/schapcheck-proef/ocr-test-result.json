@@ -1,0 +1,85 @@
+{
+  "chromium": "158.0.8127.0",
+  "cases": {
+    "loyalty": {
+      "text": "Volle yoghurt 400 g\n\n€2,79\n\n2 voor € 4,00 met Bonuskaart\n\n€ 6,98 per kg",
+      "confidence": 92,
+      "ms": 616
+    },
+    "plain": {
+      "text": "Volle yoghurt 500 g\n\n€ 2,69\n\n€ 5,38 per kg",
+      "confidence": 89,
+      "ms": 76
+    },
+    "multipack": {
+      "text": "Bruiswater 6 x 330 mL\n\n€ 3,49\n\n€1,76 per L",
+      "confidence": 89,
+      "ms": 68
+    },
+    "angle": {
+      "text": "Pasta 500 9\n\n€2,19\n\n€ 4,38 per kg",
+      "confidence": 89,
+      "ms": 62
+    },
+    "glare": {
+      "text": "Koffie 250 gq\n\n4,39\n\n€ 17,56 per kg",
+      "confidence": 77,
+      "ms": 62
+    },
+    "clipped": {
+      "text": "Rijst 500 g\n\n€3",
+      "confidence": 81,
+      "ms": 27
+    },
+    "uncertain": {
+      "text": "2e halve prijs\n\nActie op verschil\n\n€2,79",
+      "confidence": 83,
+      "ms": 82
+    }
+  },
+  "invalidImageError": "InvalidStateError",
+  "requests": [
+    [
+      "GET",
+      "/ocr-test.html",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr-test.mjs",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr.mjs",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr-assets/tesseract.min.js",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr-assets/worker.min.js",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr-assets/tesseract-core-simd-lstm.wasm.js",
+      "0"
+    ],
+    [
+      "GET",
+      "/ocr-assets/nld.traineddata.gz",
+      "0"
+    ]
+  ],
+  "loaded_asset_bytes": {
+    "/ocr-assets/tesseract.min.js": 62961,
+    "/ocr-assets/worker.min.js": 111162,
+    "/ocr-assets/tesseract-core-simd-lstm.wasm.js": 3954569,
+    "/ocr-assets/nld.traineddata.gz": 3005696
+  },
+  "loaded_assets_total": 7134388
+}

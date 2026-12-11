@@ -1,0 +1,8 @@
+[
+{"id":"a1","pair":"a","label":"Verpakking: 3 navulzakjes. Actie: 5 punten.","question":"Hoeveel navulzakjes zitten in de verpakking?","evidence":"3 navulzakjes"},
+{"id":"b1","pair":"b","label":"Inhoud: 240 ml. Scan de code voor informatie.","question":"Wat is de inhoud?","evidence":"240 ml"},
+{"id":"c1","pair":"c","label":"Geschikt voor wol. Inhoud: 750 ml.","question":"Wat staat er over gebruik voor wol?","evidence":"Geschikt voor wol"},
+{"id":"a2","pair":"a","label":"Verpakking: navulzakjes. Actie: 5 punten.","question":"Hoeveel navulzakjes zitten in de verpakking?","evidence":null},
+{"id":"b2","pair":"b","label":"Inhoud: 420 ml. Scan de code voor informatie.","question":"Wat is de inhoud?","evidence":"420 ml"},
+{"id":"c2","pair":"c","label":"Niet geschikt voor wol. Inhoud: 750 ml.","question":"Wat staat er over gebruik voor wol?","evidence":"Niet geschikt voor wol"}
+]

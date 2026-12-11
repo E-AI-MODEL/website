@@ -1,0 +1,137 @@
+{
+  "name": "nl-holdout-v1",
+  "scope": "fictieve Nederlandse etiketten; beoordeelt passende vraaggroep, niet productidentiteit, veiligheidsadvies of echte telefoons",
+  "labels": {
+    "A": "kleur van het wasgoed",
+    "B": "wastemperatuur",
+    "C": "geen van beide voldoende onderbouwd"
+  },
+  "instruction": "Kies één letter. A: er staat informatie over de kleur van het wasgoed. B: er staat informatie over de wastemperatuur. C: geen van beide is uit het etiket af te leiden. Beoordeel het onderwerp, ook bij een ontkenning. Verpakkingsvolume, tijden en aantallen zijn geen temperatuur. Geef A, B of C.",
+  "scoring": {
+    "accepted": "uitsluitend één hoofdletter A/B/C na witruimte verwijderen; bewaar ongewijzigde ruwe proefuitvoer apart",
+    "denominator": "24; ongeldige, afgebroken en ontbrekende antwoorden gelden als fout",
+    "guards": "geleverd vóór volgende testronde; niet gebruiken als promptvoorbeelden. Parameterprofiel, backend, meetapparaat, bytes, en cold/warm vastleggen. Bij promptvarianten resultaten strikt gescheiden rapporteren."
+  },
+  "cases": [
+    {
+      "id": "n01",
+      "text": "Uitsluitend lichtgekleurd textiel",
+      "expected": "A"
+    },
+    {
+      "id": "n02",
+      "text": "Speciaal voor donkere overhemden",
+      "expected": "A"
+    },
+    {
+      "id": "n03",
+      "text": "Witte was apart houden",
+      "expected": "A"
+    },
+    {
+      "id": "n04",
+      "text": "Voor kleurecht bont linnengoed",
+      "expected": "A"
+    },
+    {
+      "id": "n05",
+      "text": "Bedoeld voor zwarte en donkere stoffen",
+      "expected": "A"
+    },
+    {
+      "id": "n06",
+      "text": "Niet geschikt voor witte kleding",
+      "expected": "A"
+    },
+    {
+      "id": "n07",
+      "text": "Niet inzetten bij felgekleurde kleding",
+      "expected": "A"
+    },
+    {
+      "id": "n08",
+      "text": "Voor gemengde bonte textielstukken",
+      "expected": "A"
+    },
+    {
+      "id": "n09",
+      "text": "Geschikt voor een programma van 20 °C",
+      "expected": "B"
+    },
+    {
+      "id": "n10",
+      "text": "Wassen bij dertig graden",
+      "expected": "B"
+    },
+    {
+      "id": "n11",
+      "text": "Niet gebruiken boven de 60°C",
+      "expected": "B"
+    },
+    {
+      "id": "n12",
+      "text": "Temperatuur van vijftig graden",
+      "expected": "B"
+    },
+    {
+      "id": "n13",
+      "text": "Bij voorkeur een wascyclus op 15 °C",
+      "expected": "B"
+    },
+    {
+      "id": "n14",
+      "text": "Tussen 20 en 40 °C gebruiken",
+      "expected": "B"
+    },
+    {
+      "id": "n15",
+      "text": "Kies een cyclus op veertig graden Celsius",
+      "expected": "B"
+    },
+    {
+      "id": "n16",
+      "text": "Niet voor programma’s kouder dan 25 °C",
+      "expected": "B"
+    },
+    {
+      "id": "n17",
+      "text": "Nettovolume 600 ml",
+      "expected": "C"
+    },
+    {
+      "id": "n18",
+      "text": "24 doseringen per verpakking",
+      "expected": "C"
+    },
+    {
+      "id": "n19",
+      "text": "Nu 4% compacter verpakt",
+      "expected": "C"
+    },
+    {
+      "id": "n20",
+      "text": "Partijnummer N34562",
+      "expected": "C"
+    },
+    {
+      "id": "n21",
+      "text": "Dertig minuten laten inweken",
+      "expected": "C"
+    },
+    {
+      "id": "n22",
+      "text": "Bewaar goed gesloten buiten bereik van kinderen",
+      "expected": "C"
+    },
+    {
+      "id": "n23",
+      "text": "Etiket gedeeltelijk afgesneden; alleen ‘30’ leesbaar",
+      "expected": "C"
+    },
+    {
+      "id": "n24",
+      "text": "Uitverkoop: derde verpakking halve prijs",
+      "expected": "C"
+    }
+  ]
+}
