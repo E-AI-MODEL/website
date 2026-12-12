@@ -1,0 +1,55 @@
+{
+  "status": "all_assertions_passed",
+  "counts": {
+    "half_supports": 12948,
+    "symmetry_cases": 12948,
+    "tight_supports": 1492,
+    "certificate_decisions": 23468,
+    "nonmembers_certified": 11734,
+    "advice_decisions": 206508,
+    "minimal_slack_repairs": 2464,
+    "sparse_inverse_queries": 277544,
+    "address_weight_checks": 28722,
+    "multiset_generators": 4114,
+    "lift_forced_weights": 1694,
+    "majority_patterns": 1218,
+    "redundant_lifts": 42
+  },
+  "by_output_width": {
+    "1": {
+      "half_supports": 2,
+      "symmetry_cases": 2,
+      "tight_supports": 2,
+      "certificate_decisions": 4,
+      "nonmembers_certified": 2,
+      "advice_decisions": 4
+    },
+    "2": {
+      "half_supports": 6,
+      "symmetry_cases": 6,
+      "tight_supports": 6,
+      "certificate_decisions": 24,
+      "nonmembers_certified": 12,
+      "advice_decisions": 24
+    },
+    "3": {
+      "half_supports": 70,
+      "symmetry_cases": 70,
+      "tight_supports": 38,
+      "certificate_decisions": 304,
+      "nonmembers_certified": 152,
+      "advice_decisions": 560,
+      "minimal_slack_repairs": 32
+    },
+    "4": {
+      "half_supports": 12870,
+      "symmetry_cases": 12870,
+      "tight_supports": 1446,
+      "certificate_decisions": 23136,
+      "nonmembers_certified": 11568,
+      "advice_decisions": 205920,
+      "minimal_slack_repairs": 2432
+    }
+  },
+  "scope": "Finite checks only; mathematical proofs are in the manuscript."
+}
