@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import index from '../tools/ict-scan/inventory-index.js';
+import reports from '../tools/ict-scan/report-print.js';
 
 const directory='tools/ict-scan/bronnen/';
 const landscape=JSON.parse(readFileSync(directory+'2026-applicatielandschap.json','utf8'));
@@ -113,4 +114,64 @@ test('Verwerkersovereenkomsten zijn volledig bereikbaar vanuit dezelfde broninde
   assert.ok(idx.connected('apps','APP-016',{type:'sourceRegister'}).some(x=>x.otherId==='SRC-00086'));
   const sample=state();sample.sourceRegister.set('SRC-TEST',{id:'SRC-TEST',category:'Verwerkersovereenkomsten',name:'Zonder status'});
   const next=index.build(sample);assert.ok(next.agreementRecords().some(x=>x.id==='SRC-TEST'));assert.ok(next.agreementSummary().statuses.some(([name])=>name==='Onbekend'));
+});
+
+test('Alle applicaties ontsluiten unieke directe en onderscheiden indirecte registraties zonder bronwijziging',()=>{
+  const idx=index.build(state(),{catalog}),key=x=>index.key(x.type,x.id),before=JSON.stringify(idx.edges);
+  for(const app of idx.records('apps')){
+    const result=idx.applicationRelations(app.id);
+    // Independent enumeration from the graph edges, rather than the projection itself.
+    const expected=new Set(idx.edges.flatMap(e=>e.fromType==='apps'&&e.fromId===app.id?[index.key(e.toType,e.toId)]:e.toType==='apps'&&e.toId===app.id?[index.key(e.fromType,e.fromId)]:[]));
+    assert.deepEqual(new Set(result.direct.map(key)),expected,app.id);
+    assert.equal(result.directCount,expected.size,app.id);
+    assert.equal(new Set([...result.direct,...result.indirect].map(key)).size,result.directCount+result.indirectCount,app.id);
+    assert.equal(result.indirectCount,result.indirect.length);
+    for(const entry of result.indirect){
+      assert.ok(entry.paths.length&&entry.links.length,app.id+' '+entry.id);
+      for(const path of entry.paths){
+        let parent={type:'apps',id:app.id};
+        for(const node of path){
+          assert.ok(idx.connected(parent.type,parent.id,{direction:'incoming',relationType:'part_of'}).some(l=>l.otherType===node.type&&l.otherId===node.id&&l.status===node.status),'Pad zonder bronrelatie');
+          parent=node;
+        }
+        assert.ok(idx.connected(parent.type,parent.id).some(l=>l.otherType===entry.type&&l.otherId===entry.id),'Indirecte registratie zonder eindrelatie');
+      }
+    }
+  }
+  assert.equal(JSON.stringify(idx.edges),before);
+  const m=idx.applicationRelations('APP-034');
+  assert.equal(m.directCount,51);
+  assert.equal(m.byType('parts').length,24);
+  assert.equal(m.byType('parts','indirect').length,16);
+  assert.equal(m.byType('ai').length,16);
+  assert.equal(m.byType('ai','indirect').length,32);
+  assert.equal(m.byType('connections').length,0);
+  assert.equal(m.byType('apps').filter(x=>x.links.some(l=>l.relationType==='part_of'&&l.direction==='incoming')).length,5);
+  assert.ok(idx.applicationRelations('APP-016').byType('sourceRegister').some(x=>x.id==='SRC-00086'));
+  assert.ok(m.byType('workActions').some(x=>x.id==='WRK-003'));
+});
+test('Gemeld gebruik blijft gemeld; onbekende configuratie en deelstatus blijven afzonderlijk',()=>{
+  const idx=index.build(state(),{catalog}),known=(t,r)=>index.fieldKnown(t,r,'local');
+  for(const id of ['APP-034','APP-010','APP-035']){
+    const app=idx.get('apps',id).record,s=index.localStatus('apps',app.local);
+    assert.equal(s.code,'reported-use');assert.equal(s.known,true);assert.equal(s.needsVerification,true);
+    assert.equal(s.raw,app.local);assert.match(s.label,/In gebruik/);
+  }
+  assert.equal(index.localStatus('apps',idx.get('apps','APP-012').record.local).code,'ai-disabled');
+  assert.equal(known('apps',idx.get('apps','APP-012').record),false);
+  assert.equal(index.localStatus('apps',idx.get('apps','APP-016').record.local).code,'ai-restricted');
+  assert.equal(index.localStatus('apps',idx.get('apps','APP-006').record.local).code,'license-ended');
+  assert.equal(index.localStatus('ai',idx.get('ai','AI-045').record.local).code,'reported-use');
+  assert.equal(index.localStatus('ai','Niet beschikbaar (geen licentie)').known,true);
+  assert.equal(index.localStatus('ai','? Standaard volgens leverancier; schoolstand niet gecontroleerd').known,false);
+  assert.equal(index.localStatus('ai','Niet inzichtelijk').known,false);
+  assert.equal(index.fieldKnown('connections',{usageConfirmed:false},'usageConfirmed'),true);
+  assert.equal(index.fieldKnown('devices',{quantity:0},'quantity'),true);
+  const ai=idx.records('ai'),unknown=ai.filter(r=>!known('ai',r)).length;
+  assert.equal(unknown,65);
+  assert.equal(idx.aiProgress().unknownCount,unknown);
+  for(const scope of ['aiAct','aiGovernance']){
+    const report=reports.build(idx,{scope});
+    assert.ok(report.kpis.some(([label,n])=>/onbekend/i.test(label)&&Number(n)===unknown),'Rapport wijkt af: '+scope);
+  }
 });

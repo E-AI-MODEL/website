@@ -214,6 +214,7 @@ test('Browser en Node delen dezelfde pure bronmodule zonder netwerk', () => {
 function dashboard() {
   const app=read('tools/ict-scan/app.js'),context={window:{},document:{getElementById:()=>({})},Map,Set,Date,Blob,File,TextDecoder};
   vm.createContext(context);
+  vm.runInContext(read('tools/ict-scan/inventory-index.js'),context);
   vm.runInContext(app.slice(0,app.lastIndexOf("$('reportDate').textContent="))+'\nglobalThis.api={state,importOneFile,exportJson,buildDerived};',context);
   const downloads=[];context.download=(name,blob)=>downloads.push({name,blob});context.toast=()=>{};
   return {...context.api,downloads,async load(file,data){await context.api.importOneFile(new File([JSON.stringify(data)],file));}};
@@ -294,4 +295,14 @@ test('Een volledige JSON-export onder een nieuwe bestandsnaam behoudt alle gereg
   for(const [type,file] of Object.entries(profile.source.registerFiles)){
     assert.deepEqual(exported[type],documents[file][type],type);
   }
+});
+
+test('Afgeleide signalen ontkennen gemeld gebruik niet en gebruiken de geregistreerde Entra-match',async()=>{
+  const app=dashboard();
+  await app.load('records.json',{schema:'eai-school-ict-v1',apps:[{id:'APP-1',name:'Platform',local:'In gebruik; instellingen niet inzichtelijk'}],connections:[{id:'ENT-1',name:'Afwijkende naam',matchedId:'APP-1'},{id:'ENT-2',name:'Platform'}]});
+  app.buildDerived();
+  assert.ok(!app.state.derived.some(x=>x.related==='APP-1'&&x.category==='Gebruik'));
+  assert.ok(app.state.derived.some(x=>x.related==='APP-1'&&x.category==='Inrichting'));
+  assert.ok(!app.state.derived.some(x=>x.related==='ENT-1'&&x.category==='Entra'));
+  assert.ok(app.state.derived.some(x=>x.related==='ENT-2'&&x.category==='Entra'));
 });
