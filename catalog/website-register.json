@@ -1409,6 +1409,19 @@
       "search_scope": "algemeen"
     },
     {
+      "id": "page:/byowrapped/",
+      "url": "/byowrapped/",
+      "file": "byowrapped/index.html",
+      "title": "BYO Wrapped",
+      "kind": "toepassing",
+      "category": "Zelf aan de slag",
+      "review": "gevonden_in_zoekindex",
+      "parent": "page:/tools/",
+      "family": "hulpmiddelen",
+      "in_committed_sitemap": true,
+      "search_scope": "algemeen"
+    },
+    {
       "id": "page:/tools/eaistudio/studio/",
       "url": "/tools/eaistudio/studio/",
       "file": "tools/eaistudio/studio/index.html",
