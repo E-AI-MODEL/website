@@ -38,7 +38,8 @@
   const itemLength = kind => ['timeline','metrics'].includes(kind)?84:60;
   const clone = obj => JSON.parse(JSON.stringify(obj));
   const LIMIT = 18 * 1024 * 1024;
-  const HTML_CSS = new URL('player.css', document.baseURI);
+  // Embed the same stylesheet revision in exported HTML that the editor uses.
+  const HTML_CSS = document.querySelector('link[rel="stylesheet"][href^="player.css"]').href;
   let project, active = 0, dirty = false, preview, statusTimer;
   let mediaVersion = new Map(), pendingDownload = false;
   function notice(msg) { $('status').textContent=msg; clearTimeout(statusTimer); if (msg) statusTimer=setTimeout(()=>{$('status').textContent='';},7000); }

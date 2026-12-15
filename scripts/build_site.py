@@ -2737,8 +2737,17 @@ def build(sources: Path, out: Path) -> None:
     # De studio gebruikt geen server voor lesgegevens of leerlingantwoorden.
     # Standalone editor: publish only its static application files.
     wrapped_source = Path(__file__).resolve().parent.parent / "byowrapped"
-    for filename in ("index.html", "studio.css", "player.css", "studio.js", "player.js"):
-        write(out, f"byowrapped/{filename}", (wrapped_source / filename).read_text(encoding="utf-8"))
+    wrapped_html = (wrapped_source / "index.html").read_text(encoding="utf-8")
+    for filename in ("studio.css", "player.css", "studio.js", "player.js"):
+        content = (wrapped_source / filename).read_text(encoding="utf-8")
+        revision = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+        attribute = "href" if filename.endswith(".css") else "src"
+        reference = f'{attribute}="{filename}"'
+        if wrapped_html.count(reference) != 1:
+            raise ValueError(f"BYO Wrapped asset reference missing or repeated: {filename}")
+        wrapped_html = wrapped_html.replace(reference, f'{attribute}="{filename}?v={revision}"')
+        write(out, f"byowrapped/{filename}", content)
+    write(out, "byowrapped/index.html", wrapped_html)
 
     wihtml_source = Path(__file__).resolve().parent.parent / "content" / "wihtml" / "studio.html"
     if not wihtml_source.is_file():
