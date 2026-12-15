@@ -45,8 +45,12 @@ def run(base, out, engine):
                    request.url.startswith(("http://", "https://")) else None)
         assert desktop.goto(base + "/byowrapped/").ok
         expect(desktop.locator(".template")).to_have_count(3)
+        expect(desktop.get_by_role("heading", name="Maak je eigen Wrapped.")).to_be_visible()
+        desktop.get_by_role("button", name="Projectresultaten").click()
+        expect(desktop.locator("#still h2")).to_have_text("Een tweede ronde voor kapotte spullen")
+        desktop.get_by_role("button", name="‹ Sjablonen").click()
         desktop.screenshot(path=out / ("byo-start-" + engine + ".png"), full_page=True)
-        desktop.get_by_role("button", name="Jaar in beeld").click()
+        desktop.get_by_role("button", name="Jaaroverzicht").click()
         expect(desktop.locator("#scene-list li")).to_have_count(6)
         payload = 'Terugblik </script><b> veilig & eigen'
         desktop.get_by_label("Kop", exact=True).fill(payload)
@@ -68,7 +72,7 @@ def run(base, out, engine):
         desktop.get_by_role("button", name="Voeg toe").click()
         desktop.get_by_label("Kop", exact=True).fill("Zelf toegevoegd")
         expect(desktop.locator("#scene-list li")).to_have_count(6)
-        desktop.get_by_text("Stijl, logo en muziek", exact=True).click()
+        expect(desktop.get_by_role("heading", name="Stijl, logo en muziek")).to_be_visible()
         desktop.get_by_label("Naam van je Wrapped").fill("Geoefend verhaal")
         desktop.get_by_label("Stijl", exact=True).select_option("violet")
         desktop.get_by_label("Eigen logo").set_input_files(
@@ -135,8 +139,20 @@ def run(base, out, engine):
         mobile.set_default_timeout(7000)
         mobile.on("pageerror", lambda error: browser_errors.append(str(error)))
         assert mobile.goto(base + "/byowrapped/").ok
+        assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
         mobile.get_by_role("button", name="Een evenement").tap()
         expect(mobile.locator("#scene-list li")).to_have_count(5)
+        assert mobile.locator("#scene-list").evaluate("""list => {
+            const box = list.getBoundingClientRect();
+            const rows = [...list.querySelectorAll("button")].map(b => b.getBoundingClientRect());
+            return list.scrollWidth <= list.clientWidth && rows.every((r,i) =>
+                r.left >= box.left - 1 && r.right <= box.right + 1 && r.height >= 44 &&
+                (!i || r.top >= rows[i - 1].bottom));
+        }""")
+        mobile.locator("#scene-list button").last.tap()
+        expect(mobile.locator("#still h2")).to_have_text("Volgend jaar weer?")
+        mobile.locator("#scene-list button").first.tap()
+        expect(mobile.get_by_label("Eigen muziek")).to_be_visible()
         mobile.get_by_label("Kop", exact=True).fill("Ook op een klein scherm")
         expect(mobile.locator("#still h2")).to_have_text("Ook op een klein scherm")
         assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
