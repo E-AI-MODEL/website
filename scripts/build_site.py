@@ -2685,6 +2685,14 @@ def build(sources: Path, out: Path) -> None:
         write(out, f"tools/science-observatory/labs/{slug}/index.html",
               source.read_text(encoding="utf-8"))
 
+    # Acoustic Lab has a standalone entry; CI adds the exact reviewed application.
+    acoustic_entry = science_source.parent.parent / "tools/science-observatory/labs/akoestiek"
+    for filename in ("index.html", "publication.json", "third-party.txt"):
+        source = acoustic_entry / filename
+        if not source.is_file():
+            raise FileNotFoundError(f"Acoustic Lab entry missing: {source}")
+        write(out, f"tools/science-observatory/labs/akoestiek/{filename}", source.read_text(encoding="utf-8"))
+
     # Melkweg Lab: zelfstandige kinderversie naast het wetenschappelijke observatorium.
     melkweg_lab_source = Path(__file__).resolve().parent.parent / "content" / "melkweg-lab" / "index.html"
     if not melkweg_lab_source.is_file():
@@ -2788,6 +2796,7 @@ def build(sources: Path, out: Path) -> None:
     write(out, "404.html", doc("Niet gevonden", not_found, "/404.html"))
     write(out, "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://eaimodel.nl/sitemap.xml\n")
     urls = ["/tools/eaimesh/", "/tools/eaimesh/start/", "/tools/eaistudio/", "/tools/eaistudio/studio/", "/tools/eaigame/", "/", "/toepassingen/", "/toepassingen/onderwijs-ai/", "/onderwijs/", "/kennis/", "/twee-pijlers/", "/workshop-ai/", "/werkvormen/", "/taalwerkvormen/", "/verdieping/", "/onderbouwing/", "/bronnen/", "/praktijk/", "/publicaties/", "/publicaties/de-vraag-die-we-vergeten/", "/tools/", "/tools/prompt-framework/", "/tools/abyss/", "/tools/melkweg-lab/", "/tools/lo-aanvalslab/", "/tools/sport-en-bewegen/", "/tools/sport-en-bewegen/opstellingen/", "/tools/llm-observatorium/", "/tools/science-observatory/", "/tools/anatomie/", "/tools/anatomie/labs/hartslag/", "/tools/science-observatory/labs/melkweg/", "/tools/science-observatory/labs/gravitatie-banen/", "/tools/science-observatory/labs/leeuw/", "/tools/science-observatory/labs/natuurkunde/", "/tools/science-observatory/labs/wiskunde-a/", "/tools/science-observatory/labs/wiskunde-b/", "/tools/eaiwork/", "/tools/html-galerij/", "/tools/wihtml/", "/tools/wihtml/bibliotheek/", "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/", "/model-monitor/", "/statistieken/", "/over/", "/eaa-model/", "/onderwijsin/", "/onderwijsin/3d/"] + [f"/werkvormen/{item['slug']}/" for item in workforms] + [f"/publicaties/{slug}/" for slug, _, _, _ in PUBLICATIONS] + ["/tools/beyond-explainability/"]
+    urls.append('/tools/science-observatory/labs/akoestiek/')
     urls.append('/topo/')
     # The bilingual redesign is maintained in nl/ and en/. Preserve it during
     # the legacy article/tool build, including its current home and assets.

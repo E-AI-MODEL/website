@@ -1610,6 +1610,20 @@
       "search_scope": "via_verwijzing"
     },
     {
+      "id": "page:/tools/science-observatory/labs/akoestiek/",
+      "url": "/tools/science-observatory/labs/akoestiek/",
+      "file": "tools/science-observatory/labs/akoestiek/index.html",
+      "title": "Acoustic Lab",
+      "kind": "toepassing",
+      "category": "TOOLS",
+      "review": "experimenteel_lab",
+      "parent": "page:/tools/science-observatory/",
+      "family": "natuurkunde",
+      "in_committed_sitemap": true,
+      "public_title_nl": "Acoustic Lab · geluid en akoestiek",
+      "search_scope": "algemeen"
+    },
+    {
       "id": "page:/tools/science-observatory/labs/natuurkunde/",
       "url": "/tools/science-observatory/labs/natuurkunde/",
       "file": "tools/science-observatory/labs/natuurkunde/index.html",

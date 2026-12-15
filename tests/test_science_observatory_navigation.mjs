@@ -152,3 +152,16 @@ test('Heelal: vier gelijkwaardige, herkenbare ingangen in Nederlands en Engels',
     assert.match(load('content/science-observatory/labs/leeuw.html'), /<strong>STELLAIR OBSERVATORIUM<\/strong>/);
   }
 });
+
+
+test('Acoustic Lab heeft een herkenbare en begrensde publieke ingang', () => {
+  const route = '/tools/science-observatory/labs/akoestiek/';
+  for(const path of ['content/science-observatory/landing.html','nl/tools/index.html','en/tools/index.html','sitemap.xml']) assert.ok(load(path).includes(route), path);
+  const entry=load('tools/science-observatory/labs/akoestiek/index.html');
+  assert.match(entry,/\.\/app\/room\.html/);
+  assert.match(entry,/geen autonome ruimtescanner/);
+  assert.match(entry,/niet empirisch gevalideerd/);
+  const pin=JSON.parse(load('tools/science-observatory/labs/akoestiek/publication.json'));
+  assert.equal(pin.commit,'6b696aaded6bb7bbcec8599e114617edf6f47724');
+  assert.equal(pin.dist_files,260);
+});
