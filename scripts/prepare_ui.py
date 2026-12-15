@@ -498,6 +498,8 @@ def prepare(root: Path) -> dict:
         relative = page.relative_to(root)
         if relative.as_posix() != 'onderwijsin/index.html' and any(part in SKIP for part in relative.parts):
             continue
+        if relative.as_posix().startswith('tools/science-observatory/labs/akoestiek/'):
+            continue  # standalone local-only Acoustic Lab; preserve exact bytes
         old_route = '/' + relative.as_posix().removesuffix('index.html')
         destination = LEGACY_HUB_REDIRECTS.get(old_route)
         if destination:

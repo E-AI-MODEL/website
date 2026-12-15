@@ -1,0 +1,13 @@
+{
+  "repository": "E-AI-MODEL/acoustic-lab",
+  "commit": "6b696aaded6bb7bbcec8599e114617edf6f47724",
+  "source_tree": "cf58e6b1fe8a2cec788bb388ef795d8c7b46d176",
+  "tested_commit": "437a7a6f9c4f219192ccf11d8c149671e814b822",
+  "ci_run": 49538395692,
+  "ci_artifact": 16879141898,
+  "artifact_zip_sha256": "0ffa9fb302589a3674f5432f98ee0808aa528892439a759566d64be35543729a",
+  "dist_manifest_sha256": "60d5d754027707934d90dfe724983161d4df1b99abdf3073c8b4d5d70c836b37",
+  "dist_files": 260,
+  "version": "0.6.0",
+  "release_scope": "experimental educational lab, photo-assisted geometry; not empirically validated or an acoustic digital twin"
+}

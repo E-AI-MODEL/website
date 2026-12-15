@@ -1,0 +1,49 @@
+"""Verify the complete reviewed Acoustic Lab tree before publishing it."""
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+ROUTE = Path("tools/science-observatory/labs/akoestiek")
+
+def digest_tree(folder):
+    folder = Path(folder)
+    files = []
+    for path in folder.rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"Unexpected symlink: {path}")
+        if path.is_file():
+            files.append(path.relative_to(folder).as_posix())
+    manifest = "".join(hashlib.sha256((folder / name).read_bytes()).hexdigest() + "  " + name + "\n"
+                       for name in sorted(files))
+    return len(files), hashlib.sha256(manifest.encode("utf-8")).hexdigest()
+
+def verify(folder, pin):
+    count, digest = digest_tree(folder)
+    if count != pin["dist_files"] or digest != pin["dist_manifest_sha256"]:
+        raise ValueError(f"Acoustic Lab differs from reviewed artifact: {count} files, {digest}")
+    print(f"Acoustic Lab exact tree verified: {count} files, SHA-256 {digest}")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dist", type=Path, required=True)
+    parser.add_argument("--site", type=Path, required=True)
+    args = parser.parse_args()
+    pin = json.loads((ROOT / ROUTE / "publication.json").read_text())
+    verify(args.dist, pin)
+    destination = args.site / ROUTE / "app"
+    if destination.exists():
+        shutil.rmtree(destination)
+    shutil.copytree(args.dist, destination)
+    verify(destination, pin)
+    for name in ("index.html", "room.html", "spatial.html", "data.html", "photo-worker.mjs",
+                 "lib/photo-geometry.mjs", "vendor-manifest.json"):
+        if not (destination / name).is_file():
+            raise FileNotFoundError(name)
+    for name in ("index.html", "third-party.txt", "publication.json"):
+        if not (args.site / ROUTE / name).is_file():
+            raise FileNotFoundError(name)
+
+if __name__ == "__main__":
+    main()
