@@ -139,6 +139,28 @@ async function runScreen(vp, id, url, act, mapQuestion) {
       let busy = await window8();
       if (busy > 12) busy = await window8();
       if (busy > 12) fails.push('scherm blijft herberekenen (' + busy + ' wijzigingen in 0,8 s)');
+      if (vp.name === 'tablet' && id === 'po-north-na') {
+        // Check the whole entrance, not just the settled screenshot.
+        const escaped = await page.locator('#feedback').evaluate(n => {
+          const prior = n.style.animationName;
+          n.style.animationName = 'none'; void n.offsetWidth;
+          n.style.animationName = prior; void n.offsetWidth;
+          const animation = n.getAnimations()[0];
+          if (!animation) return 0;
+          animation.pause();
+          const clip = n.parentElement.getBoundingClientRect();
+          let outside = 0;
+          const duration = animation.effect.getComputedTiming().activeDuration;
+          for (const fraction of [0, .1, .2, .4, .6, .8, .99]) {
+            animation.currentTime = duration * fraction;
+            const r = n.getBoundingClientRect();
+            outside = Math.max(outside, clip.left - r.left, r.right - clip.right, clip.top - r.top, r.bottom - clip.bottom);
+          }
+          animation.finish();
+          return outside;
+        });
+        if (escaped > 2) fails.push('feedbackanimatie verlaat kaartvlak: ' + escaped.toFixed(2) + 'px');
+      }
       if (errors.length) fails.push('scriptfout: ' + errors[0]);
       report.push({vp: vp.name, id, fails, map: m.map});
       if (fails.length || process.env.TOPO_SHOTS) await page.screenshot({path: `${out}/${vp.name}-${id}.png`});
