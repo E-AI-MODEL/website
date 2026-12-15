@@ -8,7 +8,8 @@ BUILD = ROOT / "site-build"
 SOURCE = ROOT / "content" / "science-observatory"
 PUBLISHED = BUILD / "tools" / "science-observatory"
 SLUGS = ("melkweg", "gravitatie-banen", "natuurkunde", "wiskunde-a", "wiskunde-b", "leeuw")
-PUBLISHED_LABS = SLUGS
+PUBLISHED_LABS = SLUGS + ("akoestiek",)
+ACOUSTIC_SOURCE = ROOT / "tools" / "science-observatory" / "labs" / "akoestiek"
 
 
 class Anchors(HTMLParser):
@@ -25,7 +26,7 @@ class Anchors(HTMLParser):
 
 class ObservatoryPublicationTests(unittest.TestCase):
     def test_all_pilot_models_are_exact_source_copies(self):
-        for slug in PUBLISHED_LABS:
+        for slug in SLUGS:
             with self.subTest(slug=slug):
                 source = SOURCE / "labs" / (slug + ".html")
                 target = PUBLISHED / "labs" / slug / "index.html"
@@ -34,16 +35,25 @@ class ObservatoryPublicationTests(unittest.TestCase):
                 self.assertEqual(source.read_bytes(), target.read_bytes(),
                                  f"Model tijdens websitebuild veranderd: {slug}")
 
+    def test_acoustic_entry_is_exact_source_copy(self):
+        target = PUBLISHED / "labs" / "akoestiek"
+        for name in ("index.html", "publication.json", "third-party.txt"):
+            with self.subTest(file=name):
+                self.assertEqual((ACOUSTIC_SOURCE / name).read_bytes(), (target / name).read_bytes())
+        entry = (target / "index.html").read_text(encoding="utf-8")
+        self.assertIn("geen autonome ruimtescanner", entry)
+        self.assertIn("niet empirisch gevalideerd", entry)
+
     def test_catalogue_links_only_to_reviewed_pilot(self):
         landing = PUBLISHED / "index.html"
         self.assertTrue(landing.is_file())
         parser = Anchors()
         parser.feed(landing.read_text(encoding="utf-8"))
-        for slug in SLUGS:
+        for slug in PUBLISHED_LABS:
             self.assertIn(f"/tools/science-observatory/labs/{slug}/", parser.hrefs)
         self.assertEqual(
             {href for href in parser.hrefs if "/tools/science-observatory/labs/" in href},
-            {f"/tools/science-observatory/labs/{slug}/" for slug in SLUGS},
+            {f"/tools/science-observatory/labs/{slug}/" for slug in PUBLISHED_LABS},
         )
 
     def test_tools_pages_offer_an_observatory_entrance(self):
@@ -66,7 +76,16 @@ class ObservatoryPublicationTests(unittest.TestCase):
         self.assertFalse((PUBLISHED / "beheer").exists())
         self.assertFalse((PUBLISHED / "BEHEER.html").exists())
         self.assertFalse((PUBLISHED / "STUDIO_INRICHTEN.html").exists())
-        self.assertEqual(len(list((PUBLISHED / "labs").rglob("index.html"))), len(PUBLISHED_LABS))
+        labs = PUBLISHED / "labs"
+        self.assertEqual({p.name for p in labs.iterdir() if p.is_dir()}, set(PUBLISHED_LABS))
+        allowed = {f"{slug}/index.html" for slug in PUBLISHED_LABS}
+        # The verified app is added after the initial site build. Its entire tree
+        # is checked by acoustic_publication.py; no other nested lab entry is allowed.
+        if (labs / "akoestiek" / "app").is_dir():
+            allowed.add("akoestiek/app/index.html")
+        self.assertEqual({p.relative_to(labs).as_posix() for p in labs.rglob("index.html")}, allowed)
+        for p in labs.rglob("*"):
+            self.assertNotIn(p.name.lower(), {"admin", "beheer", "beheer.html", "studio_inrichten.html"})
 
     def test_projectile_has_one_public_application_without_legacy_route(self):
         source = (SOURCE / "labs" / "natuurkunde.html").read_text(encoding="utf-8")
