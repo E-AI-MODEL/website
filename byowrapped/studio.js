@@ -6,25 +6,25 @@
   const palette = {citrus:'#def579',violet:'#d8b8ff',coral:'#ffa48a'};
   const scene = (kind,kicker,title,body='',value='',items=[],seconds=6) => ({kind,kicker,title,body,value,items,seconds,image:''});
   const templates = [
-    {title:'Jaar in beeld', description:'Van grote cijfers naar kleine momenten.', theme:'citrus', scenes:[
-      scene('cover','Het jaar in beeld','Wat blijft je bij?','Een terugblik in zes scènes.'),
-      scene('number','Het jaar in cijfers','Momenten om te onthouden','Van eerste poging tot laatste applaus.','12'),
-      scene('ranking','Onze top 3','Dit bleef hangen','','',['De eerste try-out','De avond dat alles samenkwam','Een idee dat groter werd']),
-      scene('strip','Samen gemaakt','Deze mensen deden mee','','',['Team Noord','Club De Horizon','Collectief Morgen','Atelier Onderweg','Studio Sterren'],11),
-      scene('photo','Eén beeld','Even stilstaan','Zet hier een foto van je favoriete moment.'),
-      scene('quote','Tot volgend jaar','Meer proberen. Vaker samen.','Bedankt voor dit jaar.')]},
-    {title:'Een evenement', description:'Voor een festival, teamdag of jubileum.', theme:'violet', scenes:[
-      scene('cover','De dag in beeld','Samen op één plek','Van de eerste bezoekers tot het laatste nummer.'),
-      scene('number','Aanwezig','Mensen die erbij waren','','240'),
-      scene('photo','Hoogtepunt','De zaal ging mee','Vervang deze scène door je eigen foto.'),
-      scene('strip','Achter de schermen','Mede mogelijk door','','',['De opbouwploeg','Het programmateam','De vrijwilligers','De makers'],10),
-      scene('quote','Tot de volgende keer','Dit doen we nog eens.','Bedankt dat je erbij was.')]},
-    {title:'Project in beeld', description:'Laat zien wat veranderde en wat volgt.', theme:'coral', scenes:[
-      scene('cover','Van idee naar praktijk','Zo kwamen we hier','Een korte terugblik op het project.'),
-      scene('ranking','De route','Drie keer een stap verder','','',['Eerste idee op papier','Proef met een kleine groep','Een versie die bleef']),
-      scene('number','Wat eruit kwam','Proeven uitgevoerd','','8'),
-      scene('photo','In de praktijk','Dit was de omslag','Laat één beeld zien dat vertelt wat anders ging.'),
-      scene('quote','De volgende stap','Maak van de proef een gewoonte.','Wie doet er mee?')]}
+    {title:'Jaaroverzicht', description:'Voor de jaarafsluiting: je jaar in cijfers, foto’s en hoogtepunten.', theme:'citrus', scenes:[
+      scene('cover','Muziekvereniging De Kade','Het jaar dat de zaal vol zat'),
+      scene('number','Van repetitielokaal naar podium','Optredens dit jaar','','12'),
+      scene('ranking','Publieksfavorieten','De drie meest aangevraagde nummers','','',['September','Dancing in the Moonlight','Lovely Day']),
+      scene('strip','Licht, geluid en alles ertussenin','Dank aan de mensen achter de show','','',['De band','De lichtploeg','Het geluidsteam','De fotoploeg','De vrijwilligers'],11),
+      scene('photo','Zaterdagavond','De laatste toegift'),
+      scene('quote','Tot volgend jaar','Bedankt voor het meezingen.')]},
+    {title:'Een evenement', description:'Speel de dag nog één keer af: de opkomst, de beste foto’s en de mensen achter de schermen.', theme:'violet', scenes:[
+      scene('cover','Zomeravond aan de Kade','De vrijdag waarop de kade danste'),
+      scene('number','','Bezoekers op vrijdagavond','','240'),
+      scene('photo','De afsluiter','Het laatste nummer werd een toegift'),
+      scene('strip','Achter de schermen','Dank voor alle hulp','','',['De opbouwploeg','Het programmateam','De vrijwilligers','De artiesten'],10),
+      scene('quote','Zomeravond aan de Kade','Volgend jaar weer?','Bedankt dat je erbij was.')]},
+    {title:'Projectresultaten', description:'Laat zien wat je team heeft gemaakt en wat het in de praktijk oplevert.', theme:'coral', scenes:[
+      scene('cover','Repaircafé De Brug','Een tweede ronde voor kapotte spullen'),
+      scene('ranking','In de werkplaats','Dit kregen we het vaakst weer aan de praat','','',['Fietslampen','Koffiezetapparaten','Stofzuigers']),
+      scene('number','Sinds de opening','Apparaten gerepareerd','','48'),
+      scene('photo','De eerste zaterdag','De rij begon buiten'),
+      scene('quote','Volgende maand','Er komt een tweede werktafel.')]}
   ];
   const imagePattern = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
   const audioPattern = /^data:audio\/(?:mpeg|mp4|wav|x-wav|ogg|webm|aac);base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -84,7 +84,9 @@
   function drawList() {
     const list=$('scene-list');list.replaceChildren();
     project.scenes.forEach((s,i)=>{
-      const li=node('li'),b=node('button',(i+1)+'. '+(s.title||labels[s.kind]));
+      const li=node('li'),b=node('button'), number=node('span',String(i+1)), title=node('span',s.title||labels[s.kind]);
+      number.className='scene-number';number.setAttribute('aria-hidden','true');title.className='scene-name';
+      b.append(number,title);
       b.type='button';if(i===active)b.setAttribute('aria-current','true');
       b.onclick=()=>{active=i;draw();$('scene-list').children[i].firstChild.focus();};
       li.append(b);list.append(li);
@@ -92,7 +94,7 @@
   }
   const paint = () => player.render($('still'),project,active);
   function update(key,value) { current()[key]=value;dirty=true;paint();if(key==='title') {
-    $('scene-list').children[active].firstChild.textContent=(active+1)+'. '+(value||labels[current().kind]);
+    $('scene-list').children[active].querySelector('.scene-name').textContent=value||labels[current().kind];
   }}
   function field(key,label,max,area=false) {
     const wrap=node('label',label),inp=node(area?'textarea':'input');
