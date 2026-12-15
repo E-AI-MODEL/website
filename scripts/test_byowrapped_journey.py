@@ -159,7 +159,8 @@ def run(base, out, engine):
         expect(mobile.locator("#still")).to_have_attribute("data-look", "event")
         expect(mobile.locator("#still")).to_have_class("bw-stage theme-citrus")
         mobile.locator("#scene-list button").nth(3).tap()
-        mobile.get_by_label("Eén regel per item (max. 28)").fill("\n".join(f"Deelnemer {n}" for n in range(1,29)))
+        mobile.get_by_label("Eén regel per item (max. 28)").fill("\n".join(
+            f"Deelnemer {n} internationale samenwerking en jaarlijkse projecten"[:60] for n in range(1,29)))
         expect(mobile.locator("#still .bw-frame")).to_have_count(28)
         mobile.get_by_label("Overgang naar deze scène").select_option("none")
         expect(mobile.locator("#still")).to_have_attribute("data-transition", "none")
@@ -197,6 +198,25 @@ def run(base, out, engine):
         }""")
         assert sizes["left"] >= -1 and sizes["right"] <= 1, sizes
         assert not external, external
+        # Reduced motion keeps all 28 wrapped names inside the static film viewport.
+        reduced_film = browser.new_page(viewport={"width":1920,"height":1080}, reduced_motion="reduce")
+        reduced_film.route("http**", lambda route: route.abort())
+        reduced_film.goto(film_path.resolve().as_uri())
+        reduced_film.get_by_role("slider", name="Tijd in presentatie").fill("18.5")
+        reduced_film.get_by_role("button", name="Afspelen").click()
+        assert reduced_film.locator(".bw-track").evaluate("""track => {
+            const cards=[...track.children], film=track.parentElement.getBoundingClientRect();
+            return cards.length===28 && track.getAnimations().length===0 &&
+                cards.every(card=>{
+                    const rect=card.getBoundingClientRect();
+                    const range=document.createRange();range.selectNodeContents(card);
+                    const text=range.getBoundingClientRect();
+                    return rect.bottom<=film.bottom+1 && rect.right<=film.right+1 &&
+                           text.bottom<=rect.bottom+1 && text.right<=rect.right+1;
+                });
+        }""")
+        reduced_film.close()
+
         # While an outgoing number is still on screen, only the incoming number ticks.
         numbers = browser.new_page()
         numbers.goto(base + "/byowrapped/")
