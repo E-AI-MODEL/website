@@ -25,20 +25,33 @@ def verify(folder, pin):
         raise ValueError(f"Acoustic Lab differs from reviewed artifact: {count} files, {digest}")
     print(f"Acoustic Lab exact tree verified: {count} files, SHA-256 {digest}")
 
+def verify_atelier(path, pin):
+    path = Path(path)
+    size = path.stat().st_size
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if size != pin["atelier_bytes"] or digest != pin["atelier_sha256"]:
+        raise ValueError(f"Original atelier differs from the reviewed build: {size} bytes, {digest}")
+    print(f"Acoustic Lab original atelier verified: {size} bytes, SHA-256 {digest}")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, required=True)
     parser.add_argument("--site", type=Path, required=True)
+    parser.add_argument("--atelier", type=Path, required=True)
     args = parser.parse_args()
     pin = json.loads((ROOT / ROUTE / "publication.json").read_text())
     verify(args.dist, pin)
+    verify_atelier(args.atelier, pin)
     destination = args.site / ROUTE / "app"
     if destination.exists():
         shutil.rmtree(destination)
     shutil.copytree(args.dist, destination)
     verify(destination, pin)
-    for name in ("index.html", "room.html", "spatial.html", "data.html", "photo-worker.mjs",
-                 "lib/photo-geometry.mjs", "vendor-manifest.json"):
+    shutil.copyfile(args.atelier, destination / "atelier.html")
+    verify_atelier(destination / "atelier.html", pin)
+    for name in ("index.html", "home.html", "atelier.html", "room.html", "spatial.html", "data.html", "photo-worker.mjs",
+                 "lib/photo-geometry.mjs", "vendor-manifest.json", "room-renderer.mjs", "atelier-render-core.mjs", "lib/atelier-geometry.mjs"):
         if not (destination / name).is_file():
             raise FileNotFoundError(name)
     for name in ("index.html", "third-party.txt", "publication.json"):

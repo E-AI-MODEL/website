@@ -1,7 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.acoustic_publication import digest_tree, verify
+from scripts.acoustic_publication import digest_tree, verify, verify_atelier
+import hashlib
 
 class AcousticPublicationTest(unittest.TestCase):
     def test_exact_tree_and_tamper(self):
@@ -23,3 +24,13 @@ class AcousticPublicationTest(unittest.TestCase):
             (path / "extra.js").write_bytes(b"extra")
             with self.assertRaises(ValueError):
                 verify(path, {"dist_files": count, "dist_manifest_sha256": digest})
+
+    def test_exact_atelier_and_reject_tampering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "atelier.html"
+            path.write_bytes(b"tested")
+            pin = {"atelier_bytes": 6, "atelier_sha256": hashlib.sha256(b"tested").hexdigest()}
+            verify_atelier(path, pin)
+            path.write_bytes(b"edited")
+            with self.assertRaises(ValueError):
+                verify_atelier(path, pin)

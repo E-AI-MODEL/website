@@ -50,10 +50,17 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Set up pinned Go for the original Acoustic Lab listening engine
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+          cache: false
+
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
           pip install beautifulsoup4
+          python -m pip install --only-binary=:all: numpy==2.2.6
 
       - name: Test exact Theory7 hashes with Cloudflare beacon injection
         run: python -m unittest discover -s tests -p 'test_theory7_cloudflare_hash.py' -v
@@ -394,13 +401,19 @@ jobs:
           # Acoustic Lab: rebuild the exact reviewed source without changing the app.
           acoustic_src="$RUNNER_TEMP/acoustic-source"
           git init -q "$acoustic_src"
-          git -C "$acoustic_src" fetch -q --depth=1 https://github.com/E-AI-MODEL/acoustic-lab.git 6b696aaded6bb7bbcec8599e114617edf6f47724
+          git -C "$acoustic_src" fetch -q --depth=1 https://github.com/E-AI-MODEL/acoustic-lab.git 46b6b125893f745cf5ac09b5fa5e9048c4204546
           git -C "$acoustic_src" checkout -q --detach FETCH_HEAD
-          test "$(git -C "$acoustic_src" rev-parse HEAD)" = "6b696aaded6bb7bbcec8599e114617edf6f47724"
-          test "$(git -C "$acoustic_src" rev-parse 'HEAD^{tree}')" = "cf58e6b1fe8a2cec788bb388ef795d8c7b46d176"
+          test "$(git -C "$acoustic_src" rev-parse HEAD)" = "46b6b125893f745cf5ac09b5fa5e9048c4204546"
+          test "$(git -C "$acoustic_src" rev-parse 'HEAD^{tree}')" = "d4429aae61688891f175eadd0910461bfd2679d5"
           (cd "$acoustic_src" && npm install --ignore-scripts --no-audit --no-fund && npm run build)
           python -m unittest discover -s tests -p 'test_acoustic_publication.py' -v
-          python scripts/acoustic_publication.py --dist "$acoustic_src/dist" --site site-build
+          # Rebuild the original atelier from the tested fixed scene and pinned solver.
+          acoustic_solver="$RUNNER_TEMP/acoustic-solver"
+          git init -q "$acoustic_solver"
+          git -C "$acoustic_solver" fetch -q --depth=1 https://github.com/CWBudde/algo-acoustics.git 4c4e5f82b97677b2eb14e56c5bb9606a3c7f74cf
+          git -C "$acoustic_solver" checkout -q --detach FETCH_HEAD
+          bash "$acoustic_src/scripts/build-atelier.sh" "$acoustic_solver" "$RUNNER_TEMP/acoustic-atelier/atelier.html"
+          python scripts/acoustic_publication.py --dist "$acoustic_src/dist" --atelier "$RUNNER_TEMP/acoustic-atelier/atelier.html" --site site-build
           python scripts/verify_ui.py --root site-build
           python scripts/release_artifact.py create --root site-build --manifest release-manifest.json --commit "$GITHUB_SHA"
       - name: Bewaar de bouw voor alle testjobs in deze run

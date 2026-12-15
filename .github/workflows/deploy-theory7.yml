@@ -218,6 +218,9 @@ jobs:
           if error:
               raise AssertionError("ICT-scan live niet synchroon: " + error)
           PY
+      - name: Verify restored Acoustic Lab on the real server
+        if: steps.deployment.outputs.id != ''
+        run: python scripts/verify_acoustic_live.py --root candidate/site-build --url https://eaimodel.nl
       - name: Verify live HTML and exact asset hashes
         if: steps.deployment.outputs.id != ''
         run: python scripts/verify_ui.py --root candidate/site-build --url https://eaimodel.nl --timeout 90
