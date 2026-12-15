@@ -216,6 +216,35 @@ def run(base, out, engine):
                    && Number(incoming.textContent) < 99;
         }""", timeout=3800)
         expect(numbers.locator("#player .bw-scene:not(.bw-outgoing) .bw-value")).to_have_text("99")
+        # After a long gap between frames the last slide must be fully visible.
+        suspended = browser.new_page(reduced_motion="no-preference")
+        suspended.add_init_script("""(() => {
+            const queued = new Map(); let id = 0;
+            window.requestAnimationFrame = cb => (queued.set(++id, cb), id);
+            window.cancelAnimationFrame = handle => queued.delete(handle);
+            window.advanceTestFrame = at => {
+                const frame = [...queued.values()]; queued.clear();
+                frame.forEach(cb => cb(at));
+            };
+        })();""")
+        suspended.goto(base + "/byowrapped/")
+        suspended.locator("#project-file").set_input_files({
+            "name": "frames.wrapped.json", "mimeType": "application/json",
+            "buffer": json.dumps({"format":"byowrapped-1","title":"Test einde",
+                "theme":"ink","transition":"fade","scenes":[
+                    {"kind":"cover","title":"Begin","seconds":2},
+                    {"kind":"quote","title":"Laatste tekst","seconds":2}]}).encode(),
+        })
+        suspended.get_by_role("button", name="Afspelen", exact=True).click()
+        suspended.evaluate("advanceTestFrame(100); advanceTestFrame(10100)")
+        expect(suspended.get_by_role("button", name="Opnieuw")).to_be_visible()
+        final_title = suspended.locator("#player .bw-scene h2")
+        expect(final_title).to_have_text("Laatste tekst")
+        assert final_title.evaluate("""el => {
+            return Number(getComputedStyle(el).opacity) > .99
+                && Number(getComputedStyle(el.parentElement).opacity) > .99;
+        }"""), "the final slide is rendered but its CSS keeps the text hidden"
+        suspended.close()
         # Projects saved before the template update still open without migration.
         legacy = browser.new_page(reduced_motion="reduce")
         legacy.goto(base + "/byowrapped/")

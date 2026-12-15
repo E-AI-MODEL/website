@@ -155,7 +155,7 @@ function createWrappedPlayer() {
         }
         if(index===project.scenes.length-1&&elapsed>=project.scenes[index].seconds*1000){
           elapsed=project.scenes[index].seconds*1000;
-          if(position.textContent!==project.scenes.length+'/'+project.scenes.length)repaint();
+          if(position.textContent!==project.scenes.length+'/'+project.scenes.length)repaint(true);
           countUp(elapsed);updateClock();progress.value=1;ended=true;stop();return;
         }
         repaint(false,true);
