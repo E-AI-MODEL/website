@@ -115,7 +115,7 @@ function createWrappedPlayer() {
     }
     function countUp(ms) {
       const current = project.scenes[index];
-      const target = stage.querySelector('.bw-value');
+      const target = stage.querySelector('.bw-scene:not(.bw-outgoing) .bw-value');
       if (!target || !/^\d{1,6}$/.test(current.value) || /^0[0-9]/.test(current.value) ||
           stage.dataset.motion === 'none' || reduced.matches) return;
       const ratio = Math.min(1, Math.max(0, (ms - 245) / 800));

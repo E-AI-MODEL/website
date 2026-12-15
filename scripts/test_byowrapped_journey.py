@@ -47,6 +47,7 @@ def run(base, out, engine):
         expect(desktop.locator(".template")).to_have_count(3)
         expect(desktop.get_by_role("heading", name="Maak je eigen Wrapped.")).to_be_visible()
         desktop.get_by_role("button", name="Projectresultaten").click()
+        expect(desktop.locator("#still")).to_have_class("bw-stage theme-gold")
         desktop.get_by_label("Stijl", exact=True).select_option("citrus")
         expect(desktop.locator("#still")).to_have_attribute("data-look", "project")
         expect(desktop.locator("#still")).to_have_class("bw-stage theme-citrus")
@@ -61,6 +62,7 @@ def run(base, out, engine):
         desktop.screenshot(path=out / ("byo-start-" + engine + ".png"), full_page=True)
         desktop.get_by_role("button", name="Jaaroverzicht").click()
         expect(desktop.locator("#still")).to_have_attribute("data-look", "year")
+        expect(desktop.locator("#still")).to_have_class("bw-stage theme-ink")
         expect(desktop.locator("#still .bw-year")).to_have_text("2026")
         desktop.locator("#scene-list button").nth(2).click()
         expect(desktop.locator("#still .bw-tiles li")).to_have_count(3)
@@ -152,6 +154,7 @@ def run(base, out, engine):
         assert mobile.goto(base + "/byowrapped/").ok
         assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
         mobile.get_by_role("button", name="Een evenement").tap()
+        expect(mobile.locator("#still")).to_have_class("bw-stage theme-petrol")
         mobile.get_by_label("Stijl", exact=True).select_option("citrus")
         expect(mobile.locator("#still")).to_have_attribute("data-look", "event")
         expect(mobile.locator("#still")).to_have_class("bw-stage theme-citrus")
@@ -194,6 +197,25 @@ def run(base, out, engine):
         }""")
         assert sizes["left"] >= -1 and sizes["right"] <= 1, sizes
         assert not external, external
+        # While an outgoing number is still on screen, only the incoming number ticks.
+        numbers = browser.new_page()
+        numbers.goto(base + "/byowrapped/")
+        numbers.locator("#project-file").set_input_files({
+            "name": "teller.wrapped.json", "mimeType": "application/json",
+            "buffer": json.dumps({"format":"byowrapped-1","title":"Twee tellers",
+                "theme":"ink","transition":"preset","scenes":[
+                    {"kind":"number","value":"12","title":"Eerste cijfer","seconds":2},
+                    {"kind":"number","value":"99","title":"Tweede cijfer","seconds":3,
+                     "transition":"fade","transitionSeconds":1.3}]}).encode(),
+        })
+        numbers.get_by_role("button", name="Afspelen", exact=True).click()
+        numbers.wait_for_function("""() => {
+            const outgoing=document.querySelector('#player .bw-outgoing .bw-value');
+            const incoming=document.querySelector('#player .bw-scene:not(.bw-outgoing) .bw-value');
+            return outgoing?.textContent === '12' && /^[0-9]+$/.test(incoming?.textContent)
+                   && Number(incoming.textContent) < 99;
+        }""", timeout=3800)
+        expect(numbers.locator("#player .bw-scene:not(.bw-outgoing) .bw-value")).to_have_text("99")
         # Projects saved before the template update still open without migration.
         legacy = browser.new_page(reduced_motion="reduce")
         legacy.goto(base + "/byowrapped/")

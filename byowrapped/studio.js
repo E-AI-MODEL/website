@@ -3,27 +3,27 @@
   const $ = id => document.getElementById(id);
   const player = createWrappedPlayer();
   const labels = {cover:'Opening',number:'Groot cijfer',ranking:'Ranglijst',strip:'Filmrol',photo:'Fotomoment',quote:'Quote',metrics:'Cijfertegels',timeline:'Tijdlijn'};
-  const palette = {citrus:'#def579',violet:'#d8b8ff',coral:'#ffa48a'};
+  const palette = {citrus:'#def579',violet:'#d8b8ff',coral:'#ffa48a',ink:'#A8C5FF',petrol:'#91E1CC',gold:'#F1CD88'};
   const looks = {classic:'Klassiek',year:'Jaaroverzicht',event:'Evenement',project:'Projectresultaten'};
   const transitions = {preset:'Volgens sjabloon',glide:'Zijwaarts',fade:'Vervagen',lift:'Omhoog',wipe:'Gordijn',none:'Geen overgang'};
   const motions = {rise:'Omhoog',snap:'Kort en krachtig',focus:'Uitlichten',steps:'Stap voor stap',none:'Geen beweging'};
   const scene = (kind,kicker,title,body='',value='',items=[],seconds=6) => ({kind,kicker,title,body,value,items,seconds,image:''});
   const cue = (transition,motion,s,transitionSeconds=.52) => ({...s,transition,motion,transitionSeconds});
   const templates = [
-    {title:'Jaaroverzicht', description:'Laat cijfers oplopen. Voeg een top drie en een foto toe.', theme:'citrus', look:'year', transition:'preset', scenes:[
+    {title:'Jaaroverzicht', description:'Laat cijfers oplopen. Voeg een top drie en een foto toe.', theme:'ink', look:'year', transition:'preset', scenes:[
       cue('glide','snap',scene('cover','Muziekvereniging De Kade','Het jaar dat de zaal vol zat','','2026')),
       cue('lift','snap',scene('number','Van repetitielokaal naar podium','Optredens dit jaar','','12')),
       cue('wipe','steps',scene('metrics','Dit jaar','Van repetitie tot toegift','','',['38 | Repetities','7 | Eerste optredens','4 | Volle zalen'],7)),
       cue('glide','steps',scene('ranking','Publieksfavorieten','De drie meest aangevraagde nummers','','',['September','Dancing in the Moonlight','Lovely Day'])),
       cue('fade','focus',scene('photo','Zaterdagavond','De laatste toegift')),
       cue('lift','snap',scene('quote','Tot volgend jaar','Bedankt voor het meezingen.'))]},
-    {title:'Een evenement', description:'Open met een titelkaart, geef foto’s de ruimte en eindig met een filmrol.', theme:'violet', look:'event', transition:'preset', scenes:[
+    {title:'Een evenement', description:'Open met een titelkaart, geef foto’s de ruimte en eindig met een filmrol.', theme:'petrol', look:'event', transition:'preset', scenes:[
       cue('fade','focus',scene('cover','Zomeravond aan de Kade','De vrijdag waarop de kade danste','Vrijdag 18 september · De Kade'),.75),
       cue('fade','focus',scene('photo','De afsluiter','Het laatste nummer werd een toegift'),.75),
       cue('lift','snap',scene('number','','Bezoekers op vrijdagavond','','240')),
       cue('wipe','steps',scene('strip','Achter de schermen','Dank voor alle hulp','','',['De opbouwploeg','Het programmateam','De vrijwilligers','De artiesten'],10),.65),
       cue('fade','focus',scene('quote','Zomeravond aan de Kade','Volgend jaar weer?','Bedankt dat je erbij was.'),.85)]},
-    {title:'Projectresultaten', description:'Laat mijlpalen na elkaar verschijnen en zet de resultaten naast elkaar.', theme:'coral', look:'project', transition:'preset', scenes:[
+    {title:'Projectresultaten', description:'Laat mijlpalen na elkaar verschijnen en zet de resultaten naast elkaar.', theme:'gold', look:'project', transition:'preset', scenes:[
       cue('wipe','steps',scene('cover','Repaircafé De Brug','Een tweede ronde voor kapotte spullen','Een werktafel, zes vrijwilligers en een zaterdag.','01')),
       cue('wipe','steps',scene('timeline','Van plan naar praktijk','Drie zaterdagen in het buurthuis','','',['7 februari | Eerste werktafel','14 februari | Tweede ploeg erbij','21 februari | Ook fietsen repareren'],8),.64),
       cue('glide','steps',scene('metrics','Sinds de opening','Wat het repaircafé opleverde','','',['48 | Apparaten gerepareerd','6 | Vrijwilligers','3 | Open zaterdagen'],7)),
@@ -75,6 +75,7 @@
   function option(select,value,title) { const o=node('option',title); o.value=value;select.append(o); }
   for(const [kind,name] of Object.entries(labels)){option($('kind'),kind,name);option($('add-kind'),kind,name);}
   $('add-kind').value='number';
+  for(const [id,title] of [['ink','Inktblauw'],['petrol','Donker petrol'],['gold','Grafiet met goud']]) option($('theme'),id,title);
   const positionRow = $('remove').parentElement;
   const duplicate=node('button','Dupliceer scène');duplicate.type='button';
   positionRow.insertBefore(duplicate,$('remove'));
