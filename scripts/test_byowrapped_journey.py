@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import threading
@@ -38,12 +39,17 @@ def run(base, out, engine):
         desktop.set_default_timeout(7000)
         desktop.on("pageerror", lambda error: browser_errors.append(str(error)))
         desktop.on("dialog", lambda dialog: dialog.accept())
-        allowed = {base + "/byowrapped/", *(base + "/byowrapped/" + f for f in
-                   ("player.js", "studio.js", "studio.css", "player.css"))}
         requests = []
         desktop.on("request", lambda request: requests.append(request.url) if
                    request.url.startswith(("http://", "https://")) else None)
         assert desktop.goto(base + "/byowrapped/").ok
+        assets = desktop.locator('head link[rel="stylesheet"], head script[src]').evaluate_all(
+            "(nodes) => nodes.map(n => n.getAttribute('href') || n.getAttribute('src'))"
+        )
+        expected_assets = {"studio.css", "player.css", "studio.js", "player.js"}
+        assert len(assets) == 4 and {a.split("?")[0] for a in assets} == expected_assets, assets
+        assert all(re.fullmatch(r"(?:studio|player)\.(?:css|js)\?v=[0-9a-f]{12}", a) for a in assets), assets
+        allowed = {base + "/byowrapped/", *(base + "/byowrapped/" + a for a in assets)}
         expect(desktop.locator(".template")).to_have_count(3)
         expect(desktop.get_by_role("heading", name="Maak je eigen Wrapped.")).to_be_visible()
         desktop.get_by_role("button", name="Projectresultaten").click()
