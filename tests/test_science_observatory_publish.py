@@ -41,7 +41,9 @@ class ObservatoryPublicationTests(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertEqual((ACOUSTIC_SOURCE / name).read_bytes(), (target / name).read_bytes())
         entry = (target / "index.html").read_text(encoding="utf-8")
-        self.assertIn("geen autonome ruimtescanner", entry)
+        self.assertIn("geen autonome ruimtescanner", entry.lower())
+        self.assertIn('http-equiv="refresh" content="0;url=./app/atelier.html"', entry)
+        self.assertNotIn('class="tiles"', entry)
         self.assertIn("niet empirisch gevalideerd", entry)
 
     def test_catalogue_links_only_to_reviewed_pilot(self):

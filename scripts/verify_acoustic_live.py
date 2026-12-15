@@ -14,6 +14,9 @@ FILES = (
     "app/frame.css", "app/frame.mjs", "app/room-renderer.mjs", "app/atelier-render-core.mjs",
     "app/lib/atelier-geometry.mjs", "app/photo-room.mjs", "app/photo-worker.mjs",
     "app/lib/photo-geometry.mjs", "app/vendor-manifest.json",
+    "app/product-shell.mjs", "app/product-shell.css", "app/product-component.css",
+    "app/room-app-component.mjs", "app/data-app-component.mjs", "app/frame-component.mjs",
+    "app/layout-app-component.mjs", "app/photo-room-component.mjs",
 )
 
 def verify(root, url):
@@ -23,7 +26,7 @@ def verify(root, url):
         path = base / name
         expected = hashlib.sha256(path.read_bytes()).hexdigest()
         if name == "app/atelier.html":
-            assert expected == pin["atelier_sha256"], "Local atelier is not the reviewed release"
+            assert expected == pin["product_sha256"], "Local unified product is not the reviewed release"
         route = ROUTE if name == "index.html" else ROUTE + name
         req = Request(url.rstrip("/") + "/" + route + "?release=" + expected[:16],
                       headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity", "User-Agent": "EAI-Acoustic-release-check/1.0"})
