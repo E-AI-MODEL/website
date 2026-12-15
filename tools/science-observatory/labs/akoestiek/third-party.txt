@@ -34,3 +34,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Lokaalatelier: original EAI WebGL 2 renderer and pressure-wave simulation.
+The separate WebAssembly listening engine uses algo-acoustics, pinned to
+4c4e5f82b97677b2eb14e56c5bb9606a3c7f74cf, with the documented opaque-screen correction.
+Its complete third-party notices, Go license and dependency notices are embedded
+in app/atelier.html under Info > Softwarelicenties.
+https://github.com/CWBudde/algo-acoustics/tree/4c4e5f82b97677b2eb14e56c5bb9606a3c7f74cf
+The original pressure-volume and receiver-trace hashes and build provenance
+are checked before publication. Numerical reproduction is not empirical validation.

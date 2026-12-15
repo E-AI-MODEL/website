@@ -162,6 +162,10 @@ test('Acoustic Lab heeft een herkenbare en begrensde publieke ingang', () => {
   assert.match(entry,/geen autonome ruimtescanner/);
   assert.match(entry,/niet empirisch gevalideerd/);
   const pin=JSON.parse(load('tools/science-observatory/labs/akoestiek/publication.json'));
-  assert.equal(pin.commit,'6b696aaded6bb7bbcec8599e114617edf6f47724');
-  assert.equal(pin.dist_files,260);
+  assert.equal(pin.commit,'46b6b125893f745cf5ac09b5fa5e9048c4204546');
+  assert.equal(pin.dist_files,264);
+  assert.match(entry,/\.\/app\/atelier\.html/);
+  assert.match(entry,/overflow:hidden/);
+  assert.equal(pin.atelier_sha256,'3df90b0c9041734df4f2b5db69f31401ec57e1dbbfabea600a2c5bc064bb0034');
+  assert.equal(pin.historical_wave_sha256,'5d94fbb2a112e1b814d6449746a3f744ae4e453b82a69ecb96c2d862e05eeb46');
 });
