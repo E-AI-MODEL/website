@@ -120,6 +120,15 @@ def run(base, out, engine):
             offline.get_by_role("button", name="Volgende").click()
         offline.wait_for_function("document.querySelector('.bw-photo-img').naturalWidth > 0")
         offline.screenshot(path=out / ("byo-offline-" + engine + ".png"))
+        offline.get_by_role("button", name="Volgende").click()
+        offline.get_by_role("button", name="Afspelen").click()
+        sizes = offline.locator(".bw-track").evaluate("""track => {
+            track.getAnimations()[0].finish();
+            const film = track.parentElement.getBoundingClientRect();
+            const last = track.lastElementChild.getBoundingClientRect();
+            return {left: last.left - film.left, right: film.right - last.right};
+        }""")
+        assert sizes["left"] >= -1 and sizes["right"] >= -1, sizes
         assert not external, external
 
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, accept_downloads=True)
