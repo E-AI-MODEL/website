@@ -1,3 +1,9 @@
-User-agent: *
+User-agent: OAI-SearchBot
+Disallow: /statistieken/collect.php
 Allow: /
+
+User-agent: *
+Disallow: /statistieken/collect.php
+Allow: /
+
 Sitemap: https://eaimodel.nl/sitemap.xml

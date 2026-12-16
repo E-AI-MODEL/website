@@ -2180,6 +2180,22 @@ def first_excerpt(source: Path, limit: int = 260) -> str:
         text = text[:limit].rsplit(" ", 1)[0] + "…"
     return text
 
+def publication_sitemap(urls: list[str]) -> str:
+    """Emit canonical URLs only, preserving known editorial update dates."""
+    last_modified = {
+        "/nl/onderzoek/zhang-genai-taal/": "2026-11-15",
+        "/en/research/zhang-genai-language/": "2026-11-15",
+    }
+    items = []
+    for path in dict.fromkeys(urls):
+        date = last_modified.get(path)
+        lastmod = f"<lastmod>{date}</lastmod>" if date else ""
+        items.append(f"<url><loc>{html.escape(BASE_URL + path)}</loc>{lastmod}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(items) + '</urlset>')
+
+
 def write(out: Path, path: str, content: str) -> None:
     target = out / path
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -2190,7 +2206,7 @@ def rewrite_legacy_links(markup: str) -> str:
         markup = markup.replace(old, new)
     return markup
 
-def inject_embed(source: Path, canonical_path: str, fallback_title: str, footer_back: str = "/publicaties/") -> str:
+def inject_embed(source: Path, canonical_path: str, fallback_title: str, footer_back: str = "/publicaties/", description: str = "") -> str:
     src = source.read_text(encoding="utf-8")
     soup = BeautifulSoup(src, "html.parser")
     lang = (soup.html.get("lang") if soup.html else None) or "nl"
@@ -2200,6 +2216,8 @@ def inject_embed(source: Path, canonical_path: str, fallback_title: str, footer_
         for node in soup.head.children:
             if getattr(node, "name", None) in {"style", "link", "meta", "script"}:
                 head_parts.append(str(node))
+    if description and not soup.find("meta", attrs={"name": re.compile(r"^description$", re.I)}):
+        head_parts.append(f'<meta name="description" content="{esc(description)}">')
     body_inner = soup.body.decode_contents() if soup.body else src
     body_inner = rewrite_legacy_links(body_inner)
     chrome = f'<header class="eai-site-nav"><div class="eai-site-nav__inner"><a class="eai-site-nav__brand" href="/" aria-label="EAI home"><img src="/assets/eai-logo.svg" alt="EAI" width="34" height="34"></a><div class="eai-site-nav__links"><a href="/">EAI</a><a href="/toepassingen/">Toepassingen</a><a href="/onderwijs/">Onderwijs</a><a href="/kennis/">Kennis</a><a href="/tools/prompt-framework/">Prompt Framework</a><a href="/model-monitor/">Model Monitor</a><a href="/onderwijsin/">Onderwijs in</a><a href="/over/">Over</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></header>'
@@ -2584,7 +2602,7 @@ def build(sources: Path, out: Path) -> None:
         source = sources / filename
         excerpt = PUBLICATION_INTROS.get(slug, first_excerpt(source))
         pub_cards.append(f'<a class="card" href="/publicaties/{slug}/"><span class="meta">{esc(kind)}</span><h3>{esc(title)}</h3><p>{esc(excerpt)}</p><span class="arrow">Lees publicatie →</span></a>')
-        write(out, f"publicaties/{slug}/index.html", inject_embed(source, f"/publicaties/{slug}/", title))
+        write(out, f"publicaties/{slug}/index.html", inject_embed(source, f"/publicaties/{slug}/", title, description=excerpt))
         write(out, f"eai-blog/{legacy[slug]}/index.html", redirect(f"/publicaties/{slug}/"))
 
     pubs_body = f'''<main>
@@ -2808,13 +2826,13 @@ def build(sources: Path, out: Path) -> None:
 
     not_found = '<main><section class="page-hero"><div class="wrap"><div class="eyebrow">404</div><h1>Deze pagina is er niet meer.</h1><p class="lede">De oude Google-site bevatte ook een paar dode links. Ga terug naar de publicaties of tools.</p><div class="button-row"><a class="button" href="/publicaties/">Publicaties</a><a class="button secondary" href="/tools/">Tools</a></div></div></section></main>'
     write(out, "404.html", doc("Niet gevonden", not_found, "/404.html"))
-    write(out, "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://eaimodel.nl/sitemap.xml\n")
+    repo_root = Path(__file__).resolve().parent.parent
+    write(out, "robots.txt", (repo_root / "robots.txt").read_text(encoding="utf-8"))
     urls = ["/byowrapped/", "/tools/eaimesh/", "/tools/eaimesh/start/", "/tools/eaistudio/", "/tools/eaistudio/studio/", "/tools/eaigame/", "/", "/toepassingen/", "/toepassingen/onderwijs-ai/", "/onderwijs/", "/kennis/", "/twee-pijlers/", "/workshop-ai/", "/werkvormen/", "/taalwerkvormen/", "/verdieping/", "/onderbouwing/", "/bronnen/", "/praktijk/", "/publicaties/", "/publicaties/de-vraag-die-we-vergeten/", "/tools/", "/tools/prompt-framework/", "/tools/abyss/", "/tools/melkweg-lab/", "/tools/lo-aanvalslab/", "/tools/sport-en-bewegen/", "/tools/sport-en-bewegen/opstellingen/", "/tools/llm-observatorium/", "/tools/science-observatory/", "/tools/anatomie/", "/tools/anatomie/labs/hartslag/", "/tools/science-observatory/labs/melkweg/", "/tools/science-observatory/labs/gravitatie-banen/", "/tools/science-observatory/labs/leeuw/", "/tools/science-observatory/labs/natuurkunde/", "/tools/science-observatory/labs/wiskunde-a/", "/tools/science-observatory/labs/wiskunde-b/", "/tools/eaiwork/", "/tools/html-galerij/", "/tools/wihtml/", "/tools/wihtml/bibliotheek/", "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/", "/model-monitor/", "/statistieken/", "/over/", "/eaa-model/", "/onderwijsin/", "/onderwijsin/3d/"] + [f"/werkvormen/{item['slug']}/" for item in workforms] + [f"/publicaties/{slug}/" for slug, _, _, _ in PUBLICATIONS] + ["/tools/beyond-explainability/"]
     urls.append('/tools/science-observatory/labs/akoestiek/')
     urls.append('/topo/')
     # The bilingual redesign is maintained in nl/ and en/. Preserve it during
     # the legacy article/tool build, including its current home and assets.
-    repo_root = Path(__file__).resolve().parent.parent
     for language in ("nl", "en"):
         language_source = repo_root / language
         if language_source.is_dir():
@@ -2936,8 +2954,9 @@ def build(sources: Path, out: Path) -> None:
     private_leif_sources = out / "leif" / "multitenant"
     if private_leif_sources.is_dir():
         shutil.rmtree(private_leif_sources)
-    items = "".join(f"<url><loc>{BASE_URL}{path}</loc></url>" for path in urls)
-    write(out, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>')
+    # Real editorial update dates, never the build date. Keep aligned with
+    # the visible review metadata; unknown modification dates are omitted.
+    write(out, "sitemap.xml", publication_sitemap(urls))
     add_cloudflare_beacon_to_public_routes(out, urls)
 
 
