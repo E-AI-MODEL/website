@@ -401,10 +401,10 @@ jobs:
           # Acoustic Lab: rebuild the exact reviewed source without changing the app.
           acoustic_src="$RUNNER_TEMP/acoustic-source"
           git init -q "$acoustic_src"
-          git -C "$acoustic_src" fetch -q --depth=1 https://github.com/E-AI-MODEL/acoustic-lab.git 46b6b125893f745cf5ac09b5fa5e9048c4204546
+          git -C "$acoustic_src" fetch -q --depth=1 https://github.com/E-AI-MODEL/acoustic-lab.git 20b509dc7381ae05edcd87bec66b16ce834854b7
           git -C "$acoustic_src" checkout -q --detach FETCH_HEAD
-          test "$(git -C "$acoustic_src" rev-parse HEAD)" = "46b6b125893f745cf5ac09b5fa5e9048c4204546"
-          test "$(git -C "$acoustic_src" rev-parse 'HEAD^{tree}')" = "d4429aae61688891f175eadd0910461bfd2679d5"
+          test "$(git -C "$acoustic_src" rev-parse HEAD)" = "20b509dc7381ae05edcd87bec66b16ce834854b7"
+          test "$(git -C "$acoustic_src" rev-parse 'HEAD^{tree}')" = "f5b964f857b07023fff2b395a6063667479c4a30"
           (cd "$acoustic_src" && npm install --ignore-scripts --no-audit --no-fund && npm run build)
           python -m unittest discover -s tests -p 'test_acoustic_publication.py' -v
           # Rebuild the original atelier from the tested fixed scene and pinned solver.
@@ -413,7 +413,8 @@ jobs:
           git -C "$acoustic_solver" fetch -q --depth=1 https://github.com/CWBudde/algo-acoustics.git 4c4e5f82b97677b2eb14e56c5bb9606a3c7f74cf
           git -C "$acoustic_solver" checkout -q --detach FETCH_HEAD
           bash "$acoustic_src/scripts/build-atelier.sh" "$acoustic_solver" "$RUNNER_TEMP/acoustic-atelier/atelier.html"
-          python scripts/acoustic_publication.py --dist "$acoustic_src/dist" --atelier "$RUNNER_TEMP/acoustic-atelier/atelier.html" --site site-build
+          node "$acoustic_src/scripts/build-product.mjs" "$RUNNER_TEMP/acoustic-atelier/atelier.html" "$RUNNER_TEMP/acoustic-atelier/product.html"
+          python scripts/acoustic_publication.py --dist "$acoustic_src/dist" --atelier "$RUNNER_TEMP/acoustic-atelier/atelier.html" --product "$RUNNER_TEMP/acoustic-atelier/product.html" --site site-build
           python scripts/verify_ui.py --root site-build
           python scripts/release_artifact.py create --root site-build --manifest release-manifest.json --commit "$GITHUB_SHA"
       - name: Bewaar de bouw voor alle testjobs in deze run

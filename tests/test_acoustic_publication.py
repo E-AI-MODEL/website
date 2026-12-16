@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.acoustic_publication import digest_tree, verify, verify_atelier
+from scripts.acoustic_publication import digest_tree, verify, verify_atelier, verify_product
 import hashlib
 
 class AcousticPublicationTest(unittest.TestCase):
@@ -34,3 +34,13 @@ class AcousticPublicationTest(unittest.TestCase):
             path.write_bytes(b"edited")
             with self.assertRaises(ValueError):
                 verify_atelier(path, pin)
+
+    def test_exact_unified_product_and_reject_tampering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "product.html"
+            path.write_bytes(b"tested")
+            pin = {"product_bytes": 6, "product_sha256": hashlib.sha256(b"tested").hexdigest()}
+            verify_product(path, pin)
+            path.write_bytes(b"edited")
+            with self.assertRaises(ValueError):
+                verify_product(path, pin)
