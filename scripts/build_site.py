@@ -2735,6 +2735,20 @@ def build(sources: Path, out: Path) -> None:
 
     # WiHTML wordt als een geteste bronkopie uit de eigen GitHub-repository beheerd.
     # De studio gebruikt geen server voor lesgegevens of leerlingantwoorden.
+    # Standalone editor: publish only its static application files.
+    wrapped_source = Path(__file__).resolve().parent.parent / "byowrapped"
+    wrapped_html = (wrapped_source / "index.html").read_text(encoding="utf-8")
+    for filename in ("studio.css", "player.css", "studio.js", "player.js"):
+        content = (wrapped_source / filename).read_text(encoding="utf-8")
+        revision = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+        attribute = "href" if filename.endswith(".css") else "src"
+        reference = f'{attribute}="{filename}"'
+        if wrapped_html.count(reference) != 1:
+            raise ValueError(f"BYO Wrapped asset reference missing or repeated: {filename}")
+        wrapped_html = wrapped_html.replace(reference, f'{attribute}="{filename}?v={revision}"')
+        write(out, f"byowrapped/{filename}", content)
+    write(out, "byowrapped/index.html", wrapped_html)
+
     wihtml_source = Path(__file__).resolve().parent.parent / "content" / "wihtml" / "studio.html"
     if not wihtml_source.is_file():
         raise FileNotFoundError(f"WiHTML-studiobron ontbreekt: {wihtml_source}")
@@ -2795,7 +2809,7 @@ def build(sources: Path, out: Path) -> None:
     not_found = '<main><section class="page-hero"><div class="wrap"><div class="eyebrow">404</div><h1>Deze pagina is er niet meer.</h1><p class="lede">De oude Google-site bevatte ook een paar dode links. Ga terug naar de publicaties of tools.</p><div class="button-row"><a class="button" href="/publicaties/">Publicaties</a><a class="button secondary" href="/tools/">Tools</a></div></div></section></main>'
     write(out, "404.html", doc("Niet gevonden", not_found, "/404.html"))
     write(out, "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://eaimodel.nl/sitemap.xml\n")
-    urls = ["/tools/eaimesh/", "/tools/eaimesh/start/", "/tools/eaistudio/", "/tools/eaistudio/studio/", "/tools/eaigame/", "/", "/toepassingen/", "/toepassingen/onderwijs-ai/", "/onderwijs/", "/kennis/", "/twee-pijlers/", "/workshop-ai/", "/werkvormen/", "/taalwerkvormen/", "/verdieping/", "/onderbouwing/", "/bronnen/", "/praktijk/", "/publicaties/", "/publicaties/de-vraag-die-we-vergeten/", "/tools/", "/tools/prompt-framework/", "/tools/abyss/", "/tools/melkweg-lab/", "/tools/lo-aanvalslab/", "/tools/sport-en-bewegen/", "/tools/sport-en-bewegen/opstellingen/", "/tools/llm-observatorium/", "/tools/science-observatory/", "/tools/anatomie/", "/tools/anatomie/labs/hartslag/", "/tools/science-observatory/labs/melkweg/", "/tools/science-observatory/labs/gravitatie-banen/", "/tools/science-observatory/labs/leeuw/", "/tools/science-observatory/labs/natuurkunde/", "/tools/science-observatory/labs/wiskunde-a/", "/tools/science-observatory/labs/wiskunde-b/", "/tools/eaiwork/", "/tools/html-galerij/", "/tools/wihtml/", "/tools/wihtml/bibliotheek/", "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/", "/model-monitor/", "/statistieken/", "/over/", "/eaa-model/", "/onderwijsin/", "/onderwijsin/3d/"] + [f"/werkvormen/{item['slug']}/" for item in workforms] + [f"/publicaties/{slug}/" for slug, _, _, _ in PUBLICATIONS] + ["/tools/beyond-explainability/"]
+    urls = ["/byowrapped/", "/tools/eaimesh/", "/tools/eaimesh/start/", "/tools/eaistudio/", "/tools/eaistudio/studio/", "/tools/eaigame/", "/", "/toepassingen/", "/toepassingen/onderwijs-ai/", "/onderwijs/", "/kennis/", "/twee-pijlers/", "/workshop-ai/", "/werkvormen/", "/taalwerkvormen/", "/verdieping/", "/onderbouwing/", "/bronnen/", "/praktijk/", "/publicaties/", "/publicaties/de-vraag-die-we-vergeten/", "/tools/", "/tools/prompt-framework/", "/tools/abyss/", "/tools/melkweg-lab/", "/tools/lo-aanvalslab/", "/tools/sport-en-bewegen/", "/tools/sport-en-bewegen/opstellingen/", "/tools/llm-observatorium/", "/tools/science-observatory/", "/tools/anatomie/", "/tools/anatomie/labs/hartslag/", "/tools/science-observatory/labs/melkweg/", "/tools/science-observatory/labs/gravitatie-banen/", "/tools/science-observatory/labs/leeuw/", "/tools/science-observatory/labs/natuurkunde/", "/tools/science-observatory/labs/wiskunde-a/", "/tools/science-observatory/labs/wiskunde-b/", "/tools/eaiwork/", "/tools/html-galerij/", "/tools/wihtml/", "/tools/wihtml/bibliotheek/", "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/", "/model-monitor/", "/statistieken/", "/over/", "/eaa-model/", "/onderwijsin/", "/onderwijsin/3d/"] + [f"/werkvormen/{item['slug']}/" for item in workforms] + [f"/publicaties/{slug}/" for slug, _, _, _ in PUBLICATIONS] + ["/tools/beyond-explainability/"]
     urls.append('/tools/science-observatory/labs/akoestiek/')
     urls.append('/topo/')
     # The bilingual redesign is maintained in nl/ and en/. Preserve it during
@@ -2943,6 +2957,7 @@ CLOUDFLARE_EXACT_SOURCE_ROUTES = {
     "/tools/eaigit/prompts/",
     # The retired Lescheck link must not load analytics or application code.
     "/tools/lescheck/",
+    "/byowrapped/",
     "/tools/wihtml/studio/",
     "/tools/wihtml/voorbeeld/",
     "/tools/abyss/",

@@ -41,7 +41,7 @@ class CloudflareBeaconTest(unittest.TestCase):
         with TemporaryDirectory() as root:
             out = Path(root)
             paths = [
-                "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/",
+                "/byowrapped/", "/tools/wihtml/studio/", "/tools/wihtml/voorbeeld/",
                 "/tools/abyss/", "/tools/melkweg-lab/",
                 "/tools/llm-observatorium/", "/tools/eaimesh/start/",
                 "/tools/eaistudio/studio/",
