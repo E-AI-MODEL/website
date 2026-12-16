@@ -416,6 +416,7 @@ jobs:
           node "$acoustic_src/scripts/build-product.mjs" "$RUNNER_TEMP/acoustic-atelier/atelier.html" "$RUNNER_TEMP/acoustic-atelier/product.html"
           python scripts/acoustic_publication.py --dist "$acoustic_src/dist" --atelier "$RUNNER_TEMP/acoustic-atelier/atelier.html" --product "$RUNNER_TEMP/acoustic-atelier/product.html" --site site-build
           python scripts/verify_ui.py --root site-build
+          python -m unittest discover -s tests -p 'test_ai_publication_discovery.py' -v
           python scripts/release_artifact.py create --root site-build --manifest release-manifest.json --commit "$GITHUB_SHA"
       - name: Bewaar de bouw voor alle testjobs in deze run
         uses: actions/upload-artifact@v4
