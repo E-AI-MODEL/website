@@ -1,0 +1,403 @@
+{
+  "scanned": "2026-12-18",
+  "window_start": "2026-12-11",
+  "review_required": true,
+  "items": [
+    {
+      "id": "arxiv:2612.27741",
+      "title": "Schemas of Suspicion: Human assertions of suspicious behavior on Reddit",
+      "authors": [
+        "Emily Porter",
+        "Jelani Ince",
+        "Zack Almquist",
+        "Emma Spiro"
+      ],
+      "date": "2026-12-17",
+      "source_url": "https://arxiv.org/abs/2612.27741v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.28730",
+      "title": "LAM-MathDiag: A Large Multimodal Model for Evidence-Grounded Error Diagnosis in Math Education",
+      "authors": [
+        "Hao Wu",
+        "Zhenhong Zhou",
+        "Zherui Li",
+        "Tianlong Xu",
+        "Haoyang Li",
+        "Xing Fan"
+      ],
+      "date": "2026-12-17",
+      "source_url": "https://arxiv.org/abs/2612.28730v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.28184",
+      "title": "IT-RAP: Image Transformation-Robust Adversarial Perturbation for Deepfake Defense Through Reinforcement Learning",
+      "authors": [
+        "Kihyun Seol",
+        "TaeHyeon Jeong",
+        "Gyeongjin Kim",
+        "Sunggon Kim"
+      ],
+      "date": "2026-12-17",
+      "source_url": "https://arxiv.org/abs/2612.28184v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.28801",
+      "title": "Beyond Fixed Rubrics: An LLM-Written Per-Problem Verifier for Math Diagrams",
+      "authors": [
+        "Shahrzad Esmat",
+        "Sriram Chakaravarthy",
+        "Sanyukta Tuti",
+        "Aryan Mistry",
+        "Kiran Byadarhaly",
+        "Ali Jannesari"
+      ],
+      "date": "2026-12-17",
+      "source_url": "https://arxiv.org/abs/2612.28801v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.27893",
+      "title": "Attitudinal and Behavioral Correlates of Verbatim AI-Output Submission: A Survey of 535 Japanese University Students",
+      "authors": [
+        "Sachiko Kimura",
+        "Shin-nosuke Ishikawa"
+      ],
+      "date": "2026-12-17",
+      "source_url": "https://arxiv.org/abs/2612.27893v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.26618",
+      "title": "Multimodal Learning Analytics in Open-Ended Learning Environments",
+      "authors": [
+        "Gautam Biswas",
+        "Joyce H. Fonteles",
+        "Clayton Cohn",
+        "T. S. Ashwin"
+      ],
+      "date": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.26618v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.27012",
+      "title": "Learner Insight Tracing: Natural Language Knowledge States that Predict Future Work",
+      "authors": [
+        "Juliette Woodrow",
+        "Zikun Zhu",
+        "Chris Piech"
+      ],
+      "date": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.27012v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.25655",
+      "title": "Edge AI-Enabled Task-Oriented Semantic Communications for Next-Generation Wireless Mobile Networks",
+      "authors": [
+        "Hong Chen",
+        "Iqra Batool",
+        "Fang Fang",
+        "Xianbin Wang"
+      ],
+      "date": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.25655v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.27548",
+      "title": "Discovering Open Source Software for Social Good with LLM Agents: A Curated Dataset",
+      "authors": [
+        "Mohamed Ouf",
+        "Ayomikun Odumuyiwa",
+        "Mariam Guizani"
+      ],
+      "date": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.27548v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.27644",
+      "title": "Digital Twins for Chemical Engineering Research, Education, and Outreach",
+      "authors": [
+        "Victor M. Zavala",
+        "Angan Mukherjee",
+        "Joseph C. Flory"
+      ],
+      "date": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.27644v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.25519",
+      "title": "Learning to Make a Machine See: An Open-Ended Approach to Undergraduate Computer Vision Education",
+      "authors": [
+        "Tahiya Chowdhury"
+      ],
+      "date": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.25519v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.25052",
+      "title": "Digital personas, human biases: Measuring math-related gender biases and anxiety in LLMs",
+      "authors": [
+        "Luisa Porzio",
+        "Ali Aghazadeh Ardebili",
+        "Francesco Gariboldi",
+        "Anthony Tricarico",
+        "Massimo Stella"
+      ],
+      "date": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.25052v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.24621",
+      "title": "27 Years of Robofest: Design Principles and an AI-Era Framework for Pre-College Autonomous Robotics Competitions",
+      "authors": [
+        "Chan-Jin Chung",
+        "Joshua Siegel",
+        "Shannan Palonis",
+        "Elmer Santos",
+        "Vijay John",
+        "Christopher Cartwright"
+      ],
+      "date": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.24621v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.23411",
+      "title": "Pendulums versus muons: Context alone does not drive students' perceptions of lab authenticity",
+      "authors": [
+        "Mike Verostek",
+        "Cristina Schlesier",
+        "Peter Wittich",
+        "N. G. Holmes"
+      ],
+      "date": "2026-12-14",
+      "source_url": "https://arxiv.org/abs/2612.23411v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.22133",
+      "title": "FakeFlickr: A Paired Benchmark for AI-Generated Image Detection with Recursive Generative Inpainting",
+      "authors": [
+        "Marek Lechowicz",
+        "Jacek Mańdziuk"
+      ],
+      "date": "2026-12-14",
+      "source_url": "https://arxiv.org/abs/2612.22133v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.22620",
+      "title": "Do AI Learning Modes Improve Learning Outcomes? An Empirical Study in AI Education",
+      "authors": [
+        "Wenhan Lyu",
+        " Tingting",
+        " Chung",
+        "Yixuan Zhang"
+      ],
+      "date": "2026-12-14",
+      "source_url": "https://arxiv.org/abs/2612.22620v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20604",
+      "title": "When Do Students Turn to GenAI? Help-Seeking, Independent Effort, and Learning Practices in Computing Education",
+      "authors": [
+        "Shajnin Haque Aishy",
+        "Sajjad Ullah",
+        "Ajwad Anwar",
+        "Jannatun Noor"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20604v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.21076",
+      "title": "Predicting the Multidimensional Impact of Generative AI in Education: Integrating Computational, Educational and Viability Benchmarks",
+      "authors": [
+        "Natalia I. Kucirkova",
+        "Sherlyn Samuel",
+        "Aanchal Kapur"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.21076v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20427",
+      "title": "Power System Education in the AI Era: An Interactive and Personalized Learning Platform",
+      "authors": [
+        "Buxin She"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20427v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20856",
+      "title": "LLM Agents for Clinical Communication Training: Voice-Based Patient Simulation and OSCE-Style Assessment",
+      "authors": [
+        "Jiawei Xu",
+        "Xu Yang",
+        "Chiawei Lu",
+        "Shraddha Patil",
+        "Haoyang Wang",
+        "Reyhaneh Hosseinpourkhoshkbari"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20856v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.21169",
+      "title": "Is it \"the student\" or \"the misconception\"? Scaling feedback with large language models and examining when it helps",
+      "authors": [
+        "Eamon Worden",
+        "Jiayi Zhang",
+        "Shashank Sonkar",
+        "Yanping Pei",
+        "Sarah Miller",
+        "Wen-Chiang Ivan Lim"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.21169v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20321",
+      "title": "Generation in the Limit as a Criterion of Scientific Success",
+      "authors": [
+        "Brett Mullins"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20321v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20965",
+      "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
+      "authors": [
+        "Kovan Mzwri",
+        "Márta Turcsányi-Szabo",
+        "Zsuzsa Pluhár"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20965v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.21091",
+      "title": "A Sequence Modelling Approach for Efficient Uncertainty Quantification for Large Language Models",
+      "authors": [
+        "Hoang Bao Nguyen"
+      ],
+      "date": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.21091v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.19753",
+      "title": "TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students",
+      "authors": [
+        "Mingzi Zhang",
+        "Xiaolong Wang",
+        "Chaoli Zhang",
+        "Yuqiu Deng",
+        "Qingsong Wen"
+      ],
+      "date": "2026-12-12",
+      "source_url": "https://arxiv.org/abs/2612.19753v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.19867",
+      "title": "Intelligent Feedback for Individualized Introductory Programming Exercises",
+      "authors": [
+        "Francisco de Assis Zampirolli",
+        "Fernando Teubl",
+        "Paulo Henrique Pisani",
+        "Thiago Alexandre Paiares e Silva"
+      ],
+      "date": "2026-12-12",
+      "source_url": "https://arxiv.org/abs/2612.19867v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.20010",
+      "title": "From One Lesson to Every Child: Constraint-Grounded LLM Adaptation of Special-Education Materials",
+      "authors": [
+        "Dongjie Wang",
+        "Ye Zhang",
+        "Mao Tian",
+        "Yanyong Huang"
+      ],
+      "date": "2026-12-12",
+      "source_url": "https://arxiv.org/abs/2612.20010v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.19582",
+      "title": "Are Good First Issues Still Good for OSS Newcomers in the GenAI Era?",
+      "authors": [
+        "Shunzi Yang",
+        "Shuoran Dou",
+        "Xin Tan"
+      ],
+      "date": "2026-12-12",
+      "source_url": "https://arxiv.org/abs/2612.19582v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.17890",
+      "title": "The Fast-Fooding of Mathematics Education",
+      "authors": [
+        "Changjian Xie"
+      ],
+      "date": "2026-12-11",
+      "source_url": "https://arxiv.org/abs/2612.17890v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    }
+  ],
+  "source_errors": [
+    "crossref: HTTPError: HTTP Error 429: Too Many Requests"
+  ]
+}
