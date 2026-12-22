@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Haal een afspraak, wijziging of antwoord uit een bericht.">
+<title>Berichtklaar</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="top"><a href="./" class="brand">Bericht<span>klaar</span></a><p>Geen account. Je tekst blijft op dit apparaat.</p></div></header>
+<main>
+<h1>Van bericht<br>naar <em>gedaan.</em></h1>
+<p class="intro">Plak een mail, appje of bericht. Haal eruit wat je nodig hebt.</p>
+<nav aria-label="Wat wil je doen?">
+<button data-mode="agenda" aria-pressed="true"><span aria-hidden="true">01</span>In mijn agenda<small>Maak een afspraakbestand</small></button>
+<button data-mode="verschil" aria-pressed="false"><span aria-hidden="true">02</span>Wat is er veranderd?<small>Leg twee berichten naast elkaar</small></button>
+<button data-mode="antwoord" aria-pressed="false"><span aria-hidden="true">03</span>Help me antwoorden<small>Werk de open vragen af</small></button>
+</nav>
+<div class="desk">
+<section class="input" aria-label="Brontekst">
+<div class="field-head"><label id="source-label" for="source">Bericht</label><button id="sample" type="button" class="text">Probeer met een voorbeeld</button></div>
+<textarea id="source" placeholder="Plak hier je bericht" maxlength="16000" rows="8"></textarea>
+<div id="second" hidden><label for="updated">Nieuw bericht</label><textarea id="updated" placeholder="Plak hier de nieuwe versie" maxlength="16000" rows="6"></textarea></div>
+<button type="button" class="primary" id="run">Vind afspraken</button>
+</section>
+<section class="output" aria-labelledby="out-title">
+<h2 id="out-title" tabindex="-1">Jouw resultaat</h2>
+<p id="status" role="status">Plak een bericht of probeer het voorbeeld.</p>
+<div id="results"></div>
+</section>
+</div>
+<noscript>Schakel JavaScript in om je bericht in je browser te verwerken.</noscript>
+</main>
+<footer><span>Berichtklaar</span><span>Er wordt niets verstuurd of opgeslagen.</span></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "variant": "gemma",
+  "bytes": 253114880,
+  "localReadMs": 206,
+  "loadMs": 1372,
+  "classification": [
+    {
+      "expected": "nee",
+      "test": "De training gaat vrijdag niet door.",
+      "ms": 1618,
+      "text": ""
+    },
+    {
+      "expected": "ja",
+      "test": "Zaterdag om 11:00 is er training.",
+      "ms": 1604,
+      "text": "JA\n"
+    },
+    {
+      "expected": "onzeker",
+      "test": "Misschien is er woensdag training.",
+      "ms": 1397,
+      "text": ""
+    },
+    {
+      "expected": "nee",
+      "test": "Vanmiddag om 17:00 vervalt de bezichtiging.",
+      "ms": 1609,
+      "text": "JA\n"
+    },
+    {
+      "expected": "ja",
+      "test": "Ophalen bij ingang B, morgen 10:30.",
+      "ms": 1506,
+      "text": "JA\n"
+    },
+    {
+      "expected": "onzeker",
+      "test": "Zondag om 12:00 zou kunnen. Ik bevestig het nog.",
+      "ms": 1459,
+      "text": ""
+    }
+  ],
+  "rewritten": [
+    {
+      "test": "Ik kan vrijdag niet. Zaterdag om 11:00 kan ik wel.",
+      "ms": 1087,
+      "text": ""
+    },
+    {
+      "test": "Ik weet nog niet of ik kom. Ik laat het woensdag weten.",
+      "ms": 995,
+      "text": ""
+    },
+    {
+      "test": "Ik haal de sleutel bij ingang B op. Er is geen betaling afgesproken.",
+      "ms": 1461,
+      "text": "Ik haal de sleutel bij ingang B op."
+    }
+  ],
+  "externalRequests": []
+}

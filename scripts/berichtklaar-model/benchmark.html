@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Berichtklaar: modelproef</title>
+<pre id="report">Bezig</pre>
+<script type="module">
+import {Wllama} from './node_modules/@wllama/wllama/esm/index.js';
+const started=performance.now();
+const variant=new URLSearchParams(location.search).get('model')==='qwen'?'qwen':'gemma';
+let w;
+try {
+  w=new Wllama({default:'./node_modules/@wllama/wllama/esm/wasm/wllama.wasm'},{suppressNativeLog:true});
+  const http=await fetch('./'+variant+'.gguf');
+  if(!http.ok) throw Error('Modelbestand ontbreekt: '+http.status);
+  const file=await http.blob(), read=performance.now();
+  await w.loadModel([file],{n_threads:1,n_gpu_layers:0,n_ctx:512});
+  const ready=performance.now();
+  const flags=[
+    ['nee','De training gaat vrijdag niet door.'],
+    ['ja','Zaterdag om 11:00 is er training.'],
+    ['onzeker','Misschien is er woensdag training.'],
+    ['nee','Vanmiddag om 17:00 vervalt de bezichtiging.'],
+    ['ja','Ophalen bij ingang B, morgen 10:30.'],
+    ['onzeker','Zondag om 12:00 zou kunnen. Ik bevestig het nog.']
+  ];
+  const replies=[
+    'Ik kan vrijdag niet. Zaterdag om 11:00 kan ik wel.',
+    'Ik weet nog niet of ik kom. Ik laat het woensdag weten.',
+    'Ik haal de sleutel bij ingang B op. Er is geen betaling afgesproken.'
+  ];
+  async function ask(prompt,max_tokens){
+    const t=performance.now();
+    const response=await w.createChatCompletion({messages:[{role:'user',content:prompt}],max_tokens,temperature:0,top_k:1});
+    return {ms:Math.round(performance.now()-t),text:response.choices?.[0]?.message?.content??''};
+  }
+  const classification=[], rewritten=[];
+  for(const [expected,test] of flags) classification.push({expected,test,...await ask(
+    'Is de afspraak bevestigd? Geef JA voor bevestigd, NEE voor afgezegd en ONZEKER voor nog niet besloten. Geef alleen JA, NEE of ONZEKER. Voorbeeld: De training is afgelast = NEE. De training begint morgen = JA. Misschien gaat het door = ONZEKER. Bericht: '+test+' Antwoord:',24)});
+  for(const test of replies) rewritten.push({test,...await ask(
+    'Maak hiervan één kort Nederlands appje. Behoud elke afspraak, plaats, tijd, ontkenning en onzekerheid. Voeg niets toe. Geef alleen het bericht. Invoer: '+test,54)});
+  window.benchmarkResult={variant,bytes:file.size,localReadMs:Math.round(read-started),loadMs:Math.round(ready-read),classification,rewritten};
+} catch(error){window.benchmarkResult={variant,error:String(error)};}
+finally{await w?.exit();}
+document.querySelector('#report').textContent=JSON.stringify(window.benchmarkResult,null,2);
+</script>
