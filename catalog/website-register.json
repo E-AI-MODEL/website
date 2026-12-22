@@ -408,6 +408,19 @@
       "search_scope": "algemeen"
     },
     {
+      "id": "page:/en/project-sil/",
+      "url": "/en/project-sil/",
+      "file": "en/project-sil/index.html",
+      "title": "Project SIL",
+      "kind": "pagina",
+      "category": "Explore & create",
+      "review": "bouwresultaat_controleren",
+      "parent": "page:/en/",
+      "family": "ai",
+      "in_committed_sitemap": true,
+      "search_scope": "algemeen"
+    },
+    {
       "id": "page:/en/model/",
       "url": "/en/model/",
       "file": null,
@@ -752,6 +765,19 @@
       "kind": "pagina",
       "category": "Zelf aan de slag",
       "review": "gevonden_in_zoekindex",
+      "parent": "page:/nl/",
+      "family": "ai",
+      "in_committed_sitemap": true,
+      "search_scope": "algemeen"
+    },
+    {
+      "id": "page:/nl/project-sil/",
+      "url": "/nl/project-sil/",
+      "file": "nl/project-sil/index.html",
+      "title": "Project SIL",
+      "kind": "pagina",
+      "category": "Zelf aan de slag",
+      "review": "bouwresultaat_controleren",
       "parent": "page:/nl/",
       "family": "ai",
       "in_committed_sitemap": true,
