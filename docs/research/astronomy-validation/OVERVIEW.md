@@ -1,4 +1,6 @@
-# Research overview — local structure in the Galactic rotation curve
+# Article overview: local structure in the Galactic rotation curve
+
+This document presents the question and results of the current Cepheid article. For the origin, full contents and possible uses of the wider collection, see [DATA-RESOURCE.md](DATA-RESOURCE.md). The [findings index](FINDINGS.md) covers the research beyond this article.
 
 Research dossier: WP0–WP7 and the subsequent contrast and spatial-resampling analyses. The scientific evidence is pinned to [commit efc1a66](https://github.com/E-AI-MODEL/website/tree/efc1a66ecb525714018ab1e21262d0d93c7b56d0/docs/research/astronomy-validation/) (merged into main through [PR #421](https://github.com/E-AI-MODEL/website/pull/421) on 1 December 2026). This overview defines the proposed focus of the article; it does not change the original research plan or imply peer review.
 
@@ -6,9 +8,7 @@ Research dossier: WP0–WP7 and the subsequent contrast and spatial-resampling a
 
 **To what extent does the local structure of the Milky Way rotation curve inferred from classical Cepheids trace the radial gravitational force, and how sensitive is its interpretation to the reconstruction method, tracer population and selection?**
 
-In het Nederlands: in hoeverre weerspiegelt de lokale structuur van de uit Cepheïden afgeleide rotatiecurve de werkelijke radiale zwaartekracht van de Melkweg, en in hoeverre kan deze structuur ontstaan of veranderen door de reconstructiemethode, tracerpopulatie en selectie?
-
-The original, broader question remains documented in [PLAN.md](PLAN.md): which statements about Galactic calculations and physical models are supported, and under which assumptions? Verification of the existing analytical implementation, parameter identification and multi-probe fitting support the focused article rather than constitute its main result.
+The original, broader question remains documented in [PLAN.md](PLAN.md): which statements about Galactic calculations and physical models are supported, and under which assumptions? The numerical verification, parameter identification and multi-probe fitting are separate research results in their own right; the [findings index](FINDINGS.md) gives their evidence and scope. This overview concerns only the selected article question.
 
 ## Why this matters
 
@@ -68,7 +68,7 @@ The reported Cepheid structure is preserved under the tested trend choices and s
 
 The project does not identify a unique cause of the real Galactic feature, estimate a universal correction, establish a preferred halo or claim that all smooth mass models are inadequate. The four external galaxies demonstrate possibilities within the tested systems, not population frequencies. The original feature was known when the contrast was selected.
 
-## Evidence map and manuscript decision
+## Evidence for the article
 
 | Location | Role |
 |---|---|
@@ -80,6 +80,6 @@ The project does not identify a unique cause of the real Galactic feature, estim
 | [WP7](wp7/RESULTS.md) | Frozen pre-follow-up evidence inventory and bounded offline replay; independent assessment remains open |
 | [CURRENT-STATUS.md](CURRENT-STATUS.md) | Current execution, consolidation and remaining decisions |
 
-**Research draft:** [*Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force*, v0.3](manuscript/v0.3/manuscript.pdf). The article, technical supplement, editable LaTeX source, figure-data provenance, metadata and checksums are in the [versioned manuscript directory](manuscript/README.md). The principal observed/model contrast and the simulation reconstruction-minus-force contrast appear in the main text; full matched curves and exact numerical tables remain in the supplement. Keep the broader verification record separate, not discarded. No new large simulations are required solely to prepare this focused manuscript. Independent scientific review, attribution details and the rights assessment for distribution of external source materials remain open.
+**Research draft:** [*Local structure in the Galactic rotation curve: separating Cepheid reconstruction from the radial force*, v0.3](manuscript/v0.3/manuscript.pdf). The article, technical supplement, editable LaTeX source, figure-data provenance, metadata and checksums are in the [versioned manuscript directory](manuscript/README.md). The principal observed/model contrast and the simulation reconstruction-minus-force contrast appear in the main text; full matched curves and exact numerical tables remain in the supplement. The wider research archive remains available independently of this article. Independent scientific review, attribution details and the rights assessment for distribution of external source materials remain open.
 
 This is a self-review of archived results, not an independent experiment, a publication decision or a claim of exhaustive novelty.
