@@ -1,0 +1,358 @@
+{
+  "mode": "calibration",
+  "freeze": "99bf8367a28a85da0f5967253797870ede9bf2740dacf2d39a83165896f3f506",
+  "browser": "158.0.8127.0",
+  "raw": [
+    {
+      "id": "borstel-soort",
+      "layout": 0,
+      "scores": [
+        -4.285628318786621,
+        -3.2855870723724365,
+        -4.71649169921875
+      ],
+      "inferMs": 202
+    },
+    {
+      "id": "borstel-soort",
+      "layout": 1,
+      "scores": [
+        -4.71649169921875,
+        -4.285628318786621,
+        -3.2855870723724365
+      ],
+      "inferMs": 121
+    },
+    {
+      "id": "borstel-blanco",
+      "layout": 0,
+      "scores": [
+        -6.5024638175964355,
+        -8.495603561401367,
+        -9.753893852233887
+      ],
+      "inferMs": 176
+    },
+    {
+      "id": "borstel-blanco",
+      "layout": 1,
+      "scores": [
+        -9.753893852233887,
+        -6.5024638175964355,
+        -8.495603561401367
+      ],
+      "inferMs": 165
+    },
+    {
+      "id": "schaal-afmeting",
+      "layout": 0,
+      "scores": [
+        -5.867632865905762,
+        -5.031101226806641,
+        -2.4357147216796875
+      ],
+      "inferMs": 110
+    },
+    {
+      "id": "schaal-afmeting",
+      "layout": 1,
+      "scores": [
+        -2.4357147216796875,
+        -5.867632865905762,
+        -5.031101226806641
+      ],
+      "inferMs": 93
+    },
+    {
+      "id": "schaal-onderhoud",
+      "layout": 0,
+      "scores": [
+        -2.9234611988067627,
+        -4.762757301330566,
+        -4.395764350891113
+      ],
+      "inferMs": 112
+    },
+    {
+      "id": "schaal-onderhoud",
+      "layout": 1,
+      "scores": [
+        -4.395764350891113,
+        -2.9234611988067627,
+        -4.762757301330566
+      ],
+      "inferMs": 120
+    },
+    {
+      "id": "drank-koud",
+      "layout": 0,
+      "scores": [
+        -3.0396904945373535,
+        -4.417633056640625,
+        -5.040260314941406
+      ],
+      "inferMs": 119
+    },
+    {
+      "id": "drank-koud",
+      "layout": 1,
+      "scores": [
+        -5.040260314941406,
+        -3.0396904945373535,
+        -4.417633056640625
+      ],
+      "inferMs": 122
+    },
+    {
+      "id": "drank-blanco",
+      "layout": 0,
+      "scores": [
+        -6.870088577270508,
+        -4.935773849487305,
+        -6.223239898681641
+      ],
+      "inferMs": 157
+    },
+    {
+      "id": "drank-blanco",
+      "layout": 1,
+      "scores": [
+        -6.223239898681641,
+        -6.870088577270508,
+        -4.935773849487305
+      ],
+      "inferMs": 139
+    },
+    {
+      "id": "standaard-last",
+      "layout": 0,
+      "scores": [
+        -0.5610021948814392,
+        -4.726266860961914,
+        -3.7531871795654297
+      ],
+      "inferMs": 88
+    },
+    {
+      "id": "standaard-last",
+      "layout": 1,
+      "scores": [
+        -3.7531871795654297,
+        -0.5610021948814392,
+        -4.726266860961914
+      ],
+      "inferMs": 88
+    },
+    {
+      "id": "standaard-blanco",
+      "layout": 0,
+      "scores": [
+        -7.855649471282959,
+        -6.657531261444092,
+        -6.160369396209717
+      ],
+      "inferMs": 164
+    },
+    {
+      "id": "standaard-blanco",
+      "layout": 1,
+      "scores": [
+        -6.160369396209717,
+        -7.855649471282959,
+        -6.657531261444092
+      ],
+      "inferMs": 120
+    }
+  ],
+  "loadMs": 4237,
+  "threshold": {
+    "min": -3.5,
+    "margin": 1
+  },
+  "metrics": {
+    "exact": 16,
+    "answers": 16,
+    "both": 8,
+    "stable": 8,
+    "cases": 8,
+    "invalid": 0,
+    "falseSelect": 0,
+    "abstentionCases": 6,
+    "byFamily": {
+      "flessenborstel": [
+        {
+          "id": "borstel-soort",
+          "expected": "ONDERGROND",
+          "actual": [
+            "ONDERGROND",
+            "ONDERGROND"
+          ],
+          "both": true
+        },
+        {
+          "id": "borstel-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "bakschaal": [
+        {
+          "id": "schaal-afmeting",
+          "expected": "FORMAAT",
+          "actual": [
+            "FORMAAT",
+            "FORMAAT"
+          ],
+          "both": true
+        },
+        {
+          "id": "schaal-onderhoud",
+          "expected": "REINIGEN",
+          "actual": [
+            "REINIGEN",
+            "REINIGEN"
+          ],
+          "both": true
+        }
+      ],
+      "havermelk": [
+        {
+          "id": "drank-koud",
+          "expected": "BEWAREN",
+          "actual": [
+            "BEWAREN",
+            "BEWAREN"
+          ],
+          "both": true
+        },
+        {
+          "id": "drank-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "boekenstandaard": [
+        {
+          "id": "standaard-last",
+          "expected": "BELASTING",
+          "actual": [
+            "BELASTING",
+            "BELASTING"
+          ],
+          "both": true
+        },
+        {
+          "id": "standaard-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ]
+    }
+  },
+  "control": {
+    "exact": 8,
+    "answers": 16,
+    "both": 4,
+    "stable": 8,
+    "cases": 8,
+    "invalid": 0,
+    "falseSelect": 4,
+    "abstentionCases": 6,
+    "byFamily": {
+      "flessenborstel": [
+        {
+          "id": "borstel-soort",
+          "expected": "ONDERGROND",
+          "actual": [
+            "ONDERGROND",
+            "ONDERGROND"
+          ],
+          "both": true
+        },
+        {
+          "id": "borstel-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "REINIGEN",
+            "REINIGEN"
+          ],
+          "both": false
+        }
+      ],
+      "bakschaal": [
+        {
+          "id": "schaal-afmeting",
+          "expected": "FORMAAT",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "schaal-onderhoud",
+          "expected": "REINIGEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "havermelk": [
+        {
+          "id": "drank-koud",
+          "expected": "BEWAREN",
+          "actual": [
+            "BEWAREN",
+            "BEWAREN"
+          ],
+          "both": true
+        },
+        {
+          "id": "drank-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "SMAAK",
+            "SMAAK"
+          ],
+          "both": false
+        }
+      ],
+      "boekenstandaard": [
+        {
+          "id": "standaard-last",
+          "expected": "BELASTING",
+          "actual": [
+            "BELASTING",
+            "BELASTING"
+          ],
+          "both": true
+        },
+        {
+          "id": "standaard-blanco",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ]
+    }
+  },
+  "blocks": [],
+  "missing": []
+}

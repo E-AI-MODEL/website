@@ -1,0 +1,68 @@
+name: Productscan · ketenproef
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/productscan-workbench.yml'
+      - 'scripts/productscan-proef/**'
+
+permissions:
+  contents: read
+
+jobs:
+  workbench:
+    if: github.event.pull_request.number == 450 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - name: Exacte websitecommit ophalen
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: website
+          persist-credentials: false
+      - name: Vastgezette EAIwork-code ophalen
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: E-AI-MODEL/EAIwork-
+          ref: 6a353db7cd484f583e5aba51d1e456b8c08fdf0e
+          path: eaiwork
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Meet beide browserroutes op dezelfde etiketten
+        env:
+          WEBSITE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C website rev-parse HEAD)" = "$WEBSITE_COMMIT"
+          export PRODUCTSCAN_EAIWORK="$PWD/eaiwork"
+          base=website/scripts/productscan-proef/workbench
+          node --test "$base/chain.test.mjs" "$base/ocr-runner.test.mjs" "$base/paired-runner.test.mjs" "$base/eaiwork-handoff.test.mjs"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          receipt="$scratch/ocr-result.json"
+          measured=0
+          if bash -e "$base/ocr/prepare.sh" "$scratch" &&
+             node "$base/paired-runner.mjs" "$scratch" "$receipt"; then
+            measured=1
+          fi
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-keten.json "$receipt"
+          node "$base/chain.mjs" eaiwork "$WEBSITE_COMMIT" productscan-herhaal.json "$receipt"
+          cmp productscan-keten.json productscan-herhaal.json
+          test "$measured" -eq 1
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; if(JSON.parse(readFileSync("productscan-keten.json")).steps.vergelijking.reason!=="zelfde-synthetische-etiketten-geen-toestelbewijs") process.exit(1);'
+      - name: Laat EAIwork het gevalideerde bewijs registreren
+        env:
+          WEBSITE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: node website/scripts/productscan-proef/workbench/eaiwork-handoff.mjs eaiwork productscan-keten.json productscan-eaiwork-ontvangst.json
+      - name: Bewaar meetuitkomsten en redenen voor blokkades
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: productscan-keten-${{ github.run_attempt }}
+          path: |
+            productscan-keten.json
+            productscan-eaiwork-ontvangst.json
+          if-no-files-found: error
+          retention-days: 7

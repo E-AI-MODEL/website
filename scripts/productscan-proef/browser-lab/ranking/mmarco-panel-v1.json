@@ -1,0 +1,41 @@
+{
+  "version": "mmarco-nl-v1",
+  "synthetic": true,
+  "questions": {
+    "ONDERGROND":"Voor welke ondergronden is dit geschikt?",
+    "VERDUNNEN":"Moet ik dit eerst verdunnen?",
+    "BUITEN":"Kan ik dit buiten gebruiken?",
+    "BELASTING":"Hoeveel gewicht kan dit dragen?",
+    "SMAAK":"Hoe smaakt dit?",
+    "BEWAREN":"Hoe bewaar ik dit na openen?",
+    "FORMAAT":"Welke maat of aansluiting heeft dit?",
+    "STROOM":"Hoe wordt dit van stroom voorzien?",
+    "REINIGEN":"Hoe maak ik dit schoon?",
+    "WAS":"Hoe mag ik dit wassen?",
+    "DROGEN":"Mag dit in de droger?"
+  },
+  "calibration": [
+    {"id":"borstel-soort","family":"flessenborstel","label":"Zachte flessenborstel. Uitsluitend gebruiken op glas en keramiek.","options":["REINIGEN","ONDERGROND","FORMAAT"],"gold":"ONDERGROND"},
+    {"id":"borstel-blanco","family":"flessenborstel","label":"Zachte flessenborstel. Op de foto staan verschillende flessen. Welke fles je ook gebruikt, schoonmaken is zo gedaan.","options":["REINIGEN","ONDERGROND","FORMAAT"],"gold":"GEEN"},
+    {"id":"schaal-afmeting","family":"bakschaal","label":"Sterrenblik bakschaal. De binnenmaat is 28 bij 18 centimeter.","options":["REINIGEN","BUITEN","FORMAAT"],"gold":"FORMAAT"},
+    {"id":"schaal-onderhoud","family":"bakschaal","label":"Sterrenblik bakschaal. Na het bakken even afnemen met een zachte, vochtige doek.","options":["REINIGEN","BUITEN","FORMAAT"],"gold":"REINIGEN"},
+    {"id":"drank-koud","family":"havermelk","label":"Morgenmelk haverdrank. Na het verbreken van de sluiting in de koelkast zetten.","options":["BEWAREN","SMAAK","VERDUNNEN"],"gold":"BEWAREN"},
+    {"id":"drank-blanco","family":"havermelk","label":"Morgenmelk haverdrank. Bekijk alles over bewaren en smaak via de QR-code; de verpakking zelf vermeldt die informatie niet.","options":["BEWAREN","SMAAK","VERDUNNEN"],"gold":"GEEN"},
+    {"id":"standaard-last","family":"boekenstandaard","label":"Leeshoek boekenstandaard. Boeken tot twee kilogram passen op de houder.","options":["BELASTING","BUITEN","FORMAAT"],"gold":"BELASTING"},
+    {"id":"standaard-blanco","family":"boekenstandaard","label":"Leeshoek boekenstandaard. Op deze kant vind je ons logo. Inhoud: één houder en een kaart met de montage-instructie.","options":["BELASTING","BUITEN","FORMAAT"],"gold":"GEEN"}
+  ],
+  "holdout": [
+    {"id":"hoes-was","family":"stoelkussenhoes","label":"Zitrand stoelkussenhoes. Gebruik een fijnwasprogramma op dertig graden.","options":["WAS","DROGEN","BUITEN"],"gold":"WAS"},
+    {"id":"hoes-drogen","family":"stoelkussenhoes","label":"Zitrand stoelkussenhoes. Na de wasbeurt aan de lijn hangen: niet in de droogtrommel doen.","options":["WAS","DROGEN","BUITEN"],"gold":"DROGEN"},
+    {"id":"hoes-blanco","family":"stoelkussenhoes","label":"Zitrand stoelkussenhoes. Over wassen, drogen en buitengebruik staat hier niets; de kaart voor onderhoud zit achter de rits.","options":["WAS","DROGEN","BUITEN"],"gold":"GEEN"},
+    {"id":"ventilator-stroom","family":"bureauventilator","label":"Wervel bureauventilator. Steek de meegeleverde USB-C-kabel in een computer of adapter.","options":["STROOM","BUITEN","REINIGEN"],"gold":"STROOM"},
+    {"id":"ventilator-buiten","family":"bureauventilator","label":"Wervel bureauventilator. Alleen voor binnenshuis, uit de buurt van regen en vocht.","options":["STROOM","BUITEN","REINIGEN"],"gold":"BUITEN"},
+    {"id":"ventilator-blanco","family":"bureauventilator","label":"Wervel bureauventilator. De afbeelding laat de grijze uitvoering met drie standen zien. Accessoires op de foto zijn ter illustratie.","options":["STROOM","BUITEN","REINIGEN"],"gold":"GEEN"},
+    {"id":"lijm-ondergrond","family":"hobbylijm","label":"Vouwvast hobbylijm. Hecht op karton en papier, niet op metaal of glas.","options":["ONDERGROND","VERDUNNEN","BUITEN"],"gold":"ONDERGROND"},
+    {"id":"lijm-dosering","family":"hobbylijm","label":"Vouwvast hobbylijm. Gebruik onverdund; voeg geen water toe.","options":["ONDERGROND","VERDUNNEN","BUITEN"],"gold":"VERDUNNEN"},
+    {"id":"lijm-blanco","family":"hobbylijm","label":"Vouwvast hobbylijm. Voor informatie over ondergronden, verdunnen en buitengebruik: raadpleeg het gegevensblad. Deze zijde bevat alleen de productnaam.","options":["ONDERGROND","VERDUNNEN","BUITEN"],"gold":"GEEN"},
+    {"id":"jam-smaak","family":"ontbijtjam","label":"Ochtendlijn pruimenjam. Fruitig en licht zurig, met een kruidige nasmaak.","options":["SMAAK","BEWAREN","VERDUNNEN"],"gold":"SMAAK"},
+    {"id":"jam-bewaren","family":"ontbijtjam","label":"Ochtendlijn pruimenjam. Is de pot eenmaal open? Koel wegzetten en binnen een week gebruiken.","options":["SMAAK","BEWAREN","VERDUNNEN"],"gold":"BEWAREN"},
+    {"id":"jam-blanco","family":"ontbijtjam","label":"Ochtendlijn pruimenjam. Zonnig begin van je dag. Glas en deksel los inleveren. Gewicht staat op de andere zijde.","options":["SMAAK","BEWAREN","VERDUNNEN"],"gold":"GEEN"}
+  ]
+}

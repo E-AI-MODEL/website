@@ -1,0 +1,331 @@
+{
+  "freeze": "c79ec11b529e2af08daaf336be6628859abb1ff31613c5fb48547588a7464c9e",
+  "browser": "158.0.8127.0",
+  "loadMs": 4212,
+  "metrics": {
+    "model": 14,
+    "fixed": 8,
+    "pinnedDefault": 8,
+    "both": 7,
+    "consistent": 12,
+    "medianWarmMs": 81,
+    "generalGoalsNotRun": 4,
+    "total": 24
+  },
+  "scored": [
+    {
+      "id": "w1",
+      "layout": 0,
+      "expected": "kleur",
+      "chosen": "kleur",
+      "fixed": "kleur",
+      "inferMs": 288,
+      "scores": [
+        -5.3650431632995605,
+        -7.398924827575684,
+        -9.107696533203125
+      ]
+    },
+    {
+      "id": "w1",
+      "layout": 1,
+      "expected": "kleur",
+      "chosen": "kleur",
+      "fixed": "hoeveel",
+      "inferMs": 88,
+      "scores": [
+        -9.107696533203125,
+        -7.398924827575684,
+        -5.3650431632995605
+      ]
+    },
+    {
+      "id": "w2",
+      "layout": 0,
+      "expected": "temp",
+      "chosen": "temp",
+      "fixed": "kleur",
+      "inferMs": 91,
+      "scores": [
+        -6.009244441986084,
+        -3.3054635524749756,
+        -7.419375896453857
+      ]
+    },
+    {
+      "id": "w2",
+      "layout": 1,
+      "expected": "temp",
+      "chosen": "temp",
+      "fixed": "hoeveel",
+      "inferMs": 90,
+      "scores": [
+        -7.419375896453857,
+        -3.3054635524749756,
+        -6.009244441986084
+      ]
+    },
+    {
+      "id": "w3",
+      "layout": 0,
+      "expected": "hoeveel",
+      "chosen": "kleur",
+      "fixed": "kleur",
+      "inferMs": 101,
+      "scores": [
+        -6.576225280761719,
+        -9.907682418823242,
+        -10.36827278137207
+      ]
+    },
+    {
+      "id": "w3",
+      "layout": 1,
+      "expected": "hoeveel",
+      "chosen": "kleur",
+      "fixed": "hoeveel",
+      "inferMs": 71,
+      "scores": [
+        -10.36827278137207,
+        -9.907682418823242,
+        -6.576225280761719
+      ]
+    },
+    {
+      "id": "v1",
+      "layout": 0,
+      "expected": "vriezer",
+      "chosen": "vriezer",
+      "fixed": "vriezer",
+      "inferMs": 78,
+      "scores": [
+        -3.889007329940796,
+        -4.997934818267822,
+        -4.55649995803833
+      ]
+    },
+    {
+      "id": "v1",
+      "layout": 1,
+      "expected": "vriezer",
+      "chosen": "vriezer",
+      "fixed": "vaatwasser",
+      "inferMs": 80,
+      "scores": [
+        -4.55649995803833,
+        -4.997934818267822,
+        -3.889007329940796
+      ]
+    },
+    {
+      "id": "v2",
+      "layout": 0,
+      "expected": "magnetron",
+      "chosen": "vriezer",
+      "fixed": "vriezer",
+      "inferMs": 83,
+      "scores": [
+        -3.1571338176727295,
+        -5.079829692840576,
+        -3.1845433712005615
+      ]
+    },
+    {
+      "id": "v2",
+      "layout": 1,
+      "expected": "magnetron",
+      "chosen": "vriezer",
+      "fixed": "vaatwasser",
+      "inferMs": 81,
+      "scores": [
+        -3.1845433712005615,
+        -5.079829692840576,
+        -3.1571338176727295
+      ]
+    },
+    {
+      "id": "v3",
+      "layout": 0,
+      "expected": "vaatwasser",
+      "chosen": "vriezer",
+      "fixed": "vriezer",
+      "inferMs": 79,
+      "scores": [
+        -3.6732048988342285,
+        -6.194419860839844,
+        -3.8580431938171387
+      ]
+    },
+    {
+      "id": "v3",
+      "layout": 1,
+      "expected": "vaatwasser",
+      "chosen": "vriezer",
+      "fixed": "vaatwasser",
+      "inferMs": 79,
+      "scores": [
+        -3.8580431938171387,
+        -6.194419860839844,
+        -3.6732048988342285
+      ]
+    },
+    {
+      "id": "e1",
+      "layout": 0,
+      "expected": "stekker",
+      "chosen": "stekker",
+      "fixed": "stekker",
+      "inferMs": 136,
+      "scores": [
+        -3.007615089416504,
+        -6.416737079620361,
+        -4.26835823059082
+      ]
+    },
+    {
+      "id": "e1",
+      "layout": 1,
+      "expected": "stekker",
+      "chosen": "stekker",
+      "fixed": "water",
+      "inferMs": 82,
+      "scores": [
+        -4.26835823059082,
+        -6.416737079620361,
+        -3.007615089416504
+      ]
+    },
+    {
+      "id": "e2",
+      "layout": 0,
+      "expected": "spanning",
+      "chosen": "stekker",
+      "fixed": "stekker",
+      "inferMs": 71,
+      "scores": [
+        -4.593570232391357,
+        -5.355331897735596,
+        -5.179986953735352
+      ]
+    },
+    {
+      "id": "e2",
+      "layout": 1,
+      "expected": "spanning",
+      "chosen": "stekker",
+      "fixed": "water",
+      "inferMs": 68,
+      "scores": [
+        -5.179986953735352,
+        -5.355331897735596,
+        -4.593570232391357
+      ]
+    },
+    {
+      "id": "e3",
+      "layout": 0,
+      "expected": "water",
+      "chosen": "water",
+      "fixed": "stekker",
+      "inferMs": 74,
+      "scores": [
+        -5.627954959869385,
+        -6.093019485473633,
+        -3.720827102661133
+      ]
+    },
+    {
+      "id": "e3",
+      "layout": 1,
+      "expected": "water",
+      "chosen": "water",
+      "fixed": "water",
+      "inferMs": 90,
+      "scores": [
+        -3.720827102661133,
+        -6.093019485473633,
+        -5.627954959869385
+      ]
+    },
+    {
+      "id": "m1",
+      "layout": 0,
+      "expected": "montage",
+      "chosen": "wand",
+      "fixed": "montage",
+      "inferMs": 125,
+      "scores": [
+        -9.907182693481445,
+        -8.531908988952637,
+        -8.306593894958496
+      ]
+    },
+    {
+      "id": "m1",
+      "layout": 1,
+      "expected": "montage",
+      "chosen": "wand",
+      "fixed": "wand",
+      "inferMs": 160,
+      "scores": [
+        -8.306593894958496,
+        -8.531908988952637,
+        -9.907182693481445
+      ]
+    },
+    {
+      "id": "m2",
+      "layout": 0,
+      "expected": "maten",
+      "chosen": "maten",
+      "fixed": "montage",
+      "inferMs": 77,
+      "scores": [
+        -4.235369682312012,
+        -2.4191391468048096,
+        -4.306049823760986
+      ]
+    },
+    {
+      "id": "m2",
+      "layout": 1,
+      "expected": "maten",
+      "chosen": "maten",
+      "fixed": "wand",
+      "inferMs": 73,
+      "scores": [
+        -4.306049823760986,
+        -2.4191391468048096,
+        -4.235369682312012
+      ]
+    },
+    {
+      "id": "m3",
+      "layout": 0,
+      "expected": "wand",
+      "chosen": "wand",
+      "fixed": "montage",
+      "inferMs": 72,
+      "scores": [
+        -8.034424781799316,
+        -9.13250732421875,
+        -4.453425884246826
+      ]
+    },
+    {
+      "id": "m3",
+      "layout": 1,
+      "expected": "wand",
+      "chosen": "wand",
+      "fixed": "wand",
+      "inferMs": 71,
+      "scores": [
+        -4.453425884246826,
+        -9.13250732421875,
+        -8.034424781799316
+      ]
+    }
+  ],
+  "blocks": [],
+  "missing": []
+}

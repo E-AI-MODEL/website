@@ -59,6 +59,20 @@ class CloudflareBeaconTest(unittest.TestCase):
                     "<html><head></head><body>Exact original</body></html>", path,
                 )
 
+    def test_productscan_retains_original_html_even_if_added_to_sitemap(self):
+        with TemporaryDirectory() as root:
+            out = Path(root)
+            routes = ("/tools/productscan/", "/nl/tools/productscan/", "/en/tools/productscan/",
+                      "/tools/productscan/proef/")
+            page = "<!doctype html><html><head></head><body>Productscan</body></html>"
+            for route in routes:
+                p = out / route.strip("/") / "index.html"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(page, encoding="utf-8")
+            add_cloudflare_beacon_to_public_routes(out, list(routes))
+            for route in routes:
+                self.assertEqual((out / route.strip("/") / "index.html").read_text(encoding="utf-8"), page)
+
     def test_missing_routes_do_not_create_files(self):
         with TemporaryDirectory() as root:
             out = Path(root)

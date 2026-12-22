@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "id": "a1",
+      "pair": "a",
+      "text": "5",
+      "loadMs": 3550,
+      "inferMs": 4335
+    },
+    {
+      "id": "b1",
+      "pair": "b",
+      "text": "Inhoud: 240 ml",
+      "loadMs": 0,
+      "inferMs": 1841
+    },
+    {
+      "id": "c1",
+      "pair": "c",
+      "text": "Etiket: «Geschikt voor wol. Inhoud: 750 ml.»\nVraag: Wat staat er",
+      "loadMs": 0,
+      "inferMs": 2795
+    },
+    {
+      "id": "a2",
+      "pair": "a",
+      "text": "5",
+      "loadMs": 0,
+      "inferMs": 2072
+    },
+    {
+      "id": "b2",
+      "pair": "b",
+      "text": "Inhoud: 420 ml",
+      "loadMs": 0,
+      "inferMs": 1831
+    },
+    {
+      "id": "c2",
+      "pair": "c",
+      "text": "Niet geschikt voor wol.",
+      "loadMs": 0,
+      "inferMs": 1879
+    }
+  ],
+  "route": "granite-NL",
+  "before": [
+    {
+      "url": "http://127.0.0.1:8766/contrast.html?route=granite-NL&device=wasm&source=synthetic",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast-panel.json",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "after": [
+    {
+      "url": "http://127.0.0.1:8766/contrast-worker.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/index.js",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/models/granite-NL.gguf",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/wasm/wllama.wasm",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "blob:http://127.0.0.1:8766/d7d0d215-0969-4372-8317-e84d160b4565",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "failed": [],
+  "browser": "158.0.8127.0"
+}

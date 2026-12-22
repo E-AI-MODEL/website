@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Schapcheck</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+<header><span>Schapcheck</span><button id="clear" type="button" hidden>Opnieuw</button></header>
+<h1>Welke is goedkoper?</h1>
+<p class="intro">Fotografeer per product één schapkaartje. Zorg dat de prijs en de actie erop staan.</p>
+<div class="capture">
+  <div><label class="shutter" for="first">Foto 1 <span id="flag-a" aria-hidden="true">+</span></label><input id="first" type="file" accept="image/*" capture="environment"></div>
+  <div><label class="shutter" for="second">Foto 2 <span id="flag-b" aria-hidden="true">+</span></label><input id="second" type="file" accept="image/*" capture="environment"></div>
+</div>
+<p class="private">Je foto's blijven op dit apparaat.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="answer" hidden aria-labelledby="winner">
+  <p id="scenario"></p>
+  <h2 id="winner" aria-live="polite"></h2>
+  <div class="split"><div><span>Foto 1</span><strong id="sum-a"></strong></div><div><span>Foto 2</span><strong id="sum-b"></strong></div></div>
+  <div id="questions" aria-label="Vergelijk ook"></div>
+</section>
+<details id="correction" hidden>
+<summary>Gelezen kaartjes controleren</summary>
+<label for="raw-a">Foto 1</label><img id="preview-a" class="tag-preview" alt="Schapkaartje uit foto 1" hidden><textarea id="raw-a" rows="3" spellcheck="false"></textarea>
+<label for="raw-b">Foto 2</label><img id="preview-b" class="tag-preview" alt="Schapkaartje uit foto 2" hidden><textarea id="raw-b" rows="3" spellcheck="false"></textarea>
+<button id="apply" type="button">Opnieuw vergelijken</button>
+</details>
+</main>
+</body></html>

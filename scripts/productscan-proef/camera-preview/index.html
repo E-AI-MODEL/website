@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productscan</title>
+<link rel="stylesheet" href="./scan.css">
+<main>
+  <p class="brand">Productscan <span>Besloten proef</span></p>
+  <h1>Wat wil je weten over dit product?</h1>
+  <p class="intro">Maak een foto van de verpakking. Zet als het kan de barcode en de variantnaam samen in beeld.</p>
+  <section class="card" aria-label="Product scannen">
+    <img id="preview" alt="Gekozen verpakking" hidden>
+    <label id="camera-label" class="camera" for="photo">Maak of kies een foto</label>
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+    <p class="small">Je foto blijft op dit apparaat.</p>
+    <button id="mode" type="button" class="mode">Direct naar de barcode</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="questions" aria-label="Vragen over dit product"></section>
+    <section id="answer" aria-live="polite"></section>
+  </section>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>

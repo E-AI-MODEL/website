@@ -1,0 +1,39 @@
+{
+ "scope":"Fictieve OCR-regels, geen foto's. Een gevonden kaart is een zoekkandidaat, niet een bevestigde variant. Groepen en merktokens verschillen tussen afstelling en toets.",
+ "groups":{
+  "afwas":{"a1":"Veloza afwasgel limoen 500 ml","a2":"Veloza afwasgel neutraal 500 ml","a3":"Veloza afwasgel limoen 750 ml"},
+  "koffie":{"k1":"Meroza koffie donker gebrand 250 g","k2":"Meroza koffie mild gebrand 250 g","k3":"Meroza koffie donker gebrand 500 g"},
+  "was":{"w1":"Lunova wasgel bont 22 wasbeurten","w2":"Lunova wasgel wit 22 wasbeurten","w3":"Lunova wasgel bont 30 wasbeurten"},
+  "opbergen":{"b1":"Fenaro voorraaddoos glas 1 liter","b2":"Fenaro voorraaddoos kunststof 1 liter","b3":"Fenaro voorraaddoos glas 2 liter"},
+  "papier":{"p1":"Strava papier wit A4 80 gram","p2":"Strava papier crème A4 80 gram","p3":"Strava papier wit A3 80 gram"},
+  "thee":{"t1":"Tivaro thee zwart 20 zakjes","t2":"Tivaro thee groen 20 zakjes","t3":"Tivaro thee zwart 40 zakjes"}
+ },
+ "calibration":[
+  ["ca1","afwas","Vel0za afwasgeI limo en 500 ml","a1"],
+  ["ca2","afwas","Veloza afwasgel N E U T R A A L 500ml","a2"],
+  ["ca3","afwas","Veloza afwasgel 500 ml",null],
+  ["ca4","afwas","Velosa afwasgel citroen 500ml",null],
+  ["ca5","koffie","Mer0za donker gebra nd koffie 500 g","k3"],
+  ["ca6","koffie","Meroza koffie rnild gebrand 250g","k2"],
+  ["ca7","koffie","Meroza koffle donker gebrand 750 g",null],
+  ["ca8","koffie","koffie donker gebrand",null]
+ ],
+ "holdout":[
+  ["hw1","was","Lun0va wasgeI b0nt 22 wasbeurten","w1"],
+  ["hw2","was","Lunova wit was gel 22 wasbeur ten","w2"],
+  ["hw3","was","Lunova wasgel b0nt 40 wasbeurten",null],
+  ["hw4","was","Lunova wasgel 22 wasbeurten",null],
+  ["hb1","opbergen","Fena ro voorraaddoos gIas 2 liter","b3"],
+  ["hb2","opbergen","Fenar0 voorraaddoos kunstst of 1Liter","b2"],
+  ["hb3","opbergen","Faneri voorraaddoos glas 1 liter",null],
+  ["hb4","opbergen","Fenaro voorraaddoos glas",null],
+  ["hp1","papier","Strava paper wit A 3 80 gram","p3"],
+  ["hp2","papier","strava papier cre me A4 8O gram","p2"],
+  ["hp3","papier","Strava papier gerecycled A4 80 gram",null],
+  ["hp4","papier","papier wit A4 80 gram",null],
+  ["ht1","thee","Tivar0 thee zwart 40 zakjes","t3"],
+  ["ht2","thee","Tivaro gr0en thee 20 zakj es","t2"],
+  ["ht3","thee","Tivaro thee zwart 10 zakjes",null],
+  ["ht4","thee","Tivaro 20 zakjes",null]
+ ]
+}

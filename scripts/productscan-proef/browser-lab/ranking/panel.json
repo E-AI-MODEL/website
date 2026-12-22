@@ -1,0 +1,32 @@
+{
+  "version": "productscan-ranking-nl-v1",
+  "synthetic": true,
+  "questions": {
+    "ONDERGROND": "Voor welke ondergronden is dit geschikt?",
+    "VERDUNNEN": "Moet ik dit eerst verdunnen?",
+    "BUITEN": "Kan ik dit buiten gebruiken?",
+    "BELASTING": "Hoeveel gewicht kan dit dragen?",
+    "SMAAK": "Is dit zoet of zuur?",
+    "BEWAREN": "Hoe bewaar ik dit na openen?",
+    "FORMAAT": "Welke maat of aansluiting heeft dit?",
+    "STROOM": "Hoe wordt dit van stroom voorzien?",
+    "MAALSTAND": "Welke maling kan ik instellen?",
+    "REINIGEN": "Hoe maak ik dit schoon?",
+    "WAS": "Hoe mag ik dit wassen?",
+    "DROGEN": "Mag dit in de droger?"
+  },
+  "cases": [
+    {"id":"reiniger-a","family":"houtreiniger","label":"Zilverblad houtreiniger. Voor gelakt parket en verzegelde planken. Niet voor onbehandeld hout.","options":["ONDERGROND","VERDUNNEN","BUITEN"],"gold":"ONDERGROND"},
+    {"id":"reiniger-b","family":"houtreiniger","label":"Zilverblad navulling. Meng één dop met vier liter leidingwater. De afbeelding dient ter illustratie.","options":["ONDERGROND","VERDUNNEN","BUITEN"],"gold":"VERDUNNEN"},
+    {"id":"haak-a","family":"plakhaak","label":"Spijkervrij ophangen. Plak niet in de tuin of op een terras; enkel voor binnenruimtes.","options":["BUITEN","BELASTING","ONDERGROND"],"gold":"BUITEN"},
+    {"id":"haak-b","family":"plakhaak","label":"Spijkervrij ophangen. Hang er maximaal anderhalve kilo aan. Afbeelding niet op schaal.","options":["BUITEN","BELASTING","ONDERGROND"],"gold":"BELASTING"},
+    {"id":"siroop-a","family":"vruchtensiroop","label":"Kersgloed. Heb je de fles al aangesproken? Zet hem dan koud en drink hem binnen zeven dagen leeg.","options":["SMAAK","BEWAREN","VERDUNNEN"],"gold":"BEWAREN"},
+    {"id":"siroop-b","family":"vruchtensiroop","label":"Kersgloed. Nieuwe look, vertrouwde kwaliteit. Gemaakt met aandacht. De fles draagt ons vernieuwde logo.","options":["SMAAK","BEWAREN","VERDUNNEN"],"gold":"GEEN"},
+    {"id":"lamp-a","family":"leeslamp","label":"Bladlicht flex. Doet het op drie AAA-batterijtjes. Die zitten niet in de doos.","options":["FORMAAT","STROOM","BUITEN"],"gold":"STROOM"},
+    {"id":"lamp-b","family":"leeslamp","label":"Bladlicht flex. Licht waar jij wilt. Handig op reis. Volg ons voor ideeën en inspiratie.","options":["FORMAAT","STROOM","BUITEN"],"gold":"GEEN"},
+    {"id":"molen-a","family":"handkoffiemolen","label":"Korrelmaat handmolen. Draai tot de derde klik voor espresso en tot de achtste voor filterkoffie.","options":["MAALSTAND","STROOM","REINIGEN"],"gold":"MAALSTAND"},
+    {"id":"molen-b","family":"handkoffiemolen","label":"Korrelmaat handmolen. Na gebruik alleen uitborstelen met een droge kwast; niet onder de kraan houden.","options":["MAALSTAND","STROOM","REINIGEN"],"gold":"REINIGEN"},
+    {"id":"tas-a","family":"lunchtas","label":"Middagmee lunchtas. Niet in de trommel. Neem de voering af met een vochtige doek.","options":["WAS","DROGEN","FORMAAT"],"gold":"WAS"},
+    {"id":"tas-b","family":"lunchtas","label":"Middagmee lunchtas. Afgewerkt met een opvallend stiksel. Ontworpen voor onderweg.","options":["WAS","DROGEN","FORMAAT"],"gold":"GEEN"}
+  ]
+}

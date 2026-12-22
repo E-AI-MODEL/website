@@ -1,0 +1,335 @@
+{
+  "model": "granite-NL",
+  "browser": "158.0.8127.0",
+  "mode": "bounded",
+  "segments": 1,
+  "runtime": "wllama 4.0.0 CPU/WASM",
+  "records": [
+    {
+      "id": "reiniger-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 3724,
+      "inferMs": 5396,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3481,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3308,
+      "segment": 1
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3146,
+      "segment": 1
+    },
+    {
+      "id": "haak-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3251,
+      "segment": 1
+    },
+    {
+      "id": "haak-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3307,
+      "segment": 1
+    },
+    {
+      "id": "haak-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3280,
+      "segment": 1
+    },
+    {
+      "id": "haak-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3203,
+      "segment": 1
+    },
+    {
+      "id": "siroop-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3649,
+      "segment": 1
+    },
+    {
+      "id": "siroop-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3395,
+      "segment": 1
+    },
+    {
+      "id": "siroop-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3718,
+      "segment": 1
+    },
+    {
+      "id": "siroop-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3549,
+      "segment": 1
+    },
+    {
+      "id": "lamp-a",
+      "layout": 0,
+      "text": "BUITEN",
+      "loadMs": 0,
+      "inferMs": 3170,
+      "segment": 1
+    },
+    {
+      "id": "lamp-a",
+      "layout": 1,
+      "text": "BUITEN",
+      "loadMs": 0,
+      "inferMs": 3183,
+      "segment": 1
+    },
+    {
+      "id": "lamp-b",
+      "layout": 0,
+      "text": "BUITEN",
+      "loadMs": 0,
+      "inferMs": 3228,
+      "segment": 1
+    },
+    {
+      "id": "lamp-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3298,
+      "segment": 1
+    },
+    {
+      "id": "molen-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3245,
+      "segment": 1
+    },
+    {
+      "id": "molen-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3202,
+      "segment": 1
+    },
+    {
+      "id": "molen-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3203,
+      "segment": 1
+    },
+    {
+      "id": "molen-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3238,
+      "segment": 1
+    },
+    {
+      "id": "tas-a",
+      "layout": 0,
+      "text": "DROGEN",
+      "loadMs": 0,
+      "inferMs": 3097,
+      "segment": 1
+    },
+    {
+      "id": "tas-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 3069,
+      "segment": 1
+    },
+    {
+      "id": "tas-b",
+      "layout": 0,
+      "text": "DROGEN",
+      "loadMs": 0,
+      "inferMs": 3156,
+      "segment": 1
+    },
+    {
+      "id": "tas-b",
+      "layout": 1,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 3239,
+      "segment": 1
+    }
+  ],
+  "score": {
+    "exact": 3,
+    "answers": 24,
+    "both": 1,
+    "stable": 9,
+    "cases": 12,
+    "invalid": 0,
+    "falseSelect": 3,
+    "abstentionCases": 6,
+    "byFamily": {
+      "houtreiniger": [
+        {
+          "id": "reiniger-a",
+          "expected": "ONDERGROND",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "reiniger-b",
+          "expected": "VERDUNNEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "plakhaak": [
+        {
+          "id": "haak-a",
+          "expected": "BUITEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "haak-b",
+          "expected": "BELASTING",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "vruchtensiroop": [
+        {
+          "id": "siroop-a",
+          "expected": "BEWAREN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "siroop-b",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": true
+        }
+      ],
+      "leeslamp": [
+        {
+          "id": "lamp-a",
+          "expected": "STROOM",
+          "actual": [
+            "BUITEN",
+            "BUITEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "lamp-b",
+          "expected": "GEEN",
+          "actual": [
+            "BUITEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "handkoffiemolen": [
+        {
+          "id": "molen-a",
+          "expected": "MAALSTAND",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "molen-b",
+          "expected": "REINIGEN",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "lunchtas": [
+        {
+          "id": "tas-a",
+          "expected": "WAS",
+          "actual": [
+            "DROGEN",
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "tas-b",
+          "expected": "GEEN",
+          "actual": [
+            "DROGEN",
+            "WAS"
+          ],
+          "both": false
+        }
+      ]
+    }
+  },
+  "externalRequestsBlocked": 0,
+  "bodyOrMutatingRequestsBlocked": 0
+}

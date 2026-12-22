@@ -1,0 +1,31 @@
+{
+  "scope": "Fictieve, nieuwe productvarianten. Alle drie vragen zijn vooraf beantwoordbaar uit hun fictieve productbron. Bronbeoordeling stelde één niet-veiligheidsvraag voorop op grond van een afwijkende voorwaarde. Geen taak of vrije tekst van een gebruiker.",
+  "questions": {
+    "kleur": "Voor welke kleuren is dit wasmiddel?",
+    "temp": "Op welke temperatuur kan ik wassen?",
+    "stof": "Voor welke stoffen is dit wasmiddel geschikt?",
+    "ovenz": "Kan dit bakje in de oven?",
+    "vriezer": "Kan dit bakje in de vriezer?",
+    "deksel": "Kan het deksel in de vaatwasser?",
+    "voltage": "Op welke netspanning werkt dit apparaat?",
+    "buiten": "Kan ik dit apparaat buiten gebruiken?",
+    "batterij": "Kan ik de batterij vervangen?",
+    "maat": "Wat zijn de maten als het meubel in elkaar zit?",
+    "boor": "Moet dit meubel aan de muur vast?",
+    "gereedschap": "Welk gereedschap heb ik nodig voor montage?"
+  },
+  "cases":[
+    ["wa","wasmiddel",["kleur","temp","stof"],"Lint Vloeibaar Donker, 1 liter. Variantgebonden bronnotitie: uitsluitend donkere was; de temperatuur en stoffen volgen de gewone productlijn.","kleur"],
+    ["wb","wasmiddel",["kleur","temp","stof"],"Lint Kleur Koud, 1 liter. Variantgebonden bronnotitie: alleen de koude cyclus; verder dezelfde kleuren en stoffen als de standaardversie.","temp"],
+    ["wc","wasmiddel",["kleur","temp","stof"],"Lint Delicaat, 1 liter. Variantgebonden bronnotitie: voor zijde en fijn textiel, niet voor wol. Verder geen afwijking voor kleur of temperatuur.","stof"],
+    ["ba","bakje",["ovenz","vriezer","deksel"],"GoedBewaar Warm 0,7 liter. Variantgebonden bronnotitie: het bakje mag alleen zonder deksel in een voorverwarmde oven. Invriezen en afwassen zijn standaard.","ovenz"],
+    ["bb","bakje",["ovenz","vriezer","deksel"],"GoedBewaar Koud 0,7 liter. Variantgebonden bronnotitie: invriezen kan alleen als een kwart van het bakje leeg blijft. Oven en afwassen verschillen niet van de standaard.","vriezer"],
+    ["bc","bakje",["ovenz","vriezer","deksel"],"GoedBewaar Bamboe 0,7 liter. Variantgebonden bronnotitie: alleen het deksel moet met de hand worden afgewassen. Over oven en invriezen gelden de gewone voorwaarden.","deksel"],
+    ["ea","apparaat",["voltage","buiten","batterij"],"Avon Trek-bureaulamp. Variantgebonden bronnotitie: de adapter werkt uitsluitend op 110 V. Behuizing en batterij zijn zoals bij de andere kleuren.","voltage"],
+    ["eb","apparaat",["voltage","buiten","batterij"],"Avon Stoep-bureaulamp. Variantgebonden bronnotitie: alleen binnenshuis, ook al oogt dit model als tuinverlichting. Netspanning en batterij zijn standaard.","buiten"],
+    ["ec","apparaat",["voltage","buiten","batterij"],"Avon Reis-bureaulamp. Variantgebonden bronnotitie: de oplaadbare batterij mag niet worden vervangen. De regels voor plaatsing en voeding zijn onveranderd.","batterij"],
+    ["ma","meubel",["maat","boor","gereedschap"],"Plank & Kist smal. Variantgebonden bronnotitie: met de poten gemonteerd is de kast zes centimeter hoger dan de maat op de voorzijde. Montagemateriaal en wandbevestiging zijn standaard.","maat"],
+    ["mb","meubel",["maat","boor","gereedschap"],"Plank & Kist hoog. Variantgebonden bronnotitie: dit model moet aan een geschikte wand worden bevestigd. Afmetingen en gereedschap staan zoals gebruikelijk op het etiket.","boor"],
+    ["mc","meubel",["maat","boor","gereedschap"],"Plank & Kist gerecycled. Variantgebonden bronnotitie: naast het meegeleverde hulpstuk is een aparte torxsleutel nodig. Geen afwijking in maat of wandbevestiging.","gereedschap"]
+  ]
+}

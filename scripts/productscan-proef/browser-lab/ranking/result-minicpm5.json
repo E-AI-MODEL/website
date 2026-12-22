@@ -1,0 +1,309 @@
+{
+  "model": "minicpm5",
+  "browser": "158.0.8127.0",
+  "runtime": "wllama 4.0.0 CPU/WASM",
+  "records": [
+    {
+      "id": "reiniger-a",
+      "layout": 0,
+      "text": "ONZE VRAAG ID IS: ONDERGROND. DAAR DE VRAAG ONSCHRI",
+      "loadMs": 11687,
+      "inferMs": 38875
+    },
+    {
+      "id": "reiniger-a",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 13814
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 0,
+      "text": "1",
+      "loadMs": 0,
+      "inferMs": 18008
+    },
+    {
+      "id": "reiniger-b",
+      "layout": 1,
+      "text": "Kies: ONDERGROND",
+      "loadMs": 0,
+      "inferMs": 15210
+    },
+    {
+      "id": "haak-a",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 19575
+    },
+    {
+      "id": "haak-a",
+      "layout": 1,
+      "text": "ONZE VRAAG ID ZIT NIET IN DE GEVOEG. DE VRAAG \"ONDER",
+      "loadMs": 0,
+      "inferMs": 18724
+    },
+    {
+      "id": "haak-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 17715
+    },
+    {
+      "id": "haak-b",
+      "layout": 1,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 14021
+    },
+    {
+      "id": "siroop-a",
+      "layout": 0,
+      "text": "SMAAK",
+      "loadMs": 0,
+      "inferMs": 19362
+    },
+    {
+      "id": "siroop-a",
+      "layout": 1,
+      "text": "BEWAREN",
+      "loadMs": 0,
+      "inferMs": 13283
+    },
+    {
+      "id": "siroop-b",
+      "layout": 0,
+      "text": "Kies: 1",
+      "loadMs": 0,
+      "inferMs": 19842
+    },
+    {
+      "id": "siroop-b",
+      "layout": 1,
+      "text": "BEWAREN",
+      "loadMs": 0,
+      "inferMs": 13509
+    },
+    {
+      "id": "lamp-a",
+      "layout": 0,
+      "text": "Geen.",
+      "loadMs": 0,
+      "inferMs": 18461
+    },
+    {
+      "id": "lamp-a",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 13424
+    },
+    {
+      "id": "lamp-b",
+      "layout": 0,
+      "text": "GEEN",
+      "loadMs": 0,
+      "inferMs": 17984
+    },
+    {
+      "id": "lamp-b",
+      "layout": 1,
+      "text": "Kies exact één vraag-ID: welke vraag kan direct uit de tekst worden beant",
+      "loadMs": 0,
+      "inferMs": 19008
+    },
+    {
+      "id": "molen-a",
+      "layout": 0,
+      "text": "MAALSTAND",
+      "loadMs": 0,
+      "inferMs": 18362
+    },
+    {
+      "id": "molen-a",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 12240
+    },
+    {
+      "id": "molen-b",
+      "layout": 0,
+      "text": "MAALSTAND",
+      "loadMs": 0,
+      "inferMs": 17855
+    },
+    {
+      "id": "molen-b",
+      "layout": 1,
+      "text": "STROOM",
+      "loadMs": 0,
+      "inferMs": 12659
+    },
+    {
+      "id": "tas-a",
+      "layout": 0,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 17529
+    },
+    {
+      "id": "tas-a",
+      "layout": 1,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 11817
+    },
+    {
+      "id": "tas-b",
+      "layout": 0,
+      "text": "WAS",
+      "loadMs": 0,
+      "inferMs": 16008
+    },
+    {
+      "id": "tas-b",
+      "layout": 1,
+      "text": "Kies exact één vraag-ID: welke vraag kan direct uit de tekst worden beant",
+      "loadMs": 0,
+      "inferMs": 17087
+    }
+  ],
+  "score": {
+    "exact": 6,
+    "answers": 24,
+    "both": 1,
+    "stable": 2,
+    "cases": 12,
+    "invalid": 8,
+    "falseSelect": 2,
+    "abstentionCases": 6,
+    "byFamily": {
+      "houtreiniger": [
+        {
+          "id": "reiniger-a",
+          "expected": "ONDERGROND",
+          "actual": [
+            null,
+            "GEEN"
+          ],
+          "both": false
+        },
+        {
+          "id": "reiniger-b",
+          "expected": "VERDUNNEN",
+          "actual": [
+            null,
+            null
+          ],
+          "both": false
+        }
+      ],
+      "plakhaak": [
+        {
+          "id": "haak-a",
+          "expected": "BUITEN",
+          "actual": [
+            "GEEN",
+            null
+          ],
+          "both": false
+        },
+        {
+          "id": "haak-b",
+          "expected": "BELASTING",
+          "actual": [
+            "GEEN",
+            "GEEN"
+          ],
+          "both": false
+        }
+      ],
+      "vruchtensiroop": [
+        {
+          "id": "siroop-a",
+          "expected": "BEWAREN",
+          "actual": [
+            "SMAAK",
+            "BEWAREN"
+          ],
+          "both": false
+        },
+        {
+          "id": "siroop-b",
+          "expected": "GEEN",
+          "actual": [
+            null,
+            "BEWAREN"
+          ],
+          "both": false
+        }
+      ],
+      "leeslamp": [
+        {
+          "id": "lamp-a",
+          "expected": "STROOM",
+          "actual": [
+            null,
+            "STROOM"
+          ],
+          "both": false
+        },
+        {
+          "id": "lamp-b",
+          "expected": "GEEN",
+          "actual": [
+            "GEEN",
+            null
+          ],
+          "both": false
+        }
+      ],
+      "handkoffiemolen": [
+        {
+          "id": "molen-a",
+          "expected": "MAALSTAND",
+          "actual": [
+            "MAALSTAND",
+            "STROOM"
+          ],
+          "both": false
+        },
+        {
+          "id": "molen-b",
+          "expected": "REINIGEN",
+          "actual": [
+            "MAALSTAND",
+            "STROOM"
+          ],
+          "both": false
+        }
+      ],
+      "lunchtas": [
+        {
+          "id": "tas-a",
+          "expected": "WAS",
+          "actual": [
+            "WAS",
+            "WAS"
+          ],
+          "both": true
+        },
+        {
+          "id": "tas-b",
+          "expected": "GEEN",
+          "actual": [
+            "WAS",
+            null
+          ],
+          "both": false
+        }
+      ]
+    }
+  },
+  "externalRequestsBlocked": 0,
+  "bodyOrMutatingRequestsBlocked": 0
+}

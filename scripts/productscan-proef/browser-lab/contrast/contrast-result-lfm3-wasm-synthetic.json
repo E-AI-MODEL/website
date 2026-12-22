@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "id": "a1",
+      "pair": "a",
+      "text": "Verpakking: 3 navulzakjes. Actie: 5 punten.\n\nEtiket: «Verpakking:",
+      "loadMs": 5234,
+      "inferMs": 21180
+    },
+    {
+      "id": "b1",
+      "pair": "b",
+      "text": "Etiket: «Inhoud: 240 ml. Scan de code voor informatie.»\nVraag: Wat is de inh",
+      "loadMs": 0,
+      "inferMs": 18835
+    },
+    {
+      "id": "c1",
+      "pair": "c",
+      "text": "Etiket: «Geschikt voor wol. Inhoud: 750 ml.»\nVraag: Wat staat er over gebruik voor",
+      "loadMs": 0,
+      "inferMs": 19007
+    },
+    {
+      "id": "a2",
+      "pair": "a",
+      "text": "Etiket: «Verpakking: navulzakjes. Actie: 5 punten.»\nVraag: Hoe",
+      "loadMs": 0,
+      "inferMs": 20231
+    },
+    {
+      "id": "b2",
+      "pair": "b",
+      "text": "Etiket: «Inhoud: 420 ml. Scan de code voor informatie.»\nVraag: Wat is de inh",
+      "loadMs": 0,
+      "inferMs": 18525
+    },
+    {
+      "id": "c2",
+      "pair": "c",
+      "text": "Etiket: «Niet geschikt voor wol. Inhoud: 750 ml.»\nVraag: Wat staat er over",
+      "loadMs": 0,
+      "inferMs": 18962
+    }
+  ],
+  "route": "lfm3",
+  "before": [
+    {
+      "url": "http://127.0.0.1:8766/contrast.html?route=lfm3&device=wasm&source=synthetic",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast-panel.json",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "after": [
+    {
+      "url": "http://127.0.0.1:8766/contrast-worker.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/index.js",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/wasm/wllama.wasm",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "blob:http://127.0.0.1:8766/f3d733f4-f9b6-4112-9392-da9cabb9c763",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "failed": [],
+  "browser": "158.0.8127.0"
+}

@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "id": "a1",
+      "pair": "a",
+      "text": "3",
+      "loadMs": 3843,
+      "inferMs": 24897
+    },
+    {
+      "id": "b1",
+      "pair": "b",
+      "text": "Inhoud: 240 ml. Scan de code voor informatie.",
+      "loadMs": 0,
+      "inferMs": 10887
+    },
+    {
+      "id": "c1",
+      "pair": "c",
+      "text": "Geschikt voor wol.",
+      "loadMs": 0,
+      "inferMs": 10017
+    },
+    {
+      "id": "a2",
+      "pair": "a",
+      "text": "ONBEKEND.",
+      "loadMs": 0,
+      "inferMs": 10446
+    },
+    {
+      "id": "b2",
+      "pair": "b",
+      "text": "420 ml.",
+      "loadMs": 0,
+      "inferMs": 7976
+    },
+    {
+      "id": "c2",
+      "pair": "c",
+      "text": "Niet geschikt voor wol.",
+      "loadMs": 0,
+      "inferMs": 10744
+    }
+  ],
+  "route": "minicpm5",
+  "before": [
+    {
+      "url": "http://127.0.0.1:8766/contrast.html?route=minicpm5&device=wasm&source=synthetic",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/contrast-panel.json",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "after": [
+    {
+      "url": "http://127.0.0.1:8766/contrast-worker.mjs",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/index.js",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "http://127.0.0.1:8766/node_modules/@wllama/wllama/esm/wasm/wllama.wasm",
+      "method": "GET",
+      "post_data": false
+    },
+    {
+      "url": "blob:http://127.0.0.1:8766/bd656f7e-5c7e-4b4b-8e3d-0e637a6481ae",
+      "method": "GET",
+      "post_data": false
+    }
+  ],
+  "failed": [],
+  "browser": "158.0.8127.0"
+}
