@@ -16,8 +16,8 @@
     });
   });
   // Language links follow the current page, including legacy Dutch routes.
-  var englishRoutes={"/":"/en/","/nl/":"/en/","/toepassingen/":"/en/applications/","/nl/toepassingen/":"/en/applications/","/onderwijs/":"/en/education/","/nl/onderwijs/":"/en/education/","/kennis/":"/en/research/","/nl/onderzoek/":"/en/research/","/publicaties/":"/en/publications/","/nl/publicaties/":"/en/publications/","/tools/":"/en/tools/","/nl/tools/":"/en/tools/","/model-monitor/":"/en/model-monitor/","/nl/model-monitor/":"/en/model-monitor/","/over/":"/en/about/","/nl/over/":"/en/about/","/nl/onderzoek/leermiddelen/":"/en/research/teaching-tools/","/nl/onderzoek/zhang-genai-taal/":"/en/research/zhang-genai-language/"};
-  var dutchRoutes={"/en/":"/nl/","/en/applications/":"/nl/toepassingen/","/en/education/":"/nl/onderwijs/","/en/research/":"/nl/onderzoek/","/en/publications/":"/nl/publicaties/","/en/tools/":"/nl/tools/","/en/model-monitor/":"/nl/model-monitor/","/en/about/":"/nl/over/","/en/research/teaching-tools/":"/nl/onderzoek/leermiddelen/","/en/research/zhang-genai-language/":"/nl/onderzoek/zhang-genai-taal/"};
+  var englishRoutes={"/":"/en/","/nl/":"/en/","/toepassingen/":"/en/applications/","/nl/toepassingen/":"/en/applications/","/onderwijs/":"/en/education/","/nl/onderwijs/":"/en/education/","/kennis/":"/en/research/","/nl/onderzoek/":"/en/research/","/publicaties/":"/en/publications/","/nl/publicaties/":"/en/publications/","/tools/":"/en/tools/","/nl/tools/":"/en/tools/","/model-monitor/":"/en/model-monitor/","/nl/model-monitor/":"/en/model-monitor/","/nl/project-sil/":"/en/project-sil/","/over/":"/en/about/","/nl/over/":"/en/about/","/nl/onderzoek/leermiddelen/":"/en/research/teaching-tools/","/nl/onderzoek/zhang-genai-taal/":"/en/research/zhang-genai-language/"};
+  var dutchRoutes={"/en/":"/nl/","/en/applications/":"/nl/toepassingen/","/en/education/":"/nl/onderwijs/","/en/research/":"/nl/onderzoek/","/en/publications/":"/nl/publicaties/","/en/tools/":"/nl/tools/","/en/model-monitor/":"/nl/model-monitor/","/en/project-sil/":"/nl/project-sil/","/en/about/":"/nl/over/","/en/research/teaching-tools/":"/nl/onderzoek/leermiddelen/","/en/research/zhang-genai-language/":"/nl/onderzoek/zhang-genai-taal/"};
   var currentPath=window.location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'/');
   if (!currentPath.endsWith('/')) currentPath+='/';
   document.querySelectorAll('.eai-lang a').forEach(function(link){
@@ -42,14 +42,14 @@
       ['Applications',[['All applications','/en/applications/'],['Education','/en/education/']]],
       ['Research',[['Research','/en/research/'],['Publications','/en/publications/']]],
       ['Explore & create',[['Choose a subject or tool','/en/tools/']]],
-      ['Tools & monitors',[['Model Monitor','/en/model-monitor/'],['LLMscan','/en/llmscan/']]],
+      ['Tools & monitors',[['Model Monitor','/en/model-monitor/'],['LLMscan','/en/llmscan/'],['Project SIL','/en/project-sil/']]],
       ['About EAI',[['About EAI','/en/about/'],['Site insights','/en/insights/']]]
     ]:[
       ['Ontdekken',[['Het EAI-model','/nl/#model'],['EAI in het onderwijs','/nl/onderwijs/']]],
       ['Toepassingen',[['Alle toepassingen','/nl/toepassingen/'],['Onderwijs in','/onderwijsin/']]],
       ['Onderzoek',[['Onderzoek','/nl/onderzoek/'],['Publicaties','/nl/publicaties/']]],
       ['Zelf aan de slag',[['Kies een vakgebied of hulpmiddel','/nl/tools/']]],
-      ['Tools & monitoren',[['AI Model Monitor','/nl/model-monitor/'],['LLMscan','/nl/llmscan/']]],
+      ['Tools & monitoren',[['AI Model Monitor','/nl/model-monitor/'],['LLMscan','/nl/llmscan/'],['Project SIL','/nl/project-sil/']]],
       ['Over EAI',[['Over EAI en Hans Visser','/nl/over/'],['EAI Insights · websitegebruik','/nl/insights/']]]
     ];
     var links=header.querySelector('.eai-links');
