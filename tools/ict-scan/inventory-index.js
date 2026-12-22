@@ -23,6 +23,43 @@
   const filled=value=>typeof value==='string'&&value.trim().length>0;
   const equalType=type=>ALIASES[type]||type;
   const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+  // A known local state is not the same as verified use or configuration.
+  // Never infer platform use from a statement about one of its AI components.
+  const unknownText=value=>{
+    if(value===null||value===undefined)return true;
+    if(typeof value==='boolean'||typeof value==='number')return false;
+    const s=String(value).trim();
+    return !s||/^\?|\b(?:onbekend|niet inzichtelijk|niet vastgesteld|niet gecontroleerd|niet bevestigd|niet bekend|niet geverifieerd|geen gegevens|nog controleren|nog te bepalen|nog vaststellen|nog niet|afhankelijk van)\b|^(?:nog |n\.v\.t\.?$|standaard volgens leverancier)/i.test(s);
+  };
+  function localStatus(type,value){
+    const raw=String(value??'').trim(),uncertain=unknownText(raw);
+    const status=(code,label,known,needsVerification=uncertain)=>({code,label,known,needsVerification,raw});
+    if(!raw||raw.startsWith('?'))return status('unknown','Gebruik niet vastgesteld',false,true);
+    if(/^in gebruik\b/i.test(raw)||/^gebruik (?:door .+? )?gemeld\b/i.test(raw))
+      return status('reported-use',uncertain?'In gebruik (gemeld); inrichting te controleren':'In gebruik (gemeld)',true);
+    if(/^afgerond;\s*licentie beëindigd/i.test(raw))
+      return status('license-ended','Licentie beëindigd',true);
+    if(type==='apps'&&/^AI-nakijken uitsluitend\b/i.test(raw))
+      return status('ai-restricted','AI-nakijken beperkt; appgebruik niet vastgesteld',false,true);
+    if(type==='ai'&&/^uitsluitend playground\b/i.test(raw))
+      return status('restricted','Gebruik beperkt tot onderzoek/playground',true);
+    if(type==='ai'&&/^niet beschikbaar\b/i.test(raw))
+      return status('unavailable','Niet beschikbaar',true);
+    if(type==='ai'&&/^AI-componenten uitgeschakeld\b/i.test(raw))
+      return status('disabled','AI uitgeschakeld',true);
+    if(type==='apps'&&/AI-componenten uitgeschakeld/i.test(raw))
+      return status('ai-disabled','AI uitgeschakeld; appgebruik niet vastgesteld',false,true);
+    if(type==='apps'&&/geregistreerd;.*niet inzichtelijk/i.test(raw))
+      return status('registered','Geregistreerd; appgebruik niet vastgesteld',false,true);
+    if(uncertain)return status('unknown','Lokale status niet vastgesteld',false,true);
+    return status('described','Lokale status beschreven',true,false);
+  }
+  function fieldKnown(type,record,field){
+    const value=record?.[field];
+    if(field==='local'&&['apps','ai'].includes(type))return localStatus(type,value).known;
+    if(Array.isArray(value))return value.some(v=>!unknownText(v));
+    return !unknownText(value);
+  }
   function recordText(value){
     if(Array.isArray(value))return value.map(recordText).join(' ');
     if(value&&typeof value==='object')return Object.values(value).map(recordText).join(' ');
@@ -191,6 +228,43 @@
       }
       return result;
     }
+    // A projection of the actual graph, not another set of edges.
+    // Count endpoints by (type,id); retain all edge evidence and the paths
+    // through recorded product components, never infer integration by name.
+    const applicationRelationCache=new Map();
+    function applicationRelations(id){
+      if(applicationRelationCache.has(id))return applicationRelationCache.get(id);
+      const direct=new Map(),indirect=new Map();
+      const rootKey=key('apps',id);
+      function addEndpoint(map,link,path){
+        const k=key(link.otherType,link.otherId);
+        if(k===rootKey||map===indirect&&direct.has(k))return;
+        const entry=map.get(k)||{type:link.otherType,id:link.otherId,record:link.other,links:[],paths:[]};
+        const signature=JSON.stringify([link.fromType,link.fromId,link.toType,link.toId,link.relationType]);
+        if(!entry.links.some(x=>JSON.stringify([x.fromType,x.fromId,x.toType,x.toId,x.relationType])===signature))entry.links.push(link);
+        if(path.length&&!entry.paths.some(p=>JSON.stringify(p)===JSON.stringify(path)))entry.paths.push(path);
+        map.set(k,entry);
+      }
+      for(const link of connected('apps',id))addEndpoint(direct,link,[]);
+      const visited=new Set([rootKey]),queue=[{type:'apps',id,path:[]}];
+      while(queue.length){
+        const current=queue.shift();
+        for(const link of connected(current.type,current.id,{direction:'incoming',relationType:'part_of'})){
+          if(!['apps','parts','ai'].includes(link.otherType))continue;
+          const k=key(link.otherType,link.otherId);
+          if(visited.has(k))continue;
+          visited.add(k);
+          const path=[...current.path,{type:link.otherType,id:link.otherId,name:link.other.name||link.otherId,relationType:link.relationType,status:link.status,evidence:link.evidence}];
+          queue.push({type:link.otherType,id:link.otherId,path});
+        }
+        if(current.path.length)for(const link of connected(current.type,current.id))addEndpoint(indirect,link,current.path);
+      }
+      const order=items=>[...items.values()].sort((a,b)=>a.type.localeCompare(b.type)||String(a.record.name||a.id).localeCompare(String(b.record.name||b.id),'nl')||a.id.localeCompare(b.id));
+      const d=order(direct),i=order(indirect);
+      const projection={direct:d,indirect:i,directCount:d.length,indirectCount:i.length,
+        byType:(type,scope='direct')=>(scope==='indirect'?i:scope==='all'?[...d,...i]:d).filter(x=>x.type===equalType(type))};
+      applicationRelationCache.set(id,projection);return projection;
+    }
     function sourcesFor(type,id){
       const node=get(type,id);
       if(!node)return {matched:[],unmatched:[]};
@@ -226,7 +300,6 @@
     // The AI overview is a projection of the registered cards, not another dataset.
     function aiProgress(){
       const groups={good:[],open:[],unknown:[]};
-      const unknown=value=>!String(value||'').trim()||/^\?|niet inzichtelijk|onbekend|niet vastgesteld|niet gecontroleerd|niet bekend/i.test(String(value));
       for(const type of TYPES){
         if(type==='sourceRegister')continue;
         for(const record of records(type)){
@@ -242,7 +315,7 @@
       }
       const features=records('ai').filter(record=>!get('ai',record.id)?.derived);
       const feature=record=>({id:record.id,name:record.name,product:record.product,local:record.local});
-      const unknownLocal=features.filter(record=>unknown(record.local)).map(feature);
+      const unknownLocal=features.filter(record=>!fieldKnown('ai',record,'local')).map(feature);
       return {groups,featureCount:features.length,unknownCount:unknownLocal.length,unknownLocal,
         possibleHighRisk:features.filter(record=>/mogelijk hoog risico/i.test(record.aiAct||'')).map(feature)};
     }
@@ -257,10 +330,10 @@
     }
     return Object.freeze({
       version:VERSION,nodes,edges,errors,sourceCoverage,agreementRecords,agreementSummary,
-      get,records,connected,descendants,sourcesFor,aiProgress,searchRecords,findById,
+      get,records,connected,descendants,applicationRelations,sourcesFor,aiProgress,searchRecords,findById,localStatus,fieldKnown,unknownText,
       count:type=>records(type).length,
       countLinked:(type,id,targetType)=>new Set(connected(type,id,{type:targetType}).map(x=>x.otherId)).size
     });
   }
-  return Object.freeze({VERSION,STORES,TYPES,STATUSES,key,build,matchesRecord});
+  return Object.freeze({VERSION,STORES,TYPES,STATUSES,key,build,matchesRecord,localStatus,fieldKnown,unknownText});
 });

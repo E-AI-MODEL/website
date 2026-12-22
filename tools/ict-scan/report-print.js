@@ -12,11 +12,11 @@
  const value=v=>str(v).trim()||'Niet vastgelegd';
  const sort=rows=>rows.slice().sort((a,b)=>str(a.name||a.id).localeCompare(str(b.name||b.id),'nl'));
  const counts=(rows,field)=>{const m=new Map();for(const r of rows){const k=value(r[field]);m.set(k,(m.get(k)||0)+1);}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'nl'));};
- const unknown=v=>!str(v).trim()||/^\?|onbekend|niet inzichtelijk|niet vastgesteld|niet gecontroleerd|niet bekend/i.test(str(v));
  const closed=v=>/^(afgerond|gesloten|voltooid)$/i.test(str(v).trim());
  const financial=s=>/financieel|financi[eë]n|boekingsregel|factuurbedrag|grootboek/i.test(str(s));
  const cleanSource=s=>financial(s)?'ICT-registratie 2026':str(s);
  function build(index,options={}){
+  const unknown=v=>index.unknownText(v);
   const scope=titles[options.scope]?options.scope:'all', [title,audience]=titles[scope];
   const r=t=>sort(index.records(t).filter(x=>!index.get(t,x.id)?.derived)), a=r('apps'), p=r('parts'), c=r('connections'), d=r('devices'), h=r('hardwareGroups'), ai=r('ai'), ctl=r('checks'), dp=r('dpia'), ac=r('aiControls'), wa=r('workActions'), sw=r('softwareReview'), lic=r('licenseReview'), cand=r('additionalCandidates');
   const cls=ai.filter(x=>options.taxonomy?.isClassroomAi(x)), org=ai.filter(x=>options.taxonomy?.isSchoolAi(x)), other=ai.filter(x=>!cls.includes(x)&&!org.includes(x));
@@ -30,8 +30,8 @@
   const note=text=>({kind:'note',text});
   const cards=(type,rows,fields)=>({kind:'cards',items:rows.map(x=>({id:x.id,name:x.name||x.id,fields:[...fields.map(([label,key])=>field(label,typeof key==='function'?key(x):x[key])),field('Bron',src(type,x))]}))});
   const list=(type,rows,fields)=>table(['ID / naam',...fields.map(f=>f[0]),'Bron'],rows.map(x=>[value(x.id)+' · '+value(x.name),...fields.map(([,key])=>value(typeof key==='function'?key(x):x[key])),src(type,x)]));
-  const appFields=[['Soort / gebruik',x=>[x.kind,x.area].filter(Boolean).join(' · ')],['Beschrijving','description'],['Lokale status','local'],['Eigenaar','owner'],['Gegevens','data'],['Koppelingen','links'],['Onderdeel van','parent']];
-  const aiFields=[['Product / lesfase',x=>[x.product,x.phase].filter(Boolean).join(' · ')],['Wat AI doet','action'],['Wie gebruikt AI','users'],['Instellingen / invoer','input'],['Controle door docent of medewerker','teacher'],['Handeling van leerling','student'],['Didactisch doel','learning'],['Didactisch aandachtspunt','attention'],['Onderbouwing','didactics'],['Formatief handelen','formative'],['Niet inzichtelijk','unknown'],['Stuurbaarheid','steer'],['AI Act-indicatie','aiAct'],['Lokale status','local']];
+  const appFields=[['Soort / gebruik',x=>[x.kind,x.area].filter(Boolean).join(' · ')],['Beschrijving','description'],['Lokale status','local'],['Statusduiding',x=>index.localStatus('apps',x.local).label],['Eigenaar','owner'],['Gegevens','data'],['Koppelingen','links'],['Onderdeel van','parent'],['Unieke directe registraties',x=>index.applicationRelations(x.id).directCount],['Overige registraties via onderdelen/AI',x=>index.applicationRelations(x.id).indirectCount]];
+  const aiFields=[['Product / lesfase',x=>[x.product,x.phase].filter(Boolean).join(' · ')],['Wat AI doet','action'],['Wie gebruikt AI','users'],['Instellingen / invoer','input'],['Controle door docent of medewerker','teacher'],['Handeling van leerling','student'],['Didactisch doel','learning'],['Didactisch aandachtspunt','attention'],['Onderbouwing','didactics'],['Formatief handelen','formative'],['Niet inzichtelijk','unknown'],['Stuurbaarheid','steer'],['AI Act-indicatie','aiAct'],['Lokale status','local'],['Statusduiding',x=>index.localStatus('ai',x.local).label]];
   const workFields=[['Vervolgactie','action'],['Betrokken rollen','involvedRoles'],['Status','status'],['Actiehouder','owner'],['Termijn','dueDate'],['Uitvoeringsbewijs','completionEvidence']];
   const checkFields=[['Categorie / prioriteit',x=>[x.category,x.priority].filter(Boolean).join(' · ')],['Wat controleren','explanation'],['Status','status']];
   const appSection=()=>section('Applicaties en onderdelen','De telling betreft applicatieregistraties. Onderdelen tellen niet als extra applicaties. Een registratie bewijst geen gebruik.',[
@@ -139,7 +139,7 @@
     section('Stand van zaken','De aantallen hebben verschillende eenheden en worden niet opgeteld.',[
       table(['Onderwerp','Beschikbare registratie','Wat nog vast te stellen'],[
         ['Software',a.length+' applicatieregistraties en '+cand.length+' overige vermeldingen (mogelijke overlap)','Feitelijk gebruik en unieke systemen'],
-        ['AI',ai.length+' beschreven functies; '+ai.filter(x=>unknown(x.local)).length+' met onbekende lokale status','Toegestaan en actief gebruik, classificatie en toezicht'],
+        ['AI',ai.length+' beschreven functies; '+ai.filter(x=>!index.fieldKnown('ai',x,'local')).length+' met onbekende lokale status','Toegestaan en actief gebruik, classificatie en toezicht'],
         ['Privacy',dp.length+' DPIA-brononderwerpen','Lokale DPIA, verwerkingen en besluiten waar van toepassing'],
         ['IBP',ibpRefs.length+' IBP-normverwijzingen','Volledige normmeting en bewijs van maatregelen'],
         ['Toegang',c.length+' Entra-registraties','Actuele toegang en technische werking'],
@@ -152,7 +152,7 @@
     summary='Stand van geregistreerde IBP-normverwijzingen, informatie over ICT-beheer en vervolgacties. Dit is geen volledige normmeting; controleer per norm de actuele versie en het onderliggende bewijs.';
     ibpSection();connectionSection();deviceSection();compactFollowUp();assuranceSection();break;
    case 'aiAct':
-    kpis=[k('Beschreven AI-functies',ai.length),k('Onbekende lokale status',ai.filter(x=>unknown(x.local)).length),k('Vastgelegde AI Act-verwijzingen',aiRefs.length),k('AI Act-verwijzingen met niet afgesloten vervolgactie',aiRefs.filter(x=>!closed(x.link.followUpStatus)&&x.link.followUpStatus!=='Niet van toepassing').length)];
+    kpis=[k('Beschreven AI-functies',ai.length),k('Onbekende lokale status',ai.filter(x=>!index.fieldKnown('ai',x,'local')).length),k('Vastgelegde AI Act-verwijzingen',aiRefs.length),k('AI Act-verwijzingen met niet afgesloten vervolgactie',aiRefs.filter(x=>!closed(x.link.followUpStatus)&&x.link.followUpStatus!=='Niet van toepassing').length)];
     summary='Overzicht voor beoordeling van concrete AI-inzet, toepasselijke verplichtingen, vastgelegde artikelverwijzingen en bewijs. Geen juridische risicoclassificatie of conformiteitsverklaring.';
     aiLegalSection();frameworkSection(l=>l.frameworkId==='AIACT','Vastgelegde AI Act-verwijzingen en opvolging');
     section('Inventarisatie voor beoordeling per AI-functie','De geregistreerde indicatie en lokale status zijn brongegevens. Beoordeel de rol, het beoogde doel en feitelijk gebruik per systeem; een verwijzing op de bovenliggende toepassing is geen beoordeling van de functie.',[
@@ -177,14 +177,14 @@
     section('Gegevens en toegang','Het applicatieregister beschrijft gegevens en koppelingen voor zover bekend. Grondslag, doelen, bewaartermijnen, verwerkersovereenkomsten en doorgiften moeten per verwerking afzonderlijk worden gecontroleerd.',[cards('apps',a,[['Gegevens','data'],['Koppelingen','links'],['Lokale status','local'],['Eigenaar','owner']]),list('connections',c,[['Ingeschakeld','enabled'],['Mogelijke applicatie','matched']])]);
     frameworkSection(x=>/AVG|UAVG|IBP|GDPR/i.test(str(x.frameworkId)),'Geregistreerde privacy- en IBP-verwijzingen');findingsSection();workSection();assuranceSection();break;
    case 'aiGovernance':
-    kpis=[k('AI-functies',ai.length),k('Lokale status onbekend',ai.filter(x=>unknown(x.local)).length),k('AI-beheerpunten',ac.length),k('Niet afgesloten werkacties (schoolbreed)',openWork.length)];
+    kpis=[k('AI-functies',ai.length),k('Lokale status onbekend',ai.filter(x=>!index.fieldKnown('ai',x,'local')).length),k('AI-beheerpunten',ac.length),k('Niet afgesloten werkacties (schoolbreed)',openWork.length)];
     summary='Voor de AI-functionaris: concrete toepassingen, lokaal gebruik en instellingen, menselijke controle, scholing en opvolging van de AI-verordening. Een leveranciersfunctie is niet automatisch toegestaan of actief.';
     aiControlSection();
     frameworkSection(x=>/AIACT/i.test(str(x.frameworkId)),'AI-verordening: vastgelegde verwijzingen en acties');
     section('AI-indicaties en gebruik','De indicatie uit het register is geen definitieve juridische risicoklasse. Beoordeel per concrete inzet, doel en gebruikersgroep.',[chart('Lokale status volgens registratie',counts(ai,'local')),chart('AI Act-indicatie volgens registratie',counts(ai,'aiAct')),list('ai',ai,[['Product','product'],['Indicatie','aiAct'],['Lokale status','local']]),note('Scholing en AI-geletterdheid: registreer doelgroep, inhoud, maatregelen en bewijs van uitvoering. Deze rapportage leidt geen bekwaamheid af uit een geplande activiteit.')]);
     aiSection();privacySection();assuranceSection();break;
    case 'schoolbreed':kpis=[k('Applicaties',a.length),k('Onderdelen',p.length),k('Niet ingedeelde kandidaten',cand.length)];summary='Overzicht van geregistreerde toepassingen, onderdelen en technische functie.';appSection();licenseSection();agreementsSection();break;
-   case 'koppelingen':kpis=[k('Entra-registraties',c.length),k('Applicatieverwijzing onbekend',c.filter(x=>unknown(x.matched)).length)];summary='Overzicht van de geregistreerde Entra-koppelingen en hun bekende status.';connectionSection();break;
+   case 'koppelingen':kpis=[k('Entra-registraties',c.length),k('Applicatieverwijzing onbekend',c.filter(x=>!x.matchedId||!index.get('apps',x.matchedId)).length)];summary='Overzicht van de geregistreerde Entra-koppelingen en hun bekende status.';connectionSection();break;
    case 'ai':kpis=[k('AI-functies',ai.length),k('Onderwijs',cls.length),k('Organisatie en beheer',org.length),k('Niet ingedeeld',other.length)];summary='Functies en de verdeling van handelingen tussen AI, docent en leerling.';aiSection();aiControlSection();break;
    case 'devices':kpis=[k('Apparaatmetingen',d.length),k('Hardwaregroepen',h.length)];summary='Meetwaarden, peildata en beperkingen van de hardware-inventarisatie.';deviceSection();break;
    case 'controles':kpis=[k('Geregistreerde controles',ctl.length),k('Niet afgesloten controles',pending.length),k('Automatische signalen',(options.signals||[]).length),k('Werkacties',wa.length)];summary='Onderzoeksvragen, vervolgacties en de meest recente beschikbare automatische gegevenscontrole.';findingsSection();workSection();assuranceSection();break;
