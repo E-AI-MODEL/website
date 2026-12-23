@@ -92,6 +92,8 @@ jobs:
           test -s site-build/leif/index.html
           cmp leif/index.html site-build/leif/index.html
       - run: python -m unittest discover -s tests -p 'test_ui_release.py'
+      - name: Controleer deelmetadata en bronlabels
+        run: python -m unittest discover -s tests -p 'test_public_metadata.py' -v
       - name: Cache Playwright browser binaries
         uses: actions/cache@v4
         with:

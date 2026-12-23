@@ -13,6 +13,17 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/eaigit/wizard.css">
 <script type="module" src="/assets/eaigit/wizard.mjs"></script>
+
+<meta property="og:title" content="EAIgit · Los bestand, offline toepassing of GitHub-project">
+<meta property="og:description" content="EAIgit helpt met losse bestanden, offline toepassingen en GitHub-projecten, met lokale controles en concrete vervolgstappen.">
+<meta property="og:url" content="https://eaimodel.nl/tools/eaigit/">
+<meta property="og:site_name" content="EAI">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://eaimodel.nl/assets/eai-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EAIgit · Los bestand, offline toepassing of GitHub-project">
+<meta name="twitter:description" content="EAIgit helpt met losse bestanden, offline toepassingen en GitHub-projecten, met lokale controles en concrete vervolgstappen.">
+<meta name="twitter:image" content="https://eaimodel.nl/assets/eai-social.png">
 </head>
 <body class="eaigit-wizard">
 <a class="eg-skip" href="#eg-main">Ga naar de inhoud</a>
@@ -189,7 +200,7 @@
   <details class="eg-disclosure eg-prompt-details eg-hidden" id="promptDetails">
    <summary>Optioneel: gerichte opdracht voor AI</summary>
    <p>Je kunt deze opdracht kopiëren. Laat wijzigingen altijd eerst controleren.</p>
-   <textarea id="stepPrompt" class="eg-input eg-textarea" rows="5" readonly></textarea>
+   <textarea id="stepPrompt" aria-label="Optionele opdracht voor AI" class="eg-input eg-textarea" rows="5" readonly></textarea>
    <button id="copyPrompt" class="eg-secondary" type="button">Kopieer opdracht</button>
    <p id="copyStatus" class="eg-status" role="status" aria-live="polite"></p>
   </details>

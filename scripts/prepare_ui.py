@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup
 from editorial_ui import apply_editorial
 from archive_review import review as review_archive
 from home_model import materialize as materialize_home_model
+from public_metadata import enrich_prepared_pages
 from home_continuity import enhance as enhance_home_continuity, ROUTES as CONTINUITY_PATHS
 
 ASSETS = ('site.css', 'site-refresh.js', 'site-ui.css', 'site-responsive.css', 'site-redesign.css', 'site-editorial.css', 'site-archive.css', 'site-navigation.js', 'home-model.css', 'home-model.js', 'site-story-cards.css', 'site-story-cards.js', 'site-dashboard-cards.css', 'site-dashboard-cards.js', 'site-header.css')
@@ -598,6 +599,7 @@ def prepare(root: Path) -> dict:
         output = re.sub(r'^<!DOCTYPE html>\s*', '<!DOCTYPE html>\n', str(soup))
         page.write_text(output, encoding='utf-8')
         changed.append(relative.as_posix())
+    enrich_prepared_pages(root, changed)
     result = {'version': revision, 'assets': manifest, 'pages': changed}
     (assets / 'ui-manifest.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
