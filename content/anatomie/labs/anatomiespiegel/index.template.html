@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomiespiegel | EAI Science Observatory</title>
+<meta name="author" content="Hashem Al-Ghaili">
+<style>
+  :root { --bg:#090c13; --panel:#141926; --line:#262d42; --fg:#eef1f8; --dim:#8b95b2;
+          --accent:#7fd1ff; --ok:#57d98a; --bad:#ff5d73; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+              font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { display:flex; gap:20px; padding:20px; justify-content:center; align-items:flex-start; }
+  .stagecol { flex:1 1 auto; min-width:0; display:flex; justify-content:center; }
+  .stage { position:relative; width:min(100%, calc((100vh - 40px) * var(--ar, 1.3333))); aspect-ratio:var(--ar, 1.3333);
+           background:radial-gradient(ellipse at 50% 40%, #131a2b, #05070c 75%); border:1px solid var(--line);
+           border-radius:16px; overflow:hidden; }
+  .stage video, .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #video { object-fit:cover; transform:scaleX(-1); }
+  #shade, #gl { transform:scaleX(-1); pointer-events:none; }
+  #hud { pointer-events:none; }
+  #intro { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           gap:14px; text-align:center; padding:24px; }
+  #intro h2 { margin:0; font-size:30px; letter-spacing:.04em; font-weight:800; }
+  #intro p { margin:0; color:var(--dim); max-width:46ch; }
+  button.big { font:inherit; font-weight:700; font-size:17px; color:#06121c; background:var(--accent);
+               border:0; border-radius:12px; padding:13px 22px; cursor:pointer; }
+  button.big:disabled { opacity:.6; cursor:default; }
+  aside { flex:0 0 330px; display:flex; flex-direction:column; gap:12px; }
+  h1 { margin:0; font-size:24px; letter-spacing:.03em; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
+  .panel h3 { margin:0 0 9px; font-size:12px; font-weight:600; color:var(--dim); text-transform:uppercase; letter-spacing:.09em; }
+  #status { font-weight:600; font-size:14px; }
+  #status.ok { color:var(--ok); } #status.bad { color:var(--bad); }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chips button, .seg button { font:inherit; font-size:13px; color:var(--fg); background:#0b0f18; border:1px solid var(--line);
+                  border-radius:9px; padding:7px 11px; cursor:pointer; }
+  .chips button:hover, .seg button:hover { border-color:var(--accent); }
+  .seg { display:flex; gap:7px; }
+  .seg button { flex:1; }
+  .seg button.on { background:var(--accent); color:#06121c; border-color:var(--accent); font-weight:700; }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; margin-top:11px; }
+  label.ck { display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; }
+  label.ck i { width:10px; height:10px; border-radius:50%; flex:none; }
+  input[type=checkbox] { width:17px; height:17px; margin:0; accent-color:var(--accent); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; margin-top:11px; }
+  .row:first-of-type { margin-top:0; }
+  .row input[type=range] { flex:1; max-width:52%; accent-color:var(--accent); }
+  .row label b { font-weight:500; color:var(--dim); font-size:12px; margin-left:4px; font-variant-numeric:tabular-nums; }
+  select { font:inherit; font-size:14px; color:var(--fg); background:#0b0f18; border:1px solid var(--line);
+           border-radius:8px; padding:6px 8px; max-width:60%; }
+  #data { margin:11px 0 0; padding:9px 11px; background:#0b0f18; border:1px solid var(--line); border-radius:8px;
+          font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; font-variant-numeric:tabular-nums; }
+  details summary { cursor:pointer; font-size:13px; color:var(--dim); }
+  details[open] summary { margin-bottom:10px; }
+  .small { font-size:12px; color:var(--dim); margin:0; }
+  .linkbtn { font:inherit; font-size:12px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; margin-top:10px; }
+  [hidden] { display:none !important; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .toolbar button, .atlaslink { font:inherit; font-weight:650; color:var(--fg); background:#0b0f18; border:1px solid var(--line); border-radius:9px; padding:9px 13px; cursor:pointer; }
+  .toolbar button:disabled { opacity:.45; cursor:default; }
+  .atlaslink { display:inline-block; text-decoration:none; color:var(--accent); margin-top:10px; }
+  .intro-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .intro-actions button:not(.big) { font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--fg); border-radius:12px; padding:12px 18px; cursor:pointer; }
+  #intro { background:radial-gradient(ellipse at center, rgba(20,25,38,.96), rgba(5,7,12,.9)); }
+  .modebadge { position:absolute; top:10px; left:10px; z-index:2; color:var(--fg); background:#090c13d9; border:1px solid var(--line); border-radius:8px; padding:5px 9px; font-size:12px; pointer-events:none; }
+  .small a { color:var(--accent); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  #stage-stop { position:absolute; top:10px; right:10px; z-index:3; min-height:44px; padding:8px 13px; color:var(--fg); background:#101523ef; border:1px solid #8791ae; border-radius:9px; font:inherit; cursor:pointer; }
+  @media (max-width:900px) { .wrap { flex-direction:column; align-items:stretch; padding:12px; gap:12px; } aside { flex:none; } .stage { width:100%; } .stage:has(#intro:not([hidden])) { min-height:310px; } #intro { padding:16px; gap:10px; } #intro h2 { font-size:26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stagecol">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted hidden></video>
+      <canvas id="shade"></canvas>
+      <canvas id="gl"></canvas>
+      <canvas id="hud" aria-hidden="true"></canvas>
+      <div id="modebadge" class="modebadge" hidden></div>
+      <button id="stage-stop" type="button" hidden>Stop</button>
+      <div id="intro">
+        <h2>Anatomiespiegel</h2>
+        <p>Beweeg je hoofd, open je mond of houd je hand voor de camera. Ontdek hoe een algemeen 3D-anatomiemodel met je meebeweegt.</p>
+        <div class="intro-actions"><button class="big" id="start" type="button">Camera starten</button><button id="demo" type="button">Bekijk zonder camera</button></div>
+        <p class="small">Je camera gaat alleen aan na jouw keuze.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <h1>Anatomiespiegel</h1>
+    <p class="small" style="margin:-6px 0 10px">Gebaseerd op X-Ray Mirror van Hashem Al-Ghaili</p>
+    <div class="panel">
+      <div id="status" role="status" aria-live="polite">Start de camera of kies de cameravrije demo.</div>
+      <div class="toolbar" style="margin-top:10px"><button type="button" id="stop" disabled>Stoppen</button><button type="button" id="freeze" disabled>Modelpose vasthouden</button></div>
+      <a class="atlaslink" id="arm-link" href="./arm.html">Verken de lagen van je arm (proef)</a>
+      <a class="atlaslink" id="atlas" href="/tools/anatomie/?structure=mandible">Bekijk de onderkaak in de anatomieatlas</a>
+      <p class="small" style="margin-top:8px">Vasthouden stopt de camera en bewaart alleen de stand van het algemene 3D-model, geen camerabeeld.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Lagen</h3>
+      <div class="chips">
+        <button data-preset="skull">Schedel</button>
+        <button data-preset="brain">Hersenen</button>
+        <button data-preset="muscles">Spieren</button>
+        <button data-preset="all">Alle lagen</button>
+      </div>
+      <div class="checks">
+        <label class="ck"><input type="checkbox" id="L_skull"><i style="background:#bfe3ff"></i>Schedel</label>
+        <label class="ck"><input type="checkbox" id="L_brain"><i style="background:#ff9fc0"></i>Hersenen</label>
+        <label class="ck"><input type="checkbox" id="L_muscles"><i style="background:#ff6b5e"></i>Spieren</label>
+        <label class="ck"><input type="checkbox" id="L_eyes"><i style="background:#fff3a8"></i>Ogen</label>
+        <label class="ck"><input type="checkbox" id="L_outline"><i style="background:#6fb6ff"></i>Hoofdcontour</label>
+        <label class="ck"><input type="checkbox" id="L_hands"><i style="background:#d9f0ff"></i>Handbotten</label>
+      </div>
+      <div class="row" style="margin-top:13px;border-top:1px solid var(--line);padding-top:11px">
+        <label class="ck" style="font-weight:600"><input type="checkbox" id="labels">Toon namen</label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Weergave</h3>
+      <div class="seg" id="style">
+        <button data-style="xray">Röntgenstijl</button>
+        <button data-style="solid">Dekkend</button>
+      </div>
+      <div class="row"><label for="bright">Helderheid</label><input id="bright" type="range" min="0.3" max="2.2" step="0.01"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Combinatie met camera</h3>
+      <div class="row"><label for="real">Camerabeeld zichtbaar</label><input id="real" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row"><label for="feather">Zachte randen <b id="featherv"></b></label><input id="feather" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row">
+        <label for="reveal">Zichtbaar gebied</label>
+        <select id="reveal">
+          <option value="whole">Volledig hoofd</option>
+          <option value="left">Alleen linkerhelft</option>
+          <option value="right">Alleen rechterhelft</option>
+          <option value="top">Alleen bovenkant</option>
+          <option value="bottom">Alleen onderkant</option>
+          <option value="lens">Verkenlens (volgt je vingertop)</option>
+        </select>
+      </div>
+      <div class="row" id="cutrow"><label for="cut" id="cutlabel">Positie doorsnede</label><input id="cut" type="range" min="0" max="1" step="0.005"></div>
+    </div>
+
+    <div class="panel">
+      <label class="ck"><input type="checkbox" id="showdata">Toon technische trackinggegevens</label>
+      <pre id="data" hidden></pre>
+    </div>
+
+    <div class="panel">
+      <h3>Model uitlijnen</h3>
+      <div class="row"><label for="fs">Schaal <b id="fsv"></b></label><input id="fs" type="range" min="0.7" max="1.4" step="0.005"></div>
+      <div class="row"><label for="fw">Breedte <b id="fwv"></b></label><input id="fw" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="fh">Hoogte <b id="fhv"></b></label><input id="fh" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="fd">Diepte <b id="fdv"></b></label><input id="fd" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="fx">Links / rechts <b id="fxv"></b></label><input id="fx" type="range" min="-3" max="3" step="0.1"></div>
+      <div class="row"><label for="fy">Omhoog / omlaag <b id="fyv"></b></label><input id="fy" type="range" min="-4" max="4" step="0.1"></div>
+      <div class="row"><label for="fz">Voor / achter <b id="fzv"></b></label><input id="fz" type="range" min="-4" max="4" step="0.1"></div>
+      <button class="linkbtn" id="fitreset" type="button">Uitlijning herstellen</button>
+      <p class="small" style="margin-top:8px">Tip: kies Dekkend en zet Camerabeeld zichtbaar ongeveer halverwege om het model op je gezicht uit te lijnen.</p>
+    </div>
+
+    <p class="small">Het model toont de typische ligging van anatomische structuren op basis van één volwassen 3D-dataset. Het is geen echte scan, meting van je eigen anatomie of medisch hulpmiddel. Camerabeelden worden lokaal verwerkt en niet verzonden of opgeslagen.</p>
+    <p class="small">Anatomische modellen: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC Attribution-Share Alike 2.1 Japan</a>. De modellen zijn vereenvoudigd en opnieuw uitgelijnd door de oorspronkelijke maker. Code: <a href="https://github.com/Hashem-Al-Ghaili/xray-mirror">Hashem Al-Ghaili / X-Ray Mirror</a> (MIT), lokaal aangepast voor EAI.</p>
+  <p class="small"><a href="NOTICE.md">Herkomst en volledige licenties</a></p>
+  </aside>
+</div>
+
+<script id="meshmeta" type="application/json">__EAI_MESHMETA__</script>
+<script id="meshdata" type="application/octet-stream">__EAI_MESHDATA__</script>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const statusEl = $("status"), video = $("video"), stage = $("stage");
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; }
+const THREE_URL = new URL("./vendor/three.module.js", import.meta.url).href;
+const MP = new URL("./vendor", import.meta.url).href;
+const FACE_MODEL = MP + "/models/face_landmarker.task";
+const HAND_MODEL = MP + "/models/hand_landmarker.task";
+const META = JSON.parse($("meshmeta").textContent);
+
+// ------------------------------ settings ------------------------------
+const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: true, outline: true, hands: true,
+                   style: "xray", bright: 1, real: 0.12, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
+                   fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, labels: false };
+let S = Object.assign({}, DEFAULTS);
+// All settings remain in this session; no camera or tracking data is persisted.
+function save() {}
+const LAYERS = ["skull", "brain", "muscles", "eyes", "outline", "hands"];
+const SLIDERS = ["bright", "real", "feather", "cut", "fs", "fw", "fh", "fd", "fx", "fy", "fz"];
+
+function syncUI() {
+  for (const k of LAYERS) $("L_" + k).checked = S[k];
+  for (const b of $("style").children) b.classList.toggle("on", b.dataset.style === S.style);
+  for (const k of SLIDERS) $(k).value = S[k];
+  for (const k of ["fs", "fw", "fh", "fd"]) $(k + "v").textContent = Math.round(S[k] * 100) + "%";
+  for (const k of ["fx", "fy", "fz"]) $(k + "v").textContent = (S[k] > 0 ? "+" : "") + S[k].toFixed(1) + " model-eenh.";
+  $("featherv").textContent = Math.round(S.feather * 100) + "%";
+  $("labels").checked = S.labels;
+  $("reveal").value = S.reveal; $("showdata").checked = S.showdata; $("data").hidden = !S.showdata;
+  $("cutrow").hidden = S.reveal === "whole";
+  $("cutlabel").textContent = S.reveal === "lens" ? "Lensgrootte" : "Positie doorsnede";
+}
+for (const k of LAYERS) $("L_" + k).onchange = e => { S[k] = e.target.checked; save(); };
+for (const b of $("style").children) b.onclick = () => { S.style = b.dataset.style; save(); syncUI(); applyStyle(); };
+for (const k of SLIDERS) $(k).oninput = e => { S[k] = parseFloat(e.target.value); save(); syncUI(); };
+$("labels").onchange = e => { S.labels = e.target.checked; save(); };
+$("reveal").onchange = e => { S.reveal = e.target.value; S.cut = 0.5; save(); syncUI(); };
+$("showdata").onchange = e => { S.showdata = e.target.checked; save(); syncUI(); };
+$("fitreset").onclick = () => { S.fs = S.fw = S.fh = S.fd = 1; S.fx = S.fy = S.fz = 0; save(); syncUI(); };
+for (const b of document.querySelectorAll("[data-preset]")) b.onclick = () => {
+  const p = b.dataset.preset;
+  S.skull = p === "skull" || p === "all"; S.brain = p === "brain" || p === "all";
+  S.muscles = p === "muscles" || p === "all"; S.eyes = p !== "brain"; S.outline = true;
+  save(); syncUI();
+};
+syncUI();
+
+// ------------------------------ 3D scene ------------------------------
+let THREE, renderer, headScene, handScene, cam, ortho, headGroup, jawPivot, baseProj;
+let W = 640, H = 480;
+const meshes = {};                 // name -> { mesh, layer, xray color, solid color }
+const handRigs = [];               // two hands, each: { group, palm, bones[] }
+const BONES = [[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[9,10],[10,11],[11,12],[13,14],[14,15],[15,16],[17,18],[18,19],[19,20]];
+
+const VERT = `
+uniform mat4 uToHead; uniform float uOrtho;
+varying vec3 vN; varying vec3 vV; varying vec3 vL;
+void main() {
+  vL = (uToHead * vec4(position, 1.0)).xyz;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vN = normalize(normalMatrix * normal);
+  vV = uOrtho > 0.5 ? vec3(0.0, 0.0, 1.0) : normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}`;
+const FRAG = `
+uniform vec3 uColor; uniform vec3 uSolidColor;
+uniform float uOpacity, uGain, uMode, uClipOn, uFade, uFeather, uCutSoft; uniform vec4 uClip;
+varying vec3 vN; varying vec3 vV; varying vec3 vL;
+void main() {
+  float soft = 1.0;                                    // edge feather: 1 = fully drawn, 0 = faded out
+  if (uClipOn > 0.5) {
+    float dcut = dot(uClip.xyz, vL) - uClip.w;         // distance (cm) inside the cut
+    if (dcut < 0.0) discard;
+    if (uCutSoft > 0.001) soft *= smoothstep(0.0, uCutSoft, dcut);
+  }
+  vec3 n = normalize(vN);
+  float ndv = abs(dot(n, normalize(vV)));
+  if (uFeather > 0.001) soft *= smoothstep(0.0, uFeather, ndv);   // surfaces turning away at the outline fade out
+  float fade = uFade > 0.5 ? smoothstep(-12.4, -9.2, vL.y) : 1.0;   // the neck fades out instead of ending in a hard edge
+  if (uMode > 1.5) {                                   // flat veil that hides the real face
+    gl_FragColor = vec4(uColor, uOpacity * fade * soft);
+  } else if (uMode > 0.5) {                            // solid, lit
+    vec3 fn = gl_FrontFacing ? n : -n;
+    float d = max(dot(fn, normalize(vec3(0.35, 0.55, 0.76))), 0.0);
+    float rim = pow(1.0 - ndv, 2.5);
+    gl_FragColor = vec4(uSolidColor * (0.28 + 0.78 * d) * uGain + vec3(0.25) * rim, uOpacity * soft);
+  } else {                                             // x-ray: edges glow, flat areas stay see-through
+    float rim = pow(1.0 - ndv, 2.1);
+    float a = clamp((0.035 + 0.95 * rim) * uGain * uOpacity * fade, 0.0, 1.0);
+    gl_FragColor = vec4(uColor, a * soft);
+  }
+}`;
+
+function makeMat(xray, solid, mode) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(xray) }, uSolidColor: { value: new THREE.Color(solid) },
+                uOpacity: { value: 1 }, uGain: { value: 1 }, uMode: { value: mode || 0 }, uOrtho: { value: 0 }, uFade: { value: 0 }, uFeather: { value: 0 }, uCutSoft: { value: 0 },
+                uClipOn: { value: 0 }, uClip: { value: new THREE.Vector4(1, 0, 0, 0) }, uToHead: { value: new THREE.Matrix4() } },
+    vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: true,
+    depthTest: false, depthWrite: false, blending: mode === 2 ? THREE.NormalBlending : THREE.AdditiveBlending
+  });
+}
+
+function decodeMeshes() {
+  const bin = atob($("meshdata").textContent.trim());
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const out = {};
+  for (const m of META.meshes) {
+    const q = new Uint16Array(u8.buffer, m.offV, m.nv * 3), pos = new Float32Array(m.nv * 3);
+    for (let i = 0; i < q.length; i++) pos[i] = m.min[i % 3] + q[i] / 65535 * m.size[i % 3];
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(u8.buffer, m.offI, m.ni).slice(), 1));
+    geo.computeVertexNormals();
+    out[m.name] = geo;
+  }
+  return out;
+}
+
+function buildScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: $("gl"), alpha: true, antialias: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.autoClear = false;
+  headScene = new THREE.Scene(); handScene = new THREE.Scene();
+  // MediaPipe places the face for a camera with a 63 degree vertical field of view.
+  cam = new THREE.PerspectiveCamera(63, W / H, 1, 10000);
+  ortho = new THREE.OrthographicCamera(0, W, H, 0, -5000, 5000);
+  const geos = decodeMeshes();
+
+  headGroup = new THREE.Group(); headGroup.matrixAutoUpdate = false; headGroup.visible = false;
+  headScene.add(headGroup);
+  jawPivot = new THREE.Group(); jawPivot.position.fromArray(META.jawPivot); headGroup.add(jawPivot);
+  const add = (name, geo, layer, xray, solid, order, parent, mode) => {
+    const mesh = new THREE.Mesh(geo, makeMat(xray, solid, mode));
+    mesh.renderOrder = order; mesh.frustumCulled = false;
+    (parent || headGroup).add(mesh);
+    meshes[name] = { mesh, layer, fixedMode: mode };
+    return mesh;
+  };
+  add("veil", geos.skin, "veil", 0x04070d, 0x04070d, -10, null, 2).material.uniforms.uFade.value = 1;
+  add("outline", geos.skin, "outline", 0x6fb6ff, 0x6fb6ff, 1, null, 0).material.uniforms.uFade.value = 1;
+  add("muscles", geos.muscles, "muscles", 0xff6b5e, 0xb5453c, 2);
+  add("cranium", geos.cranium, "skull", 0xbfe3ff, 0xe9e2cf, 3);
+  const jaw = add("jaw", geos.jaw, "skull", 0xbfe3ff, 0xe9e2cf, 3, jawPivot);
+  jaw.position.fromArray(META.jawPivot).multiplyScalar(-1);
+  add("eyes", geos.eyes, "eyes", 0xfff3a8, 0xf4f4ee, 4);
+  add("cerebrum", geos.cerebrum, "brain", 0xff9fc0, 0xe2a39d, 5);
+  add("hindbrain", geos.hindbrain, "brain", 0xffc37a, 0xd6ad84, 5);
+
+  for (let h = 0; h < 2; h++) {
+    const group = new THREE.Group(); group.visible = false; handScene.add(group);
+    const mk = geo => { const m = new THREE.Mesh(geo, makeMat(0xd9f0ff, 0xe9e2cf)); m.material.uniforms.uOrtho.value = 1;
+                        m.matrixAutoUpdate = false; m.frustumCulled = false; group.add(m); return m; };
+    handRigs.push({ group, palm: mk(geos.hand_palm), bones: BONES.map(([a, b]) => mk(geos["hand_b_" + a + "_" + b])),
+                    pts: null, seen: 0 });
+  }
+  applyStyle(); resize();
+}
+
+function eachMat(fn) {
+  for (const k in meshes) fn(meshes[k].mesh.material, meshes[k]);
+  for (const r of handRigs) { fn(r.palm.material, { layer: "hands" }); for (const b of r.bones) fn(b.material, { layer: "hands" }); }
+}
+function applyStyle() {
+  if (!renderer) return;
+  const solid = S.style === "solid";
+  eachMat((m, info) => {
+    if (info.fixedMode !== undefined) return;            // veil and outline keep their own look
+    m.uniforms.uMode.value = solid ? 1 : 0;
+    m.blending = solid ? THREE.NormalBlending : THREE.AdditiveBlending;
+    m.depthTest = solid; m.depthWrite = solid; m.needsUpdate = true;
+  });
+}
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix(); baseProj = cam.projectionMatrix.clone();
+    ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
+  }
+  for (const id of ["shade", "hud"]) { const c = $(id); c.width = W; c.height = H; }
+}
+new ResizeObserver(resize).observe(stage);
+
+// ------------------------------ head tracking ------------------------------
+const head = { found: false, pos: null, quat: null, scl: null, fitS: 1, fitX: 0, fitY: 0, jaw: 0, lms: null };
+let tmpM, tmpP, tmpQ, tmpS, tmpV, fitM, corr;
+function initMath() {
+  tmpM = new THREE.Matrix4(); tmpP = new THREE.Vector3(); tmpQ = new THREE.Quaternion(); tmpS = new THREE.Vector3();
+  tmpV = new THREE.Vector3(); fitM = new THREE.Matrix4(); corr = new THREE.Matrix4(); jawM = new THREE.Matrix4();
+  head.pos = new THREE.Vector3(); head.quat = new THREE.Quaternion(); head.scl = new THREE.Vector3(1, 1, 1);
+}
+const FIT_IDS = Object.keys(META.fit).map(Number);
+
+function updateHead(matrixData, lms, jawOpen) {
+  tmpM.fromArray(matrixData);
+  const e = tmpM.elements;                               // accept either memory layout
+  if (Math.abs(e[12]) + Math.abs(e[13]) + Math.abs(e[14]) < 1e-6 && Math.abs(e[3]) + Math.abs(e[7]) + Math.abs(e[11]) > 1e-3) tmpM.transpose();
+  tmpM.decompose(tmpP, tmpQ, tmpS);
+  if (!head.found) { head.pos.copy(tmpP); head.quat.copy(tmpQ); head.scl.copy(tmpS); head.fitS = 1; head.fitX = head.fitY = 0; }
+  else { head.pos.lerp(tmpP, 0.6); head.quat.slerp(tmpQ, 0.55); head.scl.lerp(tmpS, 0.5); }
+  head.found = true;
+  head.jaw += (jawOpen - head.jaw) * 0.6;
+  tmpM.compose(head.pos, head.quat, head.scl);           // smoothed pose
+
+  // Pin the model to the face on screen: compare where key face points land with where the tracker saw them.
+  let pmx = 0, pmy = 0, qmx = 0, qmy = 0; const P = [], Q = [];
+  for (const id of FIT_IDS) {
+    tmpV.fromArray(META.fit[id]).applyMatrix4(tmpM).applyMatrix4(baseProj);
+    const q = lms[id]; if (!q) continue;
+    P.push([tmpV.x, tmpV.y]); Q.push([q.x * 2 - 1, 1 - q.y * 2]);
+  }
+  for (let i = 0; i < P.length; i++) { pmx += P[i][0]; pmy += P[i][1]; qmx += Q[i][0]; qmy += Q[i][1]; }
+  pmx /= P.length; pmy /= P.length; qmx /= P.length; qmy /= P.length;
+  let num = 0, den = 0;
+  for (let i = 0; i < P.length; i++) {
+    const ax = P[i][0] - pmx, ay = P[i][1] - pmy;
+    num += ax * (Q[i][0] - qmx) + ay * (Q[i][1] - qmy); den += ax * ax + ay * ay;
+  }
+  const s = Math.max(0.6, Math.min(1.6, den > 1e-9 ? num / den : 1));
+  head.fitS += (s - head.fitS) * 0.5;
+  head.fitX += (qmx - head.fitS * pmx - head.fitX) * 0.7;
+  head.fitY += (qmy - head.fitS * pmy - head.fitY) * 0.7;
+  corr.set(head.fitS, 0, 0, head.fitX,  0, head.fitS, 0, head.fitY,  0, 0, 1, 0,  0, 0, 0, 1);
+  cam.projectionMatrix.copy(baseProj).premultiply(corr);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+
+  // the user's manual fit: overall size, per-axis stretch and position (local +x is your left, so the mirror view flips it)
+  fitM.makeScale(S.fs * S.fw, S.fs * S.fh, S.fs * S.fd).setPosition(-S.fx, S.fy, S.fz);
+  headGroup.matrix.copy(tmpM).multiply(fitM);
+  headGroup.matrixWorldNeedsUpdate = true;          // we set the matrix by hand, so tell three.js it changed
+  headGroup.visible = true;
+  jawPivot.rotation.x = Math.min(1, Math.max(0, head.jaw)) * 0.36;
+}
+
+const clipState = { on: 0, x: 1, y: 0, w: 0 };
+let jawM = null;
+const XRAY_GAIN = { outline: 0.55, muscles: 0.5, cerebrum: 0.36, hindbrain: 0.6, eyes: 0.9 };
+function applyLayers() {
+  const reveal = S.reveal;
+  let clipOn = 0, cx = 1, cy = 0, cz = 0, cw = 0;
+  if (reveal === "left")   { clipOn = 1; cx = 1;  cy = 0; cw = (S.cut - 0.5) * 16; }      // your left = +x
+  if (reveal === "right")  { clipOn = 1; cx = -1; cy = 0; cw = (S.cut - 0.5) * 16; }
+  if (reveal === "top")    { clipOn = 1; cx = 0; cy = 1;  cw = -9 + (1 - S.cut) * 22; }
+  if (reveal === "bottom") { clipOn = 1; cx = 0; cy = -1; cw = -(-9 + S.cut * 22); }
+  clipState.on = clipOn; clipState.x = cx; clipState.y = cy; clipState.w = cw;
+  jawPivot.updateMatrix(); meshes.jaw.mesh.updateMatrix();
+  jawM.copy(jawPivot.matrix).multiply(meshes.jaw.mesh.matrix);
+  const heavy = (S.skull ? 1 : 0) + (S.brain ? 1 : 0) + (S.muscles ? 1 : 0);
+  const share = 1 / (0.4 + 0.6 * Math.max(1, heavy));        // several glowing layers at once would wash out to white
+  for (const k in meshes) {
+    const { mesh, layer } = meshes[k], u = mesh.material.uniforms;
+    mesh.visible = layer === "veil" ? true : !!S[layer];
+    // x-ray light adds up, so layers with many overlapping surfaces get a lower share
+    u.uGain.value = (S.style === "solid" && k !== "outline") ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * (XRAY_GAIN[k] || 1) * (layer === "outline" ? 1 : share);
+    u.uOpacity.value = layer === "veil" ? 1 - S.real : 1;
+    u.uClipOn.value = clipOn; u.uClip.value.set(cx, cy, cz, cw);
+    u.uFeather.value = S.feather * 0.75; u.uCutSoft.value = S.feather * 5;   // outline softness, and up to 5 cm of fade at a cut
+    if (k === "jaw") u.uToHead.value.copy(jawPivot.matrix).multiply(mesh.matrix); else u.uToHead.value.identity();
+  }
+}
+
+// ------------------------------ hands ------------------------------
+let vA, vB, vC, e1, e2, e3, hm;
+function initHandMath() {
+  lp = new THREE.Vector3(); ln = new THREE.Vector3(); lc = new THREE.Vector3();
+  vA = new THREE.Vector3(); vB = new THREE.Vector3(); vC = new THREE.Vector3();
+  e1 = new THREE.Vector3(); e2 = new THREE.Vector3(); e3 = new THREE.Vector3(); hm = new THREE.Matrix4();
+}
+function updateHand(rig, lms, isRight) {
+  // tracker coordinates -> stage pixels, with depth scaled like x (closer to the camera = larger z)
+  if (!rig.pts) rig.pts = lms.map(() => new THREE.Vector3());
+  const fresh = !rig.group.visible;
+  lms.forEach((p, i) => { tmpV.set(p.x * W, (1 - p.y) * H, -p.z * W); if (fresh) rig.pts[i].copy(tmpV); else rig.pts[i].lerp(tmpV, 0.65); });
+  const P = rig.pts, sign = isRight ? 1 : -1;
+  // palm block (wrist bones + the four finger metacarpals) follows wrist, index knuckle and little-finger knuckle
+  e1.subVectors(P[5], P[0]); e2.subVectors(P[17], P[0]);
+  e3.crossVectors(e1, e2).normalize().multiplyScalar(sign * Math.sqrt(e1.length() * e2.length()));
+  rig.palm.matrix.makeBasis(e1, e2, e3).setPosition(P[0]);
+  rig.palm.matrixWorldNeedsUpdate = true;
+  // every finger bone spans two tracked joints; its roll comes from the line across the knuckles
+  vC.subVectors(P[17], P[5]).normalize();
+  BONES.forEach(([a, b], i) => {
+    vA.subVectors(P[b], P[a]);
+    let len = vA.length(); if (len < 1e-6) len = 1e-6;
+    vA.divideScalar(len);
+    vB.copy(vC).addScaledVector(vA, -vC.dot(vA));
+    if (vB.lengthSq() < 1e-6) vB.set(1, 0, 0); vB.normalize();
+    e3.crossVectors(vA, vB).multiplyScalar(sign);
+    const L = len * (b % 4 === 0 ? 0.8 : 1);              // fingertip points sit past the end of the bone
+    hm.makeBasis(e1.copy(vA).multiplyScalar(L), e2.copy(vB).multiplyScalar(L), e3.multiplyScalar(L)).setPosition(P[a]);
+    rig.bones[i].matrix.copy(hm);
+    rig.bones[i].matrixWorldNeedsUpdate = true;
+  });
+  rig.group.visible = true;
+}
+
+// the dark "veil" that hides the real hand so the bones read clearly (drawn on the 2D layer under the 3D one)
+function drawHandVeil(g, lms, alpha) {
+  const px = i => lms[i].x * W, py = i => lms[i].y * H;
+  const d = Math.hypot(px(5) - px(17), py(5) - py(17)) || 1;
+  g.fillStyle = g.strokeStyle = "rgba(4,7,13," + alpha.toFixed(3) + ")";
+  g.lineJoin = g.lineCap = "round";
+  const path = new Path2D();
+  [0, 1, 2, 5, 9, 13, 17].forEach((i, k) => k ? path.lineTo(px(i), py(i)) : path.moveTo(px(i), py(i)));
+  path.closePath();
+  const fingers = new Path2D();
+  for (const c of [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]])
+    c.forEach((i, k) => k ? fingers.lineTo(px(i), py(i)) : fingers.moveTo(px(i), py(i)));
+  // draw opaque on a scratch canvas first so overlapping strokes do not darken twice
+  const sc = drawHandVeil.sc || (drawHandVeil.sc = document.createElement("canvas"));
+  if (sc.width !== W || sc.height !== H) { sc.width = W; sc.height = H; }
+  const s = sc.getContext("2d");
+  s.clearRect(0, 0, W, H); s.fillStyle = s.strokeStyle = "#04070d"; s.lineJoin = s.lineCap = "round";
+  s.lineWidth = d * 0.34; s.fill(path); s.stroke(path); s.lineWidth = d * 0.36; s.stroke(fingers);
+  const blur = S.feather * d * 0.22;                     // soften the hand's dark outline by the same setting
+  g.filter = blur > 0.5 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+  g.globalAlpha = alpha; g.drawImage(sc, 0, 0); g.globalAlpha = 1; g.filter = "none";
+}
+
+// ------------------------------ labels ------------------------------
+const NL_LABELS = {
+  "Frontal bone":"Voorhoofdsbeen", "Parietal bone":"Wandbeen", "Temporal bone":"Slaapbeen", "Occipital bone":"Achterhoofdsbeen",
+  "Nasal bone":"Neusbeen", "Zygomatic bone (cheekbone)":"Jukbeen", "Maxilla (upper jaw)":"Bovenkaak", "Teeth":"Tanden",
+  "Mandible (lower jaw)":"Onderkaak", "Eyeball":"Oogbol", "Frontal lobe":"Frontaalkwab", "Parietal lobe":"Pariëtaalkwab",
+  "Temporal lobe":"Temporaalkwab", "Occipital lobe":"Occipitaalkwab", "Cerebellum":"Kleine hersenen", "Pons (brainstem)":"Pons (hersenstam)",
+  "Medulla oblongata":"Verlengde merg", "Frontalis":"Voorhoofdsspier", "Temporalis":"Slaapspier", "Orbicularis oculi":"Oogkringspier",
+  "Nasalis":"Neusspier", "Zygomaticus major":"Grote jukbeenspier", "Masseter":"Kauwspier", "Orbicularis oris":"Mondkringspier",
+  "Depressor anguli oris":"Mondhoek-neerdrukker", "Mentalis":"Kinspier"
+};
+const LABEL_COLOR = { skull: "#d9f0ff", brain: "#ffc2d6", muscles: "#ffb3aa", eyes: "#fff3a8", hands: "#d9f0ff" };
+const HEAD_C = [0, 3.2, -4.8];                    // rough centre of the head, in head coordinates (cm)
+const labelState = {};                            // text -> { side, y } so labels glide instead of jumping
+let lp, ln, lc;
+function toScreen(v) {                            // head/view-space point -> heads-up layer pixels (mirrored like the picture)
+  lc.copy(v).applyMatrix4(cam.projectionMatrix);
+  return { x: W - (lc.x + 1) / 2 * W, y: (1 - lc.y) / 2 * H };
+}
+function collectHeadLabels(lens) {
+  const out = [], solid = S.style === "solid", M = headGroup.matrix;
+  for (const L of META.labels) {
+    if (!S[L.layer]) continue;
+    if (solid && S.muscles && (L.layer === "skull" || L.layer === "brain")) continue;   // hidden under the muscles
+    if (solid && S.skull && L.layer === "brain") continue;                               // hidden inside the skull
+    let best = null;
+    for (const p of L.pts) {
+      lp.fromArray(p); if (L.jaw) lp.applyMatrix4(jawM);
+      if (clipState.on && clipState.x * lp.x + clipState.y * lp.y < clipState.w) continue;   // cut away
+      ln.set(lp.x - HEAD_C[0], lp.y - HEAD_C[1], lp.z - HEAD_C[2]).transformDirection(M);
+      lp.applyMatrix4(M);
+      const facing = -(ln.x * lp.x + ln.y * lp.y + ln.z * lp.z) / (lp.length() || 1);
+      if (solid && facing < 0.12) continue;                                                // on the far side
+      const s = toScreen(lp);
+      if (lens && Math.hypot(s.x - lens.x, s.y - lens.y) > lens.r) continue;
+      if (!best || facing > best.facing) best = { text: NL_LABELS[L.t] || L.t, color: LABEL_COLOR[L.layer], ax: s.x, ay: s.y, facing };
+    }
+    if (best) out.push(best);
+  }
+  return out;
+}
+function layoutLabels(g, items, cx, halfWidth, key, splitX) {
+  if (splitX === undefined) splitX = cx;            // where "left of the subject" ends and "right" begins
+  // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
+  const cols = { left: [], right: [] };
+  for (const it of items) {
+    const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });
+    if (st.side === "left" && it.ax > splitX + halfWidth * 0.15) st.side = "right";
+    else if (st.side === "right" && it.ax < splitX - halfWidth * 0.15) st.side = "left";
+    it.st = st; cols[st.side].push(it);
+  }
+  g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; g.textBaseline = "middle"; g.lineJoin = "round";
+  for (const side of ["left", "right"]) {
+    const list = cols[side], gap = 18;
+    // Smooth each label's wanted height, and keep last frame's order unless two labels are clearly the other way round,
+    // so labels neither overlap nor flicker between slots.
+    for (const it of list) {
+      const st = it.st;
+      if (st.wy === undefined || frameNo - st.seen > 3) { st.wy = it.ay; st.rank = undefined; } else st.wy += (it.ay - st.wy) * 0.5;
+      st.seen = frameNo;
+    }
+    list.sort((p, q) => (p.st.rank === undefined || q.st.rank === undefined || p.st.side !== p.st.rankSide || q.st.side !== q.st.rankSide)
+                        ? p.st.wy - q.st.wy : p.st.rank - q.st.rank);
+    for (let swapped = true, guard = 0; swapped && guard < 40; guard++) {
+      swapped = false;
+      for (let i = 0; i + 1 < list.length; i++)
+        if (list[i].st.wy > list[i + 1].st.wy + 7) { const tmp = list[i]; list[i] = list[i + 1]; list[i + 1] = tmp; swapped = true; }
+    }
+    list.forEach((it, i) => { it.st.rank = i; it.st.rankSide = side; });
+    let prev = -1e9;
+    for (const it of list) { it.ty = Math.max(it.st.wy, prev + gap); prev = it.ty; }
+    const over = prev - (H - 12); if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
+    const tx = side === "left" ? Math.max(8, cx - halfWidth - 22) : Math.min(W - 8, cx + halfWidth + 22);
+    for (const it of list) {
+      const y = it.ty;
+      g.strokeStyle = it.color; g.globalAlpha = 0.75; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(it.ax, it.ay); g.lineTo(tx + (side === "left" ? 5 : -5), y); g.stroke();
+      g.globalAlpha = 1; g.fillStyle = it.color; g.beginPath(); g.arc(it.ax, it.ay, 2.6, 0, 6.3); g.fill();
+      g.textAlign = side === "left" ? "right" : "left";
+      g.strokeStyle = "rgba(4,7,13,.9)"; g.lineWidth = 3.5; g.strokeText(it.text, tx, y);
+      g.fillText(it.text, tx, y);
+    }
+  }
+}
+let frameNo = 0, headSplit = 0;
+function drawLabels(g, lens) {
+  frameNo++;
+  let hx = W / 2, halfW = W * 0.16;
+  if (head.found && headGroup.visible) {
+    lp.fromArray(HEAD_C).applyMatrix4(headGroup.matrix);
+    const c = toScreen(lp); lp.x += 10.5 * S.fs * S.fw; const e = toScreen(lp);
+    hx = c.x; halfW = Math.abs(e.x - c.x);
+    const items = collectHeadLabels(lens);
+    // when the head is turned most points sit on one side, so split nearer the middle of the points to balance the columns
+    const xs = items.map(it => it.ax).sort((a, b) => a - b), med = xs.length ? xs[xs.length >> 1] : hx;
+    headSplit += ((hx + med) / 2 - headSplit) * 0.2;
+    layoutLabels(g, items, hx, halfW, "h:", headSplit);
+  }
+  if (S.hands) handRigs.forEach((rig, i) => {
+    if (!rig.group.visible || !rig.pts) return;
+    const P = rig.pts, at = (a, b, k) => ({ ax: W - (P[a].x + (P[b].x - P[a].x) * k), ay: H - (P[a].y + (P[b].y - P[a].y) * k) });
+    const items = [["Eindkootje", 11, 12, 0.5], ["Middenkootje", 10, 11, 0.5], ["Basiskootje", 9, 10, 0.5],
+                   ["Middenhandsbeen", 0, 9, 0.62], ["Handwortelbeentjes", 0, 9, 0.1]]
+      .map(([text, a, b, k]) => Object.assign({ text, color: LABEL_COLOR.hands }, at(a, b, k)))
+      .filter(it => !lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r);
+    let lo = 1e9, hi = -1e9; for (const p of P) { lo = Math.min(lo, W - p.x); hi = Math.max(hi, W - p.x); }
+    // put all of a hand's labels on its outer side, away from the head
+    const mid = (lo + hi) / 2, outerRight = mid > hx, far = outerRight ? lo - 1e4 : hi + 1e4;
+    layoutLabels(g, items, far, outerRight ? hi - far : far - lo, "hand" + i + ":");
+  });
+}
+
+// ------------------------------ per-frame update ------------------------------
+let pointer = null, frames = 0, fps = 0, fpsAt = 0, dataAt = 0;
+stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); pointer = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; });
+stage.addEventListener("pointerleave", () => { pointer = null; });
+
+function renderFrame(now, faceLms, hands, sides) {
+  // hands
+  const sg = $("shade").getContext("2d"); sg.clearRect(0, 0, W, H);
+  handRigs.forEach((rig, i) => {
+    const lms = hands[i];
+    if (lms && S.hands) {
+      updateHand(rig, lms, sides[i]);
+      drawHandVeil(sg, lms, (1 - S.real) * 0.92);
+      for (const m of [rig.palm, ...rig.bones]) { m.material.uniforms.uGain.value = S.style === "solid" ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * 1.15;
+                                                 m.material.uniforms.uFeather.value = S.feather * 0.75; }
+    } else rig.group.visible = false;
+  });
+  if (!head.found) headGroup.visible = false;
+  applyLayers();
+
+  // x-ray lens: a round window; outside it you see the plain camera picture
+  let mask = "none", lens = null;
+  if (S.reveal === "lens") {
+    const rad = (0.07 + 0.38 * S.cut) * W;
+    let cx, cy;                                              // in the canvas's own (unmirrored) pixel space
+    if (hands[0]) { cx = hands[0][8].x * W; cy = hands[0][8].y * H; }
+    else if (pointer) { cx = W - pointer.x; cy = pointer.y; }
+    else if (faceLms) { cx = faceLms[1].x * W; cy = faceLms[1].y * H; }
+    else { cx = W / 2; cy = H / 2; }
+    mask = "radial-gradient(circle " + rad.toFixed(1) + "px at " + cx.toFixed(1) + "px " + cy.toFixed(1) + "px, #000 " + (98 - 78 * S.feather).toFixed(0) + "%, transparent 100%)";
+    lens = { x: W - cx, y: cy, r: rad };
+  }
+  for (const id of ["gl", "shade"]) { const st = $(id).style; st.maskImage = mask; st.webkitMaskImage = mask; }
+
+  renderer.clear();
+  renderer.render(headScene, cam);
+  renderer.clearDepth();
+  renderer.render(handScene, ortho);
+
+  // heads-up layer: lens ring, and the tracking points when switched on
+  const g = $("hud").getContext("2d"); g.clearRect(0, 0, W, H);
+  if (lens) { g.strokeStyle = "rgba(127,209,255,.8)"; g.lineWidth = 2; g.beginPath(); g.arc(lens.x, lens.y, lens.r, 0, 6.3); g.stroke(); }
+  if (S.labels) drawLabels(g, lens);
+  if (S.showdata) {
+    if (faceLms) { g.fillStyle = "rgba(127,255,170,.85)"; for (const p of faceLms) if (p) g.fillRect((1 - p.x) * W - 1, p.y * H - 1, 2, 2); }
+    g.strokeStyle = "rgba(255,183,3,.9)"; g.fillStyle = "#ffb703"; g.lineWidth = 1.5;
+    for (const lms of hands) {
+      for (const c of [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]]) {
+        g.beginPath(); c.forEach((i, k) => { const x = (1 - lms[i].x) * W, y = lms[i].y * H; k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+      }
+      for (const p of lms) { g.beginPath(); g.arc((1 - p.x) * W, p.y * H, 3, 0, 6.3); g.fill(); }
+    }
+    if (now - dataAt > 120) {
+      dataAt = now;
+      const pad = k => (k + "                  ").slice(0, 18), rows = [];
+      if (head.found) {
+        const eu = new THREE.Euler().setFromQuaternion(head.quat, "YXZ"), deg = r => (r * 57.2958).toFixed(0) + "°";
+        rows.push(["face", "tracked, " + (faceLms ? faceLms.length : 0) + " points"],
+                  ["afstand", "geen fysieke meting"],
+                  ["turn / nod / tilt", deg(eu.y) + " / " + deg(eu.x) + " / " + deg(eu.z)],
+                  ["jaw open", head.jaw.toFixed(2)],
+                  ["screen fit", "scale " + head.fitS.toFixed(3) + ", shift " + head.fitX.toFixed(3) + ", " + head.fitY.toFixed(3)]);
+      } else rows.push(["face", "not found"]);
+      rows.push(["hands", hands.length ? hands.map((h, i) => sides[i] ? "right" : "left").join(" + ") : "none"]);
+      if (hands[0]) rows.push(["index fingertip", (1 - hands[0][8].x).toFixed(2) + ", " + hands[0][8].y.toFixed(2)]);
+      rows.push(["layers", LAYERS.filter(k => S[k]).join(", ") || "none"], ["speed", fps + " frames/s"]);
+      $("data").textContent = rows.map(r => pad(r[0]) + r[1]).join("\n");
+    }
+  }
+  frames++;
+  if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
+}
+
+// ------------------------------ camera / demo lifecycle ------------------------------
+// Camera frames and landmarks never leave this page. Start is always a user gesture.
+// Generation tokens guard each asynchronous stage against Stop/navigation/restart.
+let faceTracker = null, handTracker = null, stream = null, generation = 0, raf = 0;
+let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve(), frozenPose = null;
+const closeTracker = tracker => { try { tracker?.close(); } catch (_) {} };
+const stopTracks = media => { media?.getTracks().forEach(track => track.stop()); };
+const current = token => token === generation && !document.hidden;
+const schedule = (token, callback) => {
+  if (!current(token)) return;
+  raf = requestAnimationFrame(() => { raf = 0; if (current(token)) callback(); });
+};
+function controls(next) {
+  mode = next;
+  const idle = next === "idle";
+  $("intro").hidden = !idle;
+  $("start").disabled = !idle;
+  $("demo").disabled = !idle;
+  $("stop").disabled = idle;
+  $("freeze").disabled = !(next === "live" && head.found || next === "demo" && head.found);
+  $("L_hands").disabled = next === "live" && !handTracker;
+  $("modebadge").hidden = idle;
+  $("stage-stop").hidden = idle;
+  $("modebadge").textContent = ({ loading:"Voorbereiden", live:"Camera actief", demo:"Demo · camera uit", frozen:"Modelpose · camera uit" })[next] || "";
+}
+function clearTracking() {
+  head.found = false;
+  head.lms = null;
+  head.jaw = head.fitX = head.fitY = 0; head.fitS = 1;
+  head.pos?.set(0,0,0); head.quat?.identity(); head.scl?.set(1,1,1);
+  if (headGroup) headGroup.visible = false;
+  if (jawPivot) jawPivot.rotation.x = 0;
+  handRigs.forEach(r => { r.pts = null; r.group.visible = false; });
+  for (const key of Object.keys(labelState)) delete labelState[key];
+  headSplit = 0;
+  pointer = null;
+  $("data").textContent = "";
+  // The hand veil temporary canvas contains no video pixels, but clear it too.
+  if (drawHandVeil.sc) drawHandVeil.sc.getContext("2d").clearRect(0,0,drawHandVeil.sc.width,drawHandVeil.sc.height);
+  for (const id of ["shade","hud"]) $(id).getContext("2d").clearRect(0,0,W,H);
+  if (renderer && cam && baseProj) {
+    cam.projectionMatrix.copy(baseProj); cam.projectionMatrixInverse.copy(baseProj).invert();
+    try { renderer.clear(); } catch (_) {}
+  }
+}
+function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = "") {
+  ++generation;
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0;
+  stopTracks(stream); stream = null;
+  // srcObject is also cleared on denied, aborted and incomplete starts.
+  video.pause(); video.srcObject = null; video.hidden = true;
+  closeTracker(faceTracker); closeTracker(handTracker);
+  faceTracker = handTracker = null; frozenPose = null;
+  clearTracking();
+  controls("idle");
+  setStatus(message, cls);
+}
+async function boot() {
+  if (!bootPromise) {
+    bootPromise = (async () => {
+      THREE = await import(THREE_URL);
+      initMath(); initHandMath(); buildScene();
+    })().catch(error => { bootPromise = null; throw error; });
+  }
+  return bootPromise;
+}
+async function loadTrackers(token) {
+  const vision = await import(MP + "/vision_bundle.mjs");
+  const files = await vision.FilesetResolver.forVisionTasks(MP + "/wasm");
+  if (!current(token)) return false;
+  const mkFace = d => vision.FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: FACE_MODEL, delegate: d },
+    canvas:document.createElement("canvas"), runningMode:"VIDEO", numFaces:1, outputFacialTransformationMatrixes:true, outputFaceBlendshapes:true });
+  const mkHand = d => vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: HAND_MODEL, delegate:d },
+    canvas:document.createElement("canvas"), runningMode:"VIDEO", numHands:2 });
+  let face, hand;
+  try {
+    try { face = await mkFace("GPU"); } catch (e) { if (!current(token)) return false; face = await mkFace("CPU"); }
+    if (!current(token)) return false;
+    try {
+      try { hand = await mkHand("GPU"); } catch (e) { if (!current(token)) return false; hand = await mkHand("CPU"); }
+    } catch (e) { hand = null; } // Face-only mode remains usable.
+    if (!current(token)) return false;
+    faceTracker = face; handTracker = hand; face = hand = null;
+    return true;
+  } finally { closeTracker(face); closeTracker(hand); }
+}
+function liveLoop(token) {
+  let lastTime = -1, lostAt = 0, said = "", lastFrameAt = performance.now();
+  const say = (t,c) => { if (said !== t) { said = t; setStatus(t,c); } };
+  function tick() {
+    try {
+      const now = performance.now();
+      if (video.readyState < 2 || video.currentTime === lastTime) {
+        if (now - lastFrameAt > 6000) { stop("Geen nieuw camerabeeld ontvangen. Camera gestopt.", "bad"); return; }
+        schedule(token,tick); return;
+      }
+      lastFrameAt = now; lastTime = video.currentTime;
+      let faceLms = null, hands = [], sides = [];
+      const fr = faceTracker.detectForVideo(video, now);
+      faceLms = fr.faceLandmarks?.[0];
+      const mat = fr.facialTransformationMatrixes?.[0];
+      if (faceLms && mat) {
+        let jaw = 0;
+        for (const c of fr.faceBlendshapes?.[0]?.categories || []) if (c.categoryName === "jawOpen") jaw = c.score;
+        updateHead(mat.data, faceLms, jaw); lostAt = 0;
+      } else {
+        faceLms = null; if (!lostAt) lostAt = now;
+        if (now - lostAt > 250) { head.found = false; headGroup.visible = false; }
+      }
+      if (handTracker && (S.hands || S.reveal === "lens" || S.showdata)) {
+        const hr = handTracker.detectForVideo(video, now);
+        hands = hr.landmarks || [];
+        const hd = hr.handedness || hr.handednesses || [];
+        sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Left");
+      }
+      $("freeze").disabled = !faceLms;
+      say(head.found ? "Hoofd gevolgd." + (hands.length ? " Handbotten zichtbaar." : "") + (!handTracker ? " Handtracking niet beschikbaar." : "")
+        : hands.length ? "Hand gevonden. Kijk naar de camera om het hoofdmodel te zien."
+        : "Geen gezicht gevonden. Kijk naar de camera met voldoende licht.", head.found || hands.length ? "ok" : "");
+      renderFrame(now, faceLms, hands, sides);
+      schedule(token,tick);
+    } catch (error) { stop("Tracking is gestopt. Probeer opnieuw of gebruik de demo.", "bad"); }
+  }
+  tick();
+}
+function demoLoop(token) {
+  const base = META.demoHand, cx = base[9][0], cy = base[9][1], cz = base[9][2];
+  function tick() {
+    try {
+      const now = performance.now(), t = now / 1000;
+      const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-0.06 + 0.05 * Math.sin(t * 0.7), 0.42 * Math.sin(t * 0.5 + 0.9), 0.04, "YXZ"));
+      m.setPosition(-5 + 2 * Math.sin(t * 0.4), 1.5, -46);
+      const lms = [];
+      for (const id of FIT_IDS) { const v = new THREE.Vector3().fromArray(META.fit[id]).applyMatrix4(m).applyMatrix4(baseProj); lms[id] = { x:(v.x+1)/2,y:(1-v.y)/2,z:0 }; }
+      updateHead(m.elements, lms, 0.5 + 0.5 * Math.sin(t * 1.3));
+      const k = .0021 * H/W * (4/3), hand = base.map(p => ({x:.2-(p[0]-cx)*k,y:.56+(p[2]-cz)*k*W/H,z:(p[1]-cy)*k}));
+      renderFrame(now, lms, [hand], [true]);
+      $("freeze").disabled = false;
+      schedule(token,tick);
+    } catch (_) { stop("De demonstratie is gestopt. Probeer opnieuw.", "bad"); }
+  }
+  tick();
+}
+function frozenLoop(token) {
+  // Retain only the generic model's rotation/jaw, not face position, scale,
+  // landmarks, hand points, or video pixels. Camera is already released.
+  function tick() {
+    try {
+      const m = new THREE.Matrix4().makeRotationFromQuaternion(frozenPose.rotation);
+      m.setPosition(0, 2, -46);
+      const lms = [];
+      for (const id of FIT_IDS) { const v = new THREE.Vector3().fromArray(META.fit[id]).applyMatrix4(m).applyMatrix4(baseProj); lms[id] = {x:(v.x+1)/2,y:(1-v.y)/2,z:0}; }
+      updateHead(m.elements, lms, frozenPose.jaw);
+      renderFrame(performance.now(), null, [], []);
+      schedule(token,tick);
+    } catch (_) { stop("De modelpose is gestopt.", "bad"); }
+  }
+  tick();
+}
+$("freeze").onclick = () => {
+  if (!head.found || !["live","demo"].includes(mode)) return;
+  const pose = { rotation:head.quat.clone(), jaw:head.jaw };
+  stop();
+  frozenPose = pose;
+  stage.style.setProperty("--ar","1.3333"); resize();
+  controls("frozen");
+  setStatus("Alleen de modelpose is vastgehouden; je camera is uit.", "ok");
+  frozenLoop(generation);
+};
+$("stop").onclick = $("stage-stop").onclick = () => { stop(); $("start").focus(); };
+$("start").onclick = async () => {
+  if (mode !== "idle" || document.hidden) return;
+  const token = ++generation;
+  controls("loading");
+  let stageName = "camera";
+  const startupTimer = setTimeout(() => { if (current(token) && mode === "loading") stop("Het opstarten duurde te lang. Camera uit; probeer opnieuw of kies de demo.", "bad"); }, 45000);
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera niet beschikbaar. Gebruik HTTPS of een ondersteunde browser.");
+    setStatus("Toestemming voor de camera vragen…");
+    const media = await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false});
+    if (!current(token)) { stopTracks(media); return; }
+    stream = media; video.srcObject = media;
+    for (const track of media.getTracks()) track.addEventListener("ended", () => { if (current(token)) stop("De cameraverbinding is beëindigd.","bad"); }, {once:true});
+    await video.play();
+    if (!current(token)) return;
+    if (video.videoWidth && video.videoHeight) stage.style.setProperty("--ar",(video.videoWidth/video.videoHeight).toFixed(4));
+    video.hidden = false;
+    stageName = "3D-model"; setStatus("Het 3D-model laden…");
+    await boot();
+    if (!current(token)) return;
+    stageName = "tracking"; setStatus("Gezichts- en handtracking laden…");
+    // MediaPipe's shared runtime must not initialize twice simultaneously.
+    const queued = trackerQueue.then(() => current(token) && loadTrackers(token));
+    trackerQueue = queued.catch(() => {});
+    if (!await queued || !current(token)) return;
+    resize(); controls("live"); liveLoop(token);
+  } catch (error) {
+    if (!current(token)) return;
+    const denied = ["NotAllowedError","SecurityError"].includes(error?.name);
+    stop(denied ? "Geen cameratoegang. Geef toestemming of kies de demo." : "Kon " + stageName + " niet starten. Probeer opnieuw of kies de demo.", "bad");
+  } finally { clearTimeout(startupTimer); }
+};
+$("demo").onclick = async () => {
+  if (mode !== "idle" || document.hidden) return;
+  const token = ++generation;
+  controls("loading"); setStatus("De cameravrije demonstratie laden…");
+  try {
+    await boot(); if (!current(token)) return;
+    stage.style.setProperty("--ar","1.3333"); resize();
+    controls("demo"); setStatus("Cameravrije demonstratie met een voorbeeldmodel.", "ok");
+    demoLoop(token);
+  } catch (_) { if (current(token)) stop("Kon de demonstratie niet laden.", "bad"); }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden && mode !== "idle") stop(); });
+window.addEventListener("pagehide", () => { if (mode !== "idle") stop(); });
+for(const id of ["atlas","arm-link"]) $(id).addEventListener("click", () => { if (mode !== "idle") stop(); });
+$("gl").addEventListener("webglcontextlost", event => { event.preventDefault(); stop("De 3D-weergave is onderbroken. Laad de pagina opnieuw.", "bad"); });
+controls("idle");
+
+</script>
+</body>
+</html>

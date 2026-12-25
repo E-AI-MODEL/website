@@ -1,0 +1,78 @@
+name: Anatomiespiegel standalone preview checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'content/anatomie/labs/anatomiespiegel/**'
+      - 'content/anatomie/atlas-links.*'
+      - 'tools/anatomie/index.html'
+      - 'tools/anatomie/atlas-links.*'
+      - 'scripts/build_anatomiespiegel*.py'
+      - 'scripts/anatomiespiegel_arm/**'
+      - 'scripts/test_anatomiespiegel*_browser.mjs'
+      - 'tests/test_anatomie_publish.py'
+      - '.github/workflows/anatomiespiegel-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    name: Camera preview (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --shm-size=1g
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/browser-runtime/
+            /content/anatomie/
+            /tools/anatomie/
+            /scripts/
+            /tests/test_anatomie_publish.py
+            /tests/test_anatomie_handoff.mjs
+            /assets/site-analytics.js
+            /assets/eai-logo.svg
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Isolated draft preview against committed atlas files. This is supplementary;
+      # it does NOT replace the full build, anatomy-webkit or publication gate.
+      - name: Build only the camera labs against committed atlas reference models
+        run: |
+          mkdir -p site-build/tools site-build/assets
+          cp -a tools/anatomie site-build/tools/anatomie
+          cp assets/site-analytics.js assets/eai-logo.svg site-build/assets/
+          python scripts/build_anatomiespiegel.py --out site-build/tools/anatomie/labs/anatomiespiegel
+          python scripts/build_anatomiespiegel_arm.py --atlas site-build/tools/anatomie
+          python -m unittest discover -s tests -p test_anatomie_publish.py -k anatomiespiegel -v
+      - uses: ./.github/actions/browser-runtime
+        with:
+          binding: node
+      - name: Exercise local camera demos, fake camera controls and handoff
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          node scripts/test_anatomiespiegel_browser.mjs site-build "$BROWSER"
+          node scripts/test_anatomiespiegel_arm_browser.mjs site-build "$BROWSER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anatomiespiegel-preview-${{ matrix.browser }}-${{ github.run_attempt }}
+          path: test-results/anatomiespiegel-*.png
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,16 @@
+/* Keep both lab entrances in the existing header at narrow screen sizes. */
+.header .eai-mirror-link .eai-mirror-full { display: inline; }
+.header .eai-mirror-link .eai-mirror-short { display: none; }
+@media (max-width: 680px) {
+  .header .eai-mirror-link .eai-mirror-full { display: none; }
+  .header .eai-mirror-link .eai-mirror-short { display: inline; }
+}
+@media (max-width: 530px) {
+  .header-left .logo, .eai-brand-divider { display: none; }
+}
+@media (max-width: 370px) {
+  .header { padding-inline: 8px; gap: 5px; }
+  .header-right { gap: 3px; }
+  .header .eai-lab-link { padding-inline: 5px; }
+  #systemsOpen { padding-inline: 6px; }
+}

@@ -106,7 +106,7 @@ try {
       }
     });
     const loadStarted = Date.now();
-    await page.goto(base + '/tools/anatomie/', {waitUntil:'domcontentloaded'});
+    await page.goto(base + '/tools/anatomie/' + (width===1440 ? '?structure=unsupported' : ''), {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => {
       const app = window.ZAnatomy;
       let count = 0;
@@ -121,6 +121,12 @@ try {
     // Een scene met meshes is niet genoeg: de bezoeker moet echt beeld zien.
     // De vorige regressie bleef op de laadspinner hangen ondanks een geslaagde build.
     await page.locator('#loadingOverlay').waitFor({state:'hidden',timeout:7000});
+    assert.equal(await page.locator('#searchInput').inputValue(), '');
+    assert.equal(await page.locator('.callout-layer.is-visible').count(), 0);
+    for (const link of await page.locator('.header .eai-lab-link').all()) {
+      const rect=await link.boundingBox();
+      assert(rect && rect.x>=0 && rect.x+rect.width<=width, 'Lablink valt buiten het scherm');
+    }
     const startupMs = Date.now() - loadStarted;
     console.log('[anatomie] '+width+' px: skelet zichtbaar in '+startupMs+' ms');
     assert(startupMs < 55000, 'Starten van het skelet duurt te lang ('+startupMs+' ms)');
@@ -466,6 +472,29 @@ try {
     }
     assert.deepEqual(errors, [], 'JavaScript-fouten: '+errors.join('; '));
     assert.deepEqual(remote, [], 'Er worden nog externe assets geladen: '+remote.join('; '));
+    await page.close();
+  }
+  // An allowlisted handoff uses exactly the atlas structure, not a fuzzy match.
+  for (const width of [320]) {
+    const page = await browser.newPage({viewport:{width,height:780},deviceScaleFactor:1,
+      isMobile:width<600,hasTouch:width<600});
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base + '/tools/anatomie/?structure=mandible', {waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => window.__EAI_ANATOMY_UI_READY === true, null, {timeout:60000});
+    await page.waitForFunction(() => document.querySelector('.callout-layer.is-visible .callout')
+      ?.textContent.toLowerCase().includes('onderkaak'), null, {timeout:20000});
+    const navigation = await page.evaluate(() => ({
+      overflow:document.documentElement.scrollWidth-innerWidth,
+      links:[...document.querySelectorAll('.header .eai-lab-link')].map(a=>({
+        href:a.getAttribute('href'),inside:a.getBoundingClientRect().right<=innerWidth
+      }))
+    }));
+    assert(navigation.overflow<=3, 'Horizontale overloop met twee laboratoria');
+    assert.equal(navigation.links.length,2,'Beide labs moeten bereikbaar zijn');
+    assert(navigation.links.every(link=>link.inside),'Lablink valt buiten het scherm');
+    assert(navigation.links.some(link=>link.href==='/tools/anatomie/labs/anatomiespiegel/'));
+    assert.deepEqual(errors, [], 'JavaScript-fouten bij Anatomiespiegel handoff');
     await page.close();
   }
   console.log('Anatomische WebGL-weergave, origineel skelet, draaien, organen, mobiel en lokale assets gecontroleerd.');
