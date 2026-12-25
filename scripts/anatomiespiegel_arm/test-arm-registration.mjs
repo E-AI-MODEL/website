@@ -35,3 +35,58 @@ for(const side of ['r','l']){
  const rig=registerArm({...base,side,landmarks:pose(side)});const a=applyMatrix(rig.segments.upper.matrix,e),b=applyMatrix(rig.segments.forearm.matrix,e);approx(a,b);
 }
 console.log('PASS: bounded continuous elbow weights on both real atlas arms; no measured tissue strain implied');
+// A controlled geometry test, not a real-camera acquisition. Forearm reaches
+// toward camera; its screen length is only 16.8% of its reference projection.
+function worldFixture(side,points,scale=600,width=640,height=360){
+ const ids=side==='r'?[12,14,16]:[11,13,15],landmarks=[],worldLandmarks=[];
+ points.forEach(([x,y,z],i)=>{landmarks[ids[i]]={x:(128+x*scale)/width,y:(80+y*scale)/height,z:z*scale/width,visibility:.99,presence:.98};worldLandmarks[ids[i]]={x,y,z,visibility:.97,presence:.96};});
+ return {landmarks,worldLandmarks};
+}
+for(const side of ['r','l']){
+ const ref=reference.sides[side],U=ref.upper_length,F=ref.forearm_length,p=.168;
+ const fixture=worldFixture(side,[[0,0,0],[U,0,0],[U+F*p,0,-F*Math.sqrt(1-p*p)]]);
+ const planar=registerArm({...base,side,landmarks:fixture.landmarks});assert.equal(planar.reason,'depth_required');
+ const fused=registerArm({...base,side,...fixture});endpoints(fused);assert.equal(fused.depthMode,'estimated-depth');
+ approx([fused.segments.upper.scale,fused.segments.forearm.scale],[600,600]);
+ approx([fused.estimatedPxPerMetre,fused.projectionError],[600,0]);
+ assert(fused.display.wrist[2]>0);assert.equal(fused.confidence,.96);
+ const reflection=registerArm({...base,side,...fixture,mirrored:true});endpoints(reflection);
+ approx(reflection.display.wrist,[640-fused.display.wrist[0],fused.display.wrist[1],fused.display.wrist[2]]);
+ const vertex=[...ref.palm_index_reference.xyz];const transformed=applyMatrix(fused.segments.forearm.matrix,vertex);approx(applyMatrix(reflection.segments.forearm.matrix,vertex),[640-transformed[0],transformed[1],transformed[2]]);
+ const noZ=structuredClone(fixture);delete noZ.worldLandmarks[side==='r'?16:15].z;assert.equal(registerArm({...base,side,...noZ}).reason,'invalid_world_landmark');
+ const badConfidence=structuredClone(fixture);badConfidence.worldLandmarks[side==='r'?14:13].visibility=.2;assert.equal(registerArm({...base,side,...badConfidence}).reason,'low_depth_confidence');
+ const backwards=structuredClone(fixture);backwards.worldLandmarks.forEach(p=>{p.x=-p.x;});assert.equal(registerArm({...base,side,...backwards}).reason,'depth_projection_direction_mismatch');
+ const contradiction=structuredClone(fixture);contradiction.worldLandmarks.forEach(p=>{p.z=-p.z;});assert.equal(registerArm({...base,side,...contradiction}).reason,'depth_direction_mismatch');
+ const unequal=structuredClone(fixture);unequal.worldLandmarks[side==='r'?16:15].x+=.14;assert.equal(registerArm({...base,side,...unequal}).reason,'depth_projection_mismatch');
+}
+// Even foreshortening of both segments is ambiguous with no usable XY scale.
+const endOn=worldFixture('r',[[0,0,0],[.025,0,-.27],[.05,0,-.53]]);
+assert.equal(registerArm({...base,...endOn}).reason,'ambiguous_depth_scale');
+const equalShort=worldFixture('r',[[0,0,0],[.045,0,-.26],[.09,0,-.52]]);
+assert.equal(registerArm({...base,landmarks:equalShort.landmarks}).reason,'depth_required');
+const invalidScale=worldFixture('r',[[0,0,0],[.9,0,0],[1.2,0,0]],120);
+assert.equal(registerArm({...base,...invalidScale}).reason,'invalid_world_segment');
+const flat=registerArm({...base,landmarks:pose()});assert(flat.valid);assert.equal(flat.depthMode,'planar');assert.equal(flat.estimatedPxPerMetre,null);
+// Check the actual exported camera-free generator (not a copy): all 3,600
+// frames across sides, 5 viewport sizes and different phases must preserve
+// exact anchors, the known geometric segment scale and finite depth.
+const {createDemoPose}=await import('../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs');
+let frames=0;
+for(const side of ['r','l'])for(const [width,height] of [[320,350],[390,500],[768,460],[1280,720],[1920,1080]])for(let i=0;i<360;i++){
+ const ref=reference.sides[side],d=createDemoPose({side,ref,t:i/20,width,height});
+ const r=registerArm({side,reference,...d,videoWidth:width,videoHeight:height,viewWidth:width,viewHeight:height});endpoints(r);assert.equal(r.depthMode,'estimated-depth');approx([r.segments.upper.scale],[r.segments.forearm.scale]);frames++;
+}
+console.log(`PASS: 16.8% foreshortening keeps equal 3D scale; rejects missing, mismatched and contradictory depth; ${frames} synthetic demo frames across 5 viewport sizes and 2 sides`);
+const {depthBoundsForSphere}=await import('../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs');
+const near=registerArm({...base,...worldFixture('r',[[0,0,0],[.28,0,0],[.33,0,-.26]])});assert(near.valid);const sphereCenter=reference.sides.r.elbow.xyz,radius=.05;
+const [minZ,maxZ]=depthBoundsForSphere(sphereCenter,radius,near.segments);
+for(const segment of Object.values(near.segments))for(const direction of [[1,0,0],[-1,0,0],[0,1,0],[0,0,1],[0,0,-1]]){
+ const p=sphereCenter.map((v,i)=>v+direction[i]*radius),z=applyMatrix(segment.matrix,p)[2];assert(z>=minZ-1e-8&&z<=maxZ+1e-8);
+}
+assert(minZ<maxZ);assert.throws(()=>depthBoundsForSphere(sphereCenter,-1,near.segments));
+console.log('PASS: conservative transformed mesh-sphere depth bounds enclose both elbow matrices');
+
+// Independent review: one absent normalized Z may not suppress a warning
+// provided by the other adjacent pair.
+const partial=pose('r',[[.2,.3],[.4,.3],[.6,.3]]);partial[12].z=0;partial[14].z=-.25;assert.equal(registerArm({...base,landmarks:partial}).reason,'depth_required');
+console.log('PASS: available partial-depth warning retained even if third Z is missing');

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
-import {registerArm} from './arm-registration.mjs';
+import {registerArm,createDemoPose,depthBoundsForSphere} from './arm-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
 const $=id=>document.getElementById(id), stage=$('stage'), video=$('video');
 const systems={skeletal:0xe6e5d8,muscular:0xb65066,cardiovascular:0xd85463,nervous:0xeec873};
@@ -14,26 +14,84 @@ const current=t=>t===generation&&!document.hidden;
 const close=t=>{try{t?.close()}catch{}};
 const release=s=>s?.getTracks().forEach(t=>t.stop());
 function buttons(next){mode=next;const idle=next==='idle';$('start').disabled=!idle;$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;}
-function blank(){for(const m of meshes)m.mesh.visible=false;stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';renderer?.clear();}
+function blank(){for(const m of meshes)m.mesh.visible=false;stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';stage.dataset.depthMode='';renderer?.clear();}
 function stop(text='Camera uit. Kies een nieuwe proef.'){generation++;clearTimeout(startupTimer);cancelAnimationFrame(raf);raf=0;release(stream);stream=null;video.pause();video.srcObject=null;video.hidden=true;close(tracker);tracker=null;lastTime=-1;blank();buttons('idle');status(text);}
 // Soft layers use a bounded, approximate elbow blend. This is visualization,
 // not a biomechanical simulation, measured tissue shape, or diagnosis.
 function makeMaterial(sys){return new THREE.ShaderMaterial({side:THREE.DoubleSide,transparent:true,depthWrite:false,uniforms:{upper:{value:upper},lower:{value:lower},color:{value:new THREE.Color(systems[sys])},opacity:{value:.8}},vertexShader:`uniform mat4 upper;uniform mat4 lower;attribute float armMix;varying float light;void main(){vec4 p=vec4(position,1.);vec3 n=normalize(mix(mat3(upper)*normal,mat3(lower)*normal,armMix));light=.5+.5*abs(dot(n,normalize(vec3(.4,.6,1.))));gl_Position=projectionMatrix*viewMatrix*mix(upper*p,lower*p,armMix);}`,fragmentShader:`uniform vec3 color;uniform float opacity;varying float light;void main(){gl_FragColor=vec4(color*light,opacity);}`});}
 async function boot(){if(!init){init=(async()=>{
 reference=await fetch('./arm/arm-rig-reference.json').then(r=>{if(!r.ok)throw Error('Referentie ontbreekt');return r.json()});
-renderer=new THREE.WebGLRenderer({canvas:$('overlay'),alpha:true,antialias:true});renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));scene=new THREE.Scene();camera=new THREE.OrthographicCamera(0,stage.clientWidth,0,stage.clientHeight,.1,100000);camera.position.z=1000;
+renderer=new THREE.WebGLRenderer({canvas:$('overlay'),alpha:true,antialias:true});renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));scene=new THREE.Scene();camera=new THREE.OrthographicCamera(0,stage.clientWidth,0,stage.clientHeight,.1,100000);camera.position.z=20000;
 const draco=new DRACOLoader().setDecoderPath('/tools/anatomie/draco/');draco.setWorkerLimit(2);const loader=new GLTFLoader().setDRACOLoader(draco);
-try {for(const sys of Object.keys(systems)){const gltf=await loader.loadAsync(`./arm/arm-${sys}.glb`);gltf.scene.updateMatrixWorld(true);const material=makeMaterial(sys);gltf.scene.traverse(n=>{if(!n.isMesh)return;let owner=n,name='';while(owner){const candidate=owner.userData?.name||owner.name;if(names[sys].test(candidate)){name=candidate;break;}owner=owner.parent;}if(!name)return;const side=name.slice(-1),ref=reference.sides[side];const geom=n.geometry.clone().applyMatrix4(n.matrixWorld);if(!geom.attributes.normal)geom.computeVertexNormals();const pos=geom.attributes.position, weights=new Float32Array(pos.count),blend=elbowWeights(ref);for(let i=0;i<pos.count;i++)weights[i]=sys==='skeletal'?(name.startsWith('Humerus.')?0:1):blend(pos.getX(i),pos.getY(i),pos.getZ(i));geom.setAttribute('armMix',new THREE.BufferAttribute(weights,1));const mesh=new THREE.Mesh(geom,material);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=Object.keys(systems).indexOf(sys);scene.add(mesh);meshes.push({mesh,side,sys});});}if(Object.keys(systems).some(sys=>!meshes.some(m=>m.sys===sys)))throw Error('Anatomische laag ontbreekt');}
+try {for(const sys of Object.keys(systems)){const gltf=await loader.loadAsync(`./arm/arm-${sys}.glb`);gltf.scene.updateMatrixWorld(true);const material=makeMaterial(sys);gltf.scene.traverse(n=>{if(!n.isMesh)return;let owner=n,name='';while(owner){const candidate=owner.userData?.name||owner.name;if(names[sys].test(candidate)){name=candidate;break;}owner=owner.parent;}if(!name)return;const side=name.slice(-1),ref=reference.sides[side];const geom=n.geometry.clone().applyMatrix4(n.matrixWorld);if(!geom.attributes.normal)geom.computeVertexNormals();const pos=geom.attributes.position, weights=new Float32Array(pos.count),blend=elbowWeights(ref);for(let i=0;i<pos.count;i++)weights[i]=sys==='skeletal'?(name.startsWith('Humerus.')?0:1):blend(pos.getX(i),pos.getY(i),pos.getZ(i));geom.setAttribute('armMix',new THREE.BufferAttribute(weights,1));geom.computeBoundingSphere();const mesh=new THREE.Mesh(geom,material);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=Object.keys(systems).indexOf(sys);scene.add(mesh);meshes.push({mesh,side,sys});});}if(Object.keys(systems).some(sys=>!meshes.some(m=>m.sys===sys)))throw Error('Anatomische laag ontbreekt');}
 finally{draco.dispose();}
 resize();blank();
 })().catch(error=>{init=null;for(const entry of meshes.splice(0)){entry.mesh.geometry.dispose();entry.mesh.material.dispose();}renderer?.dispose();renderer=null;throw error;});}return init;}
 function resize(){if(!renderer||!camera)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.right=w;camera.bottom=h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);
-function render(result){if(!result.valid){blank();return false;}upper.fromArray(result.segments.upper.matrix);lower.fromArray(result.segments.forearm.matrix);for(const {mesh,sys,side} of meshes){mesh.visible=side===result.side&&$(sys).checked;mesh.material.uniforms.opacity.value=Number($('opacity').value)*(sys==='skeletal'?1:.72);}const visible=meshes.filter(m=>m.mesh.visible);stage.dataset.visibleMeshes=String(visible.length);stage.dataset.visibleLayers=[...new Set(visible.map(m=>m.sys))].sort().join(',');renderer.render(scene,camera);return true;}
-function fit(landmarks,mirror,vw,vh){return registerArm({side:$('side').value,landmarks,reference,videoWidth:vw,videoHeight:vh,viewWidth:stage.clientWidth,viewHeight:stage.clientHeight,mirrored:mirror});}
+function render(result){
+  if(!result.valid){blank();return false;}
+  upper.fromArray(result.segments.upper.matrix);lower.fromArray(result.segments.forearm.matrix);
+  for(const {mesh,sys,side} of meshes){mesh.visible=side===result.side&&$(sys).checked;mesh.material.uniforms.opacity.value=Number($('opacity').value)*(sys==='skeletal'?1:.72);}
+  const visible=meshes.filter(m=>m.mesh.visible);
+  for(const {mesh} of visible){
+    const sphere=mesh.geometry.boundingSphere;
+    const [min,max]=depthBoundsForSphere(sphere.center.toArray(),sphere.radius,result.segments);
+    if(min<camera.position.z-camera.far+10||max>camera.position.z-camera.near-10){blank();return false;}
+  }
+  stage.dataset.visibleMeshes=String(visible.length);stage.dataset.visibleLayers=[...new Set(visible.map(m=>m.sys))].sort().join(',');stage.dataset.depthMode=result.depthMode;
+  renderer.render(scene,camera);return true;
+}
+function fit(landmarks,worldLandmarks,mirror,vw,vh){return registerArm({side:$('side').value,landmarks,worldLandmarks,reference,videoWidth:vw,videoHeight:vh,viewWidth:stage.clientWidth,viewHeight:stage.clientHeight,mirrored:mirror});}
 function next(token,tick){if(current(token))raf=requestAnimationFrame(tick);}
-function demo(token){const start=performance.now();function tick(){if(!current(token))return;try{const side=$('side').value,ids=side==='r'?[12,14,16]:[11,13,15],l=[],t=(performance.now()-start)/1000;const anchor=[.3,.24],elbow=[.49,.53],wrist=[.59+.14*Math.sin(t*.8),.54+.22*Math.cos(t*.8)];[anchor,elbow,wrist].forEach(([x,y],i)=>l[ids[i]]={x,y,visibility:1});render(fit(l,false,stage.clientWidth,stage.clientHeight));next(token,tick);}catch{stop('De cameravrije proef is gestopt.');}}tick();}
-function live(token){lastTime=-1;lastFrameAt=performance.now();let filtered=null,previousSide=null,said='';const report=t=>{if(t!==said){said=t;status(t);}};function tick(now){if(!current(token))return;try{if(video.readyState<2||video.currentTime===lastTime){if(now-lastFrameAt>6000){stop('Geen nieuw camerabeeld; camera gestopt.');return;}next(token,tick);return;}lastTime=video.currentTime;lastFrameAt=now;const side=$('side').value,marks=tracker.detectForVideo(video,now).landmarks?.[0],mirrored=mirrorLive;let r=fit(marks,mirrored,video.videoWidth,video.videoHeight);if(!r.valid){filtered=null;blank();report('Geen betrouwbare armregistratie. Houd schouder, elleboog en pols volledig in beeld.');}else{if(previousSide!==side)filtered=null;const ids=side==='r'?[12,14,16]:[11,13,15];const stable=[...marks];for(const id of ids){const point=marks[id],old=filtered?.[id];if(old)stable[id]={...point,x:old.x+.6*(point.x-old.x),y:old.y+.6*(point.y-old.y)};}filtered=stable;previousSide=side;r=fit(stable,mirrored,video.videoWidth,video.videoHeight);if(render(r))report('Arm gevolgd · generieke anatomische reconstructie');}next(token,tick);}catch{stop('Trackingfout; camera gestopt.');}}next(token,tick);}
+// Deliberate synthetic pose using regular reference lengths. This shows depth
+// behavior without claiming a MediaPipe result or physical-camera acquisition.
+function demo(token){
+  const start=performance.now();
+  function tick(){
+    if(!current(token))return;
+    try{
+      const side=$('side').value,t=(performance.now()-start)/1000,w=stage.clientWidth,h=stage.clientHeight;
+      const {landmarks,worldLandmarks}=createDemoPose({side,ref:reference.sides[side],t,width:w,height:h});
+      render(fit(landmarks,worldLandmarks,false,w,h));next(token,tick);
+    }catch{stop('De cameravrije proef is gestopt.');}
+  }tick();
+}
+function live(token){
+  lastTime=-1;lastFrameAt=performance.now();let filtered=null,filteredWorld=null,previousSide=null,said='';
+  const report=t=>{if(t!==said){said=t;status(t);}};
+  // Filter image and model-world coordinates from the same observation with
+  // the same gain; never substitute an older world pose for a missing one.
+  const smooth=(points,previous,ids)=>{
+    if(!points)return null;
+    const stable=[...points];for(const id of ids){const point=points[id],old=previous?.[id];if(!point||!old)continue;
+      stable[id]={...point};for(const key of ['x','y','z'])if(Number.isFinite(old[key])&&Number.isFinite(point[key]))stable[id][key]=old[key]+.6*(point[key]-old[key]);
+    }return stable;
+  };
+  function tick(now){
+    if(!current(token))return;
+    try{
+      if(video.readyState<2||video.currentTime===lastTime){if(now-lastFrameAt>6000){stop('Geen nieuw camerabeeld; camera gestopt.');return;}next(token,tick);return;}
+      lastTime=video.currentTime;lastFrameAt=now;
+      const side=$('side').value,pose=tracker.detectForVideo(video,now),marks=pose.landmarks?.[0],world=pose.worldLandmarks?.[0],mirrored=mirrorLive;
+      const raw=fit(marks,world,mirrored,video.videoWidth,video.videoHeight);
+      if(!raw.valid){filtered=filteredWorld=null;blank();report(raw.reason.startsWith('depth_')||raw.reason.includes('world')||raw.reason.includes('depth')?'Geen betrouwbare armregistratie. Diepte onzeker: draai je arm iets zijwaarts.':'Geen betrouwbare armregistratie. Houd schouder, elleboog en pols volledig in beeld.');}
+      else{
+        if(previousSide!==side||Boolean(filteredWorld)!==Boolean(world))filtered=filteredWorld=null;
+        const ids=side==='r'?[12,14,16]:[11,13,15];
+        const stable=smooth(marks,filtered,ids),stableWorld=smooth(world,filteredWorld,ids);
+        let result=fit(stable,stableWorld,mirrored,video.videoWidth,video.videoHeight);
+        // Smoothing two fast-changing model outputs may introduce inconsistency.
+        // If that happens, use the already-gated current frame, not an old pose.
+        if(!result.valid){result=raw;filtered=marks;filteredWorld=world||null;}else{filtered=stable;filteredWorld=stableWorld;}
+        previousSide=side;
+        if(render(result))report(result.depthMode==='estimated-depth'?'Arm gevolgd · geschatte relatieve diepte, geen meting':'Arm gevolgd · vlakke weergave; diepte onbekend');
+        else report('Geen betrouwbare armregistratie. Model valt buiten het veilige weergavebereik.');
+      }
+      next(token,tick);
+    }catch{stop('Trackingfout; camera gestopt.');}
+  }next(token,tick);
+}
 async function loadTracker(token){let t;try{const vision=await import('./vendor/vision_bundle.mjs'),files=await vision.FilesetResolver.forVisionTasks('./vendor/wasm');if(!current(token))return false;const options=delegate=>({baseOptions:{modelAssetPath:'./vendor/models/pose_landmarker_lite.task',delegate},runningMode:'VIDEO',numPoses:1,outputSegmentationMasks:false});try{t=await vision.PoseLandmarker.createFromOptions(files,options('GPU'));}catch{if(!current(token))return false;t=await vision.PoseLandmarker.createFromOptions(files,options('CPU'));}if(!current(token))return false;tracker=t;t=null;return true;}finally{close(t);}}
 $('start').onclick=async()=>{if(mode!=='idle'||document.hidden)return;const token=++generation;buttons('loading');status('Camera voorbereiden…');startupTimer=setTimeout(()=>{if(current(token)&&mode==='loading')stop('Opstarten duurde te lang; camera gestopt.');},45000);try{const facing=$('camera').value;const requested=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});if(!current(token)){release(requested);return;}stream=requested;video.srcObject=stream;const actualFacing=stream.getVideoTracks()[0]?.getSettings()?.facingMode;mirrorLive=(actualFacing||facing)==='user';video.classList.toggle('mirror',mirrorLive);for(const track of stream.getTracks())track.addEventListener('ended',()=>{if(current(token))stop('Camera is verbroken.');},{once:true});await video.play();if(!current(token))return;video.hidden=false;await boot();if(!current(token))return;const job=queue.then(()=>current(token)&&loadTracker(token));queue=job.catch(()=>{});if(!await job||!current(token))return;clearTimeout(startupTimer);buttons('live');status('Wacht op de arm…');live(token);}catch(error){if(current(token))stop(error?.name==='NotAllowedError'?'Geen cameratoegang. Gebruik de cameravrije proef.':'Kon de camera of het 3D-model niet starten.');}};
 $('demo').onclick=async()=>{if(mode!=='idle'||document.hidden)return;const token=++generation;buttons('loading');status('Anatomische 3D-lagen laden…');try{await boot();if(!current(token))return;buttons('demo');status('Cameravrije proef · geometrische referentiepose');demo(token);}catch{if(current(token))stop('3D-lagen konden niet worden geladen.');}};
