@@ -140,3 +140,45 @@ body{font-family:system-ui,-apple-system,sans-serif}
 .lab-layout .lab-pane .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
 .lab-layout .lab-pane .checks .ck{min-height:27px}
 .lab-layout .lab-pane .row select{min-width:0;max-width:65%}
+
+/* Rails-only view. Both rails float over an invariant full-viewport camera.
+   Secondary controls extend from the selected rail; nothing reserves page space. */
+.rails-only.lab-layout{position:relative;display:block!important;max-width:none;width:100%;height:100vh;height:100dvh;padding:0!important;margin:0;overflow:hidden}
+.rails-only .stagecol,.rails-only .viewer{position:absolute!important;inset:0;display:block;min-height:0;min-width:0;margin:0!important;z-index:0}
+.rails-only .stage{width:100%!important;height:100%!important;border:0;border-radius:0}
+.rails-only .rail-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.rails-only .camera-rail{position:absolute;top:max(9px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:22;display:flex;flex-direction:column;align-items:center;width:45px;padding:4px;gap:4px;border:1px solid #d5e0ea55;border-radius:22px;background:#d8e6efe6;box-shadow:0 6px 20px #0005;color:#294253}
+.rails-only .camera-rail .lab-nav,.rails-only .rail-actions{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rails-only .camera-rail .lab-nav a,.rails-only .camera-rail .lab-nav span{font:650 10px/1 system-ui;min-height:33px;width:35px;padding:3px;border:0;border-radius:13px;color:#294253}
+.rails-only .camera-rail .lab-nav [aria-current=page]{background:linear-gradient(145deg,#38b8a7,#4d86d6);color:#fff}
+.rails-only .rail-actions button,.rails-only #stage-stop{position:static!important;display:flex;align-items:center;justify-content:center;width:35px;height:35px;min-height:35px;padding:3px;border:0;border-radius:13px;background:transparent;color:#294253;box-shadow:none}
+.rails-only .rail-actions button svg{width:19px;height:19px}
+.rails-only .rail-actions .rail-camera:not(:disabled){background:linear-gradient(145deg,#38b8a7,#4d86d6);color:#fff}
+.rails-only .rail-actions button:disabled{opacity:.42}
+.rails-only #stage-stop:not([hidden]){background:#b12f47;color:#fff}
+.rails-only .rail-status{margin:0;padding:0;width:35px;border-top:1px solid #91a8ba88}
+.rails-only .rail-status summary{display:flex;align-items:center;justify-content:center;width:35px;height:31px;color:#294253;font-size:13px;list-style:none;padding:0;margin:0!important;cursor:pointer}
+.rails-only .rail-status summary::-webkit-details-marker{display:none}
+.rails-only .rail-status[data-state=ok] summary{color:#168b61}
+.rails-only .rail-status[data-state=bad] summary{color:#b12f47}
+.rails-only .rail-status #status{position:absolute;left:calc(100% + 6px);bottom:0;max-width:min(240px,calc(100vw - 105px));width:max-content;padding:8px 10px;background:#101b29f5;border:1px solid #526b80;border-radius:10px;color:#eaf1fa;line-height:1.35;font-size:12px;box-shadow:0 4px 14px #0006}
+.rails-only .tool-rail,.rails-only[data-collapsed=true] .tool-rail{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));top:auto;left:auto;z-index:23;display:block;width:auto;height:auto;max-height:none;min-height:0;padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+.rails-only .lab-tabs{position:static!important;display:grid;grid-template-columns:1fr!important;gap:3px;width:45px;padding:4px;margin:0;border:1px solid #d5e0ea55;border-radius:22px;background:#d8e6efe6;box-shadow:0 6px 20px #0005;backdrop-filter:none}
+.rails-only .lab-tabs button:not(.menu-dial),.rails-only .lab-tabs .lab-collapse{display:flex!important;align-items:center;justify-content:center;width:35px;height:35px;min-height:35px;color:#294253;background:transparent;border:0;border-radius:14px;padding:4px}
+.rails-only .lab-tabs button[aria-pressed=true]{color:white;background:linear-gradient(145deg,#38b8a7,#4d86d6);box-shadow:0 3px 8px #315e8b55}
+.rails-only .lab-tabs .tab-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rails-only .lab-tabs .menu-dial{width:35px;height:35px;min-height:35px}
+.rails-only .tool-rail .lab-pane{position:absolute;right:calc(100% + 6px);bottom:0;width:min(280px,calc(100vw - 108px));max-height:min(62dvh,380px);padding:10px;overflow:auto;overscroll-behavior:contain;border:1px solid #526b80;border-radius:13px;background:#111e2ef2;box-shadow:0 5px 18px #0006;color:#edf3fa}
+.rails-only .tool-rail .lab-pane .layer-info{font-size:12px}
+.rails-only .tool-rail .lab-pane .lesson-actions{display:grid;grid-template-columns:1fr auto;gap:4px}
+.rails-only .tool-rail .lab-pane .lesson-actions button,.rails-only .tool-rail .lab-pane .lesson-actions a{justify-content:center;min-height:34px}
+.rails-only #menu-peek{position:static!important;width:44px;height:44px;margin:0;border-radius:22px;background:#d8e6efe6;color:#294253;border:1px solid #849caf}
+.rails-only[data-menu-hidden=true] .lab-tabs{display:none!important}
+.rails-only[data-collapsed=true] .tool-rail .lab-pane{display:none!important}
+.rails-only .stage #intro,.rails-only .arm-intro{margin:0 56px;inset:0;gap:8px;padding:8px}
+.rails-only .stage #intro h2,.rails-only .arm-intro h2{font-size:clamp(20px,4vw,36px);line-height:1.15}
+.rails-only .stage #intro p,.rails-only .arm-intro p{font-size:13px;line-height:1.5}
+.rails-only .stage #intro .small{font-size:11px}
+@media(min-width:851px){.rails-only .tool-rail .lab-pane{width:min(330px,calc(100vw - 108px));max-height:min(65dvh,480px)}}
+@media(max-height:360px) and (orientation:landscape){.rails-only .camera-rail,.rails-only .lab-tabs{gap:1px;padding:3px}.rails-only .camera-rail .lab-nav a,.rails-only .camera-rail .lab-nav span,.rails-only .rail-actions button,.rails-only #stage-stop,.rails-only .lab-tabs button:not(.menu-dial),.rails-only .lab-tabs .menu-dial{min-height:30px;height:30px;width:34px}.rails-only .tool-rail .lab-pane{max-height:80dvh}}
+.rails-only .camera-rail .rail-side{width:35px;height:33px;min-height:33px;padding:2px;border:1px solid #91a8ba88;border-radius:12px;background:#edf3fa;color:#294253;text-align:center;appearance:none;font:700 12px system-ui}

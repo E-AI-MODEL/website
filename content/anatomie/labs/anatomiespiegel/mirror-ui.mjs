@@ -6,7 +6,7 @@ export function bindTabs(root=document){
  const showMenu=()=>{clearTimeout(timer);layout.dataset.menuHidden='false';if(peek)peek.hidden=true;if(layout.dataset.collapsed==='true')timer=setTimeout(hideMenu,3200);};
  const collapse=closed=>{if(!layout||!toggle)return;layout.dataset.collapsed=String(closed);toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Bediening uitklappen':'Bediening inklappen');toggle.title=closed?'Menu tonen':'Vol beeld';showMenu();};
  peek?.addEventListener('click',()=>collapse(false));
- stage?.addEventListener('pointerdown',e=>{if(layout.dataset.menuHidden==='true'&&!e.target.closest('button'))collapse(false);});
+ stage?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(layout.dataset.menuHidden==='true')collapse(false);else if(layout.dataset.collapsed!=='true')collapse(true);});
  root.querySelector('.lab-tabs')?.addEventListener('pointerdown',showMenu);
  root.querySelector('.lab-tabs')?.addEventListener('focusin',showMenu);
 
@@ -27,7 +27,7 @@ export function bindTabs(root=document){
    dial.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();turn(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1);}});
    dial.addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaY)>3||Math.abs(e.deltaX)>3)turn((e.deltaY||e.deltaX)>0?1:-1);},{passive:false});
   }
-  buttons.forEach((b,i)=>b.addEventListener('click',()=>{select(i);if(group.classList.contains('lab-tabs'))collapse(false);}));
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{const main=group.classList.contains('lab-tabs'),close=main&&active===i&&layout.dataset.collapsed!=='true';select(i);if(main){root.getElementById('status-details')?.removeAttribute('open');collapse(close);}}));
   select(Math.max(0,buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')));
  }
 }

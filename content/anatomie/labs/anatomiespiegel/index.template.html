@@ -73,27 +73,25 @@
 <link rel="stylesheet" href="./mirror-ui.css">
 </head>
 <body>
-<div class="wrap lab-layout">
-  <header class="lab-top"><h1 class="lab-title">Anatomiespiegel</h1><nav class="lab-nav" aria-label="Kies lichaamsdeel"><span aria-current="page">Hoofd · hand</span><a id="arm-link" href="./arm.html">Arm →</a></nav></header>
+<div class="wrap lab-layout rails-only" data-collapsed="true" data-menu-hidden="false">
+  <header class="lab-top camera-rail" aria-label="Camera en lichaamsdeel"><h1 class="rail-sr">Anatomiespiegel</h1><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><div class="rail-actions"><button id="start" type="button" class="rail-camera" aria-label="Camera starten" title="Camera starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></button><button id="demo" type="button" aria-label="Bekijk zonder camera" title="Bekijk zonder camera"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></button><button id="freeze" type="button" disabled aria-label="Modelpose vasthouden" title="Modelpose vasthouden"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button id="stop" type="button" hidden disabled>Stop</button><button id="stage-stop" type="button" hidden aria-label="Camera stoppen" title="Camera stoppen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details id="status-details" class="rail-status"><summary aria-label="Status" title="Status"><span id="rail-state" aria-hidden="true">●</span></summary><div id="status" role="status" aria-live="polite">Kies camera of demo.</div></details><div id="modebadge" class="modebadge rail-sr" hidden></div></header>
   <div class="stagecol">
     <div class="stage" id="stage">
       <video id="video" playsinline muted hidden></video>
       <canvas id="shade"></canvas>
       <canvas id="gl"></canvas>
       <canvas id="hud" aria-hidden="true"></canvas>
-      <div id="modebadge" class="modebadge" hidden></div>
-      <button id="stage-stop" type="button" hidden>Stop</button><button type="button" id="menu-peek" hidden aria-label="Menu tonen">⋯</button>
       <div id="intro">
         <h2>Kijk naar binnen</h2>
         <p>Beweeg, vergelijk de lagen en ontdek wat ze doen.</p>
-        <div class="intro-actions"><button class="big" id="start" type="button">Camera starten</button><button id="demo" type="button">Bekijk zonder camera</button></div>
+        <p>Tik op de camera of de afspeelknop in de linkerrail.</p>
         <p class="small">Je camera gaat alleen aan na jouw keuze.</p>
       </div>
     </div>
   </div>
 
-  <aside>
-    <div class="lab-status"><div id="status" role="status" aria-live="polite">Kies camera of demo.</div><div class="toolbar"><button type="button" id="freeze" disabled>Vasthouden</button><button type="button" id="stop" disabled>Stop</button></div></div>
+  <aside class="tool-rail" aria-label="Anatomiebediening"><button type="button" id="menu-peek" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
+    
     <nav class="lab-tabs" data-tab-group aria-label="Bediening"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button><button type="button" id="menu-dial" class="menu-dial" aria-label="Draai door menu: Lagen" title="Draai, veeg of tik om te wisselen"><span aria-hidden="true"></span></button><button type="button" class="lab-collapse" id="panel-toggle" aria-expanded="true" aria-label="Bediening inklappen" title="Vol beeld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></nav>
     <section id="pane-layers" class="lab-pane">    <div class="panel">
       
@@ -188,7 +186,7 @@
 import {bindTabs,bindLessons,normalizeCover} from "./mirror-ui.mjs";
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
-function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; }
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; const d=$("status-details");if(d){d.dataset.state=cls||"";d.querySelector("summary").title=text;if(cls==="bad")d.open=true;} }
 const THREE_URL = new URL("./vendor/three.module.js", import.meta.url).href;
 const MP = new URL("./vendor", import.meta.url).href;
 const FACE_MODEL = MP + "/models/face_landmarker.task";
@@ -564,7 +562,9 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
   // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
   const cols = { left: [], right: [] };
   const railVisible=matchMedia("(max-width:850px) and (orientation:portrait)").matches&&document.querySelector(".lab-layout").dataset.menuHidden!=="true";
-  const maxX = W - (railVisible ? 57 : 6);
+  const maxX = W - (railVisible ? 57 : 6), minX=57;
+  const openPane=document.querySelector(".rails-only:not([data-collapsed=true]) .lab-pane:not([hidden])");
+  const maxY=openPane?Math.max(30,openPane.getBoundingClientRect().top-stage.getBoundingClientRect().top-9):H-12;
   g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
   for (const it of items) {
     const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });
@@ -593,10 +593,10 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
     list.forEach((it, i) => { it.st.rank = i; it.st.rankSide = side; });
     let prev = -1e9;
     for (const it of list) { it.ty = Math.max(it.st.wy, prev + gap); prev = it.ty; }
-    const over = prev - (H - 12); if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
+    const over = prev - maxY; if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
     for (const it of list) {
       const labelWidth=g.measureText(it.text).width;
-      const tx=side==="left"?Math.min(maxX,Math.max(labelWidth+5,cx-halfWidth-22)):Math.max(4,Math.min(maxX-labelWidth-5,cx+halfWidth+22));
+      const tx=side==="left"?Math.min(maxX,Math.max(minX+labelWidth+5,cx-halfWidth-22)):Math.max(minX,Math.min(maxX-labelWidth-5,cx+halfWidth+22));
       const y = it.ty;
       g.strokeStyle = it.color; g.globalAlpha = 0.75; g.lineWidth = 1;
       g.beginPath(); g.moveTo(it.ax, it.ay); g.lineTo(tx + (side === "left" ? 5 : -5), y); g.stroke();
