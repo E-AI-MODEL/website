@@ -144,6 +144,9 @@ class AnatomyPublishTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
         self.assertIn('arm.html', (lab / "index.html").read_text())
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
+        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-ui.mjs")], check=True)
+        for name in ("mirror-ui.css","mirror-ui.mjs"):
+            self.assertTrue((lab / name).is_file())
 
     def test_anatomiespiegel_handoff_allowlist(self):
         import subprocess

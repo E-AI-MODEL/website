@@ -70,46 +70,41 @@
   #stage-stop { position:absolute; top:10px; right:10px; z-index:3; min-height:44px; padding:8px 13px; color:var(--fg); background:#101523ef; border:1px solid #8791ae; border-radius:9px; font:inherit; cursor:pointer; }
   @media (max-width:900px) { .wrap { flex-direction:column; align-items:stretch; padding:12px; gap:12px; } aside { flex:none; } .stage { width:100%; } .stage:has(#intro:not([hidden])) { min-height:310px; } #intro { padding:16px; gap:10px; } #intro h2 { font-size:26px; } }
 </style>
+<link rel="stylesheet" href="./mirror-ui.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap lab-layout rails-only single-rail" data-collapsed="true" data-menu-hidden="false">
+
   <div class="stagecol">
     <div class="stage" id="stage">
       <video id="video" playsinline muted hidden></video>
       <canvas id="shade"></canvas>
       <canvas id="gl"></canvas>
       <canvas id="hud" aria-hidden="true"></canvas>
-      <div id="modebadge" class="modebadge" hidden></div>
-      <button id="stage-stop" type="button" hidden>Stop</button>
       <div id="intro">
-        <h2>Anatomiespiegel</h2>
-        <p>Beweeg je hoofd, open je mond of houd je hand voor de camera. Ontdek hoe een algemeen 3D-anatomiemodel met je meebeweegt.</p>
-        <div class="intro-actions"><button class="big" id="start" type="button">Camera starten</button><button id="demo" type="button">Bekijk zonder camera</button></div>
+        <h2>Kijk naar binnen</h2>
+        <p>Beweeg, vergelijk de lagen en ontdek wat ze doen.</p>
+        <p>Tik op de camera of de afspeelknop in de bedieningsrail.</p>
         <p class="small">Je camera gaat alleen aan na jouw keuze.</p>
       </div>
     </div>
   </div>
 
-  <aside>
-    <h1>Anatomiespiegel</h1>
-    <p class="small" style="margin:-6px 0 10px">Gebaseerd op X-Ray Mirror van Hashem Al-Ghaili</p>
-    <div class="panel">
-      <div id="status" role="status" aria-live="polite">Start de camera of kies de cameravrije demo.</div>
-      <div class="toolbar" style="margin-top:10px"><button type="button" id="stop" disabled>Stoppen</button><button type="button" id="freeze" disabled>Modelpose vasthouden</button></div>
-      <a class="atlaslink" id="arm-link" href="./arm.html">Verken de lagen van je arm (proef)</a>
-      <a class="atlaslink" id="atlas" href="/tools/anatomie/?structure=mandible">Bekijk de onderkaak in de anatomieatlas</a>
-      <p class="small" style="margin-top:8px">Vasthouden stopt de camera en bewaart alleen de stand van het algemene 3D-model, geen camerabeeld.</p>
-    </div>
-
-    <div class="panel">
-      <h3>Lagen</h3>
+  <aside class="tool-rail" aria-label="Anatomiespiegel bediening">
+    <h1 class="rail-sr">Anatomiespiegel</h1>
+    <button id="menu-peek" type="button" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
+    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
+    <div class="rail-subhead" hidden><button type="button" id="rail-back" aria-label="Terug naar hoofdfuncties" title="Terug">‹</button><span id="rail-title"></span></div>
+    <div class="rail-content">
+    <section id="pane-layers" class="lab-pane">    <div class="panel">
+      
       <div class="chips">
         <button data-preset="skull">Schedel</button>
         <button data-preset="brain">Hersenen</button>
         <button data-preset="muscles">Spieren</button>
-        <button data-preset="all">Alle lagen</button>
+        <button data-preset="eyes">Ogen</button><button data-preset="hands">Handbotten</button><button data-preset="all">Samen</button>
       </div>
-      <div class="checks">
+      <p id="layer-info" class="layer-info">Schedel · Beschermt de hersenen; de onderkaak kan bewegen.</p><details><summary>Combineer lagen en namen</summary><div class="checks">
         <label class="ck"><input type="checkbox" id="L_skull"><i style="background:#bfe3ff"></i>Schedel</label>
         <label class="ck"><input type="checkbox" id="L_brain"><i style="background:#ff9fc0"></i>Hersenen</label>
         <label class="ck"><input type="checkbox" id="L_muscles"><i style="background:#ff6b5e"></i>Spieren</label>
@@ -120,9 +115,19 @@
       <div class="row" style="margin-top:13px;border-top:1px solid var(--line);padding-top:11px">
         <label class="ck" style="font-weight:600"><input type="checkbox" id="labels">Toon namen</label>
       </div>
+      </details>
     </div>
 
-    <div class="panel">
+</section>
+    <section id="pane-learn" class="lab-pane" hidden><div class="lab-lesson">
+      <div class="lesson-kicker">Naam en functie · <span id="lesson-count">1 / 4</span></div><h2 id="lesson-title">De onderkaak</h2><p id="lesson-question">Open je mond. Welk deel beweegt?</p><p id="lesson-body" hidden></p>
+      <div class="lesson-actions"><button id="lesson-reveal" aria-expanded="false" aria-controls="lesson-question">Probeer zelf</button><button id="lesson-prev" aria-label="Vorige onderzoeksvraag">‹</button><button id="lesson-next" aria-label="Volgende onderzoeksvraag">Volgende ›</button><a id="lesson-atlas" href="/tools/anatomie/?structure=mandible">Bekijk in atlas</a></div>
+      
+      <a class="small" id="atlas" href="/tools/anatomie/?structure=mandible" hidden>Bekijk de onderkaak in de 3D-atlas</a>
+    </div></section>
+    <section id="pane-settings" class="lab-pane" hidden>
+      <nav class="lab-settings-nav" data-tab-group aria-label="Instellingen"><button data-tab="appearance" aria-controls="settings-appearance" aria-pressed="true">Beeld</button><button data-tab="fit" aria-controls="settings-fit" aria-pressed="false">Uitlijnen</button><button data-tab="info" aria-controls="settings-info" aria-pressed="false">Info</button></nav>
+      <div id="settings-appearance">    <div class="panel">
       <h3>Weergave</h3>
       <div class="seg" id="style">
         <button data-style="xray">Röntgenstijl</button>
@@ -149,12 +154,8 @@
       <div class="row" id="cutrow"><label for="cut" id="cutlabel">Positie doorsnede</label><input id="cut" type="range" min="0" max="1" step="0.005"></div>
     </div>
 
-    <div class="panel">
-      <label class="ck"><input type="checkbox" id="showdata">Toon technische trackinggegevens</label>
-      <pre id="data" hidden></pre>
-    </div>
-
-    <div class="panel">
+</div>
+      <div id="settings-fit" hidden>    <div class="panel">
       <h3>Model uitlijnen</h3>
       <div class="row"><label for="fs">Schaal <b id="fsv"></b></label><input id="fs" type="range" min="0.7" max="1.4" step="0.005"></div>
       <div class="row"><label for="fw">Breedte <b id="fwv"></b></label><input id="fw" type="range" min="0.8" max="1.25" step="0.005"></div>
@@ -167,19 +168,29 @@
       <p class="small" style="margin-top:8px">Tip: kies Dekkend en zet Camerabeeld zichtbaar ongeveer halverwege om het model op je gezicht uit te lijnen.</p>
     </div>
 
-    <p class="small">Het model toont de typische ligging van anatomische structuren op basis van één volwassen 3D-dataset. Het is geen echte scan, meting van je eigen anatomie of medisch hulpmiddel. Camerabeelden worden lokaal verwerkt en niet verzonden of opgeslagen.</p>
+    <div class="panel">
+      <label class="ck"><input type="checkbox" id="showdata">Toon technische trackinggegevens</label>
+      <pre id="data" hidden></pre>
+    </div>
+
+</div>
+      <div id="settings-info" hidden><p class="small">Vasthouden stopt de camera en bewaart alleen de stand van het algemene 3D-model, geen camerabeeld.</p><p class="small">Gebaseerd op X-Ray Mirror van Hashem Al-Ghaili.</p>    <p class="small">Het model toont de typische ligging van anatomische structuren op basis van één volwassen 3D-dataset. Het is geen echte scan, meting van je eigen anatomie of medisch hulpmiddel. Camerabeelden worden lokaal verwerkt en niet verzonden of opgeslagen.</p>
     <p class="small">Anatomische modellen: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC Attribution-Share Alike 2.1 Japan</a>. De modellen zijn vereenvoudigd en opnieuw uitgelijnd door de oorspronkelijke maker. Code: <a href="https://github.com/Hashem-Al-Ghaili/xray-mirror">Hashem Al-Ghaili / X-Ray Mirror</a> (MIT), lokaal aangepast voor EAI.</p>
   <p class="small"><a href="NOTICE.md">Herkomst en volledige licenties</a></p>
-  </aside>
+</div>
+    </section>
+  </div><div class="rail-camera-controls"><div class="rail-actions"><button id="start" type="button" class="rail-camera" aria-label="Camera starten" title="Camera starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></button><button id="demo" type="button" aria-label="Bekijk zonder camera" title="Bekijk zonder camera"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></button><button id="freeze" type="button" disabled aria-label="Modelpose vasthouden" title="Modelpose vasthouden"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button id="stop" type="button" hidden disabled>Stop</button><button id="stage-stop" type="button" hidden aria-label="Camera stoppen" title="Camera stoppen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details id="status-details" class="rail-status"><summary aria-label="Status" title="Status"><span id="rail-state" aria-hidden="true">●</span></summary><div id="status" role="status" aria-live="polite">Kies camera of demo.</div></details><div id="modebadge" class="modebadge rail-sr" hidden></div></div>
+    <div class="rail-footer"><button type="button" id="menu-dial" class="menu-dial" aria-label="Draai door menu: Lagen" title="Draai, veeg of tik om te wisselen"><span aria-hidden="true"></span></button><button type="button" class="lab-collapse" id="panel-toggle" aria-expanded="true" aria-label="Bediening inklappen" title="Vol beeld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></aside>
 </div>
 
 <script id="meshmeta" type="application/json">__EAI_MESHMETA__</script>
 <script id="meshdata" type="application/octet-stream">__EAI_MESHDATA__</script>
 
 <script type="module">
+import {bindTabs,bindLessons,normalizeCover} from "./mirror-ui.mjs";
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
-function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; }
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; const d=$("status-details");if(d){d.dataset.state=cls||"";d.querySelector("summary").title=text;if(cls==="bad")d.open=true;} }
 const THREE_URL = new URL("./vendor/three.module.js", import.meta.url).href;
 const MP = new URL("./vendor", import.meta.url).href;
 const FACE_MODEL = MP + "/models/face_landmarker.task";
@@ -187,10 +198,11 @@ const HAND_MODEL = MP + "/models/hand_landmarker.task";
 const META = JSON.parse($("meshmeta").textContent);
 
 // ------------------------------ settings ------------------------------
-const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: true, outline: true, hands: true,
-                   style: "xray", bright: 1, real: 0.12, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
+const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: false, outline: false, hands: false,
+                   style: "solid", bright: 0.85, real: 1, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
                    fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, labels: false };
 let S = Object.assign({}, DEFAULTS);
+let focusedLabel=null;
 // All settings remain in this session; no camera or tracking data is persisted.
 function save() {}
 const LAYERS = ["skull", "brain", "muscles", "eyes", "outline", "hands"];
@@ -198,6 +210,7 @@ const SLIDERS = ["bright", "real", "feather", "cut", "fs", "fw", "fh", "fd", "fx
 
 function syncUI() {
   for (const k of LAYERS) $("L_" + k).checked = S[k];
+  for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed", String(b.dataset.preset==="all"?LAYERS.every(k=>S[k]):S[b.dataset.preset]&&LAYERS.filter(k=>k!==b.dataset.preset&&k!=="outline").every(k=>!S[k])));
   for (const b of $("style").children) b.classList.toggle("on", b.dataset.style === S.style);
   for (const k of SLIDERS) $(k).value = S[k];
   for (const k of ["fs", "fw", "fh", "fd"]) $(k + "v").textContent = Math.round(S[k] * 100) + "%";
@@ -208,19 +221,28 @@ function syncUI() {
   $("cutrow").hidden = S.reveal === "whole";
   $("cutlabel").textContent = S.reveal === "lens" ? "Lensgrootte" : "Positie doorsnede";
 }
-for (const k of LAYERS) $("L_" + k).onchange = e => { S[k] = e.target.checked; save(); };
+for (const k of LAYERS) $("L_" + k).onchange = e => { S[k] = e.target.checked; save(); syncUI(); };
 for (const b of $("style").children) b.onclick = () => { S.style = b.dataset.style; save(); syncUI(); applyStyle(); };
 for (const k of SLIDERS) $(k).oninput = e => { S[k] = parseFloat(e.target.value); save(); syncUI(); };
-$("labels").onchange = e => { S.labels = e.target.checked; save(); };
+$("labels").onchange = e => { focusedLabel=null; S.labels = e.target.checked; save(); };
 $("reveal").onchange = e => { S.reveal = e.target.value; S.cut = 0.5; save(); syncUI(); };
 $("showdata").onchange = e => { S.showdata = e.target.checked; save(); syncUI(); };
 $("fitreset").onclick = () => { S.fs = S.fw = S.fh = S.fd = 1; S.fx = S.fy = S.fz = 0; save(); syncUI(); };
-for (const b of document.querySelectorAll("[data-preset]")) b.onclick = () => {
-  const p = b.dataset.preset;
-  S.skull = p === "skull" || p === "all"; S.brain = p === "brain" || p === "all";
-  S.muscles = p === "muscles" || p === "all"; S.eyes = p !== "brain"; S.outline = true;
-  save(); syncUI();
-};
+function setPreset(p,labels=false,focus=null){
+ focusedLabel=focus;
+ for(const k of LAYERS)S[k]=p==="all"||p===k;
+ S.labels=labels;S.reveal="whole";if(p==="all"){S.style="xray";if(renderer)applyStyle();}save();syncUI();
+ const info={skull:"Schedel · Beschermt de hersenen; de onderkaak kan bewegen.",brain:"Hersenen · Verwerken informatie en sturen veel lichaamsfuncties aan.",muscles:"Gezichtsspieren · Maken gezichtsuitdrukkingen en kaakbewegingen mogelijk.",eyes:"Ogen · Vangen licht op en zetten dit om in zenuwsignalen.",hands:"Handbotten · Steunen de hand en vormen de gewrichten van de vingers.",all:"Samen · Vergelijk hoe botten, spieren en hersenen ten opzichte van elkaar liggen."};
+ $("layer-info").textContent=info[p]||"Kies een laag om de naam en functie te bekijken.";
+}
+for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>setPreset(b.dataset.preset);
+bindTabs();
+bindLessons({items:[
+ {layer:"skull",focus:"Onderkaak",title:"De onderkaak",question:"Open je mond langzaam. Welk deel van de schedel beweegt?",answer:"De onderkaak beweegt ten opzichte van de bovenkaak. De tanden in je onderkaak bewegen mee.",href:"/tools/anatomie/?structure=mandible"},
+ {layer:"brain",focus:"Kleine hersenen",title:"Grote en kleine hersenen",question:"Draai je hoofd opzij. Waar liggen de kleinere hersenen ten opzichte van de grote?",answer:"De kleine hersenen liggen achter en onder de grote hersenen. Ze helpen bewegingen te coördineren."},
+ {layer:"muscles",focus:"Kauwspier",title:"Spieren rond je kaak",question:"Open en sluit je mond. Kijk waar de kauwspieren liggen.",answer:"De kauwspieren helpen de onderkaak bewegen. Het model toont hun ligging, niet je werkelijke spierspanning."},
+ {layer:"hands",focus:"Middenkootje",title:"Botten in je hand",question:"Houd je hand in beeld en buig één vinger. Waar zie je de gewrichten?",answer:"Vingerkootjes zijn via gewrichten verbonden. Je spieren en pezen laten je vingers bewegen."}
+],activate:item=>setPreset(item.layer,true,item.focus)});
 syncUI();
 
 // ------------------------------ 3D scene ------------------------------
@@ -352,8 +374,7 @@ function applyStyle() {
 }
 
 function resize() {
-  const r = stage.getBoundingClientRect();
-  W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
+  W = Math.max(2, stage.clientWidth); H = Math.max(2,stage.clientHeight);
   if (renderer) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
@@ -380,9 +401,9 @@ function updateHead(matrixData, lms, jawOpen) {
   if (Math.abs(e[12]) + Math.abs(e[13]) + Math.abs(e[14]) < 1e-6 && Math.abs(e[3]) + Math.abs(e[7]) + Math.abs(e[11]) > 1e-3) tmpM.transpose();
   tmpM.decompose(tmpP, tmpQ, tmpS);
   if (!head.found) { head.pos.copy(tmpP); head.quat.copy(tmpQ); head.scl.copy(tmpS); head.fitS = 1; head.fitX = head.fitY = 0; }
-  else { head.pos.lerp(tmpP, 0.6); head.quat.slerp(tmpQ, 0.55); head.scl.lerp(tmpS, 0.5); }
+  else { head.pos.lerp(tmpP, 0.78); head.quat.slerp(tmpQ, 0.76); head.scl.lerp(tmpS, 0.7); }
   head.found = true;
-  head.jaw += (jawOpen - head.jaw) * 0.6;
+  head.jaw += (jawOpen - head.jaw) * 0.8;
   tmpM.compose(head.pos, head.quat, head.scl);           // smoothed pose
 
   // Pin the model to the face on screen: compare where key face points land with where the tracker saw them.
@@ -400,7 +421,7 @@ function updateHead(matrixData, lms, jawOpen) {
     num += ax * (Q[i][0] - qmx) + ay * (Q[i][1] - qmy); den += ax * ax + ay * ay;
   }
   const s = Math.max(0.6, Math.min(1.6, den > 1e-9 ? num / den : 1));
-  head.fitS += (s - head.fitS) * 0.5;
+  head.fitS += (s - head.fitS) * 0.72;
   head.fitX += (qmx - head.fitS * pmx - head.fitX) * 0.7;
   head.fitY += (qmy - head.fitS * pmy - head.fitY) * 0.7;
   corr.set(head.fitS, 0, 0, head.fitX,  0, head.fitS, 0, head.fitY,  0, 0, 1, 0,  0, 0, 0, 1);
@@ -432,7 +453,7 @@ function applyLayers() {
   const share = 1 / (0.4 + 0.6 * Math.max(1, heavy));        // several glowing layers at once would wash out to white
   for (const k in meshes) {
     const { mesh, layer } = meshes[k], u = mesh.material.uniforms;
-    mesh.visible = layer === "veil" ? true : !!S[layer];
+    mesh.visible = layer === "veil" ? S.real<0.995 : !!S[layer];
     // x-ray light adds up, so layers with many overlapping surfaces get a lower share
     u.uGain.value = (S.style === "solid" && k !== "outline") ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * (XRAY_GAIN[k] || 1) * (layer === "outline" ? 1 : share);
     u.uOpacity.value = layer === "veil" ? 1 - S.real : 1;
@@ -453,7 +474,7 @@ function updateHand(rig, lms, isRight) {
   // tracker coordinates -> stage pixels, with depth scaled like x (closer to the camera = larger z)
   if (!rig.pts) rig.pts = lms.map(() => new THREE.Vector3());
   const fresh = !rig.group.visible;
-  lms.forEach((p, i) => { tmpV.set(p.x * W, (1 - p.y) * H, -p.z * W); if (fresh) rig.pts[i].copy(tmpV); else rig.pts[i].lerp(tmpV, 0.65); });
+  lms.forEach((p, i) => { tmpV.set(p.x * W, (1 - p.y) * H, -p.z * W); if (fresh) rig.pts[i].copy(tmpV); else rig.pts[i].lerp(tmpV, 0.8); });
   const P = rig.pts, sign = isRight ? 1 : -1;
   // palm block (wrist bones + the four finger metacarpals) follows wrist, index knuckle and little-finger knuckle
   e1.subVectors(P[5], P[0]); e2.subVectors(P[17], P[0]);
@@ -521,7 +542,7 @@ function toScreen(v) {                            // head/view-space point -> he
 function collectHeadLabels(lens) {
   const out = [], solid = S.style === "solid", M = headGroup.matrix;
   for (const L of META.labels) {
-    if (!S[L.layer]) continue;
+    if (!S[L.layer] || (focusedLabel && (NL_LABELS[L.t] || L.t)!==focusedLabel)) continue;
     if (solid && S.muscles && (L.layer === "skull" || L.layer === "brain")) continue;   // hidden under the muscles
     if (solid && S.skull && L.layer === "brain") continue;                               // hidden inside the skull
     let best = null;
@@ -544,10 +565,14 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
   if (splitX === undefined) splitX = cx;            // where "left of the subject" ends and "right" begins
   // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
   const cols = { left: [], right: [] };
+  const railRect=document.querySelector(".tool-rail").getBoundingClientRect();
+  const maxX=Math.max(40,railRect.left-stage.getBoundingClientRect().left-8),minX=6,maxY=H-12;
+  g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
   for (const it of items) {
     const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });
     if (st.side === "left" && it.ax > splitX + halfWidth * 0.15) st.side = "right";
     else if (st.side === "right" && it.ax < splitX - halfWidth * 0.15) st.side = "left";
+    if(st.side==="right" && maxX-it.ax<g.measureText(it.text).width+8 && it.ax>g.measureText(it.text).width+12)st.side="left";
     it.st = st; cols[st.side].push(it);
   }
   g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; g.textBaseline = "middle"; g.lineJoin = "round";
@@ -570,9 +595,10 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
     list.forEach((it, i) => { it.st.rank = i; it.st.rankSide = side; });
     let prev = -1e9;
     for (const it of list) { it.ty = Math.max(it.st.wy, prev + gap); prev = it.ty; }
-    const over = prev - (H - 12); if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
-    const tx = side === "left" ? Math.max(8, cx - halfWidth - 22) : Math.min(W - 8, cx + halfWidth + 22);
+    const over = prev - maxY; if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
     for (const it of list) {
+      const labelWidth=g.measureText(it.text).width;
+      const tx=side==="left"?Math.min(maxX,Math.max(minX+labelWidth+5,cx-halfWidth-22)):Math.max(minX,Math.min(maxX-labelWidth-5,cx+halfWidth+22));
       const y = it.ty;
       g.strokeStyle = it.color; g.globalAlpha = 0.75; g.lineWidth = 1;
       g.beginPath(); g.moveTo(it.ax, it.ay); g.lineTo(tx + (side === "left" ? 5 : -5), y); g.stroke();
@@ -603,7 +629,7 @@ function drawLabels(g, lens) {
     const items = [["Eindkootje", 11, 12, 0.5], ["Middenkootje", 10, 11, 0.5], ["Basiskootje", 9, 10, 0.5],
                    ["Middenhandsbeen", 0, 9, 0.62], ["Handwortelbeentjes", 0, 9, 0.1]]
       .map(([text, a, b, k]) => Object.assign({ text, color: LABEL_COLOR.hands }, at(a, b, k)))
-      .filter(it => !lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r);
+      .filter(it => (!focusedLabel||it.text===focusedLabel)&&(!lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r));
     let lo = 1e9, hi = -1e9; for (const p of P) { lo = Math.min(lo, W - p.x); hi = Math.max(hi, W - p.x); }
     // put all of a hand's labels on its outer side, away from the head
     const mid = (lo + hi) / 2, outerRight = mid > hx, far = outerRight ? lo - 1e4 : hi + 1e4;
@@ -623,12 +649,12 @@ function renderFrame(now, faceLms, hands, sides) {
     const lms = hands[i];
     if (lms && S.hands) {
       updateHand(rig, lms, sides[i]);
-      drawHandVeil(sg, lms, (1 - S.real) * 0.92);
+      if(S.real<0.995)drawHandVeil(sg, lms, (1 - S.real) * 0.92);
       for (const m of [rig.palm, ...rig.bones]) { m.material.uniforms.uGain.value = S.style === "solid" ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * 1.15;
                                                  m.material.uniforms.uFeather.value = S.feather * 0.75; }
     } else rig.group.visible = false;
   });
-  if (!head.found) headGroup.visible = false;
+  if (!head.found || !(S.skull||S.brain||S.muscles||S.eyes||S.outline)) headGroup.visible = false;
   applyLayers();
 
   // x-ray lens: a round window; outside it you see the plain camera picture
@@ -783,8 +809,10 @@ function liveLoop(token) {
       }
       lastFrameAt = now; lastTime = video.currentTime;
       let faceLms = null, hands = [], sides = [];
-      const fr = faceTracker.detectForVideo(video, now);
-      faceLms = fr.faceLandmarks?.[0];
+      const wantFace=S.skull||S.brain||S.muscles||S.eyes||S.outline||S.showdata;
+      const fr = wantFace?faceTracker.detectForVideo(video, now):{};
+      if(!wantFace){head.found=false;headGroup.visible=false;}
+      faceLms = normalizeCover(fr.faceLandmarks?.[0],video.videoWidth,video.videoHeight,W,H);
       const mat = fr.facialTransformationMatrixes?.[0];
       if (faceLms && mat) {
         let jaw = 0;
@@ -796,7 +824,7 @@ function liveLoop(token) {
       }
       if (handTracker && (S.hands || S.reveal === "lens" || S.showdata)) {
         const hr = handTracker.detectForVideo(video, now);
-        hands = hr.landmarks || [];
+        hands = (hr.landmarks || []).map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
         const hd = hr.handedness || hr.handednesses || [];
         sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Left");
       }
@@ -900,7 +928,7 @@ $("demo").onclick = async () => {
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden && mode !== "idle") stop(); });
 window.addEventListener("pagehide", () => { if (mode !== "idle") stop(); });
-for(const id of ["atlas","arm-link"]) $(id).addEventListener("click", () => { if (mode !== "idle") stop(); });
+for(const id of ["atlas","lesson-atlas","arm-link"]) $(id).addEventListener("click", () => { if (mode !== "idle") stop(); });
 $("gl").addEventListener("webglcontextlost", event => { event.preventDefault(); stop("De 3D-weergave is onderbroken. Laad de pagina opnieuw.", "bad"); });
 controls("idle");
 

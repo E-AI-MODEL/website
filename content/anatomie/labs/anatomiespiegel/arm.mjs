@@ -4,17 +4,18 @@ import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
 import {registerArm,createDemoPose,depthBoundsForSphere} from './arm-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
 import {anatomyGuide} from './atlas-guide.mjs';
+import {bindTabs,bindLessons} from './mirror-ui.mjs';
 const $=id=>document.getElementById(id), stage=$('stage'), video=$('video');
 const systems={skeletal:0xe6e5d8,muscular:0xb65066,cardiovascular:0xd85463,nervous:0xeec873};
 // Hand and torso need separate registration. Do not deform a whole arm from one hand point.
 const names={skeletal:/^(Humerus|Radius|Ulna)\.[lr]$/, muscular:/^(Long head of biceps brachii|Short head of biceps brachii|Long head of triceps brachii|Medial head of triceps brachii|Lateral head of triceps brachii|Brachialis muscle|Brachioradialis muscle|Coracobrachialis muscle|Anconeus muscle|Extensor carpi radialis brevis|Extensor carpi radialis longus|Humeral head of extensor carpi ulnaris|Ulnar head of extensor carpi ulnaris|Flexor carpi radialis|Humeral head of flexor carpi ulnaris|Ulnar head of flexor carpi ulnaris|Humero-ulnar head of flexor digitorum superficialis|Radial head of flexor digitorum superficialis|Flexor digitorum profundus|Extensor digitorum|Supinator|Deep head of pronator teres|Superficial head of pronator teres|Pronator quadratus|Palmaris longus muscle)\.[lr]$/, cardiovascular:/^(Axillary artery|Axillary vein|Brachial artery|Brachial veins|Deep brachial artery|Radial artery|Radial veins|Ulnar artery|Ulnar veins|Cephalic vein|Basilic vein|Median antebrachial vein|Median cubital vein)\.[lr]$/, nervous:/^(Axillary nerve|Median nerve|Ulnar nerve|Radial nerve|Musculocutaneous nerve|Deep branch of radial nerve|Superficial branch of radial nerve|Deep branch of ulnar nerve|Superficial branch of ulnar nerve|Lateral antebrachial cutaneous nerve|Medial antebrachial cutaneous nerve)\.[lr]$/};
 let renderer,scene,camera,reference,init,stream,tracker,raf=0,generation=0,mode='idle',startupTimer=0,queue=Promise.resolve(),lastTime=-1,lastFrameAt=0,mirrorLive=false;
 const meshes=[];const upper=new THREE.Matrix4(),lower=new THREE.Matrix4();
-const status=t=>{$('status').textContent=t;$('label').textContent=t;};
+const status=t=>{$('status').textContent=t;$('label').textContent=t;const d=$('status-details');if(d){d.querySelector('summary').title=t;d.dataset.state=t.includes('Arm gevolgd')?'ok':/Kon |Geen cameratoegang|Trackingfout|camera gestopt/.test(t)?'bad':'';if(d.dataset.state==='bad')d.open=true;}};
 const current=t=>t===generation&&!document.hidden;
 const close=t=>{try{t?.close()}catch{}};
 const release=s=>s?.getTracks().forEach(t=>t.stop());
-function buttons(next){mode=next;const idle=next==='idle';$('start').disabled=!idle;$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;}
+function buttons(next){mode=next;const idle=next==='idle';$('start').disabled=!idle;$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;$('arm-intro').hidden=!idle;}
 function blank(){for(const m of meshes)m.mesh.visible=false;stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';stage.dataset.depthMode='';renderer?.clear();}
 function stop(text='Camera uit. Kies een nieuwe proef.'){generation++;clearTimeout(startupTimer);cancelAnimationFrame(raf);raf=0;release(stream);stream=null;video.pause();video.srcObject=null;video.hidden=true;close(tracker);tracker=null;lastTime=-1;blank();buttons('idle');status(text);}
 // Soft layers use a bounded, approximate elbow blend. This is visualization,
@@ -67,7 +68,7 @@ function live(token){
   const smooth=(points,previous,ids)=>{
     if(!points)return null;
     const stable=[...points];for(const id of ids){const point=points[id],old=previous?.[id];if(!point||!old)continue;
-      stable[id]={...point};for(const key of ['x','y','z'])if(Number.isFinite(old[key])&&Number.isFinite(point[key]))stable[id][key]=old[key]+.6*(point[key]-old[key]);
+      stable[id]={...point};for(const key of ['x','y','z'])if(Number.isFinite(old[key])&&Number.isFinite(point[key]))stable[id][key]=old[key]+.78*(point[key]-old[key]);
     }return stable;
   };
   function tick(now){
@@ -103,15 +104,32 @@ $('stage-stop').onclick=()=>stop();document.addEventListener('visibilitychange',
 
 // Existing authored EAI atlas labels and teaching content, no generated anatomy.
 const structureSelect=$('structure'),atlasLink=$('atlas-structure');
+const functions={Humerus:'Opperarmbeen · Verbindt de schouder en elleboog.',Radius:'Spaakbeen · Beweegt mee wanneer je je handpalm draait.',Ulna:'Ellepijp · Vormt met het opperarmbeen het ellebooggewricht.'};
 function atlasSelection(){
  const id=structureSelect.value;
+ if(id!=='all')$('arm-layer-info').textContent=functions[id]||'';
  if(id==='all'){atlasLink.href='/tools/anatomie/';atlasLink.textContent='Bekijk de referentiestructuren in de atlas →';}
  else{atlasLink.href='/tools/anatomie/?structure='+encodeURIComponent(id.toLowerCase()+'-'+$('side').value);atlasLink.textContent='Bekijk '+structureSelect.selectedOptions[0].textContent+' in de atlas →';}
 }
 structureSelect.addEventListener('change',()=>{if(structureSelect.value!=='all')$('skeletal').checked=true;atlasSelection();});
 $('side').addEventListener('change',atlasSelection);
 fetch('../../data/synonyms.nl.json').then(r=>{if(!r.ok)throw Error('Lexicon');return r.json();}).then(labels=>{
- for(const id of ['Humerus','Radius','Ulna']){const label=labels[id.toLowerCase()]?.[0];if(label)structureSelect.add(new Option(label,id));}
+ for(const id of ['Humerus','Radius','Ulna']){const label=labels[id.toLowerCase()]?.[0];if(label){const option=[...structureSelect.options].find(o=>o.value===id);if(option)option.textContent=label;}}
 }).catch(()=>{});
+bindTabs();
 const biceps=anatomyGuide('Long head of biceps brachii');
 if(biceps)$('atlas-guide').textContent=biceps.function;
+
+const layerInfo={skeletal:'Botten · Steunen je arm en vormen de gewrichten.',muscular:'Spieren · Trekken aan botten via pezen om beweging mogelijk te maken.',cardiovascular:'Bloedvaten · Vervoeren zuurstof, voedingsstoffen en afvalstoffen.',nervous:'Zenuwen · Geleiden signalen tussen arm, ruggenmerg en hersenen.'};
+function updateLayerInfo(){const selected=Object.keys(systems).filter(k=>$(k).checked);$('arm-layer-info').textContent=structureSelect.value!=='all'?(functions[structureSelect.value]||''):selected.length===1?layerInfo[selected[0]]:selected.length?'Vergelijk de gekozen lagen in hetzelfde armbeeld.':'Kies een anatomische laag.';}
+for(const k of Object.keys(systems))$(k).addEventListener('change',()=>{if(k!=='skeletal'&&$(k).checked){structureSelect.value='all';atlasSelection();}updateLayerInfo();});
+structureSelect.addEventListener('change',updateLayerInfo);
+bindLessons({items:[
+ {id:'Humerus',title:'Opperarmbeen',question:'Buig je elleboog. Waar draait de onderarm ten opzichte van het opperarmbeen?',answer:'Het opperarmbeen verbindt de schouder en elleboog.'},
+ {id:'Radius',title:'Spaakbeen',question:'Draai je handpalm omhoog. Zoek het bot aan de duimkant.',answer:'Het spaakbeen ligt aan de duimkant en speelt een rol bij het draaien van de onderarm. De werkelijke botrotatie is niet gemeten.'},
+ {id:'Ulna',title:'Ellepijp',question:'Buig je elleboog en zoek de elleboogpunt.',answer:'De ellepijp vormt samen met het opperarmbeen het scharnier van de elleboog.'},
+ {id:'all',layer:'muscular',title:'Biceps',question:'Buig je elleboog. Waar ligt de biceps?',answer:biceps?.function||'De biceps helpt de elleboog buigen.'}
+],activate:item=>{for(const k of Object.keys(systems))$(k).checked=k===(item.layer||'skeletal');structureSelect.value=item.id;atlasSelection();updateLayerInfo();const a=$('lesson-atlas');if(item.id!=='all'){a.href=atlasLink.href;a.textContent='Atlas ↗';}}});
+$('side').addEventListener('change',()=>{if(structureSelect.value!=='all')$('lesson-atlas').href=atlasLink.href;});
+
+for(const id of ['atlas-structure','lesson-atlas'])$(id).addEventListener('click',()=>{if(mode!=='idle')stop();});

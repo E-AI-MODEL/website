@@ -16,7 +16,7 @@ try {
   assert(ready,'Lab is not in the build');
   browser=kind==='webkit'? await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
   mkdirSync('test-results',{recursive:true});
-  for(const [width,height] of [[320,568],[1280,800]]){
+  for(const [width,height] of [[320,568],[390,844],[1280,800]]){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<600});
     const errors=[],remote=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -28,14 +28,34 @@ try {
       navigator.mediaDevices.getUserMedia=async constraints=>{window.cameraRequests++;window.cameraConstraints=constraints;if(window.denyTestCamera)throw new DOMException('Denied test','NotAllowedError');const stream=await original(constraints);window.cameraTracks.push(...stream.getTracks());return stream;};
     });
     await page.goto(base+path);
+    const openPane=async(id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')==='true'&&await page.locator('.lab-layout').getAttribute('data-collapsed')==='false')return;if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await page.locator('#rail-back').isVisible())await page.locator('#rail-back').click();await b.click();};
+    const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
+    assert(await page.locator('#start').evaluate(e=>!!e.closest('.tool-rail')));
+    assert.equal(await page.locator('.tool-rail').count(),1);
+    assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
+    assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('.rail-subhead').isVisible()));
+    assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.tool-rail')));
+    assert(await page.locator('#lesson-body').evaluate(e=>!!e.closest('.tool-rail')));
+
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
     assert(await page.locator('#start').isVisible());
     assert(await page.locator('#demo').isVisible());
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1),'Document overflow');
     await page.locator('#demo').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Demo')&&!document.querySelector('#freeze').disabled,null,{timeout:35000});
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
     assert(await page.locator('#stage-stop').isVisible());
+    // The analog dial actually changes the menu; primary name/function are directly visible.
+    await page.locator('#menu-dial').click();assert.equal(await page.locator('#learn-tab').getAttribute('aria-pressed'),'true');
+    assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('onderkaak'));
+    assert.equal(await page.locator('#L_skull').isChecked(),true);
+    await page.locator('#lesson-next').click();assert.equal(await page.locator('#L_brain').isChecked(),true);assert((await page.locator('#lesson-body').textContent()).includes('hersenen'));
+    await page.locator('#lesson-prev').click();await page.locator('#lesson-reveal').click();assert(await page.locator('#lesson-question').isVisible());await page.locator('#lesson-reveal').click();
+    await page.locator('#menu-dial').press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#real').inputValue(),'1');assert.equal(await page.locator('#bright').inputValue(),'0.85');
+    if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1,'Rail open/close must not resize the model viewport');await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true');assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();await openPane('[aria-controls="pane-learn"]');assert(await page.locator('#lesson-body').isVisible());assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));}
+    await openPane('#learn-tab');
+    const pane=await page.locator('#pane-learn').boundingBox(),rail=await page.locator('.tool-rail').boundingBox();assert(pane&&rail&&pane.x>=rail.x&&pane.x+pane.width<=rail.x+rail.width+1&&pane.y>=rail.y&&pane.y+pane.height<=rail.y+rail.height+1,'Info must be inside the single rail, not a popup');assert(!(await page.locator('.rail-root').isVisible()));await page.locator('#rail-back').click();assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('#pane-learn').isVisible()));await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
     await page.locator('#freeze').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Modelpose'));
@@ -56,7 +76,7 @@ try {
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
     if(kind==='chromium'&&width===320){
-      await page.locator('#atlas').click();
+      await openPane('#learn-tab');await page.locator('#lesson-atlas').click();
       await page.waitForURL(base+'/tools/anatomie/?structure=mandible');
       await page.waitForFunction(()=>window.__EAI_ANATOMY_UI_READY===true,null,{timeout:60000});
       await page.waitForFunction(()=>document.querySelector('.callout-layer.is-visible .callout')?.textContent.toLowerCase().includes('onderkaak'),null,{timeout:20000});
