@@ -7,8 +7,8 @@ import {anatomySourceStatus} from './atlas-sourceMap.mjs';
 const $=id=>document.getElementById(id);let lock,reference,models,media,skeleton,viewA,viewB,labels,lastRender,busy=false,renderRevision=0;
 const bonePattern=/^(Humerus|Radius|Ulna)\.[lr]$/;
 async function startModels(){if(models)return models;const vision=await import('../vendor/vision_bundle.mjs'),files=await vision.FilesetResolver.forVisionTasks('../vendor/wasm');
- const pose=(path)=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:path,delegate:'CPU'},runningMode:'IMAGE',numPoses:2,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5,outputSegmentationMasks:false});
- const lite=await pose('../vendor/models/pose_landmarker_lite.task'),full=await pose('./fixtures/pose_landmarker_full.task'),hand=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'../vendor/models/hand_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numHands:4,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5});models={lite,full,hand};return models;
+ const pose=(path)=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:path,delegate:'CPU'},canvas:document.createElement('canvas'),runningMode:'IMAGE',numPoses:2,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5,outputSegmentationMasks:false});
+ const lite=await pose('../vendor/models/pose_landmarker_lite.task'),full=await pose('./fixtures/pose_landmarker_full.task'),hand=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'../vendor/models/hand_landmarker.task',delegate:'CPU'},canvas:document.createElement('canvas'),runningMode:'IMAGE',numHands:4,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5});models={lite,full,hand};return models;
 }
 const mediaCanvas=document.createElement('canvas'),ctx=mediaCanvas.getContext('2d',{alpha:false});
 async function sampleImage(sample){
