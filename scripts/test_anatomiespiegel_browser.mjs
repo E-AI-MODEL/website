@@ -16,7 +16,7 @@ try {
   assert(ready,'Lab is not in the build');
   browser=kind==='webkit'? await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
   mkdirSync('test-results',{recursive:true});
-  for(const [width,height] of [[320,568],[1280,800]]){
+  for(const [width,height] of [[320,568],[390,844],[1280,800]]){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<600});
     const errors=[],remote=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -31,11 +31,21 @@ try {
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
     assert(await page.locator('#start').isVisible());
     assert(await page.locator('#demo').isVisible());
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1),'Document overflow');
     await page.locator('#demo').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Demo')&&!document.querySelector('#freeze').disabled,null,{timeout:35000});
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
     assert(await page.locator('#stage-stop').isVisible());
+    // The analog dial actually changes the menu; primary name/function are directly visible.
+    await page.locator('#menu-dial').click();assert.equal(await page.locator('#learn-tab').getAttribute('aria-pressed'),'true');
+    assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('onderkaak'));
+    assert.equal(await page.locator('#L_skull').isChecked(),true);
+    await page.locator('#lesson-next').click();assert.equal(await page.locator('#L_brain').isChecked(),true);assert((await page.locator('#lesson-body').textContent()).includes('hersenen'));
+    await page.locator('#lesson-prev').click();await page.locator('#lesson-reveal').click();assert(await page.locator('#lesson-question').isVisible());await page.locator('#lesson-reveal').click();
+    await page.locator('#menu-dial').press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#real').inputValue(),'1');assert.equal(await page.locator('#bright').inputValue(),'0.85');
+    if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(after>before+50,'Collapsed menu must enlarge the model viewport');await page.locator('[aria-controls="pane-learn"]').click();assert(await page.locator('#lesson-body').isVisible());assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));}
+    await page.locator('#learn-tab').click();
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
     await page.locator('#freeze').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Modelpose'));
@@ -56,7 +66,7 @@ try {
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
     if(kind==='chromium'&&width===320){
-      await page.locator('#atlas').click();
+      await page.locator('#learn-tab').click();await page.locator('#lesson-atlas').click();
       await page.waitForURL(base+'/tools/anatomie/?structure=mandible');
       await page.waitForFunction(()=>window.__EAI_ANATOMY_UI_READY===true,null,{timeout:60000});
       await page.waitForFunction(()=>document.querySelector('.callout-layer.is-visible .callout')?.textContent.toLowerCase().includes('onderkaak'),null,{timeout:20000});
