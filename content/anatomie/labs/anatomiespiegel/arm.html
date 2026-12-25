@@ -5,7 +5,7 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
 <body><main class="layout lab-layout">
 <header class="lab-top"><h1 class="lab-title">Anatomiespiegel</h1><nav class="lab-nav" aria-label="Kies lichaamsdeel"><a href="./">← Hoofd · hand</a><span aria-current="page">Arm</span></nav></header>
-<section class="viewer lab-stagecol" aria-label="Anatomisch camerabeeld"><div class="stage" id="stage"><video id="video" muted playsinline hidden></video><canvas id="overlay" aria-label="Generieke 3D-arm"></canvas><button id="stage-stop" hidden>Stop camera</button><div id="label">De camera staat uit.</div>
+<section class="viewer lab-stagecol" aria-label="Anatomisch camerabeeld"><div class="stage" id="stage"><video id="video" muted playsinline hidden></video><canvas id="overlay" aria-label="Generieke 3D-arm"></canvas><button id="stage-stop" hidden>Stop camera</button><button type="button" id="menu-peek" hidden aria-label="Menu tonen">⋯</button><div id="label">De camera staat uit.</div>
 <div id="arm-intro" class="arm-intro"><h2>De lagen van je arm</h2><p>Houd schouder, elleboog en pols in beeld.</p><div class="row"><button id="start" class="primary">Camera starten</button><button id="demo">Zonder camera</button></div><p class="meta">Algemeen model, geen medische scan.</p></div></div></section>
 <aside>
 <div class="lab-status"><div id="status" role="status" aria-live="polite">Kies camera of demo.</div><label class="arm-side">Arm <select id="side"><option value="r">Rechts</option><option value="l">Links</option></select></label></div>

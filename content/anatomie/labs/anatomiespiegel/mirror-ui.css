@@ -123,3 +123,10 @@ body{font-family:system-ui,-apple-system,sans-serif}
  .lab-layout[data-collapsed=true] aside{height:auto;max-height:58px}
 }
 @media(max-width:360px) and (orientation:portrait){.lab-layout aside{height:205px}.lab-layout[data-collapsed=true] aside{height:auto}}
+.lab-layout #menu-peek{position:absolute;right:9px;bottom:15px;z-index:20;width:42px;height:40px;padding:0;border:1px solid #7691a6;border-radius:20px;background:#102234cb;color:#ecf5fb;font:700 22px/1 system-ui;cursor:pointer}
+.lab-layout[data-menu-hidden=true] .lab-tabs{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:850px) and (orientation:portrait){
+ .lab-layout .lab-tabs{width:43px;padding:3px;gap:3px}
+ .lab-layout .lab-tabs button:not(.menu-dial){width:35px;height:35px;min-height:35px}
+ .lab-layout .lab-tabs .menu-dial{width:35px;height:35px;min-height:35px}
+}

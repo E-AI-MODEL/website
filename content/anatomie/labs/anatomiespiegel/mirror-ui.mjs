@@ -1,7 +1,15 @@
 // Fixed-stage learning controls. No camera data or storage in this module.
 export function bindTabs(root=document){
  const layout=root.querySelector('.lab-layout'),toggle=root.getElementById('panel-toggle');
- const collapse=closed=>{if(!layout||!toggle)return;layout.dataset.collapsed=String(closed);toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Bediening uitklappen':'Bediening inklappen');toggle.title=closed?'Menu tonen':'Vol beeld';};
+ const peek=root.getElementById('menu-peek'),stage=root.getElementById('stage');let timer;
+ const hideMenu=()=>{if(layout.dataset.collapsed!=='true')return;layout.dataset.menuHidden='true';if(peek)peek.hidden=false;};
+ const showMenu=()=>{clearTimeout(timer);layout.dataset.menuHidden='false';if(peek)peek.hidden=true;if(layout.dataset.collapsed==='true')timer=setTimeout(hideMenu,3200);};
+ const collapse=closed=>{if(!layout||!toggle)return;layout.dataset.collapsed=String(closed);toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Bediening uitklappen':'Bediening inklappen');toggle.title=closed?'Menu tonen':'Vol beeld';showMenu();};
+ peek?.addEventListener('click',()=>collapse(false));
+ stage?.addEventListener('pointerdown',e=>{if(layout.dataset.menuHidden==='true'&&!e.target.closest('button'))collapse(false);});
+ root.querySelector('.lab-tabs')?.addEventListener('pointerdown',showMenu);
+ root.querySelector('.lab-tabs')?.addEventListener('focusin',showMenu);
+
  toggle?.addEventListener('click',()=>collapse(layout.dataset.collapsed!=='true'));
 
  for(const group of root.querySelectorAll('[data-tab-group]')){
