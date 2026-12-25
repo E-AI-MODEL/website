@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "name": "cdc-curls.webm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Muscle_Strengthening_at_Home_-_Bicep_Curls.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Bicep_Curls.webm",
+      "license": "US public domain (CDC official work)",
+      "credit": "Centers for Disease Control and Prevention, 2017",
+      "bytes": 5421203,
+      "sha256": "33475133ca9947637f053fcfe60077b63bcc0bf667ae5fe4f33a675665506eff"
+    },
+    {
+      "name": "cdc-extension.webm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Muscle_Strengthening_at_the_Gym_-_Arm_Extension.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_the_Gym_-_Arm_Extension.webm",
+      "license": "US public domain (CDC official work)",
+      "credit": "Centers for Disease Control and Prevention, 2017",
+      "bytes": 3472350,
+      "sha256": "ab0447d833215e11904c04bab3622d305e11bc7035abdb2df8c33d51a0a9336b"
+    },
+    {
+      "name": "warrior.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Virabhadrasana_II_-_Warrior_II_Pose.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg",
+      "license": "CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",
+      "credit": "lululemon athletica, Yoga Journal Conference, 2011",
+      "bytes": 1427230,
+      "sha256": "82a80300e4056c7523c42e4e075a05ad02fedf0c699651bb67743e2b76c2efde"
+    },
+    {
+      "name": "pose_landmarker_full.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+      "source": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full",
+      "license": "Apache-2.0 model card",
+      "credit": "Google MediaPipe",
+      "bytes": 9398198,
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+    }
+  ],
+  "samples": [
+    {
+      "asset": "warrior.jpg",
+      "t": null,
+      "condition": "single clear adult with both arms extended",
+      "manual_anchors": {
+        "r": [
+          [
+            0.41,
+            0.331
+          ],
+          [
+            0.29,
+            0.315
+          ],
+          [
+            0.16,
+            0.313
+          ]
+        ],
+        "l": [
+          [
+            0.638,
+            0.344
+          ],
+          [
+            0.765,
+            0.342
+          ],
+          [
+            0.89,
+            0.335
+          ]
+        ]
+      },
+      "manual_annotation_note": "Approximate visible shoulder/elbow/wrist centers manually judged on 400x600 display. Not calibrated, no hidden anatomy."
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 3,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 9,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 15,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 21,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 27,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 30,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 36,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 39,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 42,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 45,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 48,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 51,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 54,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 57,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 60,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-curls.webm",
+      "t": 63,
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 2,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 5,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 8,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 11,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 14,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 17,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 20,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 23,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 26,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    },
+    {
+      "asset": "cdc-extension.webm",
+      "t": 29,
+      "condition": "single exercise subject with equipment and possible occlusion"
+    }
+  ]
+}

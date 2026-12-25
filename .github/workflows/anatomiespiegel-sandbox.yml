@@ -1,0 +1,63 @@
+name: Anatomiespiegel research sandbox
+on:
+  pull_request:
+    branches: [development/anatomiespiegel-camera]
+    paths:
+      - 'scripts/anatomiespiegel_sandbox/**'
+      - '.github/workflows/anatomiespiegel-sandbox.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    name: Research sandbox (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --shm-size=1g
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/browser-runtime/
+            /content/anatomie/
+            /tools/anatomie/
+            /scripts/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build isolated sandbox from the same reference models
+        run: |
+          mkdir -p sandbox-build/tools
+          cp -a tools/anatomie sandbox-build/tools/anatomie
+          python scripts/build_anatomiespiegel.py --out sandbox-build/tools/anatomie/labs/anatomiespiegel
+          python scripts/build_anatomiespiegel_arm.py --atlas sandbox-build/tools/anatomie
+          python scripts/anatomiespiegel_sandbox/build_sandbox.py --lab sandbox-build/tools/anatomie/labs/anatomiespiegel
+          node scripts/anatomiespiegel_sandbox/test-roll.mjs "$PWD/sandbox-build/tools/anatomie/labs/anatomiespiegel/sandbox"
+      - uses: ./.github/actions/browser-runtime
+        with:
+          binding: node
+      - name: Compare actual prerecorded image inference and palm geometry
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node scripts/anatomiespiegel_sandbox/test-browser.mjs "$BROWSER" sandbox-build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anatomiespiegel-sandbox-${{ matrix.browser }}-${{ github.run_attempt }}
+          path: sandbox-results/
+          if-no-files-found: warn
+          retention-days: 7
