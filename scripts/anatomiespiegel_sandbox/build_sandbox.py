@@ -14,6 +14,7 @@ for filename in ('guide','teaching','sourceMap'):
  shutil.copyfile(content/(filename+'.js'),dest/('atlas-'+filename+'.mjs'))
 lock=json.loads((SOURCE/'fixtures.lock.json').read_text())
 for item in lock['assets']:
+ if not item['name'].endswith('.task'):continue
  path=fixtures/item['name']
  if a.cache:
   candidate=a.cache/('model' if item['name'].endswith('.task') else 'fixtures')/item['name']; data=candidate.read_bytes()
@@ -22,4 +23,8 @@ for item in lock['assets']:
   with urllib.request.urlopen(request,timeout=60) as response:data=response.read(item['bytes']+1)
  if len(data)!=item['bytes'] or hashlib.sha256(data).hexdigest()!=item['sha256']:raise ValueError(f"Pinned fixture mismatch: {item['name']}")
  path.write_bytes(data)
+for sample in lock['samples']:
+ name=sample['frame'];data=(SOURCE/'frames'/name).read_bytes()
+ if len(data)!=sample['frame_bytes'] or hashlib.sha256(data).hexdigest()!=sample['frame_sha256']:raise ValueError(f"Pinned frame mismatch: {name}")
+ (fixtures/name).write_bytes(data)
 print(f"Sandbox ready, {len(lock['samples'])} preregistered public-image/video samples. No production deployment.")

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "assets": [
     {
       "name": "cdc-curls.webm",
@@ -73,137 +73,219 @@
           ]
         ]
       },
-      "manual_annotation_note": "Approximate visible shoulder/elbow/wrist centers manually judged on 400x600 display. Not calibrated, no hidden anatomy."
+      "manual_annotation_note": "Approximate visible shoulder/elbow/wrist centers manually judged on 400x600 display. Not calibrated, no hidden anatomy.",
+      "frame": "frame-00.jpg",
+      "frame_bytes": 18049,
+      "frame_sha256": "18d5b09408f7553359a8d50f36ed15b55ffd2211726a4662d96a43a63132e05e"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 3,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-01.jpg",
+      "frame_bytes": 38883,
+      "frame_sha256": "5e5360efe3b19895c0bc45fed0c94a4a80bab868859042ac96101c66012031ce"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 9,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-02.jpg",
+      "frame_bytes": 38887,
+      "frame_sha256": "aaa05dd4087d5e01bd8d03f2a1b58d68160b15d64a322626e40d4b6af3d0d541"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 15,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-03.jpg",
+      "frame_bytes": 39482,
+      "frame_sha256": "8bf0f098860491528dba45cfbeaf8cdc48d097521973821764be6ecbda076e67"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 21,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-04.jpg",
+      "frame_bytes": 40058,
+      "frame_sha256": "1240fba273202d3bf53dee6c37b8d0c3ba4d2bcb8b9afc7d14280a7b3a82ae90"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 27,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-05.jpg",
+      "frame_bytes": 32418,
+      "frame_sha256": "e48f6a5042ec3726d261044a18091ada6a834558f73fd468df4cf88900df18e4"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 30,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-06.jpg",
+      "frame_bytes": 39255,
+      "frame_sha256": "b54efa26d83ea60a06b7be4a15dcbf1b3e123dc6b18e7354bab4925cbe7b82fe"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 36,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-07.jpg",
+      "frame_bytes": 31041,
+      "frame_sha256": "89223e5a4b653f5b2634e2c06f72d09ce184cb9f5d74b8183fc531dc4dae77a2"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 39,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-08.jpg",
+      "frame_bytes": 22217,
+      "frame_sha256": "f62cc4554d465002e196405413b28c457ea966ae070ffa5a7a8279fb2af397c2"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 42,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-09.jpg",
+      "frame_bytes": 22619,
+      "frame_sha256": "cf9559099939f3f847c75ccdfcc1737bd4e0503cbcec4eddc239521397350a81"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 45,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-10.jpg",
+      "frame_bytes": 24334,
+      "frame_sha256": "b47f960d660412cbe2a253b00d287611e76c2083fef1956312ac4e17c9ce3384"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 48,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-11.jpg",
+      "frame_bytes": 40505,
+      "frame_sha256": "666abd832cdbf1686f8fe6fe8c5b84f8dee2627350e034c837c6e5f032c72f7f"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 51,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-12.jpg",
+      "frame_bytes": 40280,
+      "frame_sha256": "c078de1e40a36d2a1ed9d3ef4a13b39764415f81c77650c23957b21408407764"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 54,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-13.jpg",
+      "frame_bytes": 40788,
+      "frame_sha256": "842448031dc713924afbab170603bb4ea290628e1ef51ec724bf9456c0002f78"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 57,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-14.jpg",
+      "frame_bytes": 40549,
+      "frame_sha256": "fb51144a45a1066974419c0068f4387d82ecdc658ff48a1723955dd01f0ac07f"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 60,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-15.jpg",
+      "frame_bytes": 40283,
+      "frame_sha256": "0f6370d25f226a3b18bf5f52ef840a07280327d74db733f106594da2dce113e0"
     },
     {
       "asset": "cdc-curls.webm",
       "t": 63,
-      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection"
+      "condition": "exercise footage; two people, cropped arms or close-up; test all fixed samples, no post-selection",
+      "frame": "frame-16.jpg",
+      "frame_bytes": 39228,
+      "frame_sha256": "cd127e52a8d163951bf3af8d79b0cd57c01749d99ff1d8debc4a4b06d3191c20"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 2,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-17.jpg",
+      "frame_bytes": 28101,
+      "frame_sha256": "4504ca8593228dcfcc0241562dbb36144467e54bb5c5514f822c64f52d6fe9b2"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 5,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-18.jpg",
+      "frame_bytes": 26979,
+      "frame_sha256": "3cd62218f20d43e43429968fc761e86c366b920b9b6a05f1f9bb6be4459bb9be"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 8,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-19.jpg",
+      "frame_bytes": 29029,
+      "frame_sha256": "88fc0f3b16f2a5174975b6423b2e05d1574a011eb57585c86681246548d5e3c5"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 11,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-20.jpg",
+      "frame_bytes": 30601,
+      "frame_sha256": "585e3a9c9bddb0abab90b9db19abdd1976475e43b3539a11fce01637a63168ed"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 14,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-21.jpg",
+      "frame_bytes": 30856,
+      "frame_sha256": "451c7b145132cdf4f302d62682d63cc15507990972b319bea8feaf592ba5372f"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 17,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-22.jpg",
+      "frame_bytes": 25236,
+      "frame_sha256": "7ee136ae3b97ceb416caad6cdc55b31873ea4c95002706760ab1f22a75dcd891"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 20,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-23.jpg",
+      "frame_bytes": 25437,
+      "frame_sha256": "5f322e2b85f31a5c900f369fd8eee78ad4c3d21a418b23b64214447fc61d0d01"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 23,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-24.jpg",
+      "frame_bytes": 27550,
+      "frame_sha256": "23ce8c1e38e3281364f68e9ac49b41ae65268e010b885fcd35b8135892d0dda5"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 26,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-25.jpg",
+      "frame_bytes": 26350,
+      "frame_sha256": "b689166a2f87e441ad29e8ab10d821cdbf0cf00683c84c760b100544a9e46e78"
     },
     {
       "asset": "cdc-extension.webm",
       "t": 29,
-      "condition": "single exercise subject with equipment and possible occlusion"
+      "condition": "single exercise subject with equipment and possible occlusion",
+      "frame": "frame-26.jpg",
+      "frame_bytes": 25916,
+      "frame_sha256": "9b23fa0a30b30ac4f799319ddf92c125dd28ce051fbdd6fdda2cc31e2be69cbb"
     }
-  ]
+  ],
+  "frame_derivation": "Silent JPEGs derived from the exact pinned originals; EXIF-oriented photo resized with Pillow thumbnail 600x600, quality 88; ffmpeg video seek at specified seconds, one video frame, scale fit 600x600, q:v 3, no audio. Original source URLs, licenses and SHA256 retained. No CI requests to Wikimedia."
 }
