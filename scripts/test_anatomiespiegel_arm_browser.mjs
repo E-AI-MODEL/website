@@ -5,14 +5,46 @@ import {resolve} from 'node:path';
 import {mkdirSync} from 'node:fs';
 const base='http://127.0.0.1:8795',root=resolve(process.argv[2]||'site-build'),kind=process.argv[3]||'chromium',url=base+'/tools/anatomie/labs/anatomiespiegel/arm.html';
 const server=spawn('python3',['-m','http.server','8795','--bind','127.0.0.1','--directory',root],{stdio:'ignore'});let browser;
-try{let ready=false;for(let i=0;i<100;i++){try{ready=(await fetch(url)).ok;}catch{}if(ready)break;await new Promise(r=>setTimeout(r,100));}assert(ready);
-browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
-const page=await browser.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,hasTouch:true});const errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
-await page.addInitScript(()=>{window.cameraRequests=0;window.cameraTracks=[];if(!navigator.mediaDevices?.getUserMedia)return;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{window.cameraRequests++;window.cameraConstraints=c;const media=await original(c);window.cameraTracks.push(...media.getTracks());return media;};});
-await page.goto(url);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
-await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await page.locator('#stage').getAttribute('data-depth-mode'),'estimated-depth');
-for(const layer of ['skeletal','muscular','cardiovascular','nervous']){for(const other of ['skeletal','muscular','cardiovascular','nervous'])await page.locator('#'+other).setChecked(layer===other);await page.waitForFunction(layer=>document.querySelector('#stage').dataset.visibleLayers===layer,layer);}
-await page.locator('#side').selectOption('l');await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0);await page.locator('#skeletal').check();await page.locator('#muscular').check();await page.locator('#cardiovascular').check();mkdirSync('test-results',{recursive:true});await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}.png`});assert.equal(await page.evaluate(()=>window.cameraRequests),0);await page.locator('#stage-stop').click();assert.equal(await page.locator('#stage').getAttribute('data-visible-meshes'),'0');
-if(kind==='chromium'){await page.locator('#camera').selectOption('user');await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen betrouwbare armregistratie')||document.querySelector('#status').textContent.includes('Arm gevolgd'),null,{timeout:50000});assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.readyState==='live'&&t.kind==='video')));await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));}
-assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas layer rendering, both sides, mobile layout and local requests. Fake camera lifecycle only; no real pose or tissue fidelity validated.');
+const layers=['skeletal','muscular','cardiovascular','nervous'];
+// Check actual compositor pixels, not just DOM counters. This is a coarse
+// render sanity check (not image-based anatomical fidelity or physical pose).
+async function compareStagePixels(page,before,after){
+  return page.evaluate(async ({a,b})=>{
+    const image=async data=>{const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data};};
+    const x=await image(a),y=await image(b);if(x.w!==y.w||x.h!==y.h)throw Error('Stage screenshot size changed');
+    let total=0,changed=0,noise=0;
+    for(let j=48;j<y.h-65;j++)for(let i=8;i<y.w-9;i++){
+      const p=4*(j*y.w+i),right=p+4,down=p+4*y.w;total++;
+      if(Math.max(...[0,1,2].map(k=>Math.abs(x.p[p+k]-y.p[p+k])))>38)changed++;
+      if([right,down].every(q=>Math.max(...[0,1,2].map(k=>Math.abs(y.p[p+k]-y.p[q+k])))>85))noise++;
+    }
+    return {total,changed,ratio:changed/total,noiseRatio:noise/total};
+  },{a:before.toString('base64'),b:after.toString('base64')});
+}
+try{
+ let ready=false;for(let i=0;i<100;i++){try{ready=(await fetch(url)).ok;}catch{}if(ready)break;await new Promise(r=>setTimeout(r,100));}assert(ready);
+ browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+ const page=await browser.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,hasTouch:true});const errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
+ await page.addInitScript(()=>{window.cameraRequests=0;window.cameraTracks=[];if(!navigator.mediaDevices?.getUserMedia)return;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{window.cameraRequests++;window.cameraConstraints=c;const media=await original(c);window.cameraTracks.push(...media.getTracks());return media;};});
+ await page.goto(url);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
+ mkdirSync('test-results',{recursive:true});
+ // Record the real stage before and during the demo. Capture individual layers
+ // with the stage visible so the artifact does not merely contain controls.
+ const stage=page.locator('#stage'),empty=await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-empty.png`});
+ await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');
+ for(const layer of layers){
+   for(const other of layers)await page.locator('#'+other).setChecked(layer===other);
+   await page.waitForFunction(layer=>document.querySelector('#stage').dataset.visibleLayers===layer,layer);
+   const stageBox=await stage.boundingBox();assert(stageBox&&stageBox.y>=-1&&stageBox.y+stageBox.height<=780+1,'Camera stage must remain visible while controls scroll');
+   const img=await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-${layer}.png`});
+   const pixels=await compareStagePixels(page,empty,img);console.log(`Stage pixel check ${kind} ${layer}`,JSON.stringify(pixels));
+   assert(pixels.changed>=45,`Layer ${layer} must visibly alter rendered pixels`);
+   assert(pixels.ratio<.65&&pixels.noiseRatio<.20,`Layer ${layer} rendering looks unexpectedly noisy`);
+ }
+ await page.locator('#side').selectOption('l');await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0);
+ for(const layer of layers)await page.locator('#'+layer).check();await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='cardiovascular,muscular,nervous,skeletal');
+ await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-combined.png`});await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}.png`});
+ assert.equal(await page.evaluate(()=>window.cameraRequests),0);await page.locator('#stage-stop').click();assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
+ if(kind==='chromium'){await page.locator('#camera').selectOption('user');await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen betrouwbare armregistratie')||document.querySelector('#status').textContent.includes('Arm gevolgd'),null,{timeout:50000});assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.readyState==='live'&&t.kind==='video')));await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));}
+ assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Fake camera lifecycle only; no real pose or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}
