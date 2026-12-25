@@ -96,6 +96,7 @@
     <div class="panel">
       <div id="status" role="status" aria-live="polite">Start de camera of kies de cameravrije demo.</div>
       <div class="toolbar" style="margin-top:10px"><button type="button" id="stop" disabled>Stoppen</button><button type="button" id="freeze" disabled>Modelpose vasthouden</button></div>
+      <a class="atlaslink" id="arm-link" href="./arm.html">Verken de lagen van je arm (proef)</a>
       <a class="atlaslink" id="atlas" href="/tools/anatomie/?structure=mandible">Bekijk de onderkaak in de anatomieatlas</a>
       <p class="small" style="margin-top:8px">Vasthouden stopt de camera en bewaart alleen de stand van het algemene 3D-model, geen camerabeeld.</p>
     </div>
@@ -899,7 +900,7 @@ $("demo").onclick = async () => {
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden && mode !== "idle") stop(); });
 window.addEventListener("pagehide", () => { if (mode !== "idle") stop(); });
-$("atlas").addEventListener("click", () => { if (mode !== "idle") stop(); });
+for(const id of ["atlas","arm-link"]) $(id).addEventListener("click", () => { if (mode !== "idle") stop(); });
 $("gl").addEventListener("webglcontextlost", event => { event.preventDefault(); stop("De 3D-weergave is onderbroken. Laad de pagina opnieuw.", "bad"); });
 controls("idle");
 

@@ -122,6 +122,29 @@ class AnatomyPublishTests(unittest.TestCase):
         for name in ('NOTICE.md', 'xray-mirror-MIT.txt', 'three-MIT.txt', 'mediapipe-Apache-2.0.txt'):
             self.assertTrue((lab / name).is_file())
 
+    def test_anatomiespiegel_arm_reference_geometry(self):
+        import hashlib
+        import json
+        import subprocess
+        lab = ATLAS / "labs" / "anatomiespiegel"
+        arm = lab / "arm"
+        manifest = json.loads((arm / "arm-manifest.json").read_text())
+        self.assertEqual({layer["system"] for layer in manifest["layers"]}, {"skeletal", "muscular", "cardiovascular", "nervous"})
+        counts = {layer["system"]: len(layer["structures"]) for layer in manifest["layers"]}
+        self.assertEqual(counts, {"skeletal":64,"muscular":86,"cardiovascular":40,"nervous":34})
+        for layer in manifest["layers"]:
+            self.assertTrue(layer["geometry_verified"])
+            self.assertEqual(hashlib.sha256((arm / layer["output"]).read_bytes()).hexdigest(),layer["output_sha256"])
+            self.assertEqual(hashlib.sha256((ATLAS / "models" / layer["source"]).read_bytes()).hexdigest(),layer["source_sha256"])
+        for source in ("atlas-NOTICE.txt", "atlas-LICENSE.txt", "atlas-model-License.txt"):
+            self.assertTrue((arm / source).is_file())
+        for asset in json.loads((lab / "arm-assets.lock.json").read_text())["assets"]:
+            data = (lab / asset["path"]).read_bytes()
+            self.assertEqual(len(data), asset["bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
+        self.assertIn('arm.html', (lab / "index.html").read_text())
+        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
+
     def test_anatomiespiegel_handoff_allowlist(self):
         import subprocess
         subprocess.run(["node", str(ROOT / "tests" / "test_anatomie_handoff.mjs")], check=True)

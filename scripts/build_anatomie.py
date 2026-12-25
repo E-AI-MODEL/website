@@ -18,6 +18,7 @@ from pathlib import Path
 from anatomie_shell import refit_shell
 from anatomie_refine import refine_anatomy
 from build_anatomiespiegel import build_mirror
+from build_anatomiespiegel_arm import build_arm
 
 SOURCE_URL = "https://github.com/nqwrc/3d-anatomy.git"
 SOURCE_COMMIT = "8ca3b7421bcfbe88b85859eb1983d5cf79f21749"
@@ -641,6 +642,7 @@ def build(destination: Path) -> None:
                 raise RuntimeError(f"Uitgebreide hartatlas ontbreekt: {generated}")
         shutil.copyfile(source / "LICENSE", destination / "LICENSE.txt")
         shutil.copyfile(source / "NOTICE", destination / "NOTICE.txt")
+        build_arm(destination)
         (destination / "UPSTREAM_COMMIT.txt").write_text(
             "Z-Anatomy derivative: nqwrc/3d-anatomy\n"
             f"Commit: {SOURCE_COMMIT}\n"
