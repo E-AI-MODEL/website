@@ -130,3 +130,8 @@ body{font-family:system-ui,-apple-system,sans-serif}
  .lab-layout .lab-tabs button:not(.menu-dial){width:35px;height:35px;min-height:35px}
  .lab-layout .lab-tabs .menu-dial{width:35px;height:35px;min-height:35px}
 }
+/* Keep camera shutdown independent of the floating mode controls. */
+@media(max-width:850px) and (orientation:portrait){
+ .lab-layout .lab-tabs{top:clamp(110px,17dvh,150px)}
+ .lab-layout .stage #stage-stop{right:58px}
+}
