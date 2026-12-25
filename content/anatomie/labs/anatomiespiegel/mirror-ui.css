@@ -98,7 +98,7 @@ body{font-family:system-ui,-apple-system,sans-serif}
  .lab-layout{position:relative;grid-template-rows:auto minmax(0,1fr) auto}
  .lab-layout aside{height:clamp(225px,35dvh,275px)}
  .lab-layout[data-collapsed=true]{grid-template-rows:auto minmax(0,1fr)}
- .lab-layout[data-collapsed=true] aside{position:absolute;z-index:6;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));background:#0b1521de;backdrop-filter:blur(8px);border-color:#516b83;padding:6px;max-height:92px}
+ .lab-layout[data-collapsed=true] aside{position:absolute;z-index:6;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));background:#0b1521f0;border-color:#516b83;padding:6px;max-height:92px}
 }
 @media(max-width:360px) and (orientation:portrait){.lab-layout aside{height:220px}}
 .lab-tabs{grid-template-columns:repeat(3,minmax(0,1fr)) 40px 58px;align-items:center}
