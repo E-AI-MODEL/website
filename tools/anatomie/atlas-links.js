@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const structures = new Map([['mandible', { query: 'onderkaak', part: 'Mandible' }]]);
+  for (const [part, query] of [['Humerus','opperarmbeen'],['Radius','spaakbeen'],['Ulna','ellepijp']]) {
+    for (const side of ['r','l']) structures.set(part.toLowerCase()+'-'+side, {query,part:part+'.'+side});
+  }
   const params = new URLSearchParams(location.search);
   const requested = params.getAll('structure');
   const choice = requested.length === 1 && structures.get(requested[0]);

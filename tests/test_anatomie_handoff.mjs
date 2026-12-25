@@ -16,4 +16,5 @@ for(const query of ['?structure=unknown','?structure=Mandible','?structure=mandi
 h=execute('?structure=mandible',{ready:true,ids:['Mandible_wrong','Other']});h.tick();assert.deepEqual(h.clicks,[]);
 h=execute('?structure=mandible',{ready:true,existingInput:'dijbeen'});h.tick();assert.deepEqual(h.clicks,[]);assert.equal(h.input.value,'dijbeen');
 h=execute('?structure=mandible');h.userInput();h.ready();h.tick();assert.deepEqual(h.clicks,[]);
+for(const [part,query] of [['Humerus','opperarmbeen'],['Radius','spaakbeen'],['Ulna','ellepijp']])for(const side of ['r','l']){h=execute('?structure='+part.toLowerCase()+'-'+side,{ready:true,ids:[part+'.'+(side==='r'?'l':'r'),part+'.'+side]});h.tick();assert.deepEqual(h.inputs,[['input',query]]);assert.deepEqual(h.clicks,[part+'.'+side]);}
 console.log('Allowlisted exact handoff: readiness, unsupported, duplicate, fuzzy mismatch, existing and active user input: PASS');

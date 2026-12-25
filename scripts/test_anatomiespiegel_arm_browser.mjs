@@ -2,7 +2,7 @@ import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {resolve} from 'node:path';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,readFileSync} from 'node:fs';
 const base='http://127.0.0.1:8795',root=resolve(process.argv[2]||'site-build'),kind=process.argv[3]||'chromium',url=base+'/tools/anatomie/labs/anatomiespiegel/arm.html';
 const server=spawn('python3',['-m','http.server','8795','--bind','127.0.0.1','--directory',root],{stdio:'ignore'});let browser;
 const layers=['skeletal','muscular','cardiovascular','nervous'];
@@ -30,6 +30,7 @@ try{
  mkdirSync('test-results',{recursive:true});
  // Record the real stage before and during the demo. Capture individual layers
  // with the stage visible so the artifact does not merely contain controls.
+ await page.waitForFunction(()=>document.querySelector('#structure').options.length===4);assert((await page.locator('#atlas-guide').textContent()).includes('handpalm'));
  const stage=page.locator('#stage'),empty=await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-empty.png`});
  await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');
  for(const layer of layers){
@@ -41,10 +42,31 @@ try{
    assert(pixels.changed>=45,`Layer ${layer} must visibly alter rendered pixels`);
    assert(pixels.ratio<.65&&pixels.noiseRatio<.20,`Layer ${layer} rendering looks unexpectedly noisy`);
  }
- await page.locator('#side').selectOption('l');await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0);
+ await page.locator('#structure').selectOption('Radius');await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0&&document.querySelector('#stage').dataset.visibleLayers==='skeletal');assert((await page.locator('#atlas-structure').getAttribute('href')).endsWith('radius-r'));
+ await page.locator('#side').selectOption('l');assert((await page.locator('#atlas-structure').getAttribute('href')).endsWith('radius-l'));await page.locator('#structure').selectOption('all');await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0);
  for(const layer of layers)await page.locator('#'+layer).check();await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='cardiovascular,muscular,nervous,skeletal');
  await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-combined.png`});await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}.png`});
  assert.equal(await page.evaluate(()=>window.cameraRequests),0);await page.locator('#stage-stop').click();assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
  if(kind==='chromium'){await page.locator('#camera').selectOption('user');await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen betrouwbare armregistratie')||document.querySelector('#status').textContent.includes('Arm gevolgd'),null,{timeout:50000});assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.readyState==='live'&&t.kind==='video')));await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));}
- assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Fake camera lifecycle only; no real pose or tissue fidelity validated.');
+ // Feed identical licensed prerecorded pixels through the real VIDEO model path.
+ // This is a camera-stream simulation, not direct hardware or anatomical validation.
+ const photo=readFileSync(new URL('./anatomiespiegel_arm/fixtures/warrior.jpg',import.meta.url)).toString('base64');
+ await page.evaluate(async data=>{
+   const image=new Image();image.src='data:image/jpeg;base64,'+data;await image.decode();
+   navigator.mediaDevices.getUserMedia=async constraints=>{
+     window.cameraConstraints=constraints;window.cameraRequests++;
+     const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
+     const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+     const stream=c.captureStream(12),track=stream.getVideoTracks()[0];window.cameraTracks.push(track);
+     const timer=setInterval(()=>{if(track.readyState==='ended'){clearInterval(timer);return;}ctx.drawImage(image,0,0);},80);
+     return stream;
+   };
+ },photo);
+ await page.locator('#camera').selectOption('environment');await page.locator('#side').selectOption('r');await page.locator('#start').click();
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Arm gevolgd')&&Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:55000});
+ assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
+ await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-prerecorded-positive.png`});
+ await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+ console.log('Preregistered public still through real VIDEO mode: positive overlay; released tracks.');
+ assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}

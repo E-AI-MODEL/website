@@ -756,9 +756,9 @@ async function loadTrackers(token) {
   const files = await vision.FilesetResolver.forVisionTasks(MP + "/wasm");
   if (!current(token)) return false;
   const mkFace = d => vision.FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: FACE_MODEL, delegate: d },
-    runningMode:"VIDEO", numFaces:1, outputFacialTransformationMatrixes:true, outputFaceBlendshapes:true });
+    canvas:document.createElement("canvas"), runningMode:"VIDEO", numFaces:1, outputFacialTransformationMatrixes:true, outputFaceBlendshapes:true });
   const mkHand = d => vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: HAND_MODEL, delegate:d },
-    runningMode:"VIDEO", numHands:2 });
+    canvas:document.createElement("canvas"), runningMode:"VIDEO", numHands:2 });
   let face, hand;
   try {
     try { face = await mkFace("GPU"); } catch (e) { if (!current(token)) return false; face = await mkFace("CPU"); }

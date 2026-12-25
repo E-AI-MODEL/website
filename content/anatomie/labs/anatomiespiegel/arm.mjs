@@ -3,6 +3,7 @@ import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
 import {registerArm,createDemoPose,depthBoundsForSphere} from './arm-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
+import {anatomyGuide} from './atlas-guide.mjs';
 const $=id=>document.getElementById(id), stage=$('stage'), video=$('video');
 const systems={skeletal:0xe6e5d8,muscular:0xb65066,cardiovascular:0xd85463,nervous:0xeec873};
 // Hand and torso need separate registration. Do not deform a whole arm from one hand point.
@@ -23,7 +24,7 @@ async function boot(){if(!init){init=(async()=>{
 reference=await fetch('./arm/arm-rig-reference.json').then(r=>{if(!r.ok)throw Error('Referentie ontbreekt');return r.json()});
 renderer=new THREE.WebGLRenderer({canvas:$('overlay'),alpha:true,antialias:true});renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));scene=new THREE.Scene();camera=new THREE.OrthographicCamera(0,stage.clientWidth,0,stage.clientHeight,.1,100000);camera.position.z=20000;
 const draco=new DRACOLoader().setDecoderPath('/tools/anatomie/draco/');draco.setWorkerLimit(2);const loader=new GLTFLoader().setDRACOLoader(draco);
-try {for(const sys of Object.keys(systems)){const gltf=await loader.loadAsync(`./arm/arm-${sys}.glb`);gltf.scene.updateMatrixWorld(true);const material=makeMaterial(sys);gltf.scene.traverse(n=>{if(!n.isMesh)return;let owner=n,name='';while(owner){const candidate=owner.userData?.name||owner.name;if(names[sys].test(candidate)){name=candidate;break;}owner=owner.parent;}if(!name)return;const side=name.slice(-1),ref=reference.sides[side];const geom=n.geometry.clone().applyMatrix4(n.matrixWorld);if(!geom.attributes.normal)geom.computeVertexNormals();const pos=geom.attributes.position, weights=new Float32Array(pos.count),blend=elbowWeights(ref);for(let i=0;i<pos.count;i++)weights[i]=sys==='skeletal'?(name.startsWith('Humerus.')?0:1):blend(pos.getX(i),pos.getY(i),pos.getZ(i));geom.setAttribute('armMix',new THREE.BufferAttribute(weights,1));geom.computeBoundingSphere();const mesh=new THREE.Mesh(geom,material);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=Object.keys(systems).indexOf(sys);scene.add(mesh);meshes.push({mesh,side,sys});});}if(Object.keys(systems).some(sys=>!meshes.some(m=>m.sys===sys)))throw Error('Anatomische laag ontbreekt');}
+try {for(const sys of Object.keys(systems)){const gltf=await loader.loadAsync(`./arm/arm-${sys}.glb`);gltf.scene.updateMatrixWorld(true);const material=makeMaterial(sys);gltf.scene.traverse(n=>{if(!n.isMesh)return;let owner=n,name='';while(owner){const candidate=owner.userData?.name||owner.name;if(names[sys].test(candidate)){name=candidate;break;}owner=owner.parent;}if(!name)return;const side=name.slice(-1),ref=reference.sides[side];const geom=n.geometry.clone().applyMatrix4(n.matrixWorld);if(!geom.attributes.normal)geom.computeVertexNormals();const pos=geom.attributes.position, weights=new Float32Array(pos.count),blend=elbowWeights(ref);for(let i=0;i<pos.count;i++)weights[i]=sys==='skeletal'?(name.startsWith('Humerus.')?0:1):blend(pos.getX(i),pos.getY(i),pos.getZ(i));geom.setAttribute('armMix',new THREE.BufferAttribute(weights,1));geom.computeBoundingSphere();const mesh=new THREE.Mesh(geom,material);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=Object.keys(systems).indexOf(sys);scene.add(mesh);meshes.push({mesh,side,sys,name});});}if(Object.keys(systems).some(sys=>!meshes.some(m=>m.sys===sys)))throw Error('Anatomische laag ontbreekt');}
 finally{draco.dispose();}
 resize();blank();
 })().catch(error=>{init=null;for(const entry of meshes.splice(0)){entry.mesh.geometry.dispose();entry.mesh.material.dispose();}renderer?.dispose();renderer=null;throw error;});}return init;}
@@ -32,7 +33,8 @@ new ResizeObserver(resize).observe(stage);
 function render(result){
   if(!result.valid){blank();return false;}
   upper.fromArray(result.segments.upper.matrix);lower.fromArray(result.segments.forearm.matrix);
-  for(const {mesh,sys,side} of meshes){mesh.visible=side===result.side&&$(sys).checked;mesh.material.uniforms.opacity.value=Number($('opacity').value)*(sys==='skeletal'?1:.72);}
+  const structure=$('structure').value;
+  for(const {mesh,sys,side,name} of meshes){mesh.visible=side===result.side&&$(sys).checked&&(structure==='all'||name===structure+'.'+result.side);mesh.material.uniforms.opacity.value=Number($('opacity').value)*(sys==='skeletal'?1:.72);}
   const visible=meshes.filter(m=>m.mesh.visible);
   for(const {mesh} of visible){
     const sphere=mesh.geometry.boundingSphere;
@@ -73,7 +75,9 @@ function live(token){
     try{
       if(video.readyState<2||video.currentTime===lastTime){if(now-lastFrameAt>6000){stop('Geen nieuw camerabeeld; camera gestopt.');return;}next(token,tick);return;}
       lastTime=video.currentTime;lastFrameAt=now;
-      const side=$('side').value,pose=tracker.detectForVideo(video,now),marks=pose.landmarks?.[0],world=pose.worldLandmarks?.[0],mirrored=mirrorLive;
+      const side=$('side').value,pose=tracker.detectForVideo(video,now),people=pose.landmarks?.length||0,mirrored=mirrorLive;
+      if(people!==1){filtered=filteredWorld=null;blank();report(people>1?'Meerdere personen in beeld; houd één persoon in beeld.':'Geen betrouwbare armregistratie. Houd één persoon volledig in beeld.');next(token,tick);return;}
+      const marks=pose.landmarks[0],world=pose.worldLandmarks?.[0];
       const raw=fit(marks,world,mirrored,video.videoWidth,video.videoHeight);
       if(!raw.valid){filtered=filteredWorld=null;blank();report(raw.reason.startsWith('depth_')||raw.reason.includes('world')||raw.reason.includes('depth')?'Geen betrouwbare armregistratie. Diepte onzeker: draai je arm iets zijwaarts.':'Geen betrouwbare armregistratie. Houd schouder, elleboog en pols volledig in beeld.');}
       else{
@@ -92,7 +96,22 @@ function live(token){
     }catch{stop('Trackingfout; camera gestopt.');}
   }next(token,tick);
 }
-async function loadTracker(token){let t;try{const vision=await import('./vendor/vision_bundle.mjs'),files=await vision.FilesetResolver.forVisionTasks('./vendor/wasm');if(!current(token))return false;const options=delegate=>({baseOptions:{modelAssetPath:'./vendor/models/pose_landmarker_lite.task',delegate},runningMode:'VIDEO',numPoses:1,outputSegmentationMasks:false});try{t=await vision.PoseLandmarker.createFromOptions(files,options('GPU'));}catch{if(!current(token))return false;t=await vision.PoseLandmarker.createFromOptions(files,options('CPU'));}if(!current(token))return false;tracker=t;t=null;return true;}finally{close(t);}}
+async function loadTracker(token){let t;try{const vision=await import('./vendor/vision_bundle.mjs'),files=await vision.FilesetResolver.forVisionTasks('./vendor/wasm');if(!current(token))return false;const options=delegate=>({baseOptions:{modelAssetPath:'./vendor/models/pose_landmarker_lite.task',delegate},canvas:document.createElement('canvas'),runningMode:'VIDEO',numPoses:2,outputSegmentationMasks:false});t=await vision.PoseLandmarker.createFromOptions(files,options('CPU'));if(!current(token))return false;tracker=t;t=null;return true;}finally{close(t);}}
 $('start').onclick=async()=>{if(mode!=='idle'||document.hidden)return;const token=++generation;buttons('loading');status('Camera voorbereiden…');startupTimer=setTimeout(()=>{if(current(token)&&mode==='loading')stop('Opstarten duurde te lang; camera gestopt.');},45000);try{const facing=$('camera').value;const requested=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});if(!current(token)){release(requested);return;}stream=requested;video.srcObject=stream;const actualFacing=stream.getVideoTracks()[0]?.getSettings()?.facingMode;mirrorLive=(actualFacing||facing)==='user';video.classList.toggle('mirror',mirrorLive);for(const track of stream.getTracks())track.addEventListener('ended',()=>{if(current(token))stop('Camera is verbroken.');},{once:true});await video.play();if(!current(token))return;video.hidden=false;await boot();if(!current(token))return;const job=queue.then(()=>current(token)&&loadTracker(token));queue=job.catch(()=>{});if(!await job||!current(token))return;clearTimeout(startupTimer);buttons('live');status('Wacht op de arm…');live(token);}catch(error){if(current(token))stop(error?.name==='NotAllowedError'?'Geen cameratoegang. Gebruik de cameravrije proef.':'Kon de camera of het 3D-model niet starten.');}};
 $('demo').onclick=async()=>{if(mode!=='idle'||document.hidden)return;const token=++generation;buttons('loading');status('Anatomische 3D-lagen laden…');try{await boot();if(!current(token))return;buttons('demo');status('Cameravrije proef · geometrische referentiepose');demo(token);}catch{if(current(token))stop('3D-lagen konden niet worden geladen.');}};
 $('stage-stop').onclick=()=>stop();document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle')stop();});window.addEventListener('pagehide',()=>{if(mode!=='idle')stop();});$('overlay').addEventListener('webglcontextlost',event=>{event.preventDefault();stop('3D-weergave onderbroken; laad opnieuw.');});
+
+// Existing authored EAI atlas labels and teaching content, no generated anatomy.
+const structureSelect=$('structure'),atlasLink=$('atlas-structure');
+function atlasSelection(){
+ const id=structureSelect.value;
+ if(id==='all'){atlasLink.href='/tools/anatomie/';atlasLink.textContent='Bekijk de referentiestructuren in de atlas →';}
+ else{atlasLink.href='/tools/anatomie/?structure='+encodeURIComponent(id.toLowerCase()+'-'+$('side').value);atlasLink.textContent='Bekijk '+structureSelect.selectedOptions[0].textContent+' in de atlas →';}
+}
+structureSelect.addEventListener('change',()=>{if(structureSelect.value!=='all')$('skeletal').checked=true;atlasSelection();});
+$('side').addEventListener('change',atlasSelection);
+fetch('../../data/synonyms.nl.json').then(r=>{if(!r.ok)throw Error('Lexicon');return r.json();}).then(labels=>{
+ for(const id of ['Humerus','Radius','Ulna']){const label=labels[id.toLowerCase()]?.[0];if(label)structureSelect.add(new Option(label,id));}
+}).catch(()=>{});
+const biceps=anatomyGuide('Long head of biceps brachii');
+if(biceps)$('atlas-guide').textContent=biceps.function;

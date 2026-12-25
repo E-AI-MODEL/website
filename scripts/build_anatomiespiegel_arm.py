@@ -22,6 +22,7 @@ def build_arm(atlas: Path, cache: Path | None = None):
         path.write_bytes(locked_bytes(asset,cache))
     for name in ('arm.html','arm.mjs','arm-registration.mjs','arm-deformation.mjs','arm-assets.lock.json'):
         shutil.copyfile(SOURCE/name,lab/name)
+    shutil.copyfile(SOURCE.parents[1]/'guide.js', lab/'atlas-guide.mjs')
     for source,name in [(atlas/'NOTICE.txt','atlas-NOTICE.txt'),(atlas/'LICENSE.txt','atlas-LICENSE.txt'),(models/'License.txt','atlas-model-License.txt')]:
         shutil.copyfile(source,output/name)
     print('Arm reference extraction and locked runtime ready; live registration not certified.')
