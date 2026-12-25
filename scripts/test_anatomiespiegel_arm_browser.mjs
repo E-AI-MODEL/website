@@ -33,7 +33,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#structure').options.length===4);assert((await page.locator('#atlas-guide').textContent()).includes('handpalm'));
  const stage=page.locator('#stage');
  const openPane=async (id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')!=='true'||await page.locator('.lab-layout').getAttribute('data-collapsed')==='true')await b.click();};
- const initial=await stage.boundingBox();assert(initial&&Math.abs(initial.width-390)<=1&&Math.abs(initial.height-780)<=1,'Arm camera must occupy the whole fixed screen');
+ const initial=await stage.boundingBox();console.log('Arm fixed viewport',JSON.stringify(initial));assert(initial&&Math.abs(initial.width-390)<=1&&Math.abs(initial.height-780)<=1,'Arm camera must occupy the whole fixed screen');
  assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.camera-rail')));
  assert(await page.locator('#structure').evaluate(e=>!!e.closest('.tool-rail')));
 

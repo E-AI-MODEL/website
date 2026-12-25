@@ -29,7 +29,7 @@ try {
     });
     await page.goto(base+path);
     const openPane=async (id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')!=='true'||await page.locator('.lab-layout').getAttribute('data-collapsed')==='true')await b.click();};
-    const initial=await page.locator('#stage').boundingBox();assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
+    const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
     assert(await page.locator('#start').evaluate(e=>!!e.closest('.camera-rail')));
     assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.camera-rail')));
     assert(await page.locator('#lesson-body').evaluate(e=>!!e.closest('.tool-rail')));

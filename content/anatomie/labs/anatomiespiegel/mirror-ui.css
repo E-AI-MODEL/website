@@ -182,3 +182,5 @@ body{font-family:system-ui,-apple-system,sans-serif}
 @media(min-width:851px){.rails-only .tool-rail .lab-pane{width:min(330px,calc(100vw - 108px));max-height:min(65dvh,480px)}}
 @media(max-height:360px) and (orientation:landscape){.rails-only .camera-rail,.rails-only .lab-tabs{gap:1px;padding:3px}.rails-only .camera-rail .lab-nav a,.rails-only .camera-rail .lab-nav span,.rails-only .rail-actions button,.rails-only #stage-stop,.rails-only .lab-tabs button:not(.menu-dial),.rails-only .lab-tabs .menu-dial{min-height:30px;height:30px;width:34px}.rails-only .tool-rail .lab-pane{max-height:80dvh}}
 .rails-only .camera-rail .rail-side{width:35px;height:33px;min-height:33px;padding:2px;border:1px solid #91a8ba88;border-radius:12px;background:#edf3fa;color:#294253;text-align:center;appearance:none;font:700 12px system-ui}
+/* Override the previous sticky-stage top:auto rule explicitly on both engines. */
+.rails-only.lab-layout .stagecol,.rails-only.lab-layout .viewer{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important}
