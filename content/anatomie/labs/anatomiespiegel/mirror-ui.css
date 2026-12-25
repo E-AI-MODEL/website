@@ -135,3 +135,8 @@ body{font-family:system-ui,-apple-system,sans-serif}
  .lab-layout .lab-tabs{top:clamp(110px,17dvh,150px)}
  .lab-layout .stage #stage-stop{right:58px}
 }
+
+/* Match arm layer controls to the same compact two-column layout. */
+.lab-layout .lab-pane .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+.lab-layout .lab-pane .checks .ck{min-height:27px}
+.lab-layout .lab-pane .row select{min-width:0;max-width:65%}

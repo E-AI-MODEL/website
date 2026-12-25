@@ -200,6 +200,7 @@ const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: false, outli
                    style: "solid", bright: 0.85, real: 1, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
                    fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, labels: false };
 let S = Object.assign({}, DEFAULTS);
+let focusedLabel=null;
 // All settings remain in this session; no camera or tracking data is persisted.
 function save() {}
 const LAYERS = ["skull", "brain", "muscles", "eyes", "outline", "hands"];
@@ -221,11 +222,12 @@ function syncUI() {
 for (const k of LAYERS) $("L_" + k).onchange = e => { S[k] = e.target.checked; save(); syncUI(); };
 for (const b of $("style").children) b.onclick = () => { S.style = b.dataset.style; save(); syncUI(); applyStyle(); };
 for (const k of SLIDERS) $(k).oninput = e => { S[k] = parseFloat(e.target.value); save(); syncUI(); };
-$("labels").onchange = e => { S.labels = e.target.checked; save(); };
+$("labels").onchange = e => { focusedLabel=null; S.labels = e.target.checked; save(); };
 $("reveal").onchange = e => { S.reveal = e.target.value; S.cut = 0.5; save(); syncUI(); };
 $("showdata").onchange = e => { S.showdata = e.target.checked; save(); syncUI(); };
 $("fitreset").onclick = () => { S.fs = S.fw = S.fh = S.fd = 1; S.fx = S.fy = S.fz = 0; save(); syncUI(); };
-function setPreset(p,labels=false){
+function setPreset(p,labels=false,focus=null){
+ focusedLabel=focus;
  for(const k of LAYERS)S[k]=p==="all"||p===k;
  S.labels=labels;S.reveal="whole";if(p==="all"){S.style="xray";if(renderer)applyStyle();}save();syncUI();
  const info={skull:"Schedel · Beschermt de hersenen; de onderkaak kan bewegen.",brain:"Hersenen · Verwerken informatie en sturen veel lichaamsfuncties aan.",muscles:"Gezichtsspieren · Maken gezichtsuitdrukkingen en kaakbewegingen mogelijk.",eyes:"Ogen · Vangen licht op en zetten dit om in zenuwsignalen.",hands:"Handbotten · Steunen de hand en vormen de gewrichten van de vingers.",all:"Samen · Vergelijk hoe botten, spieren en hersenen ten opzichte van elkaar liggen."};
@@ -234,11 +236,11 @@ function setPreset(p,labels=false){
 for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>setPreset(b.dataset.preset);
 bindTabs();
 bindLessons({items:[
- {layer:"skull",title:"De onderkaak",question:"Open je mond langzaam. Welk deel van de schedel beweegt?",answer:"De onderkaak beweegt ten opzichte van de bovenkaak. De tanden in je onderkaak bewegen mee.",href:"/tools/anatomie/?structure=mandible"},
- {layer:"brain",title:"Grote en kleine hersenen",question:"Draai je hoofd opzij. Waar liggen de kleinere hersenen ten opzichte van de grote?",answer:"De kleine hersenen liggen achter en onder de grote hersenen. Ze helpen bewegingen te coördineren."},
- {layer:"muscles",title:"Spieren rond je kaak",question:"Open en sluit je mond. Kijk waar de kauwspieren liggen.",answer:"De kauwspieren helpen de onderkaak bewegen. Het model toont hun ligging, niet je werkelijke spierspanning."},
- {layer:"hands",title:"Botten in je hand",question:"Houd je hand in beeld en buig één vinger. Waar zie je de gewrichten?",answer:"Vingerkootjes zijn via gewrichten verbonden. Je spieren en pezen laten je vingers bewegen."}
-],activate:item=>setPreset(item.layer,true)});
+ {layer:"skull",focus:"Onderkaak",title:"De onderkaak",question:"Open je mond langzaam. Welk deel van de schedel beweegt?",answer:"De onderkaak beweegt ten opzichte van de bovenkaak. De tanden in je onderkaak bewegen mee.",href:"/tools/anatomie/?structure=mandible"},
+ {layer:"brain",focus:"Kleine hersenen",title:"Grote en kleine hersenen",question:"Draai je hoofd opzij. Waar liggen de kleinere hersenen ten opzichte van de grote?",answer:"De kleine hersenen liggen achter en onder de grote hersenen. Ze helpen bewegingen te coördineren."},
+ {layer:"muscles",focus:"Kauwspier",title:"Spieren rond je kaak",question:"Open en sluit je mond. Kijk waar de kauwspieren liggen.",answer:"De kauwspieren helpen de onderkaak bewegen. Het model toont hun ligging, niet je werkelijke spierspanning."},
+ {layer:"hands",focus:"Middenkootje",title:"Botten in je hand",question:"Houd je hand in beeld en buig één vinger. Waar zie je de gewrichten?",answer:"Vingerkootjes zijn via gewrichten verbonden. Je spieren en pezen laten je vingers bewegen."}
+],activate:item=>setPreset(item.layer,true,item.focus)});
 syncUI();
 
 // ------------------------------ 3D scene ------------------------------
@@ -538,7 +540,7 @@ function toScreen(v) {                            // head/view-space point -> he
 function collectHeadLabels(lens) {
   const out = [], solid = S.style === "solid", M = headGroup.matrix;
   for (const L of META.labels) {
-    if (!S[L.layer]) continue;
+    if (!S[L.layer] || (focusedLabel && (NL_LABELS[L.t] || L.t)!==focusedLabel)) continue;
     if (solid && S.muscles && (L.layer === "skull" || L.layer === "brain")) continue;   // hidden under the muscles
     if (solid && S.skull && L.layer === "brain") continue;                               // hidden inside the skull
     let best = null;
@@ -561,10 +563,14 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
   if (splitX === undefined) splitX = cx;            // where "left of the subject" ends and "right" begins
   // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
   const cols = { left: [], right: [] };
+  const railVisible=matchMedia("(max-width:850px) and (orientation:portrait)").matches&&document.querySelector(".lab-layout").dataset.menuHidden!=="true";
+  const maxX = W - (railVisible ? 57 : 6);
+  g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
   for (const it of items) {
     const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });
     if (st.side === "left" && it.ax > splitX + halfWidth * 0.15) st.side = "right";
     else if (st.side === "right" && it.ax < splitX - halfWidth * 0.15) st.side = "left";
+    if(st.side==="right" && maxX-it.ax<g.measureText(it.text).width+8 && it.ax>g.measureText(it.text).width+12)st.side="left";
     it.st = st; cols[st.side].push(it);
   }
   g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; g.textBaseline = "middle"; g.lineJoin = "round";
@@ -588,8 +594,9 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
     let prev = -1e9;
     for (const it of list) { it.ty = Math.max(it.st.wy, prev + gap); prev = it.ty; }
     const over = prev - (H - 12); if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
-    const tx = side === "left" ? Math.max(8, cx - halfWidth - 22) : Math.min(W - 8, cx + halfWidth + 22);
     for (const it of list) {
+      const labelWidth=g.measureText(it.text).width;
+      const tx=side==="left"?Math.min(maxX,Math.max(labelWidth+5,cx-halfWidth-22)):Math.max(4,Math.min(maxX-labelWidth-5,cx+halfWidth+22));
       const y = it.ty;
       g.strokeStyle = it.color; g.globalAlpha = 0.75; g.lineWidth = 1;
       g.beginPath(); g.moveTo(it.ax, it.ay); g.lineTo(tx + (side === "left" ? 5 : -5), y); g.stroke();
@@ -620,7 +627,7 @@ function drawLabels(g, lens) {
     const items = [["Eindkootje", 11, 12, 0.5], ["Middenkootje", 10, 11, 0.5], ["Basiskootje", 9, 10, 0.5],
                    ["Middenhandsbeen", 0, 9, 0.62], ["Handwortelbeentjes", 0, 9, 0.1]]
       .map(([text, a, b, k]) => Object.assign({ text, color: LABEL_COLOR.hands }, at(a, b, k)))
-      .filter(it => !lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r);
+      .filter(it => (!focusedLabel||it.text===focusedLabel)&&(!lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r));
     let lo = 1e9, hi = -1e9; for (const p of P) { lo = Math.min(lo, W - p.x); hi = Math.max(hi, W - p.x); }
     // put all of a hand's labels on its outer side, away from the head
     const mid = (lo + hi) / 2, outerRight = mid > hx, far = outerRight ? lo - 1e4 : hi + 1e4;
