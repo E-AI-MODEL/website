@@ -73,8 +73,8 @@
 <link rel="stylesheet" href="./mirror-ui.css">
 </head>
 <body>
-<div class="wrap lab-layout rails-only" data-collapsed="true" data-menu-hidden="false">
-  <header class="lab-top camera-rail" aria-label="Camera en lichaamsdeel"><h1 class="rail-sr">Anatomiespiegel</h1><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><div class="rail-actions"><button id="start" type="button" class="rail-camera" aria-label="Camera starten" title="Camera starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></button><button id="demo" type="button" aria-label="Bekijk zonder camera" title="Bekijk zonder camera"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></button><button id="freeze" type="button" disabled aria-label="Modelpose vasthouden" title="Modelpose vasthouden"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button id="stop" type="button" hidden disabled>Stop</button><button id="stage-stop" type="button" hidden aria-label="Camera stoppen" title="Camera stoppen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details id="status-details" class="rail-status"><summary aria-label="Status" title="Status"><span id="rail-state" aria-hidden="true">●</span></summary><div id="status" role="status" aria-live="polite">Kies camera of demo.</div></details><div id="modebadge" class="modebadge rail-sr" hidden></div></header>
+<div class="wrap lab-layout rails-only single-rail" data-collapsed="true" data-menu-hidden="false">
+
   <div class="stagecol">
     <div class="stage" id="stage">
       <video id="video" playsinline muted hidden></video>
@@ -84,15 +84,18 @@
       <div id="intro">
         <h2>Kijk naar binnen</h2>
         <p>Beweeg, vergelijk de lagen en ontdek wat ze doen.</p>
-        <p>Tik op de camera of de afspeelknop in de linkerrail.</p>
+        <p>Tik op de camera of de afspeelknop in de bedieningsrail.</p>
         <p class="small">Je camera gaat alleen aan na jouw keuze.</p>
       </div>
     </div>
   </div>
 
-  <aside class="tool-rail" aria-label="Anatomiebediening"><button type="button" id="menu-peek" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
-    
-    <nav class="lab-tabs" data-tab-group aria-label="Bediening"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button><button type="button" id="menu-dial" class="menu-dial" aria-label="Draai door menu: Lagen" title="Draai, veeg of tik om te wisselen"><span aria-hidden="true"></span></button><button type="button" class="lab-collapse" id="panel-toggle" aria-expanded="true" aria-label="Bediening inklappen" title="Vol beeld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></nav>
+  <aside class="tool-rail" aria-label="Anatomiespiegel bediening">
+    <h1 class="rail-sr">Anatomiespiegel</h1>
+    <button id="menu-peek" type="button" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
+    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
+    <div class="rail-subhead" hidden><button type="button" id="rail-back" aria-label="Terug naar hoofdfuncties" title="Terug">‹</button><span id="rail-title"></span></div>
+    <div class="rail-content">
     <section id="pane-layers" class="lab-pane">    <div class="panel">
       
       <div class="chips">
@@ -176,7 +179,8 @@
   <p class="small"><a href="NOTICE.md">Herkomst en volledige licenties</a></p>
 </div>
     </section>
-  </aside>
+  </div><div class="rail-camera-controls"><div class="rail-actions"><button id="start" type="button" class="rail-camera" aria-label="Camera starten" title="Camera starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></button><button id="demo" type="button" aria-label="Bekijk zonder camera" title="Bekijk zonder camera"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></button><button id="freeze" type="button" disabled aria-label="Modelpose vasthouden" title="Modelpose vasthouden"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button id="stop" type="button" hidden disabled>Stop</button><button id="stage-stop" type="button" hidden aria-label="Camera stoppen" title="Camera stoppen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details id="status-details" class="rail-status"><summary aria-label="Status" title="Status"><span id="rail-state" aria-hidden="true">●</span></summary><div id="status" role="status" aria-live="polite">Kies camera of demo.</div></details><div id="modebadge" class="modebadge rail-sr" hidden></div></div>
+    <div class="rail-footer"><button type="button" id="menu-dial" class="menu-dial" aria-label="Draai door menu: Lagen" title="Draai, veeg of tik om te wisselen"><span aria-hidden="true"></span></button><button type="button" class="lab-collapse" id="panel-toggle" aria-expanded="true" aria-label="Bediening inklappen" title="Vol beeld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></aside>
 </div>
 
 <script id="meshmeta" type="application/json">__EAI_MESHMETA__</script>
@@ -561,10 +565,8 @@ function layoutLabels(g, items, cx, halfWidth, key, splitX) {
   if (splitX === undefined) splitX = cx;            // where "left of the subject" ends and "right" begins
   // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
   const cols = { left: [], right: [] };
-  const railVisible=matchMedia("(max-width:850px) and (orientation:portrait)").matches&&document.querySelector(".lab-layout").dataset.menuHidden!=="true";
-  const maxX = W - (railVisible ? 57 : 6), minX=57;
-  const openPane=document.querySelector(".rails-only:not([data-collapsed=true]) .lab-pane:not([hidden])");
-  const maxY=openPane?Math.max(30,openPane.getBoundingClientRect().top-stage.getBoundingClientRect().top-9):H-12;
+  const railRect=document.querySelector(".tool-rail").getBoundingClientRect();
+  const maxX=Math.max(40,railRect.left-stage.getBoundingClientRect().left-8),minX=6,maxY=H-12;
   g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
   for (const it of items) {
     const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });

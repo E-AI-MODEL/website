@@ -28,10 +28,13 @@ try {
       navigator.mediaDevices.getUserMedia=async constraints=>{window.cameraRequests++;window.cameraConstraints=constraints;if(window.denyTestCamera)throw new DOMException('Denied test','NotAllowedError');const stream=await original(constraints);window.cameraTracks.push(...stream.getTracks());return stream;};
     });
     await page.goto(base+path);
-    const openPane=async (id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')!=='true'||await page.locator('.lab-layout').getAttribute('data-collapsed')==='true')await b.click();};
+    const openPane=async(id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')==='true'&&await page.locator('.lab-layout').getAttribute('data-collapsed')==='false')return;if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await page.locator('#rail-back').isVisible())await page.locator('#rail-back').click();await b.click();};
     const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
-    assert(await page.locator('#start').evaluate(e=>!!e.closest('.camera-rail')));
-    assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.camera-rail')));
+    assert(await page.locator('#start').evaluate(e=>!!e.closest('.tool-rail')));
+    assert.equal(await page.locator('.tool-rail').count(),1);
+    assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
+    assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('.rail-subhead').isVisible()));
+    assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.tool-rail')));
     assert(await page.locator('#lesson-body').evaluate(e=>!!e.closest('.tool-rail')));
 
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
@@ -52,7 +55,7 @@ try {
     assert.equal(await page.locator('#real').inputValue(),'1');assert.equal(await page.locator('#bright').inputValue(),'0.85');
     if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1,'Rail open/close must not resize the model viewport');await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true');assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();await openPane('[aria-controls="pane-learn"]');assert(await page.locator('#lesson-body').isVisible());assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));}
     await openPane('#learn-tab');
-    const fly=await page.locator('#pane-learn').boundingBox(),rail=await page.locator('.lab-tabs').boundingBox();assert(fly&&rail&&fly.x>=0&&fly.x+fly.width<=rail.x+1,'Info must extend directly from the floating rail');
+    const pane=await page.locator('#pane-learn').boundingBox(),rail=await page.locator('.tool-rail').boundingBox();assert(pane&&rail&&pane.x>=rail.x&&pane.x+pane.width<=rail.x+rail.width+1&&pane.y>=rail.y&&pane.y+pane.height<=rail.y+rail.height+1,'Info must be inside the single rail, not a popup');assert(!(await page.locator('.rail-root').isVisible()));await page.locator('#rail-back').click();assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('#pane-learn').isVisible()));await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
     await page.locator('#freeze').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Modelpose'));
