@@ -86,6 +86,46 @@ class AnatomyPublishTests(unittest.TestCase):
             local = OUT / src.lstrip("/")
             self.assertTrue(local.is_file(), f"Script ontbreekt: {src}")
 
+    def test_anatomiespiegel_and_local_handoff_are_published(self):
+        atlas = (ATLAS / "index.html").read_text(encoding="utf-8")
+        source = ROOT / "content" / "anatomie"
+        self.assertIn('href="/tools/anatomie/labs/anatomiespiegel/"', atlas)
+        self.assertIn('href="/tools/anatomie/atlas-links.css"', atlas)
+        self.assertIn('src="/tools/anatomie/atlas-links.js"', atlas)
+        self.assertTrue((ATLAS / "labs" / "anatomiespiegel" / "index.html").is_file())
+        for asset in ("atlas-links.css", "atlas-links.js"):
+            self.assertEqual((ATLAS / asset).read_bytes(), (source / asset).read_bytes())
+        self.assertIn('"Mandible"', (ATLAS / "data" / "systems.json").read_text())
+
+    def test_anatomiespiegel_exact_pinned_assets(self):
+        import hashlib
+        import json
+        lab = ATLAS / "labs" / "anatomiespiegel"
+        lock = json.loads((lab / "assets.lock.json").read_text())
+        for asset in lock["assets"]:
+            if asset["path"] == "upstream.html":
+                continue
+            data = (lab / asset["path"]).read_bytes()
+            self.assertEqual(len(data), asset["bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
+        html = (lab / "index.html").read_text()
+        for key, digest in lock["mesh_sha256"].items():
+            value = re.search(rf'<script id="{key}" type="[^"]+">(.*?)</script>', html, re.S)
+            self.assertIsNotNone(value)
+            self.assertEqual(hashlib.sha256(value[1].encode()).hexdigest(), digest)
+        self.assertIn('audio:false', html)
+        self.assertIn('visibilitychange', html)
+        self.assertIn('pagehide', html)
+        self.assertNotIn('localStorage', html)
+        self.assertNotIn('https://cdn.jsdelivr.net', html)
+        self.assertNotIn('__EAI_MESHDATA__', html)
+        for name in ('NOTICE.md', 'xray-mirror-MIT.txt', 'three-MIT.txt', 'mediapipe-Apache-2.0.txt'):
+            self.assertTrue((lab / name).is_file())
+
+    def test_anatomiespiegel_handoff_allowlist(self):
+        import subprocess
+        subprocess.run(["node", str(ROOT / "tests" / "test_anatomie_handoff.mjs")], check=True)
+
     def test_hartslaglab_is_published_inside_anatomy(self):
         lab = ATLAS / "labs" / "hartslag"
         page = lab / "index.html"
