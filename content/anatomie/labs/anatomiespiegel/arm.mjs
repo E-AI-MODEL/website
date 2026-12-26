@@ -85,17 +85,28 @@ function demo(token){
 }
 function live(token){
   lastTime=-1;lastFrameAt=performance.now();let previous=null,said='';
+  const frameCanvas=document.createElement('canvas'),frameContext=frameCanvas.getContext('2d',{alpha:false});
   const report=t=>{if(t!==said){said=t;status(t);}};
   function tick(now){
     if(!current(token))return;
+    let processing=false,sharedFrame=false;
     try{
       if(video.readyState<2||video.currentTime===lastTime){if(now-lastFrameAt>6000){stop('Geen nieuw camerabeeld; camera gestopt.');return;}next(token,tick);return;}
-      lastTime=video.currentTime;lastFrameAt=now;
-      const side=$('side').value,pose=tracker.detectForVideo(video,now),people=pose.landmarks?.length||0,mirrored=mirrorLive;
+      lastTime=video.currentTime;processing=true;
+      const wantHand=handTracker&&$('skeletal').checked&&$('structure').value==='all';
+      // A video element can advance while a synchronous inference is busy.
+      // Both trackers therefore receive the same temporary pixels when paired.
+      // The buffer is cleared after inference, before the next animation frame.
+      if(wantHand&&frameContext){
+        if(frameCanvas.width!==video.videoWidth||frameCanvas.height!==video.videoHeight){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;}
+        frameContext.drawImage(video,0,0);sharedFrame=true;
+      }
+      const input=sharedFrame?frameCanvas:video;
+      const side=$('side').value,pose=tracker.detectForVideo(input,now),people=pose.landmarks?.length||0,mirrored=mirrorLive;
       if(people>1){previous=null;blank();report('Meerdere personen in beeld; houd één persoon in beeld.');next(token,tick);return;}
       let hands=[];
-      if(handTracker&&$('skeletal').checked&&$('structure').value==='all'){
-       try{const hr=handTracker.detectForVideo(video,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)?hd[i][0].categoryName==='Left':null}));}
+      if(sharedFrame){
+       try{const hr=handTracker.detectForVideo(input,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)?hd[i][0].categoryName==='Left':null}));}
        catch{close(handTracker);handTracker=null;}}
       const view=coverTransform(video.videoWidth,video.videoHeight,stage.clientWidth,stage.clientHeight);
       const handOnly=()=>{const hand=registerHand({hands,fit:view,mirrored});return hand&&render({valid:true,side,depthMode:'hand-only',segments:{},hand});};
@@ -114,13 +125,22 @@ function live(token){
       }
       next(token,tick);
     }catch{stop('Trackingfout; camera gestopt.');}
+    finally{
+      if(sharedFrame){frameContext.clearRect(0,0,frameCanvas.width,frameCanvas.height);}
+      // The watchdog measures waiting for a NEW frame, not time spent
+      // computing the previous frame, which can be slow on software WebGL.
+      if(processing)lastFrameAt=performance.now();
+    }
   }next(token,tick);
 }
 async function loadTracker(token){let t,h;try{
  const vision=await import('./vendor/vision_bundle.mjs'),files=await vision.FilesetResolver.forVisionTasks('./vendor/wasm');if(!current(token))return false;
  const options=(path,delegate)=>({baseOptions:{modelAssetPath:path,delegate},canvas:document.createElement('canvas'),runningMode:'VIDEO'});
  // GPU-first follows the existing head/hand path, with CPU fallback.
- const create=async maker=>{try{return await maker('GPU');}catch(e){if(!current(token))return null;return maker('CPU');}};
+ const gl=renderer?.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');
+ const rendererName=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
+ const software=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(rendererName);
+ const create=async maker=>{if(software)return maker('CPU');try{return await maker('GPU');}catch(e){if(!current(token))return null;return maker('CPU');}};
  t=await create(d=>vision.PoseLandmarker.createFromOptions(files,{...options('./vendor/models/pose_landmarker_lite.task',d),numPoses:2,outputSegmentationMasks:false}));if(!current(token)||!t)return false;
  try{if(handMeshes.length)h=await create(d=>vision.HandLandmarker.createFromOptions(files,{...options('./vendor/models/hand_landmarker.task',d),numHands:2}));}catch{h=null;}
  if(!current(token))return false;tracker=t;handTracker=h;t=h=null;return true;

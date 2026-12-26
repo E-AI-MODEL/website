@@ -228,3 +228,5 @@ body{font-family:system-ui,-apple-system,sans-serif}
 /* A frozen pose can describe several selected layers without changing them. */
 .single-rail #lesson-body{white-space:pre-line}
 .single-rail.lab-layout .lab-tabs button[hidden]{display:none!important}
+
+.single-rail .lab-nav [data-body-part="arm-hand"]{white-space:normal;text-align:center;line-height:1.15;min-width:0;overflow-wrap:anywhere}

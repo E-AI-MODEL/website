@@ -34,7 +34,7 @@ try{
  const stage=page.locator('#stage');
  const openPane=async(id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')==='true'&&await page.locator('.lab-layout').getAttribute('data-collapsed')==='false')return;if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await page.locator('#rail-back').isVisible())await page.locator('#rail-back').click();await b.click();};
  const initial=await stage.boundingBox();console.log('Arm fixed viewport',JSON.stringify(initial));assert(initial&&Math.abs(initial.width-390)<=1&&Math.abs(initial.height-780)<=1,'Arm camera must occupy the whole fixed screen');
- assert.equal(await page.locator('.tool-rail').count(),1);
+ assert.equal(await page.locator('.tool-rail').count(),1);assert(await page.locator('[data-body-part="arm-hand"]').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
     assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
     assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('.rail-subhead').isVisible()));
     assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.tool-rail')));
@@ -98,7 +98,7 @@ try{
  assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
  await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-prerecorded-positive.png`});
  await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('Ulna');
- await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='skeletal'&&!document.querySelector('#freeze').disabled);
+ try{await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='skeletal'&&!document.querySelector('#freeze').disabled);}catch(error){console.log('Arm selection diagnostic',await page.evaluate(()=>({status:document.querySelector('#status').textContent,handMode:document.querySelector('#stage').dataset.handMode,visible:document.querySelector('#stage').dataset.visibleLayers,ready:document.querySelector('video').readyState,paused:document.querySelector('video').paused,freeze:document.querySelector('#freeze').disabled})));await page.screenshot({path:`test-results/anatomiespiegel-arm-selection-failure-${kind}.png`});throw error;}
  assert(await page.locator('#learn-tab').isHidden());await page.locator('#freeze').click();
  assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
  assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert((await page.locator('#lesson-body').textContent()).includes('Ellepijp'));assert((await page.locator('#lesson-atlas').getAttribute('href')).endsWith('ulna-r'));
