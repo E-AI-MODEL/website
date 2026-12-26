@@ -174,3 +174,16 @@ export function createDemoPose({side,ref,t,width,height}) {
   pts.forEach(([x,y,z],i)=>{landmarks[ids[i]]={x:.25+x*scale/width,y:.22+y*scale/height,z:z*scale/width,visibility:1};worldLandmarks[ids[i]]={x,y,z,visibility:1};});
   return {landmarks,worldLandmarks};
 }
+
+/** Fit the captured display-space model into a new viewport without altering the
+ * original pose, relative geometry, side, or camera acquisition state. */
+export function fitFrozenPose(pose,width,height) {
+  const {viewWidth,viewHeight}=pose;
+  if(![viewWidth,viewHeight,width,height].every(v=>finite(v)&&v>0))throw new TypeError('Positive frozen viewport dimensions required');
+  const s=Math.min(width/viewWidth,height/viewHeight),dx=(width-s*viewWidth)/2,dy=(height-s*viewHeight)/2;
+  const segments=Object.fromEntries(Object.entries(pose.segments).map(([name,{matrix,scale}])=>{
+    const m=matrix.map((v,i)=>i%4===3?v:v*s);m[12]+=dx;m[13]+=dy;
+    return [name,{matrix:m,scale:scale*s}];
+  }));
+  return {...pose,viewWidth:width,viewHeight:height,segments};
+}

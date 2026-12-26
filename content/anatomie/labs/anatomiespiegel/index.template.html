@@ -93,7 +93,7 @@
   <aside class="tool-rail" aria-label="Anatomiespiegel bediening">
     <h1 class="rail-sr">Anatomiespiegel</h1>
     <button id="menu-peek" type="button" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
-    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
+    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" aria-label="Arm">Arm</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" hidden data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
     <div class="rail-subhead" hidden><button type="button" id="rail-back" aria-label="Terug naar hoofdfuncties" title="Terug">‹</button><span id="rail-title"></span></div>
     <div class="rail-content">
     <section id="pane-layers" class="lab-pane">    <div class="panel">
@@ -119,12 +119,7 @@
     </div>
 
 </section>
-    <section id="pane-learn" class="lab-pane" hidden><div class="lab-lesson">
-      <div class="lesson-kicker">Naam en functie · <span id="lesson-count">1 / 4</span></div><h2 id="lesson-title">De onderkaak</h2><p id="lesson-question">Open je mond. Welk deel beweegt?</p><p id="lesson-body" hidden></p>
-      <div class="lesson-actions"><button id="lesson-reveal" aria-expanded="false" aria-controls="lesson-question">Probeer zelf</button><button id="lesson-prev" aria-label="Vorige onderzoeksvraag">‹</button><button id="lesson-next" aria-label="Volgende onderzoeksvraag">Volgende ›</button><a id="lesson-atlas" href="/tools/anatomie/?structure=mandible">Bekijk in atlas</a></div>
-      
-      <a class="small" id="atlas" href="/tools/anatomie/?structure=mandible" hidden>Bekijk de onderkaak in de 3D-atlas</a>
-    </div></section>
+    <section id="pane-learn" class="lab-pane" hidden><div class="lab-lesson"><div class="lesson-kicker">Modelpose · camera uit</div><h2 id="lesson-title">Naam en functie</h2><p id="lesson-body"></p><div class="lesson-actions"><a id="lesson-atlas" href="/tools/anatomie/">Atlas ↗</a></div><a class="small" id="atlas" href="/tools/anatomie/?structure=mandible" hidden>Bekijk de onderkaak in de 3D-atlas</a></div></section>
     <section id="pane-settings" class="lab-pane" hidden>
       <nav class="lab-settings-nav" data-tab-group aria-label="Instellingen"><button data-tab="appearance" aria-controls="settings-appearance" aria-pressed="true">Beeld</button><button data-tab="fit" aria-controls="settings-fit" aria-pressed="false">Uitlijnen</button><button data-tab="info" aria-controls="settings-info" aria-pressed="false">Info</button></nav>
       <div id="settings-appearance">    <div class="panel">
@@ -187,7 +182,7 @@
 <script id="meshdata" type="application/octet-stream">__EAI_MESHDATA__</script>
 
 <script type="module">
-import {bindTabs,bindLessons,normalizeCover} from "./mirror-ui.mjs";
+import {bindTabs,showSelectionInfo,normalizeCover} from "./mirror-ui.mjs";
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
 function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; const d=$("status-details");if(d){d.dataset.state=cls||"";d.querySelector("summary").title=text;if(cls==="bad")d.open=true;} }
@@ -220,6 +215,7 @@ function syncUI() {
   $("reveal").value = S.reveal; $("showdata").checked = S.showdata; $("data").hidden = !S.showdata;
   $("cutrow").hidden = S.reveal === "whole";
   $("cutlabel").textContent = S.reveal === "lens" ? "Lensgrootte" : "Positie doorsnede";
+  refreshFrozenInfo();
 }
 for (const k of LAYERS) $("L_" + k).onchange = e => { S[k] = e.target.checked; save(); syncUI(); };
 for (const b of $("style").children) b.onclick = () => { S.style = b.dataset.style; save(); syncUI(); applyStyle(); };
@@ -236,13 +232,12 @@ function setPreset(p,labels=false,focus=null){
  $("layer-info").textContent=info[p]||"Kies een laag om de naam en functie te bekijken.";
 }
 for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>setPreset(b.dataset.preset);
-bindTabs();
-bindLessons({items:[
- {layer:"skull",focus:"Onderkaak",title:"De onderkaak",question:"Open je mond langzaam. Welk deel van de schedel beweegt?",answer:"De onderkaak beweegt ten opzichte van de bovenkaak. De tanden in je onderkaak bewegen mee.",href:"/tools/anatomie/?structure=mandible"},
- {layer:"brain",focus:"Kleine hersenen",title:"Grote en kleine hersenen",question:"Draai je hoofd opzij. Waar liggen de kleinere hersenen ten opzichte van de grote?",answer:"De kleine hersenen liggen achter en onder de grote hersenen. Ze helpen bewegingen te coördineren."},
- {layer:"muscles",focus:"Kauwspier",title:"Spieren rond je kaak",question:"Open en sluit je mond. Kijk waar de kauwspieren liggen.",answer:"De kauwspieren helpen de onderkaak bewegen. Het model toont hun ligging, niet je werkelijke spierspanning."},
- {layer:"hands",focus:"Middenkootje",title:"Botten in je hand",question:"Houd je hand in beeld en buig één vinger. Waar zie je de gewrichten?",answer:"Vingerkootjes zijn via gewrichten verbonden. Je spieren en pezen laten je vingers bewegen."}
-],activate:item=>setPreset(item.layer,true,item.focus)});
+const rail=bindTabs();
+const HEAD_INFO={skull:'Schedel · Beschermt de hersenen; de onderkaak kan bewegen.',brain:'Hersenen · Verwerken informatie en sturen veel lichaamsfuncties aan.',muscles:'Gezichtsspieren · Maken gezichtsuitdrukkingen en kaakbewegingen mogelijk.',eyes:'Ogen · Vangen licht op en zetten dit om in zenuwsignalen.',outline:'Hoofdcontour · Geeft de buitenvorm van het referentiemodel weer.',hands:'Handbotten · Steunen de hand en vormen de gewrichten van de vingers. Handpositie wordt niet vastgehouden.'};
+function refreshFrozenInfo(){
+ const selected=LAYERS.filter(k=>S[k]);
+ showSelectionInfo({title:'Naam en functie',body:selected.map(k=>HEAD_INFO[k]).join('\n')||'Kies een anatomische laag.',href:selected.length===1&&selected[0]==='skull'?'/tools/anatomie/?structure=mandible':'/tools/anatomie/'});
+}
 syncUI();
 
 // ------------------------------ 3D scene ------------------------------
@@ -724,9 +719,10 @@ const schedule = (token, callback) => {
 };
 function controls(next) {
   mode = next;
+  if(next!=="frozen")rail.showFrozenInfo(false);
   const idle = next === "idle";
   $("intro").hidden = !idle;
-  $("start").disabled = !idle;
+  $("start").disabled = !idle && next !== "frozen";
   $("demo").disabled = !idle;
   $("stop").disabled = idle;
   $("freeze").disabled = !(next === "live" && head.found || next === "demo" && head.found);
@@ -881,9 +877,11 @@ $("freeze").onclick = () => {
   controls("frozen");
   setStatus("Alleen de modelpose is vastgehouden; je camera is uit.", "ok");
   frozenLoop(generation);
+  if(mode === "frozen"){refreshFrozenInfo();rail.showFrozenInfo(true);}
 };
 $("stop").onclick = $("stage-stop").onclick = () => { stop(); $("start").focus(); };
 $("start").onclick = async () => {
+  if (mode === "frozen") stop();
   if (mode !== "idle" || document.hidden) return;
   const token = ++generation;
   controls("loading");
