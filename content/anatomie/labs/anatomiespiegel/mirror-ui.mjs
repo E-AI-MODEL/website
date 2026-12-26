@@ -17,7 +17,7 @@ export function bindTabs(root=document){
   panes.forEach(p=>p.hidden=true);buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
   if(focus)buttons[active]?.focus({preventScroll:true});
  }
- function select(i){
+ function select(i,focusBack=true){
   if(!buttons[i]||buttons[i].hidden||buttons[i].disabled)return;
   active=i;setHidden(false);layout.dataset.collapsed='false';rootMenu.hidden=true;subhead.hidden=false;
   title.textContent=buttons[i].getAttribute('aria-label')||buttons[i].textContent;
@@ -25,7 +25,7 @@ export function bindTabs(root=document){
   panes.forEach((p,j)=>{p.hidden=i!==j;if(i===j){p.scrollTop=0;rail.querySelector('.rail-content').scrollTop=0;}});
   dial.style.setProperty('--dial-angle',rotation+'deg');dial.setAttribute('aria-label','Draai door menu: '+title.textContent);
   root.getElementById('status-details')?.removeAttribute('open');
-  back.focus({preventScroll:true});
+  if(focusBack)back.focus({preventScroll:true});
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
  back.addEventListener('click',()=>home());menu.addEventListener('click',()=>{setHidden(true);peek.focus({preventScroll:true});});
@@ -33,7 +33,7 @@ export function bindTabs(root=document){
  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(layout.dataset.menuHidden==='true'){setHidden(false);home(false);}else setHidden(true);});
  root.getElementById('stage-stop')?.addEventListener('click',()=>{setHidden(false);home(false);});
  root.getElementById('status-details')?.addEventListener('toggle',e=>{if(e.target.open)setHidden(false);});
- const turn=step=>{rotation+=step*120;let i=active;for(let n=0;n<buttons.length;n++){i=(i+step+buttons.length)%buttons.length;if(!buttons[i].hidden&&!buttons[i].disabled){buttons[i].click();break;}}};
+ const turn=step=>{rotation+=step*120;let i=active;for(let n=0;n<buttons.length;n++){i=(i+step+buttons.length)%buttons.length;if(!buttons[i].hidden&&!buttons[i].disabled){select(i,false);break;}}};
  let x=null,y=null,moved=false;
  dial.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;moved=false;dial.setPointerCapture?.(e.pointerId);});
  dial.addEventListener('pointermove',e=>{if(x===null)return;const dx=e.clientX-x,dy=e.clientY-y,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>=24){moved=true;turn(d>0?1:-1);x=e.clientX;y=e.clientY;}});

@@ -47,7 +47,10 @@ try {
     assert(await page.locator('#stage-stop').isVisible());
     // No learning submenu during the camera/demo phase, including via the dial.
     assert(await page.locator('#learn-tab').isHidden());
-    await page.locator('#menu-dial').click();assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');
+    await page.locator('#menu-dial').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');
+    await page.keyboard.press('ArrowLeft');assert.equal(await page.locator('[aria-controls="pane-layers"]').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');
     assert(await page.locator('#pane-learn').isHidden());
     assert.equal(await page.locator('#real').inputValue(),'1');assert.equal(await page.locator('#bright').inputValue(),'0.85');
     if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1);assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();}

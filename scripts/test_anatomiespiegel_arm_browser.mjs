@@ -92,7 +92,8 @@ try{
  assert(await page.locator('#learn-tab').isHidden());await page.locator('#freeze').click();
  assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
  assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert((await page.locator('#lesson-body').textContent()).includes('Ellepijp'));assert((await page.locator('#lesson-atlas').getAttribute('href')).endsWith('ulna-r'));
- await page.locator('#menu-dial').press('ArrowRight');await page.locator('#menu-dial').press('ArrowLeft');assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert(await page.locator('#lesson-body').isVisible());
+ await page.locator('#menu-dial').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');
+ await page.keyboard.press('ArrowLeft');assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert(await page.locator('#lesson-body').isVisible());
  await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
  console.log('Preregistered public still through real VIDEO mode: positive overlay; released tracks.');
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
