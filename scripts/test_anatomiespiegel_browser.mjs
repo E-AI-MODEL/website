@@ -28,7 +28,9 @@ try {
       navigator.mediaDevices.getUserMedia=async constraints=>{window.cameraRequests++;window.cameraConstraints=constraints;if(window.denyTestCamera)throw new DOMException('Denied test','NotAllowedError');const stream=await original(constraints);window.cameraTracks.push(...stream.getTracks());return stream;};
     });
     await page.goto(base+path);
-    const openPane=async(id)=>{const b=page.locator(id);if(await b.getAttribute('aria-pressed')==='true'&&await page.locator('.lab-layout').getAttribute('data-collapsed')==='false')return;if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await page.locator('#rail-back').isVisible())await page.locator('#rail-back').click();await b.click();};
+    const openPane=async(id)=>{const b=page.locator(id);if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await b.getAttribute('aria-pressed')!=='true')await b.click();};
+    const choose=async(key)=>page.locator('.glass-wheel').getByRole('button',{name:key,exact:true}).click();
+    const inBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.glass-wheel button:not([hidden]),.glass-wheel a:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
     const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
     assert(await page.locator('#start').evaluate(e=>!!e.closest('.tool-rail')));
     assert.equal(await page.locator('.tool-rail').count(),1);
@@ -47,22 +49,19 @@ try {
     assert(await page.locator('#stage-stop').isVisible());
     // No learning submenu during the camera/demo phase, including via the dial.
     assert(await page.locator('#learn-tab').isHidden());
-    await page.locator('#menu-dial').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');
-    await page.keyboard.press('ArrowLeft');assert.equal(await page.locator('[aria-controls="pane-layers"]').getAttribute('aria-pressed'),'true');
-    await page.keyboard.press('ArrowRight');assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');
+    await page.locator('#menu-dial').click();assert.equal(await page.locator('#menu-dial').getAttribute('aria-pressed'),'true');assert(await inBounds());await choose('Schaal');assert(await page.locator('.glass-precision').isVisible());assert.equal(await page.locator('.glass-precision').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');const previous=Number(await page.locator('#fs').inputValue());const slider=page.getByRole('slider',{name:'Schaal'});await slider.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert(await slider.evaluate(e=>document.activeElement===e));assert(Number(await page.locator('#fs').inputValue())>previous);await page.getByRole('button',{name:'Schaal verhogen'}).click();await page.locator('.glass-reset').click();assert.equal(Number(await page.locator('#fs').inputValue()),1);
     assert(await page.locator('#pane-learn').isHidden());
     assert.equal(await page.locator('#real').inputValue(),'1');assert.equal(await page.locator('#bright').inputValue(),'0.85');
-    if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1);assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();}
-    await openPane('[aria-controls="pane-layers"]');await page.locator('[data-preset="brain"]').click();
+    if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1);assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#menu-peek img[src="/assets/eai-logo.svg"]').isVisible());assert(await page.locator('#stage-stop').isHidden());await page.locator('#menu-peek').click();assert(await page.locator('#stage-stop').isVisible());}
+    await openPane('[aria-controls="pane-layers"]');await choose('Schedel');await choose('Hersenen');assert(await inBounds());
     assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
     await page.locator('#freeze').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Modelpose'));
     assert.equal(await page.evaluate(()=>!!document.querySelector('video').srcObject),false);
     assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('Hersenen'));
     assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
-    const pane=await page.locator('#pane-learn').boundingBox(),rail=await page.locator('.tool-rail').boundingBox();assert(pane&&rail&&pane.x>=rail.x&&pane.x+pane.width<=rail.x+rail.width+1&&pane.y>=rail.y&&pane.y+pane.height<=rail.y+rail.height+1,'Info must be inside the single rail, not a popup');
-    await page.locator('#rail-back').click();assert(await page.locator('#learn-tab').isVisible());await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');assert(await page.locator('#L_brain').isChecked());
+    assert(await page.locator('#pane-learn').evaluate(e=>e.closest('.tool-rail')&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'));assert(await inBounds());
+    await page.keyboard.press('Escape');assert(await page.locator('#learn-tab').isVisible());await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');assert(await page.locator('#L_brain').isChecked());
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
     await page.locator('#stage-stop').click();
     assert(await page.locator('#start').isVisible());assert(await page.locator('#learn-tab').isHidden());
@@ -80,7 +79,7 @@ try {
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
     if(kind==='chromium'&&width===320){
-      await page.locator('#demo').click();await page.waitForFunction(()=>!document.querySelector('#freeze').disabled,null,{timeout:35000});await openPane('[aria-controls="pane-layers"]');await page.locator('[data-preset="skull"]').click();await page.locator('#freeze').click();await page.locator('#lesson-atlas').click();
+      await page.locator('#demo').click();await page.waitForFunction(()=>!document.querySelector('#freeze').disabled,null,{timeout:35000});await openPane('[aria-controls="pane-layers"]');if(await page.locator('#L_brain').isChecked())await choose('Hersenen');if(!await page.locator('#L_skull').isChecked())await choose('Schedel');await page.locator('#freeze').click();await page.locator('#lesson-atlas').click();
       await page.waitForURL(base+'/tools/anatomie/?structure=mandible');
       await page.waitForFunction(()=>window.__EAI_ANATOMY_UI_READY===true,null,{timeout:60000});
       await page.waitForFunction(()=>document.querySelector('.callout-layer.is-visible .callout')?.textContent.toLowerCase().includes('onderkaak'),null,{timeout:20000});

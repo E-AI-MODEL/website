@@ -7,3 +7,12 @@ assert(b[0].y<0&&b[1].y>1);
 const same=normalizeCover([{x:.1,y:.6,z:.02}],640,480,640,480);assert(Math.abs(same[0].x-.1)<1e-10);
 assert.equal(normalizeCover(null,0,0,0,0),null);
 console.log('PASS camera cover projection preserves centre, crop and depth scale on both orientations');
+const {wheelPositions}=await import('../../content/anatomie/labs/anatomiespiegel/mirror-ui.mjs');
+for(const [w,h] of [[320,568],[390,844],[780,390],[1280,800]])for(let n=1;n<=6;n++){
+ for(const y of [65,h/2,h-65]){
+  const points=wheelPositions(n,w-38,y,w,h);
+  assert(points.every(p=>p.x>=27&&p.x<=w-27&&p.y>=27&&p.y<=h-27));
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)assert(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)>=44);
+ }
+}
+console.log('PASS: wheel hit targets remain separated within phone, rotated phone and desktop viewports');

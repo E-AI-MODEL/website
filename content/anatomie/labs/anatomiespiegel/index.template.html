@@ -719,6 +719,7 @@ const schedule = (token, callback) => {
 };
 function controls(next) {
   mode = next;
+  document.querySelector(".lab-layout").dataset.cameraMode=next;
   if(next!=="frozen")rail.showFrozenInfo(false);
   const idle = next === "idle";
   $("intro").hidden = !idle;

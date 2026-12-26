@@ -16,7 +16,7 @@ const status=t=>{$('status').textContent=t;$('label').textContent=t;const d=$('s
 const current=t=>t===generation&&!document.hidden;
 const close=t=>{try{t?.close()}catch{}};
 const release=s=>s?.getTracks().forEach(t=>t.stop());
-function buttons(next){mode=next;const idle=next==='idle';$('start').disabled=!idle&&next!=='frozen';$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;$('modebadge').hidden=next!=='frozen';$('arm-intro').hidden=!idle;$('side').disabled=next==='frozen';$('freeze').disabled=true;if(next!=='frozen')rail.showFrozenInfo(false);}
+function buttons(next){mode=next;document.querySelector('.lab-layout').dataset.cameraMode=next;const idle=next==='idle';$('start').disabled=!idle&&next!=='frozen';$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;$('modebadge').hidden=next!=='frozen';$('arm-intro').hidden=!idle;$('side').disabled=next==='frozen';$('freeze').disabled=true;if(next!=='frozen')rail.showFrozenInfo(false);}
 function blank(){lastRendered=null;$('freeze').disabled=true;for(const m of meshes)m.mesh.visible=false;for(const m of handMeshes)m.mesh.visible=false;stage.dataset.handMode='';stage.dataset.handSide='';stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';stage.dataset.depthMode='';renderer?.clear();}
 function stop(text='Camera uit. Kies een nieuwe proef.'){generation++;clearTimeout(startupTimer);cancelAnimationFrame(raf);raf=0;release(stream);stream=null;video.pause();video.srcObject=null;video.hidden=true;close(tracker);close(handTracker);tracker=handTracker=null;lastTime=-1;frozenPose=null;blank();buttons('idle');status(text);}
 // Soft layers use a bounded, approximate elbow blend. This is visualization,
