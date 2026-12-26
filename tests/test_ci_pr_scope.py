@@ -18,6 +18,59 @@ class CiPrScopeTests(unittest.TestCase):
     def test_anatomy_change_runs_anatomy(self):
         self.assertEqual(affected_suites(["scripts/build_anatomie.py"]), {"anatomy", "heart"})
 
+    def test_anatomiespiegel_release_468_is_scoped(self):
+        # The exact independent feature diff of PR #468 (25 paths) previously
+        # triggered every suite because nine camera-only paths were unknown.
+        paths = [
+            'content/anatomie/atlas-links.css',
+            'content/anatomie/labs/anatomiespiegel/NOTICE.md',
+            'content/anatomie/labs/anatomiespiegel/arm-registration.mjs',
+            'content/anatomie/labs/anatomiespiegel/arm.html',
+            'content/anatomie/labs/anatomiespiegel/arm.mjs',
+            'content/anatomie/labs/anatomiespiegel/hand-registration.mjs',
+            'content/anatomie/labs/anatomiespiegel/head-registration.mjs',
+            'content/anatomie/labs/anatomiespiegel/index.template.html',
+            'content/anatomie/labs/anatomiespiegel/mirror-ui.css',
+            'content/anatomie/labs/anatomiespiegel/mirror-ui.mjs',
+            'scripts/anatomie_shell.py',
+            'scripts/anatomiespiegel_arm/extract_hand.py',
+            'scripts/anatomiespiegel_arm/fixtures/NOTICE.md',
+            'scripts/anatomiespiegel_arm/fixtures/head-pose-fixture.jpg',
+            'scripts/anatomiespiegel_arm/fixtures/wave-hand.jpg',
+            'scripts/anatomiespiegel_arm/fixtures/wave-upper.jpg',
+            'scripts/anatomiespiegel_arm/test-hand-registration.mjs',
+            'scripts/anatomiespiegel_arm/test-mirror-ui.mjs',
+            'scripts/build_anatomiespiegel.py',
+            'scripts/build_anatomiespiegel_arm.py',
+            'scripts/test_anatomiespiegel_arm_browser.mjs',
+            'scripts/test_anatomiespiegel_browser.mjs',
+            'tests/test_anatomie_publish.py',
+            'tools/anatomie/atlas-links.css',
+            'tools/anatomie/index.html',
+        ]
+        selected = affected_suites(paths)
+        self.assertEqual(selected, {"anatomy", "heart"})
+        jobs = job_selection(selected)
+        self.assertTrue(jobs["anatomy-webkit"])
+        self.assertFalse(jobs["leeuw-console"])
+        self.assertFalse(jobs["astronomy-validation"])
+        self.assertFalse(jobs["audit-archive"])
+
+    def test_anatomiespiegel_scope_keeps_fail_open_for_shared_or_unknown(self):
+        self.assertEqual(affected_suites([
+            "scripts/anatomiespiegel_arm/fixtures/new-pose.jpg",
+            "scripts/build_anatomiespiegel.py",
+            "scripts/build_anatomiespiegel_arm.py",
+        ]), {"anatomy"})
+        self.assertEqual(affected_suites([
+            "scripts/anatomiespiegel_arm/test-new-pose.mjs",
+            "assets/site-ui.css",
+        ]), set(SUITES))
+        self.assertEqual(affected_suites([
+            "scripts/anatomiespiegel_arm/test-new-pose.mjs",
+            "scripts/new-unregistered-shared-module.py",
+        ]), set(SUITES))
+
     def test_combined_changes_union(self):
         self.assertEqual(affected_suites(["leif/index.html", "tools/eaigame/index.html"]), {"leif", "eaigame"})
 
@@ -196,3 +249,4 @@ class TrustedMainScopeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
