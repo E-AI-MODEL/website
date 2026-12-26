@@ -1,0 +1,749 @@
+{
+  "scanned": "2026-12-26",
+  "window_start": "2026-12-19",
+  "review_required": true,
+  "items": [
+    {
+      "id": "doi:10.33711/yyuefd.2082955",
+      "title": "University Students’ Views on and Use of ChatGPT: A PLS-SEM Analysis of Perceived Personalized Learning",
+      "authors": [
+        "Eylem Kılıç"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.33711/yyuefd.2082955",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1145/3877613",
+      "title": "Generative AI in Undergraduate Introductory Programming Education: Scaffolding approaches and impacts",
+      "authors": [
+        "Xing Fang"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.1145/3877613",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.62823/ijemmasss/8.4(i).9749",
+      "title": "From Technology Acceptance to Learning Satisfaction: The Mediating Role of ChatGPT use among University Students in Afghanistan",
+      "authors": [
+        "Salimullah Niazi",
+        "Kapil Sharma"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.62823/ijemmasss/8.4(i).9749",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.58304/tc.261201",
+      "title": "When Digital Natives Disengage: ChatGPT-Assisted Learning, Behavioral Engagement, and English Test Performance in a Taiwanese Junior College",
+      "authors": [
+        "Hsuan-Yau Tony Lai"
+      ],
+      "date": "2026-12-25",
+      "source_url": "https://doi.org/10.58304/tc.261201",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.66397/260607.20261225",
+      "title": "Undergraduate Students' Learning Satisfaction with ChatGPT Usage in Universities in Kwara State, Nigeria",
+      "authors": [
+        "M. B. Ibrahim",
+        "M. I. Abdulsalam",
+        "N. A. Garba"
+      ],
+      "date": "2026-12-25",
+      "source_url": "https://doi.org/10.66397/260607.20261225",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.36312/44749h29",
+      "title": "Integrating PhET Simulations and ChatGPT within the 7E Learning Cycle: An Exploratory Comparison of Wave-Concept Test Performance in Two Secondary Classrooms",
+      "authors": [
+        "Umar Al Haris",
+        "Syifa’ul Gummah",
+        "Laureano Leonel Sabatier"
+      ],
+      "date": "2026-12-25",
+      "source_url": "https://doi.org/10.36312/44749h29",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.65739/archipel.v2i4.118",
+      "title": "Integrating Generative AI in Education: A Systematic Review of Opportunities and Challenges",
+      "authors": [
+        "Gayuk Zulaika",
+        "I Gusti Kade Birawan",
+        "Agnes Widyaningrum"
+      ],
+      "date": "2026-12-25",
+      "source_url": "https://doi.org/10.65739/archipel.v2i4.118",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.35564/jmbe.2026.0024",
+      "title": "Rethinking formative assessment in the age of generative AI: One minute AI prompt framework",
+      "authors": [
+        "Antonio Chamorro-Mera",
+        "Francisco Javier Miranda",
+        "María Manuela Palacios-González"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://doi.org/10.35564/jmbe.2026.0024",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.2016954",
+      "title": "Generative AI tutoring design, lexically defined message sequences, and unaided mathematics performance: a secondary analysis of open classroom data",
+      "authors": [
+        "Weixin Zhu",
+        "Yang Zhang"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://doi.org/10.3389/fpsyg.2026.2016954",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.41384",
+      "title": "Evaluating LLMs on Formal Models Coursework",
+      "authors": [
+        "Simone Heisinger",
+        "Katharina Blaimschein"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://arxiv.org/abs/2612.41384v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.40831",
+      "title": "Designing Interfaces for GenAI in Education: A Systematic Survey of Interactive Systems in HCI and AIED Research",
+      "authors": [
+        "Sizhe Cheng",
+        "Black Sun",
+        "Fengyan Lin",
+        "Zhilan Zhou",
+        "Yong Wang"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://arxiv.org/abs/2612.40831v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.11648/j.si.20261406.28",
+      "title": "Designing Generative AI Feedback for Junior High School Mathematics to Support Self-Efficacy Calibration: \nA Framework and an Example of Linear Equations",
+      "authors": [
+        "Yan Gangtao",
+        "Yue Chenyu",
+        "Yang Xiaopeng"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://doi.org/10.11648/j.si.20261406.28",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.41344",
+      "title": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+      "authors": [
+        "Tyler Morris",
+        "Carter Whitworth",
+        "Jennifer Martindale-Adams",
+        "Linda O. Nichols",
+        "Sharon Bowland",
+        "Yunhe Feng"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://arxiv.org/abs/2612.41344v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3791/74578",
+      "title": "Comparative Evaluation of Five Large Language Models for Heimlich Maneuver Education: Readability, Quality, and Educational Content Quality",
+      "authors": [
+        "Guosen Yan",
+        "Yanqing Gong",
+        "Zijie An",
+        "Liumei Mo",
+        "Zhenhao Liu"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://doi.org/10.3791/74578",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.58421/misro.v5i4.2093",
+      "title": "Changes in Grade V Students' Mathematics Learning Interest After Using Generative AI-Assisted Learning Videos",
+      "authors": [
+        "Aqmarina Awanis",
+        "Andes Safarandes Asmara",
+        "Ayu Fitri"
+      ],
+      "date": "2026-12-24",
+      "source_url": "https://doi.org/10.58421/misro.v5i4.2093",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.2196/109176",
+      "title": "Validation of a Socratic AI Tutor for Oncology Education Using a Synthetic Multi–Large Language Model Panel: Predeployment Interrater Reliability Study",
+      "authors": [
+        "Claudia Vaz de Melo Sette",
+        "Luiz Vinicius de Alcantara Sousa",
+        "Auro del Giglio",
+        "Daniel de Iracema Gomes Cubero"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.2196/109176",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.15294/dp.v21i2.63401",
+      "title": "Use And Acceptance of ChatGPT in Economics Learning in High School Students: UTAUT Approach",
+      "authors": [
+        "Aulia Riska Maharani",
+        "Riza Yonisa Kurniawan",
+        "Jun Surjanti",
+        "Retno Mustika Dewi"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.15294/dp.v21i2.63401",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.39115",
+      "title": "Judging the Work and the Measure: How Capstone Project Teams Reason with Productivity Data",
+      "authors": [
+        "Vinicius Feitosa Gonçalves",
+        "Lourdes Oshiro Igarashi",
+        "Guilherme Facco Silva",
+        "João Pedro Teixeira dos Santos",
+        "Patrícia Gomes Fernandes Matsubara"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://arxiv.org/abs/2612.39115v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.56278/asten.v10i2.4251",
+      "title": "Integrating Generative AI in Indian Teacher Education: From Prompt to Practice",
+      "authors": [
+        "Sanskriti Rawat",
+        "Robert Linton Tavis Ashton-Bell"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.56278/asten.v10i2.4251",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3389/feduc.2026.2011045",
+      "title": "How large language models affect higher education classroom interaction quality: driving factors and underlying mechanisms",
+      "authors": [
+        "Jiajun Hou",
+        "Hongju Lu"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.3389/feduc.2026.2011045",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.4324/9781003689706-12",
+      "title": "Harnessing generative AI for higher education",
+      "authors": [
+        "Leonard W.T. Ng"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.4324/9781003689706-12",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.21203/rs.3.rs-11757903/v1",
+      "title": "Evaluating large language models for lumbar disc herniation education: question types, phrasing and patient-centeredness",
+      "authors": [
+        "Mengyuan Liu",
+        "Jiawen Guo",
+        "Yingjie Qiao",
+        "Huadong Li"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.21203/rs.3.rs-11757903/v1",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3389/feduc.2026.2094824",
+      "title": "Correction: From AI assistance to pedagogical reflection: a rubric-mediated model for generative AI in teacher education",
+      "authors": [
+        "Naiara Bilbao-Quintana",
+        "Eneko Tejada Garitano",
+        "Ainara Romero Andonegui",
+        "Arantzazu López de la Serna"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.3389/feduc.2026.2094824",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.52911/itall.2076856",
+      "title": "ChatGPT-based Piano Performance Evaluation: Examination of Student Performances and ChatGPT’s Feedback",
+      "authors": [
+        "Özlem Kılınçer",
+        "Şeyhmus Aydoğdu"
+      ],
+      "date": "2026-12-23",
+      "source_url": "https://doi.org/10.52911/itall.2076856",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1108/jarhe-08-2026-1905",
+      "title": "Understanding role-based acceptance of generative AI in Korean higher education: implications for institutional AI support",
+      "authors": [
+        "Kuksun Seo",
+        "Hyejin An"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.1108/jarhe-08-2026-1905",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1177/01626434261519169",
+      "title": "The Effectiveness of ChatGPT-Supported Mentorship in Improving IEP Goal Quality and Attitudes Toward Using ChatGPT Among Preservice Special Education Teachers",
+      "authors": [
+        "Hatem Alkhamra",
+        "Sana M. N. Abu Dahab",
+        "Bassam AlAbdallat",
+        "Mohammad AL Jabery"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.1177/01626434261519169",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.36904",
+      "title": "HikmaProf: Design and Evaluation of an Integrated Generative AI Framework for Automated Multimodal Educational Content Generation",
+      "authors": [
+        "Ahmed Sheikh",
+        "Hima Umayya",
+        "Ahmed El-Naggar",
+        "Zain Ul Abideen Tariq",
+        "Farhan Chak",
+        " Mowafahouseh"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://arxiv.org/abs/2612.36904v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.21203/rs.3.rs-11872218/v1",
+      "title": "Critical AI Literacy and Reasoned Reliance on Generative AI among Millennial Postgraduate Students",
+      "authors": [
+        "Victor Novianto",
+        "Agus Rustamana",
+        "Manzoor Ahmad",
+        "Abdulnassir Yassin",
+        "Jajang Hendrawan"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.21203/rs.3.rs-11872218/v1",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.57260/csdj.2027.284243",
+      "title": "Cognitive Flexibility and Metacognitive Regulation in the Use Generative AI Tools for Solving Mathematics Word Problems among Pre-Service Teachers",
+      "authors": [
+        "Nora V. Marasigan",
+        "Edward C. Barcebal",
+        "Beverly R. Carolino",
+        "Rainier A. Villafuerte",
+        "Cris Jay B. Villapando"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.57260/csdj.2027.284243",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3138/lst-2025-0017",
+      "title": "ChatGPT-Enhanced Dynamic Assessment of L2 Argumentative Writing",
+      "authors": [
+        "Lu Yu",
+        "Xiaozheng Dai",
+        "Jingyuan Zhuang",
+        "Matthew E. Poehner",
+        "Xiaofei Lu"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.3138/lst-2025-0017",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3991/ijep.v16i8.62265",
+      "title": "Automated Rubric-Based Grading with Large Language Models in Engineering Education",
+      "authors": [
+        "Viet-Tien Nguyen",
+        "Chi-Cong Phan",
+        "Thi-My-Duyen Tran",
+        "Van-Nhuan Le",
+        "Dinh-Minh Vu"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.3991/ijep.v16i8.62265",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1080/2331186x.2026.2781052",
+      "title": "Adaptive generative AI tutoring in programming education: a cognitive apprenticeship approach",
+      "authors": [
+        "Savanid Vatanasakdakul",
+        "Lujain Al Mansoori",
+        "Chadi Aoun",
+        "Faiq Defiandry"
+      ],
+      "date": "2026-12-22",
+      "source_url": "https://doi.org/10.1080/2331186x.2026.2781052",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.34010",
+      "title": "YatCC-AI: LLM Empowered Computer Education Platform and Practice",
+      "authors": [
+        "Kan Wu",
+        "Haoquan Chen",
+        "Jinkai Zheng",
+        "Yipeng Ouyang",
+        "Qitong Lin",
+        "Zhixin Zhu"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://arxiv.org/abs/2612.34010v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.34103",
+      "title": "Thinking More, Fixing Less? Experiences from Using SocratesLLM in SE Education",
+      "authors": [
+        "Samuel Ferino",
+        "Rashina Hoda",
+        "Chetan Arora",
+        "John Grundy",
+        "Christoph Treude",
+        "Hashini Gunatilake"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://arxiv.org/abs/2612.34103v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.31458/iejes.1854569",
+      "title": "Mathematics Education in Digital Transformation: The Use of Generative Artificial Intelligence Tools by Mathematics Teachers",
+      "authors": [
+        "Sevinç Taş",
+        "Emre Ev Çimen"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.31458/iejes.1854569",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.5755/j01.sal.1.49.45126",
+      "title": "Large language models in translator education. Designing pedagogical tasks to develop translation competence",
+      "authors": [
+        "Małgorzata Kodura"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.5755/j01.sal.1.49.45126",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.5755/j01.sal.49.1.45126",
+      "title": "Large language models in translator education. Designing pedagogical tasks to develop translation competence",
+      "authors": [
+        "Małgorzata Kodura"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.5755/j01.sal.49.1.45126",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1080/08941939.2026.2776692",
+      "title": "Large Language Models for Perioperative Anal Fistula Education: A CHART-Guided Evaluation of Safety, Information Quality, and Stability",
+      "authors": [
+        "Xizhe Du",
+        "Yingru Zhuang",
+        "Shaopeng Huang",
+        "Shuting Pan",
+        "Xia Xiao",
+        "Boyang Cai"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.1080/08941939.2026.2776692",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.34283",
+      "title": "KMAP-E: A Knowledge-Graph Controlled LLM Peer Learning System with Evidence Traces",
+      "authors": [
+        "Kosei Nakazono",
+        "Qiang Ma"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://arxiv.org/abs/2612.34283v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.54103/2037-3597/34296",
+      "title": "IL FEEDBACK IMMEDIATO DI CHATGPT NELLA DIDATTICA DELLA TRADUZIONE SPECIALIZZATA: UNO STUDIO DI CASO",
+      "authors": [
+        "Marta Kaliska"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.54103/2037-3597/34296",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.38124/ijisrt/26dec742",
+      "title": "Generative AI Readiness and Assessment-Design Quality on Instructional Productivity of Teachers",
+      "authors": [
+        "Charmie S. Gardones",
+        "James L. Paglinawan"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.38124/ijisrt/26dec742",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.2196/preprints.120146",
+      "title": "Evaluating large language models for lumbar disc herniation education: question types, phrasing and patient-centeredness (Preprint)",
+      "authors": [
+        "Mengyuan Liu",
+        "Jiawen Guo",
+        "Shenglai Ma",
+        "Yingjie Qiao",
+        "Huadong Li"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.2196/preprints.120146",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1080/00220671.2026.2779787",
+      "title": "ChatGPT-assisted EFL writing: Effects on mindsets, creativity, and self-competence",
+      "authors": [
+        "Linlin Zheng",
+        "Xinpei Zhang",
+        "Mingyue Wang"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.1080/00220671.2026.2779787",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1080/09588221.2026.2779046",
+      "title": "Calibrating reliance on ChatGPT-mediated written corrective feedback: evidence from individual and dyadic processing in a Jordanian EFL writing classroom",
+      "authors": [
+        "Hesham Aldamen",
+        "Khuloud Aldamen",
+        "Mohamad Almashour",
+        "Marwan Jarrah"
+      ],
+      "date": "2026-12-21",
+      "source_url": "https://doi.org/10.1080/09588221.2026.2779046",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.31891/2079-1372-2026-122-4-54-64",
+      "title": "Verification of large language model agents in materials science",
+      "authors": [
+        "O.V. Penkov"
+      ],
+      "date": "2026-12-20",
+      "source_url": "https://doi.org/10.31891/2079-1372-2026-122-4-54-64",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.21203/rs.3.rs-11605411/v1",
+      "title": "Large Language Models for Patient Education of Dry Eye Disease After Cataract Surgery: a comparative study",
+      "authors": [
+        "Chang Xiao",
+        "Qing He",
+        "Junling Li",
+        "Zhenfeng Guo",
+        "Baoshuang Zhu",
+        "Xianyi Meng"
+      ],
+      "date": "2026-12-20",
+      "source_url": "https://doi.org/10.21203/rs.3.rs-11605411/v1",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.33163",
+      "title": "Continuous Syndrome Forensics for Proactive Image Manipulation Localization and Reconstruction",
+      "authors": [
+        "Haonan An",
+        "Yihang Tao",
+        "Yebin Zheng",
+        "Zihan Fang",
+        "Guang Hua",
+        "Hangcheng Cao"
+      ],
+      "date": "2026-12-20",
+      "source_url": "https://arxiv.org/abs/2612.33163v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.33296",
+      "title": "Ambiguity as Interface: Deferring Commitment in Generative Authoring",
+      "authors": [
+        "Kyung Hoon Hyun",
+        "Haeyoung Kim",
+        "Seung Won Lee",
+        "Byungsoo Kim",
+        "Semin Jin",
+        "Jiin Choi"
+      ],
+      "date": "2026-12-20",
+      "source_url": "https://arxiv.org/abs/2612.33296v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.32431",
+      "title": "When AI Writes the Code: Rethinking the Software Engineering Curriculum",
+      "authors": [
+        "Daniel Russo"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://arxiv.org/abs/2612.32431v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.63810/8dpk0544",
+      "title": "The Role of ChatGPT in EFL Classes in Afghanistan: An Empirical Investigation of Student Perceptions, Usage Patterns, and Language Learning Impacts",
+      "authors": [
+        "Mirza Mohammad Borhan"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://doi.org/10.63810/8dpk0544",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1142/s0218194026440018",
+      "title": "RC-EdgeDistill: LLM-Supervised Redaction-Consistent Learning for Hospital Feedback at the Edge",
+      "authors": [
+        "Jun Wang",
+        "Xiulai Wang",
+        "Yutao Zhang",
+        "Airong Yu"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://doi.org/10.1142/s0218194026440018",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1177/15236803261503853",
+      "title": "Policy Analysis and AI: Exploring the Possibilities and Perils of Integrating Generative AI in Classroom Learning",
+      "authors": [
+        "Grant H. Blume",
+        "Erica Barnhart",
+        "Emily Keller"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://doi.org/10.1177/15236803261503853",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.32562",
+      "title": "Framing substitution and proxy confidence: a qualitative study of medical students' LLM use during clerkships",
+      "authors": [
+        "Eric P. Mason",
+        "Arpit Mathur",
+        "Truanne Chen",
+        "Ethan Wu",
+        "Venkatesh Sivaraman",
+        "Katelyn Morrison"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://arxiv.org/abs/2612.32562v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.29313/masagi.v3i2.11835",
+      "title": "ChatGPT Utilization and Religious Character Values among Vocational Students",
+      "authors": [
+        "Desfita Irmayanti",
+        "Zahro Wafiqoh Khomsah",
+        "Salsabila Mustopa",
+        "Tryana Hafilda Dewi",
+        "Agusthin Lismalyani Mawar Syahputri"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://doi.org/10.29313/masagi.v3i2.11835",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.3390/info17121312",
+      "title": "AI Edu Virtual Laboratories for Traceable Generative AI Content Authoring and Rule-Based Teacher Support",
+      "authors": [
+        "Ainur Yeltay",
+        "Aliya Kintonova",
+        "Kamil Dutbayev",
+        "Amina Abdashim",
+        "Aigerim Kismanova",
+        "Nurdaulet Beketov"
+      ],
+      "date": "2026-12-19",
+      "source_url": "https://doi.org/10.3390/info17121312",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    }
+  ],
+  "source_errors": []
+}
