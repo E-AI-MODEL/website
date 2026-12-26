@@ -29,9 +29,9 @@ export function registerHand({hands,fit,mirrored=false,arm=null,observedWrist=nu
       .filter(h=>h.d<=Math.max(12,.4*h.palm)).sort((a,b)=>a.d-b.d);
     if(!candidates.length||candidates[1]&&candidates[1].d-candidates[0].d<Math.max(8,.15*candidates[0].palm))return null;
     picked=candidates[0];
-    // The pinned hand model's inverted raw handedness is normalized by its
-    // caller (same convention as the existing X-Ray Mirror). Do not let a
-    // contradictory label flip the palm on the arm already tracked.
+    // The pinned Tasks model's handedness is checked with a known right-hand
+    // prerecorded photo. Display mirroring does not change anatomical side.
+    // Reject a contradictory label rather than flip the palm on the tracked arm.
     if(picked.right!==(arm.side==='r'))return null;
     if(otherWrist){
       const otherDistance=Math.hypot(picked.points[0][0]-otherWrist[0],picked.points[0][1]-otherWrist[1]);

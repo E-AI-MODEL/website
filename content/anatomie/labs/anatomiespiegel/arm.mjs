@@ -106,7 +106,7 @@ function live(token){
       if(people>1){previous=null;blank();report('Meerdere personen in beeld; houd één persoon in beeld.');next(token,tick);return;}
       let hands=[];
       if(sharedFrame){
-       try{const hr=handTracker.detectForVideo(input,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)&&hd[i][0].score>=.65?hd[i][0].categoryName==='Left':null}));}
+       try{const hr=handTracker.detectForVideo(input,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)&&hd[i][0].score>=.65?hd[i][0].categoryName==='Right':null}));}
        catch{close(handTracker);handTracker=null;}}
       const view=coverTransform(video.videoWidth,video.videoHeight,stage.clientWidth,stage.clientHeight);
       const handOnly=()=>{const hand=registerHand({hands,fit:view,mirrored});return hand&&render({valid:true,side,depthMode:'hand-only',segments:{},hand});};
