@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import time
+import urllib.error
 import urllib.request
 
 SOURCE = Path(__file__).resolve().parents[1] / 'content/anatomie/labs/anatomiespiegel'
@@ -16,8 +18,17 @@ def locked_bytes(asset, cache=None):
     if cache is not None:
         raw = (cache / asset['path']).read_bytes()
     else:
-        with urllib.request.urlopen(asset['url'], timeout=60) as response:
-            raw = response.read(asset['bytes'] + 1)
+        # A short outage of a public host must not fail a release; the hash below
+        # still decides whether the bytes are the pinned ones.
+        for wait in (3, 8, 20, 45, None):
+            try:
+                with urllib.request.urlopen(asset['url'], timeout=60) as response:
+                    raw = response.read(asset['bytes'] + 1)
+                break
+            except (urllib.error.URLError, TimeoutError) as error:
+                if wait is None or getattr(error, 'code', 503) not in (429, 500, 502, 503, 504):
+                    raise
+                time.sleep(wait)
     if len(raw) != asset['bytes'] or hashlib.sha256(raw).hexdigest() != asset['sha256']:
         raise ValueError(f"Pinned anatomy asset mismatch: {asset['path']}")
     return raw

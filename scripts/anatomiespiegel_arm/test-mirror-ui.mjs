@@ -33,6 +33,9 @@ for(const [w,h] of [[1280,720],[720,1280],[390,844]]){
  assert(Math.abs(native.sx/native.sy-1280/720*h/w)<1e-10);
  assert(Math.abs(native.sx*w/1280-native.sy*h/720)<1e-10,'One physical pixel scale after cover');
 }
+const {sameHead}=await import('../../content/anatomie/labs/anatomiespiegel/head-registration.mjs');
+const whole=[];whole[1]={x:.5,y:.5};whole[234]={x:.45,y:.5};whole[454]={x:.55,y:.5};whole[10]={x:.5,y:.4};whole[152]={x:.5,y:.62};
+assert(sameHead(whole,[{x:.52,y:.51}],1280,720),'A turned head keeps its own body');assert(!sameHead(whole,[{x:.8,y:.5}],1280,720),'A neighbour is not this person');assert(!sameHead(whole,[],1280,720));
 assert.equal(associateHeadPose(null,[],640,480).state,'unavailable');
 assert.equal(cameraCoverProjection(0,720,640,480),null);
 assert(headPoseDue(500,0,20));assert(!headPoseDue(200,0,20));assert(!headPoseDue(500,0,80));
@@ -46,6 +49,7 @@ const skin=(chin,angle)=>{const y=-8.28-chin-.8408,z=4.2+3.8002;return [0,y*Math
 for(const roll of [0,.5,-1.2])for(const pitch of [0,.3,-.3])for(const chin of [0,1.39,2.4]){
  const project=camera(20,roll,pitch);
  near(R.chinLength(project,project(skin(chin,0)),20),chin,1e-6,'Chin length must be recovered in any roll');
+ for(const angle of [.03,.07])near(R.chinLength(project,project(skin(chin,angle)),20,angle),chin,1e-6,'A slightly open mouth must not lengthen the chin');
  for(const angle of [0,.12,.3])near(R.jawAngle(project,project(skin(chin,angle)),chin),angle,.03,'Hinge must bring the chin onto the tracked chin');
 }
 near(R.chinLength(camera(),camera()([0,-9.4,4.26]),20),R.CHIN_DEFAULT,.01,'The canonical chin gives the default length');
@@ -65,3 +69,16 @@ near(R.widthFromEars(camera(),[300-8.42*1.035*20*1.1,300],[300+8.42*1.035*20*1.1
 assert(R.crownFromChin(1.39)<0&&R.crownFromChin(3)<=1.4);
 assert(Object.keys(R.FACE_ANCHORS).length>=40);
 console.log('PASS chin, hinge, crown, ear width and eye lock recover known shapes');
+
+const {readFileSync}=await import('node:fs');
+const source=readFileSync(new URL('../../content/anatomie/labs/anatomiespiegel/body.mjs',import.meta.url),'utf8');
+const pure=[/export const POINTS=.*;/,/export function shareWrist[\s\S]*?\n}/,/export function adjusted[\s\S]*?\n}/].map(p=>source.match(p)[0]).join('\n');
+const {shareWrist,adjusted}=await import('data:text/javascript,'+encodeURIComponent(pure));
+const body=[];body[16]={x:.5,y:.5,visibility:.4};body[15]={x:.9,y:.5,visibility:.9};
+const handAt=(x,y)=>{const h=Array.from({length:21},()=>({x,y,z:0}));h[9]={x,y:y-.1,z:0};return h;};
+const shared=shareWrist(body,'r',[handAt(.9,.52),handAt(.53,.51)],1000,1000);
+assert.equal(shared.hand,1);assert.equal(shared.marks[16].x,.53);assert(shared.marks[16].visibility>=.9);assert.equal(body[16].x,.5,'Input stays untouched');
+assert.equal(shareWrist(body,'r',[handAt(.8,.5)],1000,1000).hand,-1,'A distant hand is not this arm');assert.equal(shareWrist(undefined,'r',[],1,1).hand,-1);
+const base4=[2,0,0,0,0,2,0,0,0,0,2,0,40,60,5,1],moved=adjusted(base4,1.5,[100,100],[7,-3]);
+assert.deepEqual([moved[0],moved[12],moved[13],moved[14],moved[15]],[3,17,37,7.5,1],'Scale about the elbow, then shift');
+console.log('PASS arm and hand share one wrist; manual arm fit scales about the elbow');

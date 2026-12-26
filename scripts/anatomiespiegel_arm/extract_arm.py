@@ -27,11 +27,12 @@ def write_glb(path,doc,byte_data):
  raw=struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(byte_data))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(byte_data),0x004e4942)+byte_data
  path.write_bytes(raw);return raw
 
-def extract(path,out,system):
+def extract(path,out,system,names=None):
  raw,doc,blob=read_glb(path)
  by_name={n['name']:i for i,n in enumerate(doc['nodes'])}
- names={f'{base}.{side}' for base in BASE_NAMES[system] for side in ('l','r')}
- if system=='skeletal': names.update(s for s in by_name if re.fullmatch(r'((Distal|Middle|Proximal) phalanx of .* finger of hand|.* metacarpal bone)\.[lr]',s))
+ arm_only=names is None
+ if arm_only:names={f'{base}.{side}' for base in BASE_NAMES[system] for side in ('l','r')}
+ if arm_only and system=='skeletal': names.update(s for s in by_name if re.fullmatch(r'((Distal|Middle|Proximal) phalanx of .* finger of hand|.* metacarpal bone)\.[lr]',s))
  missing=sorted(names-by_name.keys()); assert not missing,missing
  selected={by_name[name] for name in names}; assert all('mesh' in doc['nodes'][i] for i in selected)
  parent={child:i for i,n in enumerate(doc['nodes']) for child in n.get('children',[])}

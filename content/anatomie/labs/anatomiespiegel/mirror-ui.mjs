@@ -9,8 +9,8 @@ export function bindMenu(root=document){
 
  // Selects stay the source of truth; people get buttons that show every option.
  const segments=[...root.querySelectorAll('select[data-seg]')].map(select=>{
-  const group=root.createElement('div');group.className='seg'+(select.hasAttribute('data-wrap')?' wrap':'');group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label'));
-  const paint=()=>{[...group.children].forEach((b,i)=>{const o=select.options[i];b.textContent=o.dataset.short||o.textContent;b.setAttribute('aria-pressed',String(o.selected));b.disabled=select.disabled;});};
+  const group=root.createElement('div');group.className='seg';group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label'));
+  const paint=()=>{[...group.children].forEach((b,i)=>{const o=select.options[i];b.textContent=o.dataset.short||o.textContent;b.setAttribute('aria-pressed',String(o.selected));b.disabled=select.disabled;b.hidden=o.hidden;});};
   for(const option of select.options){const b=root.createElement('button');b.type='button';b.dataset.value=option.value;b.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));paint();};group.append(b);}
   select.after(group);select.hidden=true;select.addEventListener('change',paint);paint();return paint;
  });

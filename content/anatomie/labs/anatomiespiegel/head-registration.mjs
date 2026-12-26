@@ -25,6 +25,12 @@ export function associateHeadPose(face,poses,w,h){
  const ears=[{side:'left',point:pose[7]},{side:'right',point:pose[8]}].filter(({point})=>visible(point)&&point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1).map(({side,point})=>({side,x:point.x,y:point.y,visibility:point.visibility}));
  return {state:'associated',ears,residual:score,index};
 }
+/** Whether one visible body carries this face, also when eyes or ears are hidden. */
+export function sameHead(face,pose,w,h){
+ const nose=face?.[1],left=face?.[234],right=face?.[454],seen=pose?.[0],top=face?.[10],chin=face?.[152];
+ if(![nose,left,right,seen,top,chin].every(valid))return false;
+ return distance(nose,seen,w,h)<.6*Math.max(distance(left,right,w,h),distance(top,chin,w,h));
+}
 // Convert the camera's native perspective projection to the object's cover crop.
 // Preserve the same optical centre and pixel scale in portrait and landscape.
 export function cameraCoverProjection(vw,vh,w,h){
@@ -76,9 +82,9 @@ const skinChin=(chin,angle)=>{
  return toFace([0,y*c-z*s+py,y*s+z*c+pz]);
 };
 export const CHIN_DEFAULT=1.39,CHIN_RANGE=[-.4,3];
-/** Chin length (cm) for a closed mouth, or null when the view cannot show it. */
-export function chinLength(project,seen,pxPerCm){
- const a=project(skinChin(0,0)),b=project(skinChin(1,0)),d=[b[0]-a[0],b[1]-a[1]],n=d[0]**2+d[1]**2;
+/** Chin length (cm) at a known small mouth opening, or null when the view cannot show it. */
+export function chinLength(project,seen,pxPerCm,angle=0){
+ const a=project(skinChin(0,angle)),b=project(skinChin(1,angle)),d=[b[0]-a[0],b[1]-a[1]],n=d[0]**2+d[1]**2;
  if(![...d,seen?.[0],seen?.[1],pxPerCm].every(Number.isFinite)||n<(.55*pxPerCm)**2)return null;
  return clamp(((seen[0]-a[0])*d[0]+(seen[1]-a[1])*d[1])/n,...CHIN_RANGE);
 }

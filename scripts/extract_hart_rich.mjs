@@ -14,8 +14,13 @@ const SOURCE_COMMIT='ad9af6cf7a1e9be26b31fe37a8235d85a6cbf909';
 const URL='https://raw.githubusercontent.com/Niyaz-05/heart-anatomy-lab/'+SOURCE_COMMIT+'/public/models/heart.glb';
 const HASH='0c734c396007422badf0dd027bccc5821537c9f9c1217cdd3eb9139c0bb3a802';
 const EXPECTED_BYTES=2632752;
-const abort=AbortSignal.timeout(45000);
-const response=await fetch(URL,{signal:abort,redirect:'error',headers:{'User-Agent':'EAI-HeartAtlas-SourceImport/1.0'}});
+// Een korte storing bij GitHub mag een publicatie niet stoppen; de hash hieronder blijft beslissend.
+let response;
+for(const wait of [3,8,20,45,0]){
+ response=await fetch(URL,{signal:AbortSignal.timeout(45000),redirect:'error',headers:{'User-Agent':'EAI-HeartAtlas-SourceImport/1.0'}}).catch(()=>({ok:false,status:503}));
+ if(response.ok||!wait||![429,500,502,503,504].includes(response.status))break;
+ await new Promise(done=>setTimeout(done,wait*1000));
+}
 if(!response.ok)throw Error('Anatomische modelbron niet bereikbaar: '+response.status);
 const bytes=new Uint8Array(await response.arrayBuffer());
 if(bytes.byteLength!==EXPECTED_BYTES)throw Error('Hartmodel-brongrootte onjuist: '+bytes.byteLength);

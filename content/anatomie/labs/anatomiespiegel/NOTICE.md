@@ -37,3 +37,9 @@ Stop/Freeze/navigation. No image, observation or identity is persisted.
 De plaatsing gebruikt 43 vaste punten van het canonieke gezichtsmodel van MediaPipe (`canonical_face_model.obj`, Google, Apache-2.0; zie `mediapipe-Apache-2.0.txt`). De vaste correctie tussen dat gezicht en de gepinde botmodellen (oogkassen 0,27 cm hoger en 3,5% breder) is op de modellen zelf bepaald. De onderrand van de kaak volgt het kinpunt met een aangenomen weefseldikte van ongeveer 0,7 cm. Het deel van het gepinde schedelmodel dat bij het ondertandvlees hoort, beweegt nu met de onderkaak mee; de modelgegevens zelf zijn niet gewijzigd.
 
 Bij Uitlijnen staat het camerabeeld stil en meet het bestaande Pose-model eenmalig de oorpunten en, alleen als de bovenkant van het hoofd de kleur van het voorhoofd heeft, de kruin. Bij haar blijft de schedelhoogte een schatting. Dit zijn weergavecorrecties van een algemeen model, geen metingen van iemands schedel. Beeldpunten en verhoudingen blijven in het geheugen van de pagina.
+
+## Eén app (december 2026)
+
+Hoofd, handen en beide armen draaien in één camerabeeld met dezelfde lagen. Als hand en arm bij elkaar horen, gebruiken ze samen het polspunt van de Hand Landmarker, omdat dat nauwkeuriger is dan het polspunt van de Pose Landmarker. De eerdere aparte armpagina en haar eigen kopie van de handbotten zijn vervallen; oude links openen dezelfde app. Pauze bewaart alleen de plaatsing van het algemene model, geen beeld en geen herkenningspunten.
+
+De romp, organen en benen komen uit dezelfde vastgelegde atlasbestanden als de 3D-atlas (BodyParts3D en Z-Anatomy). De build kopieert de gekozen onderdelen ongewijzigd en legt per bestand een controlegetal vast in `arm/body-manifest.json`. Voortplantingsorganen zijn weggelaten. De romp volgt je schouders en, als die te zien zijn, je heupen. Zonder zichtbare heupen is de stand van de buik een aanname. Organen worden geplaatst op basis van het skelet en niet waargenomen.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {registerArm,applyMatrix,coverTransform,projectPoint,fitFrozenPose} from '../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs';
+import {registerArm,applyMatrix,coverTransform,projectPoint,registerTorso} from '../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs';
 const reference=JSON.parse(readFileSync(process.argv[2] || 'site-build/tools/anatomie/labs/anatomiespiegel/arm/arm-rig-reference.json'));
 const base={side:'r',reference,videoWidth:1280,videoHeight:720,viewWidth:640,viewHeight:360};
 function pose(side='r',pts=[[.2,.25],[.45,.5],[.65,.2]]){
@@ -67,10 +67,14 @@ assert.equal(registerArm({...base,landmarks:equalShort.landmarks}).reason,'depth
 const invalidScale=worldFixture('r',[[0,0,0],[.9,0,0],[1.2,0,0]],120);
 assert.equal(registerArm({...base,...invalidScale}).reason,'invalid_world_segment');
 const flat=registerArm({...base,landmarks:pose()});assert(flat.valid);assert.equal(flat.depthMode,'planar');assert.equal(flat.estimatedPxPerMetre,null);
-// Check the actual exported camera-free generator (not a copy): all 3,600
+// Synthetic arm poses in regular reference lengths: all 3,600
 // frames across sides, 5 viewport sizes and different phases must preserve
 // exact anchors, the known geometric segment scale and finite depth.
-const {createDemoPose}=await import('../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs');
+function createDemoPose({side,ref,t,width,height}){
+ const ids=side==='r'?[12,14,16]:[11,13,15],U=ref.upper_length,F=ref.forearm_length,angle=.5+.38*Math.sin(t*.7),reach=.25+.82*(.5+.5*Math.sin(t*.9)),scale=Math.min(width*.63,height*.61)/(U+F),pts=[[0,0,0],[.40*U,Math.sqrt(1-.4*.4)*U,0]],e=pts[1],landmarks=[],worldLandmarks=[];
+ pts.push([e[0]+F*Math.cos(reach)*Math.cos(angle),e[1]+F*Math.cos(reach)*Math.sin(angle),-F*Math.sin(reach)]);
+ pts.forEach(([x,y,z],i)=>{landmarks[ids[i]]={x:.25+x*scale/width,y:.22+y*scale/height,z:z*scale/width,visibility:1};worldLandmarks[ids[i]]={x,y,z,visibility:1};});return {landmarks,worldLandmarks};
+}
 let frames=0;
 for(const side of ['r','l'])for(const [width,height] of [[320,350],[390,500],[768,460],[1280,720],[1920,1080]])for(let i=0;i<360;i++){
  const ref=reference.sides[side],d=createDemoPose({side,ref,t:i/20,width,height});
@@ -91,15 +95,23 @@ console.log('PASS: conservative transformed mesh-sphere depth bounds enclose bot
 const partial=pose('r',[[.2,.3],[.4,.3],[.6,.3]]);partial[12].z=0;partial[14].z=-.25;assert.equal(registerArm({...base,landmarks:partial}).reason,'depth_required');
 console.log('PASS: available partial-depth warning retained even if third Z is missing');
 
-// Frozen pose is letterboxed uniformly after rotation: preserve both segments,
-// shared elbow, side, depth and original geometry; repeat from original to avoid drift.
-const original={...portrait,viewWidth:400,viewHeight:800};
-const prior=JSON.stringify(original),resized=fitFrozenPose(original,800,400),scale=.5;
-for(const key of ['upper','forearm']){
- const p=original.segments[key];const q=resized.segments[key];
- for(const a of [p.sourceStart,p.sourceEnd]){const v=applyMatrix(p.matrix,a);approx(applyMatrix(q.matrix,a),[v[0]*scale+300,v[1]*scale,v[2]*scale]);}
- approx([q.scale],[p.scale*scale]);
+// A hanging arm keeps its inner side inside and its front in front.
+for(const side of ['r','l']){
+ const ref=reference.sides[side],hang=worldFixture(side,[ref.shoulder,ref.elbow,ref.wrist].map(j=>[j.xyz[0]-ref.shoulder.xyz[0]+.2,ref.shoulder.xyz[1]-j.xyz[1],-(j.xyz[2]-ref.shoulder.xyz[2])]),400),r=registerArm({...base,side,...hang});assert(r.valid,r.reason);
+ const o=applyMatrix(r.segments.upper.matrix,ref.shoulder.xyz),step=(d)=>applyMatrix(r.segments.upper.matrix,ref.shoulder.xyz.map((v,i)=>v+d[i])).map((v,i)=>v-o[i]);
+ assert(step([.1,0,0])[0]>35&&step([0,0,.1])[2]>35&&step([0,-.1,0])[1]>35,'Atlas left, front and down must stay left, front and down');
 }
-assert.equal(resized.side,original.side);assert.equal(resized.depthMode,original.depthMode);assert.equal(JSON.stringify(original),prior);
-for(const key of ['upper','forearm'])approx(fitFrozenPose(original,400,800).segments[key].matrix,original.segments[key].matrix);
-console.log('PASS frozen arm viewport refit; no original pose mutation');
+// Torso: known placements come back exactly, from the front, turned and without hips.
+const torso={l:{shoulder:[.161,1.383,-.028],hip:[.0935,.851,-.006]},r:{shoulder:[-.161,1.383,-.028],hip:[-.0935,.851,-.006]}};
+function standing(yaw,hips=true,scale=500){
+ const landmarks=[],worldLandmarks=[],c=Math.cos(yaw),s=Math.sin(yaw);
+ for(const [i,p] of [[11,torso.l.shoulder],[12,torso.r.shoulder],[23,torso.l.hip],[24,torso.r.hip]]){const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c;landmarks[i]={x:(320+x*scale)/640,y:(60-(p[1]-1.383)*scale)/480,z:0,visibility:hips||i<13?.95:.1};worldLandmarks[i]={x,y:-(p[1]-1.1),z:-z,visibility:.95};}
+ return {landmarks,worldLandmarks,reference:{torso},videoWidth:640,videoHeight:480,viewWidth:640,viewHeight:480};
+}
+for(const yaw of [0,.5,-.8,Math.PI])for(const hips of [true,false]){
+ const r=registerTorso(standing(yaw,hips));assert(r.valid,r.reason);assert.equal(r.hips,hips);assert(Math.abs(r.scale-500)<1,'Scale comes from the shoulders');
+ const heart=applyMatrix(r.matrix,[.04,1.28,.03]),x=.04*Math.cos(yaw)+.03*Math.sin(yaw);
+ if(hips||Math.abs(Math.sin(yaw))<.01)assert(Math.hypot(heart[0]-(320+x*500),heart[1]-(60+.103*500))<4,`Heart is misplaced at yaw ${yaw}`);
+}
+assert.equal(registerTorso({...standing(0),landmarks:[]}).reason,'missing_landmark');
+console.log('PASS: limb orientation, torso placement front, turned, from behind and without hips');

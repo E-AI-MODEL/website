@@ -18,7 +18,7 @@ try {
   mkdirSync('test-results',{recursive:true});
   for(const [width,height] of [[320,568],[390,844],[568,320],[1280,800]]){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<600});
-    const errors=[],remote=[];
+    const errors=[],remote=[];page.setDefaultTimeout(90000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:')) remote.push(r.url());});
     await page.addInitScript(()=>{
@@ -28,7 +28,10 @@ try {
       navigator.mediaDevices.getUserMedia=async constraints=>{window.cameraRequests++;window.cameraConstraints=constraints;if(window.denyTestCamera)throw new DOMException('Denied test','NotAllowedError');const stream=await original(constraints);window.cameraTracks.push(...stream.getTracks());return stream;};
     });
     const legacyRequests=[];
-    await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|arm|arm-registration|head-registration|hand-registration|arm-deformation|atlas-guide)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
+    await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|body|arm-registration|head-registration|arm-deformation)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
+    // The whole trunk on two sizes; on the others its files are missing, which must
+    // never stop the head, arms, hands or menu.
+    const whole=width===390||width===1280;if(!whole)await page.route(/\/arm\/(torso|legs)-[a-z]+\.glb$/,r=>r.abort());
     await page.goto(base+path);
     await page.waitForSelector('.menu-ready');
     const tab=async name=>{const b=page.locator('#tab-'+name);if(await b.getAttribute('aria-expanded')!=='true')await b.click();assert(await page.locator('#tray').isVisible());};
@@ -68,15 +71,28 @@ try {
     await page.mouse.click(20,60);assert.equal(await page.locator('.lab-layout').getAttribute('data-menu-hidden'),'false');
 
     // One tap, one layer; everything together switches to a readable style and back.
-    const preset=k=>page.locator('.quick [data-preset='+k+']').click(),on=()=>page.evaluate(()=>['skull','brain','muscles','eyes','hands'].filter(k=>document.querySelector('#L_'+k).checked).join());
-    await preset('muscles');assert.equal(await on(),'muscles');await preset('all');assert.equal(await on(),'skull,brain,muscles,eyes,hands');assert.equal(await page.locator('[data-style=xray]').getAttribute('aria-pressed'),'true');
+    const preset=k=>page.locator('.quick [data-preset='+k+']').click(),on=()=>page.evaluate(()=>['skull','muscles','organs','brain','vessels','nerves','eyes'].filter(k=>document.querySelector('#L_'+k).checked).join());
+    await preset('muscles');assert.equal(await on(),'muscles');await preset('all');assert.equal(await on(),'skull,muscles,organs,brain,vessels,nerves,eyes');assert.equal(await page.locator('[data-style=xray]').getAttribute('aria-pressed'),'true');
     await preset('skull');assert.equal(await on(),'skull');assert.equal(await page.locator('[data-style=solid]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.quick [data-preset=skull]').getAttribute('aria-pressed'),'true');
+
+    // One app: head, torso, both arms and both hands share one picture and one layer choice.
+    assert.equal(await page.locator('.start-screen nav,[href*="body="]').count(),0,'No separate modes');
+    await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='true'&&d.arms.length===3&&d.hands.length===3;},null,{timeout:60000});
+    if(whole)await page.waitForFunction(()=>document.querySelector('#stage').dataset.torso==='true',null,{timeout:60000});
+    if(whole){await preset('organs');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.torso==='true'&&d.head==='false'&&d.arms===''&&d.hands==='';},null,{timeout:45000});await page.screenshot({path:`test-results/anatomiespiegel-organs-${kind}-${width}.png`});}
+    await preset('vessels');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='false'&&d.arms.length===3&&d.hands==='';},null,{timeout:45000});
+    await preset('nerves');assert.equal(await on(),'brain,nerves','Brain and nerves are one system');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='true'&&d.arms.length===3&&d.hands==='';},null,{timeout:45000});await preset('skull');
+    await page.waitForFunction(()=>document.querySelector('#stage').dataset.arms.length===3);
+    await page.screenshot({path:`test-results/anatomiespiegel-body-${kind}-${width}.png`});
 
     // Direct manipulation, handles, reset and the way out.
     await tab('fit');assert(await page.locator('.dock').isHidden());assert.deepEqual(await reachable('#fit-done,#fitreset,#fit-more'),[]);
     await page.waitForFunction(()=>!document.querySelector('#fit-handles').hidden);
-    const at=[40,Math.round(height*.35)];await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
+    // An empty spot moves the chosen part; touching the trunk would move the body.
+    const at=[30,34];await page.locator('#fit-target + .seg [data-value=head]').click();await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
     assert(await val('fx')>0&&await val('fy')<0,'The model follows the finger');
+    await page.locator('#fitreset').click();if(width===390){await page.mouse.move(195,400);await page.mouse.down();await page.mouse.move(215,400,{steps:3});await page.mouse.up();assert(await val('ax')>0,'Touching the trunk moves the body');assert.equal(await val('fx'),0);await page.locator('#fitreset').click();await page.locator('#fit-target + .seg [data-value=head]').click();}
+    await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
     const before=await val('fs');
     await page.locator('#stage').evaluate((el,[x,y])=>{const f=(t,id,X,Y)=>el.dispatchEvent(new PointerEvent(t,{pointerId:id,clientX:X,clientY:Y,bubbles:true,cancelable:true,pointerType:'touch'}));f('pointerdown',71,x,y);f('pointerdown',72,x+60,y);f('pointermove',72,x+75,y);f('pointerup',71,x,y);f('pointerup',72,x+75,y);},at);
     assert(await val('fs')>before*1.1,'Pinching resizes the model');
@@ -89,7 +105,7 @@ try {
     await tab('view');const opacity=page.getByRole('slider',{name:'Model zichtbaar'});await opacity.focus();await page.keyboard.press('End');
     await page.waitForFunction(()=>Number(document.querySelector('#gl').style.opacity)===1);assert(await opacity.evaluate(e=>document.activeElement===e));
     await page.keyboard.press('Escape');assert(await page.locator('#tray').isHidden());
-    await tab('layers');await chip('L_brain');assert((await page.locator('#layer-info').textContent()).includes('achter de schedel'),'Explain why nothing seems to change');await chip('L_skull');
+    await tab('layers');await chip('L_brain');assert((await page.locator('#layer-info').textContent()).includes('achter de botten'),'Explain why nothing seems to change');await chip('L_skull');
     assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
     await page.screenshot({path:`test-results/anatomiespiegel-layers-${kind}-${width}.png`});
     await page.locator('#freeze').click();
@@ -131,6 +147,10 @@ try {
         };
       },photo);
       await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:55000});
+      await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');await page.keyboard.press('Escape');
+      // Nobody opens Uitlijnen: the app calibrates itself on an ordinary frame.
+      try{await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured?.includes('oren'),null,{timeout:60000});}catch(error){console.log('Calibration diagnostic',JSON.stringify(await page.evaluate(()=>({...document.querySelector('#stage').dataset,status:document.querySelector('#status').textContent}))));throw error;}
+      console.log(`${process.env.GITHUB_ACTIONS?'::notice::':''}Anatomiespiegel ${kind} automatic calibration: ${await page.locator('#stage').getAttribute('data-measured')}`);
       await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');if(await page.locator('#L_brain').isChecked())await chip('L_brain');
       await tab('view');await page.locator('#pane-view summary').click();await chip('showdata');
       try{
