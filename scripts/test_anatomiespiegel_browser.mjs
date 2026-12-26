@@ -27,6 +27,8 @@ try {
       const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
       navigator.mediaDevices.getUserMedia=async constraints=>{window.cameraRequests++;window.cameraConstraints=constraints;if(window.denyTestCamera)throw new DOMException('Denied test','NotAllowedError');const stream=await original(constraints);window.cameraTracks.push(...stream.getTracks());return stream;};
     });
+    const legacyRequests=[];
+    await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|arm|arm-registration|head-registration|hand-registration|arm-deformation|atlas-guide)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
     await page.goto(base+path);
     const openPane=async(id)=>{const b=page.locator(id);if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await b.getAttribute('aria-pressed')!=='true')await b.click();};
     const choose=async(key)=>page.locator('.glass-wheel').getByRole('button',{name:key,exact:true}).click();
@@ -119,9 +121,10 @@ try {
       assert(await page.locator('.header .eai-lab-link[href="/tools/anatomie/labs/anatomiespiegel/"]').isVisible());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=3));
     }
-    assert.deepEqual(errors,[],'Browser page errors');
+    assert.deepEqual(errors,[],'Browser page errors');assert.deepEqual(legacyRequests,[],'No cached legacy UI files requested');
     assert.deepEqual(remote,[],'Remote camera/demo requests');
     await page.close();
   }
   console.log(`Anatomiespiegel ${kind}: demo, mobile, freeze, stop and local requests passed${kind==='chromium'?'; fake camera and denied permission passed':''}`);
 }finally{await browser?.close();server.kill();}
+

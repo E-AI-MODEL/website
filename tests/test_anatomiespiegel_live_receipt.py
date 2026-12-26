@@ -21,9 +21,16 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         destination.write_bytes(css)
         (lab / "mirror-ui.css").write_bytes(css)
+        # Minimal but genuine immutable module references.
+        modules = []
+        for module in MODULES:
+            payload = ("// " + module).encode()
+            name = f"anatomiespiegel-{Path(module).stem}.{digest(payload)[:16]}.mjs"
+            (destination.parent/name).write_bytes(payload)
+            modules.append("/tools/anatomie/assets/"+name)
         (lab / "index.html").write_text(
             '<!doctype html><link rel="stylesheet" href="' + asset + '">'
-            '<template id="arm-mode"></template><a href="./?body=arm">arm</a>'
+            '<template id="arm-mode"></template><a href="./?body=arm">arm</a>' + ''.join('<script type="module" src="'+url+'"></script>' for url in modules)
         )
         (lab / "arm.html").write_text('<meta http-equiv="refresh" content="0;url=./?body=arm">')
         for module in MODULES:
@@ -66,6 +73,13 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
         self.assertFalse(self.verify()["passed"])
         self.assertIn("build_error", self.verify())
 
+    def test_module_tamper_fails_before_network(self):
+        module = next(self.css_path.parent.glob("anatomiespiegel-*.mjs"))
+        module.write_bytes(b"old incompatible menu code")
+        result = self.verify()
+        self.assertFalse(result["passed"])
+        self.assertIn("Module fingerprint differs", result["build_error"])
+
     def test_workflow_independent_on_physics_failure_but_gated_on_upload(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/deploy-theory7.yml").read_text()
         upload = workflow.split("      - name: Publish assets before HTML\n", 1)[1]
@@ -84,3 +98,4 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

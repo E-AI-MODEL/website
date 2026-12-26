@@ -20,7 +20,8 @@ STYLE = re.compile(
     r'<link\s+rel="stylesheet"\s+href="(/tools/anatomie/assets/anatomiespiegel-mirror-ui\.([0-9a-f]{16})\.css)">'
 )
 MODULES = ("mirror-ui.mjs", "arm.mjs", "arm-registration.mjs",
-           "hand-registration.mjs", "head-registration.mjs")
+           "hand-registration.mjs", "head-registration.mjs", "arm-deformation.mjs", "atlas-guide.mjs")
+MODULE_REF = re.compile(r"(/tools/anatomie/assets/anatomiespiegel-([a-z-]+)\.([0-9a-f]{16})\.mjs)")
 
 
 def digest(data):
@@ -50,8 +51,25 @@ def expected_checks(root):
         (LAB + "arm.html", redirect, "html"),
         (css_path, css, "css"),
     ]
-    checks.extend((LAB + name, (folder / name).read_bytes(), "javascript")
-                  for name in MODULES)
+    # Follow the exact immutable import graph from the published HTML.
+    queue = list(MODULE_REF.findall(text))
+    found = {}
+    while queue:
+        path, name, fingerprint = queue.pop()
+        if name in found:
+            if found[name] != path:
+                raise ValueError(f"Conflicting versions of mirror module {name}")
+            continue
+        if name + ".mjs" not in MODULES:
+            raise ValueError(f"Unknown mirror module {name}")
+        code = (root/path.lstrip("/")).read_bytes()
+        if digest(code)[:16] != fingerprint:
+            raise ValueError(f"Module fingerprint differs: {name}")
+        found[name] = path
+        checks.append((path, code, "javascript"))
+        queue.extend(MODULE_REF.findall(code.decode("utf-8")))
+    if set(found) != {Path(name).stem for name in MODULES}:
+        raise ValueError("Incomplete immutable mirror module graph")
     return checks
 
 
@@ -123,3 +141,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

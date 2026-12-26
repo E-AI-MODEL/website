@@ -1,6 +1,7 @@
 // One persistent rail, one adjacent contextual wheel. The original form controls
 // remain the sole source of truth for the anatomy/camera modules.
 const ICONS={
+ side:'<path d="M4 12h16M8 8l-4 4 4 4m8-8 4 4-4 4"/>',
  body:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7m-7-5 7-2 7 2m-7 5-4 6m4-6 4 6"/>',
  layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
  view:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -45,10 +46,11 @@ export function bindTabs(root=document){
  const body=button('Lichaam','body');body.id='glass-body';body.className='glass-primary';main.prepend(body);
  const prepare=(b,label,icon)=>{b.innerHTML=svg(icon)+'<span class="tab-text"></span>';b.querySelector('span').textContent=label;b.setAttribute('aria-label',label);b.classList.add('glass-primary');};
  prepare(layers,'Lagen','layers');prepare(view,'Beeld','view');prepare(dial,'Afstellen','dial');main.insertBefore(dial,learn);
- prepare(learn,'Info','info');main.append(body,layers,view,dial,learn);
+ prepare(learn,'Info','info');learn.setAttribute('aria-label','Naam en functie');main.append(body,layers,view,dial,learn);
  for(const b of [toggle,peek]){b.replaceChildren();const img=make('img');img.src='/assets/eai-logo.svg';img.alt='';b.append(img);b.setAttribute('aria-label',b===toggle?'Menu sluiten':'Menu openen');}
  const wheel=make('div');wheel.className='glass-wheel';wheel.hidden=true;wheel.setAttribute('role','group');rail.append(wheel);
  const primary=[body,layers,view,dial,learn],technical=$('data'),technicalParent=technical?.parentElement;
+ for(const legacy of [originalNav,content,rail.querySelector('.rail-subhead'),$('side')])if(legacy){legacy.hidden=true;legacy.setAttribute('inert','');}
  for(const [id,label] of [['start','Camera'],['demo','Demo'],['freeze','Freeze'],['stage-stop','Stop']]){const b=$(id),t=make('span');t.textContent=label;b?.append(t);}
  const hidden=(x)=>layout.dataset.menuHidden==='true';
  const action=(key,label,icon,run,state=()=>false,disabled=()=>false)=>({key,label,icon,run,state,disabled});
@@ -58,7 +60,7 @@ export function bindTabs(root=document){
   const input=$(id);if(!input||input.disabled)return;
   show(title,[...input.options].map(opt=>action(id+':'+opt.value,opt.textContent.trim(),'select',()=>{input.value=opt.value;input.dispatchEvent(new Event('change',{bubbles:true}));close();},()=>input.value===opt.value,()=>opt.disabled)));
  }
- const selectOption=(id,label,icon='select')=>action(id,label,icon,()=>selectValues(id,label),()=>false,()=>!$(id)||$(id).disabled);
+ const selectOption=(id,label,icon='select')=>action(id,label,icon,()=>selectValues(id,label),()=>false,()=>!$(id)||$(id).disabled||(id==='camera'&&layout.dataset.cameraMode!=='idle'));
  const range=(id,label,def,percent=false)=>action(id,label,'dial',()=>showPrecision(id,label,def,percent));
  const group=(key,label,items)=>action(key,label,'more',()=>show(label,items()));
  function setHidden(value,focus=true){
@@ -87,7 +89,7 @@ export function bindTabs(root=document){
  function show(title,items){
   // At most six round choices; secondary pages explicitly replace the wheel.
   precision=null;choices=items;wheel.hidden=false;wheel.replaceChildren();wheel.setAttribute('aria-label',title);layout.dataset.collapsed='false';
-  const shortLabels={'Alle gekozen lagen':'Alles','Opperarmbeen':'Opperarm','Alleen linkerhelft':'Links','Alleen rechterhelft':'Rechts','Alleen bovenkant':'Boven','Alleen onderkant':'Onder','Volledig hoofd':'Geheel','Verkenlens (volgt je vingertop)':'Lens','Arm + hand':'Arm/hand','Helderheid anatomie':'Helderheid','Achterzijde':'Achter','Selfiecamera':'Selfie'};
+  const shortLabels={'Alle gekozen lagen':'Alles','Opperarmbeen':'Opperarm','Alleen linkerhelft':'Links','Alleen rechterhelft':'Rechts','Alleen bovenkant':'Boven','Alleen onderkant':'Onder','Volledig hoofd':'Geheel','Verkenlens (volgt je vingertop)':'Lens','Arm + hand':'Arm/hand','Bloedvaten':'Vaten','Naam en functie':'Info','Helderheid anatomie':'Helderheid','Achterzijde':'Achter','Selfiecamera':'Selfie'};
   items.forEach(item=>{const b=button(item.label,item.icon);b.querySelector('span').textContent=shortLabels[item.label]||item.label;b.className='glass-choice';b.dataset.wheelKey=item.key;b.setAttribute('aria-pressed',String(!!item.state()));b.disabled=!!item.disabled();b.addEventListener('click',()=>{item.run();refresh();position();});wheel.append(b);});
   position();refresh();
  }
@@ -114,23 +116,30 @@ export function bindTabs(root=document){
   value.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)step(e.deltaY<0?1:-1);},{passive:false});
   panel.append(labelEl,dec,value,inc,reset);wheel.append(panel);update();position();value.focus({preventScroll:true});
  }
- const bodyItems=()=>[...originalNav.children].map((node,i)=>action('body-'+i,node.textContent.trim(),i===0?'body':'bone',()=>{if(node.tagName==='A')node.click();else close();},()=>node.getAttribute('aria-current')==='page'));
+ const bodyItems=()=>{
+  const parts=[...originalNav.children].map((node,i)=>action('body-'+i,i===0?'Hoofd':'Arm + hand',i===0?'body':'bone',()=>{if(node.tagName==='A')node.click();else close();},()=>node.getAttribute('aria-current')==='page'));
+  // Anatomical side belongs to the selected body part, not image/camera settings.
+  if(isArm)for(const [value,name] of [['l','Links'],['r','Rechts']])parts.push(action('side:'+value,name,'side',()=>{
+   const side=$('side');side.value=value;side.dispatchEvent(new Event('change',{bubbles:true}));refresh();
+  },()=>$('side').value===value,()=>layout.dataset.cameraMode==='frozen'));
+  return parts;
+ };
  const headLayers=()=>[cb('L_skull','Schedel','bone'),cb('L_brain','Hersenen','brain'),cb('L_muscles','Spieren','muscle'),cb('L_eyes','Ogen','view'),cb('L_hands','Handbotten','hand'),group('layers-more','Meer',()=>[cb('L_outline','Contour','body'),cb('labels','Namen','info'),group('presets','Presets',()=>[...root.querySelectorAll('[data-preset]')].map(b=>source('[data-preset="'+b.dataset.preset+'"]',b.textContent,'layers')))])];
- const armLayers=()=>[cb('skeletal','Botten','bone'),cb('muscular','Spieren','muscle'),cb('cardiovascular','Vaten','vessel'),cb('nervous','Zenuwen','nerve'),selectOption('structure','Bot kiezen','bone')];
+ const armLayers=()=>[cb('skeletal','Botten','bone'),cb('muscular','Spieren','muscle'),cb('cardiovascular','Bloedvaten','vessel'),cb('nervous','Zenuwen','nerve'),selectOption('structure','Bot kiezen','bone')];
  function showTechnical(){const c=$('showdata');if(c.checked){c.click();close();return;}c.click();active='info';wheel.replaceChildren();const p=make('div');p.className='glass-info-text';const h=make('h2');h.textContent='Trackinggegevens';p.append(h,technical);wheel.append(p);position();}
  function showInfo(){
   active='info';wheel.replaceChildren();const p=make('div');p.className='glass-info-text';const h=make('h2');h.textContent='Over het model';const t=make('p');t.textContent='Algemeen anatomisch referentiemodel. Geen medische scan of meting. Camerabeelden blijven op dit toestel.';
   const a=make('a');a.href='./NOTICE.md';a.textContent='Bronnen en licenties ↗';p.append(h,t,a);wheel.append(p);position();
  }
- const infoItem=()=>action('about','Info','info',showInfo);
+ const infoItem=()=>action('about','Over model','info',showInfo);
  const headView=()=>[source('[data-style="xray"]','Röntgen','view'),source('[data-style="solid"]','Dekkend','view'),range('opacity','Doorzichtigheid',.7,true),range('real','Camera',1,true),selectOption('reveal','Uitsnede','view'),group('view-more','Meer',()=>[range('feather','Zachte rand',.45,true),range('bright','Helderheid',.85,true),range('cut','Doorsnede',.5,true),action('showdata','Gegevens','info',showTechnical,()=>!!$('showdata')?.checked),infoItem()])];
- const armView=()=>[selectOption('camera','Camera','camera'),range('opacity','Helderheid',.8,true),selectOption('side','Armzijde','body'),infoItem()];
- const fitItems=()=>isArm?[range('opacity','Helderheid anatomie',.8,true)]:[range('fs','Schaal',1,true),range('fw','Breedte',1,true),range('fh','Hoogte',1,true),range('fd','Diepte',1,true),group('position','Positie',()=>[range('fx','Links/rechts',0),range('fy','Omhoog/omlaag',0),range('fz','Voor/achter',0)]),action('fit-reset','Reset','reset',()=>{$('fitreset').click();close();})];
+ const armView=()=>[selectOption('camera','Camera','camera'),range('opacity','Doorzichtigheid',.8,true),infoItem()];
+ const fitItems=()=>[range('fs','Schaal',1,true),range('fw','Breedte',1,true),range('fh','Hoogte',1,true),range('fd','Diepte',1,true),group('position','Positie',()=>[range('fx','Links/rechts',0),range('fy','Omhoog/omlaag',0),range('fz','Voor/achter',0)]),action('fit-reset','Reset','reset',()=>{$('fitreset').click();close();})];
  function openFrozen(){
   close();layout.dataset.menuHidden='false';peek.hidden=true;toggle.hidden=false;anchor=$('start');active='frozen';learn.setAttribute('aria-pressed','true');wheel.hidden=false;layout.dataset.collapsed='false';
   learnPane.hidden=false;wheel.append(learnPane);position();
  }
- body.onclick=()=>open('body',body,bodyItems);layers.onclick=()=>open('layers',layers,isArm?armLayers:headLayers);view.onclick=()=>open('view',view,isArm?armView:headView);dial.onclick=()=>open('fit',dial,fitItems);learn.onclick=()=>active==='frozen'?close(true):openFrozen();
+ body.onclick=()=>open('body',body,bodyItems);layers.onclick=()=>open('layers',layers,isArm?armLayers:headLayers);view.onclick=()=>open('view',view,isArm?armView:headView);dial.onclick=()=>open('fit',dial,fitItems);if(isArm){dial.disabled=true;dial.title='Arm en hand worden automatisch uitgelijnd';dial.setAttribute('aria-label','Afstellen: automatische uitlijning');}learn.onclick=()=>active==='frozen'?close(true):openFrozen();
  toggle.onclick=()=>setHidden(true);peek.onclick=()=>setHidden(false);
  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;if(!wheel.hidden)close();else if(!hidden())setHidden(true);});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!wheel.hidden){close(true);e.preventDefault();}else if(!hidden()){setHidden(true);e.preventDefault();}}});
@@ -194,3 +203,4 @@ export function fitFaceProjection(pairs,w,h){
  }
  return Object.values(result).every(Number.isFinite)?result:null;
 }
+
