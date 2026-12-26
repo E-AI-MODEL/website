@@ -25,7 +25,9 @@ try{
   await page.setViewportSize({width,height});
   await page.evaluate(async({data,facing})=>{
    const image=new Image();image.src='data:image/jpeg;base64,'+data;await image.decode();window.cameraTracks=window.cameraTracks||[];window.cameraWishes=[];
-   navigator.mediaDevices.getUserMedia=async constraints=>{
+   // WebKit may recreate this object and drop the stand-in, unless it is kept.
+   window.keptDevices=navigator.mediaDevices;
+   window.keptDevices.getUserMedia=async constraints=>{
     window.cameraWishes.push(constraints);
     const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
     const stream=c.captureStream(12),track=stream.getVideoTracks()[0];window.cameraTracks.push(track);
