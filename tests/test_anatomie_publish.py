@@ -142,9 +142,10 @@ class AnatomyPublishTests(unittest.TestCase):
             data = (lab / asset["path"]).read_bytes()
             self.assertEqual(len(data), asset["bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
-        self.assertIn('href="./?body=arm"', (lab / "index.html").read_text())
-        self.assertIn('<template id="arm-mode">', (lab / "index.html").read_text())
-        self.assertIn('url=./?body=arm', (lab / "arm.html").read_text())
+        # One app: no separate arm mode, and old arm bookmarks open the same page.
+        self.assertNotIn('body=arm', (lab / "index.html").read_text())
+        self.assertNotIn('arm-mode', (lab / "index.html").read_text())
+        self.assertIn('url=./"', (lab / "arm.html").read_text())
         # Exact content-addressed stylesheet must be in the atlas assets sent
         # before HTML by Theory7, and retain the old URL for cached pages.
         css = (lab / "mirror-ui.css").read_bytes()
@@ -164,23 +165,8 @@ class AnatomyPublishTests(unittest.TestCase):
 
 
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
-        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-hand-registration.mjs"), str(arm)], check=True)
-        import base64
-        import re
-        html = (lab / "index.html").read_text()
-        field = lambda name: re.search(rf'<script id="{name}" type="[^"]+">(.*?)</script>', html, re.S)[1]
-        source = base64.b64decode(field("meshdata"))
-        source_meta = {m["name"]: m for m in json.loads(field("meshmeta"))["meshes"]}
-        hand = json.loads((arm / "hand-meshes.json").read_text())
-        data = base64.b64decode(hand["data"])
-        self.assertEqual(len(hand["meshes"]), 16)
-        for mesh in hand["meshes"]:
-            old = source_meta[mesh["name"]]
-            for offset, size in (("offV",mesh["nv"]*6),("offI",mesh["ni"]*2)):
-                self.assertEqual(data[mesh[offset]:mesh[offset]+size], source[old[offset]:old[offset]+size])
-
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-ui.mjs")], check=True)
-        for name in ("mirror-ui.css","mirror-ui.mjs","hand-registration.mjs","head-registration.mjs"):
+        for name in ("mirror-ui.css","mirror-ui.mjs","head-registration.mjs","arm.mjs"):
             self.assertTrue((lab / name).is_file())
 
     def test_anatomiespiegel_handoff_allowlist(self):

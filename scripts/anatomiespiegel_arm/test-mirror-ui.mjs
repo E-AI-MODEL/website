@@ -65,3 +65,16 @@ near(R.widthFromEars(camera(),[300-8.42*1.035*20*1.1,300],[300+8.42*1.035*20*1.1
 assert(R.crownFromChin(1.39)<0&&R.crownFromChin(3)<=1.4);
 assert(Object.keys(R.FACE_ANCHORS).length>=40);
 console.log('PASS chin, hinge, crown, ear width and eye lock recover known shapes');
+
+const {readFileSync}=await import('node:fs');
+const source=readFileSync(new URL('../../content/anatomie/labs/anatomiespiegel/arm.mjs',import.meta.url),'utf8');
+const pure=[/export const ARM_POINTS=.*;/,/export function shareWrist[\s\S]*?\n}/,/export function adjusted[\s\S]*?\n}/].map(p=>source.match(p)[0]).join('\n');
+const {shareWrist,adjusted}=await import('data:text/javascript,'+encodeURIComponent(pure));
+const body=[];body[16]={x:.5,y:.5,visibility:.4};body[15]={x:.9,y:.5,visibility:.9};
+const handAt=(x,y)=>{const h=Array.from({length:21},()=>({x,y,z:0}));h[9]={x,y:y-.1,z:0};return h;};
+const shared=shareWrist(body,'r',[handAt(.9,.52),handAt(.53,.51)],1000,1000);
+assert.equal(shared.hand,1);assert.equal(shared.marks[16].x,.53);assert(shared.marks[16].visibility>=.9);assert.equal(body[16].x,.5,'Input stays untouched');
+assert.equal(shareWrist(body,'r',[handAt(.8,.5)],1000,1000).hand,-1,'A distant hand is not this arm');assert.equal(shareWrist(undefined,'r',[],1,1).hand,-1);
+const base4=[2,0,0,0,0,2,0,0,0,0,2,0,40,60,5,1],moved=adjusted(base4,1.5,[100,100],[7,-3]);
+assert.deepEqual([moved[0],moved[12],moved[13],moved[14],moved[15]],[3,17,37,7.5,1],'Scale about the elbow, then shift');
+console.log('PASS arm and hand share one wrist; manual arm fit scales about the elbow');

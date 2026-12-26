@@ -20,7 +20,7 @@ STYLE = re.compile(
     r'<link\s+rel="stylesheet"\s+href="(/tools/anatomie/assets/anatomiespiegel-mirror-ui\.([0-9a-f]{16})\.css)">'
 )
 MODULES = ("mirror-ui.mjs", "arm.mjs", "arm-registration.mjs",
-           "hand-registration.mjs", "head-registration.mjs", "arm-deformation.mjs", "atlas-guide.mjs")
+           "head-registration.mjs", "arm-deformation.mjs")
 MODULE_REF = re.compile(r"(/tools/anatomie/assets/anatomiespiegel-([a-z-]+)\.([0-9a-f]{16})\.mjs)")
 
 
@@ -34,9 +34,9 @@ def expected_checks(root):
     html = (folder / "index.html").read_bytes()
     text = html.decode("utf-8")
     redirect = (folder / "arm.html").read_bytes()
-    if not ('<template id="arm-mode">' in text and 'href="./?body=arm"' in text):
+    if 'id="start-screen"' not in text or "body=arm" in text:
         raise ValueError("Artifact lacks the unified Anatomiespiegel entry")
-    if b'content="0;url=./?body=arm"' not in redirect:
+    if b'content="0;url=./"' not in redirect:
         raise ValueError("Artifact lacks the exact legacy arm redirect")
     links = STYLE.findall(text)
     if len(links) != 1:
