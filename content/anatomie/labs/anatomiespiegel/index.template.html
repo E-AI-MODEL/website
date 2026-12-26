@@ -307,7 +307,7 @@ function resize() {
   if (mode === "frozen") return;                         // a paused model keeps its own pixel size; CSS fits it
   W = Math.max(2, stage.clientWidth); H = Math.max(2,stage.clientHeight);
   if (renderer) {
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * quality);
     renderer.setSize(W, H, false);
     refreshCameraProjection();
     ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
@@ -923,9 +923,18 @@ let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
 const closeTracker = tracker => { try { tracker?.close(); } catch (_) {} };
 const stopTracks = media => { media?.getTracks().forEach(track => track.stop()); };
 const current = token => token === generation && !document.hidden;
+// Slow device: lower the sharpness first, and always leave room for a tap.
+let quality = 1, slowFrames = 0, lastFrame = 0, load = 0;
 const schedule = (token, callback) => {
   if (!current(token)) return;
-  raf = requestAnimationFrame(() => { raf = 0; if (current(token)) callback(); });
+  const frame = () => { raf = requestAnimationFrame(at => {
+    raf = 0; if (!current(token)) return;
+    const gap = at - lastFrame; lastFrame = at;
+    slowFrames = gap > 50 && gap < 1500 ? slowFrames + 1 : Math.max(0, slowFrames - 2);
+    if (slowFrames > 40 && quality > .5) { quality = Math.max(.5, quality * .75); slowFrames = 0; resize(); }
+    const began = performance.now(); callback(); load += (performance.now() - began - load) * .3;
+  }); };
+  if (load > 90) setTimeout(() => { if (current(token)) frame(); }, Math.min(280, load * .5)); else frame();
 };
 function controls(next) {
   mode = next;
@@ -1210,7 +1219,7 @@ $("flip-camera").onclick = async () => {
   Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 });
   stopTracks(stream); stream = null; video.pause(); video.srcObject = null;
   // A tracker that was still loading belongs to the previous generation.
-  poseLoading = false; calibration = newCalibration();
+  poseLoading = false; closeTracker(calibration.tracker); calibration = newCalibration();
   clearTracking(); setStatus("Andere camera…");
   try {
     try { if (!await openCamera(token)) return; }

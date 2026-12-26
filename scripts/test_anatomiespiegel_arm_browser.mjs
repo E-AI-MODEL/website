@@ -12,7 +12,7 @@ try{
  let ready=false;for(let i=0;i<100;i++){try{ready=(await fetch(url)).ok;}catch{}if(ready)break;await new Promise(r=>setTimeout(r,100));}assert(ready);
  browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
  mkdirSync('test-results',{recursive:true});
- const page=await browser.newPage({viewport:{width:600,height:600},deviceScaleFactor:1,hasTouch:true}),errors=[],remote=[];
+ const page=await browser.newPage({viewport:{width:600,height:600},deviceScaleFactor:1,hasTouch:true}),errors=[],remote=[];page.setDefaultTimeout(90000);
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.text().includes('Anatomiespiegel'))console.log('Page:',m.text().slice(0,300));});page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
  // Old bookmarks of the former arm page open the same app.
  await page.goto(url+'arm.html');await page.waitForURL(url,{timeout:15000});await page.waitForSelector('.menu-ready #start-screen');

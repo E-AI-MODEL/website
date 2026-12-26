@@ -92,7 +92,7 @@ export async function createBody(base){
  function need(S){
   for(const region of Object.keys(REGIONS)){
    const inView=region==='torso'?parts.torso.result:Object.keys(limbs).some(k=>k.startsWith(region.slice(0,3))&&parts[k].result);
-   if(inView)for(const sys of wants(S,region))loads[region+sys]??=load(region,sys).catch(()=>{delete loads[region+sys];});
+   if(inView)for(const sys of wants(S,region))loads[region+sys]??=load(region,sys).catch(()=>{setTimeout(()=>{delete loads[region+sys];},8000);});
   }
  }
  const place=(key,m)=>applyMatrix(m.elements,limbs[key].elbow.xyz);

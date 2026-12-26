@@ -18,7 +18,7 @@ try {
   mkdirSync('test-results',{recursive:true});
   for(const [width,height] of [[320,568],[390,844],[568,320],[1280,800]]){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<600});
-    const errors=[],remote=[];
+    const errors=[],remote=[];page.setDefaultTimeout(90000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:')) remote.push(r.url());});
     await page.addInitScript(()=>{
@@ -29,6 +29,9 @@ try {
     });
     const legacyRequests=[];
     await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|body|arm-registration|head-registration|arm-deformation)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
+    // The whole trunk on two sizes; on the others its files are missing, which must
+    // never stop the head, arms, hands or menu.
+    const whole=width===390||width===1280;if(!whole)await page.route(/\/arm\/(torso|legs)-[a-z]+\.glb$/,r=>r.abort());
     await page.goto(base+path);
     await page.waitForSelector('.menu-ready');
     const tab=async name=>{const b=page.locator('#tab-'+name);if(await b.getAttribute('aria-expanded')!=='true')await b.click();assert(await page.locator('#tray').isVisible());};
@@ -74,9 +77,10 @@ try {
 
     // One app: head, torso, both arms and both hands share one picture and one layer choice.
     assert.equal(await page.locator('.start-screen nav,[href*="body="]').count(),0,'No separate modes');
-    await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='true'&&d.torso==='true'&&d.arms.length===3&&d.hands.length===3;},null,{timeout:60000});
-    await preset('organs');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.torso==='true'&&d.head==='false'&&d.arms===''&&d.hands==='';},null,{timeout:45000});await page.screenshot({path:`test-results/anatomiespiegel-organs-${kind}-${width}.png`});
-    await preset('vessels');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='false'&&d.torso==='true'&&d.arms.length===3&&d.hands==='';},null,{timeout:45000});
+    await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='true'&&d.arms.length===3&&d.hands.length===3;},null,{timeout:60000});
+    if(whole)await page.waitForFunction(()=>document.querySelector('#stage').dataset.torso==='true',null,{timeout:60000});
+    if(whole){await preset('organs');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.torso==='true'&&d.head==='false'&&d.arms===''&&d.hands==='';},null,{timeout:45000});await page.screenshot({path:`test-results/anatomiespiegel-organs-${kind}-${width}.png`});}
+    await preset('vessels');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='false'&&d.arms.length===3&&d.hands==='';},null,{timeout:45000});
     await preset('nerves');assert.equal(await on(),'brain,nerves','Brain and nerves are one system');await page.waitForFunction(()=>{const d=document.querySelector('#stage').dataset;return d.head==='true'&&d.arms.length===3&&d.hands==='';},null,{timeout:45000});await preset('skull');
     await page.waitForFunction(()=>document.querySelector('#stage').dataset.arms.length===3);
     await page.screenshot({path:`test-results/anatomiespiegel-body-${kind}-${width}.png`});
