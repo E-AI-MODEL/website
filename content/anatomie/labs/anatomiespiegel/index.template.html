@@ -371,7 +371,7 @@ function updateHead(matrixData, lms, jawOpen) {
   if(mode==="live"&&chin){
     const q=[chin.x*W,chin.y*H],a=project([-1,2.6,3.8]),b=project([1,2.6,3.8]),cm=Math.hypot(a[0]-b[0],a[1]-b[1])/2;
     const lips=lms[13]&&lms[14]?Math.hypot((lms[13].x-lms[14].x)*W,(lms[13].y-lms[14].y)*H)/(cm||1):0;
-    if(jawOpen<.08&&lips<1.3){
+    if(jawOpen<.08&&lips<1.3||jawOpen<.03&&lips<2.2){       // a smile shows teeth, but the jaw is closed
       const seen=chinLength(project,q,cm);
       if(seen!==null){person.chin+=(seen-person.chin)*(person.chinSeen<12?.35:.04);person.chinSeen++;if(!person.topSeen)person.top=crownFromChin(person.chin);}
       head.jaw+=(0-head.jaw)*.6;
@@ -778,55 +778,90 @@ function holdFrame(token, frame) {
 }
 // One deliberate measurement with the Pose model: both ears and, on a bare head,
 // the crown. Runs on the still picture only; the pixels are cleared afterwards.
-async function measurePerson(token, frame) {
-  if (!poseFactory || frame.measured) return;
-  frame.measured = true; rail.setHint("Kruin en oren meten…");
-  let tracker = null; const found = ["ogen", "kin"], canvas = document.createElement("canvas");
-  const same = () => current(token) && held === frame;
-  try {
-    tracker = await (trackerQueue = trackerQueue.catch(() => {}).then(() => same() ? poseFactory(true) : null));
-    if (!tracker || !same()) return;
-    const vw = canvas.width = video.videoWidth, vh = canvas.height = video.videoHeight, g = canvas.getContext("2d", { willReadFrequently: true });
-    g.drawImage(video, 0, 0);
-    let result; for (let i = 0; i < 3; i++) { result?.close?.(); result = tracker.detectForVideo(canvas, performance.now() + i); }
-    const crop = cameraCoverProjection(vw, vh, W, H), toStage = p => [(.5 + (p.x - .5) * crop.sx) * W, (.5 + (p.y - .5) * crop.sy) * H];
-    const pose = associateHeadPose(frame.raw, result.landmarks || [], vw, vh);
-    // project() reads the current smoothed pose, which is this still picture.
-    const left = pose.ears.find(e => e.side === "left"), right = pose.ears.find(e => e.side === "right");
-    const yaw = Math.abs(new THREE.Euler().setFromQuaternion(head.quat, "YXZ").y);
-    if (left && right && yaw < .35) { const wide = widthFromEars(project, toStage(left), toStage(right)); if (wide !== null) { person.wide = wide; found.push("oren"); } }
-    const mask = pose.state === "associated" && result.segmentationMasks?.[pose.index];   // this person, not a bystander
-    if (mask) {
-      const a = mask.getAsFloat32Array(), mw = mask.width, mh = mask.height;
-      const norm = (x, y) => [.5 + (x / W - .5) / crop.sx, .5 + (y / H - .5) / crop.sy];
-      const inside = (x, y) => { const [u, v] = norm(x, y); if (u < .01 || u > .99 || v < .01 || v > .99) return null; return a[Math.min(mh - 1, Math.floor(v * mh)) * mw + Math.min(mw - 1, Math.floor(u * mw))] > .5; };
-      const e = project([0, 2.63, 3.8]), up = project([0, 3.63, 3.8]), l = project([-1, 2.63, 3.8]), r = project([1, 2.63, 3.8]);
-      const cm = Math.hypot(l[0] - r[0], l[1] - r[1]) / 2, seen = crownExtent(inside, e, [up[0] - e[0], up[1] - e[1]], cm);
-      if (seen) {
-        const patch = (x, y) => { const [u, v] = norm(x, y), n = Math.max(3, Math.round(cm * .5 / (W * crop.sx) * vw)), d = g.getImageData(Math.round(u * vw - n / 2), Math.round(v * vh - n / 2), n, n).data, s = [0, 0, 0];
-          for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) s[c] += d[i + c] / (d.length / 4); return s; };
-        const down = k => [seen.x - seen.up[0] * k * cm, seen.y - seen.up[1] * k * cm], brow = project([0, 6.5, 5]);
-        const bare = looksLikeSkin(patch(...down(1)), patch(...brow)) && looksLikeSkin(patch(...down(2.2)), patch(...brow));
-        const reach = top => { let best = -1e9; for (const p of CROWN) { const q = project(toFace(warpBone(p, { top, wide: person.wide }))); best = Math.max(best, (q[0] - e[0]) * seen.up[0] + (q[1] - e[1]) * seen.up[1]); } return best; };
-        const zero = reach(0), gain = reach(1) - zero;                      // px per cm of extra vault
-        if (gain > cm * .4) {
-          const top = Math.min(3, Math.max(-1.5, (seen.px - .5 * cm - zero) / gain));   // scalp is about half a centimetre
-          if (bare) { person.top = top; person.topSeen = true; found.push("kruin"); }
-          else {                                                             // hair hides the crown: stay cautious and below it
-            const guess = crownFromChin(person.chin);
-            person.top = Math.min(top - .4, guess + Math.max(-1, Math.min(1, (top - 1.3 - guess) * .5)));
-          }
+function measureOn(tracker, canvas, raw) {
+  const found = person.chinSeen ? ["ogen", "kin"] : ["ogen"];
+  const vw = canvas.width, vh = canvas.height, g = canvas.getContext("2d");
+  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = tracker.detectForVideo(canvas, performance.now() + i); }
+  const crop = cameraCoverProjection(vw, vh, W, H), toStage = p => [(.5 + (p.x - .5) * crop.sx) * W, (.5 + (p.y - .5) * crop.sy) * H];
+  const pose = associateHeadPose(raw, result.landmarks || [], vw, vh);
+  // project() reads the current smoothed pose, which is this still picture.
+  const left = pose.ears.find(e => e.side === "left"), right = pose.ears.find(e => e.side === "right");
+  const yaw = Math.abs(new THREE.Euler().setFromQuaternion(head.quat, "YXZ").y);
+  if (left && right && yaw < .35) { const wide = widthFromEars(project, toStage(left), toStage(right)); if (wide !== null) { person.wide = wide; found.push("oren"); } }
+  const mask = pose.state === "associated" && result.segmentationMasks?.[pose.index];   // this person, not a bystander
+  if (mask) {
+    const a = mask.getAsFloat32Array(), mw = mask.width, mh = mask.height;
+    const norm = (x, y) => [.5 + (x / W - .5) / crop.sx, .5 + (y / H - .5) / crop.sy];
+    const inside = (x, y) => { const [u, v] = norm(x, y); if (u < .01 || u > .99 || v < .01 || v > .99) return null; return a[Math.min(mh - 1, Math.floor(v * mh)) * mw + Math.min(mw - 1, Math.floor(u * mw))] > .5; };
+    const e = project([0, 2.63, 3.8]), up = project([0, 3.63, 3.8]), l = project([-1, 2.63, 3.8]), r = project([1, 2.63, 3.8]);
+    const cm = Math.hypot(l[0] - r[0], l[1] - r[1]) / 2, seen = crownExtent(inside, e, [up[0] - e[0], up[1] - e[1]], cm);
+    if (seen) {
+      const patch = (x, y) => { const [u, v] = norm(x, y), n = Math.max(3, Math.round(cm * .5 / (W * crop.sx) * vw)), d = g.getImageData(Math.round(u * vw - n / 2), Math.round(v * vh - n / 2), n, n).data, s = [0, 0, 0];
+        for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) s[c] += d[i + c] / (d.length / 4); return s; };
+      const down = k => [seen.x - seen.up[0] * k * cm, seen.y - seen.up[1] * k * cm], brow = project([0, 6.5, 5]);
+      const bare = looksLikeSkin(patch(...down(1)), patch(...brow)) && looksLikeSkin(patch(...down(2.2)), patch(...brow));
+      const reach = top => { let best = -1e9; for (const p of CROWN) { const q = project(toFace(warpBone(p, { top, wide: person.wide }))); best = Math.max(best, (q[0] - e[0]) * seen.up[0] + (q[1] - e[1]) * seen.up[1]); } return best; };
+      const zero = reach(0), gain = reach(1) - zero;                      // px per cm of extra vault
+      if (gain > cm * .4) {
+        const top = Math.min(3, Math.max(-1.5, (seen.px - .5 * cm - zero) / gain));   // scalp is about half a centimetre
+        if (bare) { person.top = top; person.topSeen = true; found.push("kruin"); }
+        else {                                                             // hair hides the crown: stay cautious and below it
+          const guess = crownFromChin(person.chin);
+          person.top = Math.min(top - .4, guess + Math.max(-1, Math.min(1, (top - 1.3 - guess) * .5)));
         }
       }
     }
-    result.close?.();
-    stage.dataset.measured = found.join(",");
+  }
+  result.close?.();
+  stage.dataset.measured = found.join(",");
+  return found;
+}
+const pictureOf = () => { const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0); return c; };
+const measuringTracker = same => trackerQueue = trackerQueue.catch(() => {}).then(() => same() && poseFactory ? poseFactory(true) : null);
+async function measurePerson(token, frame) {
+  if (!poseFactory || frame.measured) return;
+  frame.measured = true; rail.setHint("Kruin en oren meten…");
+  let tracker = null, found = []; const same = () => current(token) && held === frame;
+  try {
+    tracker = await measuringTracker(same);
+    if (!tracker || !same()) return;
+    const canvas = pictureOf();
+    try { found = measureOn(tracker, canvas, frame.raw); } finally { canvas.width = canvas.height = 0; }
+    calibration.done = true;
   } catch (_) { stage.dataset.measured = "unavailable"; }                    // the face points still hold
   finally {
-    closeTracker(tracker); canvas.width = canvas.height = 0;
+    closeTracker(tracker);
     if (same()) rail.setHint(HINT.still + (found.length > 2 ? " Gemeten: " + found.join(", ") + "." : ""));
   }
 }
+// Automatic calibration: once per person, as soon as the face is frontal, still
+// and the mouth is closed. The measurement and the drawn pose use one frame.
+const newCalibration = () => ({ done: false, tries: 0, at: -1e9, calm: 0, tracker: null, loading: false, last: null });
+let calibration = newCalibration();
+function calibrate(token, now, raw, jawOpen) {
+  const c = calibration;
+  if (c.done || holdWanted || !headLayersOn()) return;
+  const turn = new THREE.Euler().setFromQuaternion(head.quat, "YXZ"), spot = head.pos.clone();
+  const still = c.last && c.last.distanceTo(spot) < Math.abs(spot.z) * .012; c.last = spot;
+  c.calm = still && jawOpen < .08 && Math.abs(turn.y) < .3 && Math.abs(turn.x) < .4 ? c.calm + 1 : 0;
+  if (person.chinSeen < 6 && c.calm < 40 || now - c.at < 2500) return;
+  if (!c.tracker) {
+    if (c.loading || !poseFactory) return;
+    c.loading = true;
+    measuringTracker(() => current(token) && calibration === c).then(t => { if (t && current(token) && calibration === c) c.tracker = t; else closeTracker(t); }).catch(() => { c.done = true; }).finally(() => { c.loading = false; });
+    return;
+  }
+  if (c.calm < 4) return;
+  c.at = now; c.tries++;
+  const canvas = pictureOf();
+  try {
+    const found = measureOn(c.tracker, canvas, raw);
+    // Ears missing or hidden: try again a little later, but not forever.
+    if (found.includes("oren") || c.tries >= 4) { c.done = true; notice = { text: "Afgesteld op jou: " + found.join(", ") + ".", until: now + 2600 }; }
+  } catch (_) { c.done = true; }
+  finally { canvas.width = canvas.height = 0; if (c.done) { closeTracker(c.tracker); c.tracker = null; } }
+}
+let notice = null;
 let CROWN = [];                                       // sparse vault vertices, filled in buildScene
 function toStageHandles(v) { const p = project(v); return [onStage(p[0]), p[1]]; }
 function placeHandles() {
@@ -911,6 +946,7 @@ function clearTracking() {
   for (const key of Object.keys(labelState)) delete labelState[key];
   headSplit = 0;
   pointer = null;
+  stage.dataset.arms = stage.dataset.hands = ""; stage.dataset.head = "false";
   $("data").textContent = "";
   // The hand veil temporary canvas contains no video pixels, but clear it too.
   holdWanted=false;held=null;settle=0;
@@ -928,6 +964,7 @@ function releaseCamera() {
   // srcObject is also cleared on denied, aborted and incomplete starts.
   video.pause(); video.srcObject = null; video.hidden = true;
   closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
+  closeTracker(calibration.tracker); calibration = newCalibration(); notice = null;
   faceTracker = handTracker = poseTracker = null; poseFactory=null;poseLoading=poseFailed=false;
 }
 function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = "") {
@@ -986,7 +1023,7 @@ function ensurePose(token){
  }).catch(()=>{if(current(token)){poseFailed=true;stage.dataset.poseAssist="unavailable";}}).finally(()=>{if(current(token))poseLoading=false;});
 }
 function liveLoop(token) {
-  let lastTime = -1, lostAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,emptyAt=performance.now();
+  let lastTime = -1, lostAt = 0, goneAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,emptyAt=performance.now();
   const seen={face:-1e9,hand:-1e9,arm:-1e9};
   const frameCanvas=document.createElement("canvas"),frameContext=frameCanvas.getContext("2d",{alpha:false});
   const say = (t,c) => { if (said !== t) { said = t; setStatus(t,c); } };
@@ -1038,9 +1075,12 @@ function liveLoop(token) {
       const mat = fr.facialTransformationMatrixes?.[0];
       if (faceLms && mat) {
         for (const c of fr.faceBlendshapes?.[0]?.categories || []) if (c.categoryName === "jawOpen") jaw = c.score;
-        updateHead(mat.data, faceLms, jaw); lostAt = 0; seen.face = now;
+        updateHead(mat.data, faceLms, jaw); lostAt = 0; goneAt = 0; seen.face = now;
+        calibrate(token, now, fr.faceLandmarks[0], jaw);
       } else {
         faceLms = null; if (!lostAt) lostAt = now;
+        // Nobody for a while: the next face may be someone else.
+        if (now - lostAt > 5000 && !goneAt && !holdWanted) { goneAt = now; closeTracker(calibration.tracker); calibration = newCalibration(); Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 }); }
         if (now - lostAt > 150) { head.found = false; headGroup.visible = false; }
       }
       let rawHands = [];
@@ -1062,7 +1102,8 @@ function liveLoop(token) {
       renderFrame(now, faceLms, hands, sides,poseObservation);
       const parts = [stage.dataset.head==="true"&&"Hoofd", stage.dataset.hands&&(stage.dataset.hands.length>1?"Handen":"Hand"), stage.dataset.arms&&(stage.dataset.arms.length>1?"Armen":"Arm")].filter(Boolean);
       $("freeze").disabled = !parts.length;
-      if (parts.length) { emptyAt = now; say(parts.join(", ") + " gevolgd.", "ok"); }
+      if (notice && now < notice.until) { emptyAt = now; say(notice.text, "done"); }
+      else if (parts.length) { emptyAt = now; notice = null; say(parts.join(", ") + " gevolgd.", "ok"); }
       else if (now - emptyAt > 900) say((S.vessels || S.nerves) && !S.skull && !S.muscles
         ? (arms ? "Vaten en zenuwen zie je in je armen. Breng schouder, elleboog en pols in beeld." : "Vaten en zenuwen laden…")
         : S.skull || S.muscles ? "Breng je gezicht, hand of arm in beeld." : "Kijk naar de camera, met genoeg licht.", "");
@@ -1136,7 +1177,11 @@ async function openCamera(token) {
   for (const track of media.getTracks()) track.addEventListener("ended", () => { if (current(token) && stream === media) stop("De cameraverbinding is beëindigd.","bad"); }, {once:true});
   const real = media.getVideoTracks()[0]?.getSettings?.().facingMode;
   setFlip((real || facing) !== "environment");
-  await video.play();
+  // Safari can abort the first play() when the previous stream has just been replaced.
+  for (let i = 0; ; i++) {
+    try { await video.play(); break; }
+    catch (error) { if (error?.name !== "AbortError" || i > 3 || !current(token)) throw error; await new Promise(done => setTimeout(done, 120)); }
+  }
   return current(token);
 }
 $("flip-camera").onclick = async () => {
@@ -1147,7 +1192,10 @@ $("flip-camera").onclick = async () => {
   facing = facing === "user" ? "environment" : "user";
   // Another camera usually means another person: forget the proportions.
   Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 });
-  stopTracks(stream); clearTracking(); setStatus("Andere camera…");
+  stopTracks(stream); stream = null; video.pause(); video.srcObject = null;
+  // A tracker that was still loading belongs to the previous generation.
+  poseLoading = false; calibration = newCalibration();
+  clearTracking(); setStatus("Andere camera…");
   try {
     try { if (!await openCamera(token)) return; }
     catch (error) { if (!current(token)) return; facing = before; if (!await openCamera(token)) return; }

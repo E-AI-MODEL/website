@@ -12,7 +12,7 @@ SHARED_THEORY7_UPLOADS = (
     "deploy-zhang-review-rapid.yml",
     "deploy-analytics-dashboard.yml",
     "deploy-eaiwork-theory7.yml",
-    "deploy-leif-quick.yml",
+    "deploy-leif-quick.yml", "deploy-anatomiespiegel-quick.yml",
     "deploy-lo-quick.yml",
     "deploy-sport-opstellingen-quick.yml",
     "deploy-vakinhoud-quick.yml",
@@ -80,7 +80,7 @@ class PublicationOwnershipTests(unittest.TestCase):
             "deploy-zhang-review-rapid.yml",
             "deploy-analytics-dashboard.yml",
             "deploy-eaiwork-theory7.yml",
-            "deploy-leif-quick.yml",
+            "deploy-leif-quick.yml", "deploy-anatomiespiegel-quick.yml",
             "deploy-lo-quick.yml",
             "deploy-sport-opstellingen-quick.yml",
             "deploy-vakinhoud-quick.yml",
@@ -102,7 +102,7 @@ class PublicationOwnershipTests(unittest.TestCase):
         for workflow in (
             "deploy-analytics-dashboard.yml",
             "deploy-eaiwork-theory7.yml",
-            "deploy-leif-quick.yml",
+            "deploy-leif-quick.yml", "deploy-anatomiespiegel-quick.yml",
             "deploy-lo-quick.yml",
             "deploy-sport-opstellingen-quick.yml",
         ):
