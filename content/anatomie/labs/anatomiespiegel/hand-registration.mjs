@@ -9,7 +9,7 @@ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), len=a=>Math.hypot(...a);
 const unit=a=>len(a)>1e-6?mul(a,1/len(a)):null;
 const matrix=(a,b,c,p)=>[...a,0,...b,0,...c,0,...p,1];
 const valid=points=>Array.isArray(points)&&points.length===21&&points.every(p=>p&&[p.x,p.y,p.z].every(Number.isFinite));
-export function registerHand({hands,fit,mirrored=false,arm=null,observedWrist=null,reference=null}) {
+export function registerHand({hands,fit,mirrored=false,arm=null,observedWrist=null,otherWrist=null,reference=null}) {
   if(!Array.isArray(hands)||!fit)return null;
   let candidates=hands.filter(h=>valid(h.points)&&typeof h.right==='boolean').map(h=>{
     const z0=h.points[0].z;
@@ -29,6 +29,14 @@ export function registerHand({hands,fit,mirrored=false,arm=null,observedWrist=nu
       .filter(h=>h.d<=Math.max(12,.4*h.palm)).sort((a,b)=>a.d-b.d);
     if(!candidates.length||candidates[1]&&candidates[1].d-candidates[0].d<Math.max(8,.15*candidates[0].palm))return null;
     picked=candidates[0];
+    // The pinned hand model's inverted raw handedness is normalized by its
+    // caller (same convention as the existing X-Ray Mirror). Do not let a
+    // contradictory label flip the palm on the arm already tracked.
+    if(picked.right!==(arm.side==='r'))return null;
+    if(otherWrist){
+      const otherDistance=Math.hypot(picked.points[0][0]-otherWrist[0],picked.points[0][1]-otherWrist[1]);
+      if(otherDistance-picked.d<Math.max(8,.15*picked.palm))return null;
+    }
   } else {
     // A close-up of just one hand needs no invented shoulder or elbow.
     if(candidates.length!==1)return null;
@@ -51,7 +59,7 @@ export function registerHand({hands,fit,mirrored=false,arm=null,observedWrist=nu
     const L=len(v)*(b%4===0?.8:1);
     matrices['hand_b_'+a+'_'+b]=matrix(mul(axis,L),mul(roll,L),mul(cross(axis,roll),sign*L),A[a]);
   }
-  return {matrices,joined:!!arm?.valid};
+  return {matrices,joined:!!arm?.valid,side:picked.right?'r':'l'};
 }
 
 export function fitHandMatrices(hand,s,dx,dy){

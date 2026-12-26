@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
-import {registerArm,createDemoPose,depthBoundsForSphere,fitFrozenPose,coverTransform,filterArmFrame} from './arm-registration.mjs';
+import {registerArm,createDemoPose,depthBoundsForSphere,fitFrozenPose,coverTransform,filterArmFrame,projectPoint} from './arm-registration.mjs';
 import {registerHand,fitHandMatrices} from './hand-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
 import {anatomyGuide} from './atlas-guide.mjs';
@@ -17,7 +17,7 @@ const current=t=>t===generation&&!document.hidden;
 const close=t=>{try{t?.close()}catch{}};
 const release=s=>s?.getTracks().forEach(t=>t.stop());
 function buttons(next){mode=next;const idle=next==='idle';$('start').disabled=!idle&&next!=='frozen';$('demo').disabled=!idle;$('camera').disabled=!idle;$('stage-stop').hidden=idle;$('modebadge').hidden=next!=='frozen';$('arm-intro').hidden=!idle;$('side').disabled=next==='frozen';$('freeze').disabled=true;if(next!=='frozen')rail.showFrozenInfo(false);}
-function blank(){lastRendered=null;$('freeze').disabled=true;for(const m of meshes)m.mesh.visible=false;for(const m of handMeshes)m.mesh.visible=false;stage.dataset.handMode='';stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';stage.dataset.depthMode='';renderer?.clear();}
+function blank(){lastRendered=null;$('freeze').disabled=true;for(const m of meshes)m.mesh.visible=false;for(const m of handMeshes)m.mesh.visible=false;stage.dataset.handMode='';stage.dataset.handSide='';stage.dataset.visibleMeshes='0';stage.dataset.visibleLayers='';stage.dataset.depthMode='';renderer?.clear();}
 function stop(text='Camera uit. Kies een nieuwe proef.'){generation++;clearTimeout(startupTimer);cancelAnimationFrame(raf);raf=0;release(stream);stream=null;video.pause();video.srcObject=null;video.hidden=true;close(tracker);close(handTracker);tracker=handTracker=null;lastTime=-1;frozenPose=null;blank();buttons('idle');status(text);}
 // Soft layers use a bounded, approximate elbow blend. This is visualization,
 // not a biomechanical simulation, measured tissue shape, or diagnosis.
@@ -56,7 +56,7 @@ function render(result){
   const handVisible=$('skeletal').checked&&structure==='all'&&result.hand;
   for(const {mesh,name} of handMeshes){mesh.visible=!!handVisible;if(mesh.visible){mesh.matrix.fromArray(result.hand.matrices[name]);mesh.matrixWorldNeedsUpdate=true;mesh.material.uniforms.opacity.value=Number($('opacity').value);}}
   const handCount=handVisible?handMeshes.length:0;
-  stage.dataset.handMode=handVisible?(result.hand.joined?'joined':'hand-only'):'';
+  stage.dataset.handMode=handVisible?(result.hand.joined?'joined':'hand-only'):'';stage.dataset.handSide=handVisible?result.hand.side:'';
   stage.dataset.visibleMeshes=String(visible.length+handCount);stage.dataset.visibleLayers=[...new Set([...visible.map(m=>m.sys),...(handCount?['skeletal']:[])])].sort().join(',');stage.dataset.depthMode=result.depthMode;
   renderer.render(scene,camera);
   if(mode==='live'||mode==='demo'){
@@ -106,7 +106,7 @@ function live(token){
       if(people>1){previous=null;blank();report('Meerdere personen in beeld; houd één persoon in beeld.');next(token,tick);return;}
       let hands=[];
       if(sharedFrame){
-       try{const hr=handTracker.detectForVideo(input,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)?hd[i][0].categoryName==='Left':null}));}
+       try{const hr=handTracker.detectForVideo(input,now),hd=hr.handedness||hr.handednesses||[];hands=(hr.landmarks||[]).map((points,i)=>({points,right:['Left','Right'].includes(hd[i]?.[0]?.categoryName)&&hd[i][0].score>=.65?hd[i][0].categoryName==='Left':null}));}
        catch{close(handTracker);handTracker=null;}}
       const view=coverTransform(video.videoWidth,video.videoHeight,stage.clientWidth,stage.clientHeight);
       const handOnly=()=>{const hand=registerHand({hands,fit:view,mirrored});return hand&&render({valid:true,side,depthMode:'hand-only',segments:{},hand});};
@@ -119,7 +119,9 @@ function live(token){
         let result=fit(filtered.landmarks,filtered.worldLandmarks,mirrored,video.videoWidth,video.videoHeight);
         // Keep current validated geometry if smoothing would violate consistency.
         if(!result.valid){result=raw;previous=filterArmFrame({...frame,previous:null});}else previous=filtered;
-        result.hand=registerHand({hands,fit:view,mirrored,arm:result,observedWrist:raw.display.wrist,reference});
+        const other=marks?.[side==='r'?15:16];
+        const otherWrist=other&&[other.x,other.y,other.visibility].every(Number.isFinite)&&other.visibility>=.65&&(other.presence===undefined||other.presence>=.65)?projectPoint(other,view,mirrored):null;
+        result.hand=registerHand({hands,fit:view,mirrored,arm:result,observedWrist:raw.display.wrist,otherWrist,reference});
         if(render(result))report(result.hand?'Arm en hand gevolgd · referentiemodel':result.depthMode==='estimated-depth'?'Arm gevolgd · geschatte relatieve diepte, geen meting':'Arm gevolgd · vlakke weergave; diepte onbekend');
         else report('Geen betrouwbare armregistratie. Model valt buiten het veilige weergavebereik.');
       }

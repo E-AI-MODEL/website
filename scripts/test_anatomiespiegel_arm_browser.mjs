@@ -106,5 +106,36 @@ try{
  await page.keyboard.press('ArrowLeft');assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-dial');assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert(await page.locator('#lesson-body').isVisible());
  await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
  console.log('Preregistered public still through real VIDEO mode: positive overlay; released tracks.');
+ // Independently exercise hand recognition on licensed real stills through
+ // the actual camera-stream path, not through the synthetic landmarks/demo.
+ async function useHandFixture(file,facing,expectedMode,width,height){
+   const data=readFileSync(new URL('./anatomiespiegel_arm/fixtures/'+file,import.meta.url)).toString('base64');
+   await page.setViewportSize({width,height});
+   await page.evaluate(async data=>{
+     const image=new Image();image.src='data:image/jpeg;base64,'+data;await image.decode();
+     navigator.mediaDevices.getUserMedia=async constraints=>{
+       window.cameraConstraints=constraints;window.cameraRequests++;
+       const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
+       const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+       const stream=c.captureStream(12),track=stream.getVideoTracks()[0];window.cameraTracks.push(track);
+       const timer=setInterval(()=>{if(track.readyState==='ended'){clearInterval(timer);return;}ctx.drawImage(image,0,0);},80);
+       return stream;
+     };
+   },data);
+   await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('all');for(const layer of layers)await page.locator('#'+layer).setChecked(layer==='skeletal');
+   await openPane('[aria-controls="pane-settings"]');await page.locator('#camera').selectOption(facing);await page.locator('#side').selectOption('r');await page.locator('#start').click();
+   try{
+     await page.waitForFunction(mode=>document.querySelector('#stage').dataset.handMode===mode&&document.querySelector('#stage').dataset.handSide==='r'&&!document.querySelector('#freeze').disabled,expectedMode,{timeout:55000});
+     await stage.screenshot({path:`test-results/anatomiespiegel-arm-real-${expectedMode}-${facing}-${kind}.png`});
+     await page.locator('#freeze').click();assert.equal(await stage.getAttribute('data-hand-mode'),expectedMode);
+     assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+     await page.locator('#stage-stop').click();
+   }catch(error){console.log('Real hand fixture diagnostic',file,facing,await page.evaluate(()=>({status:document.querySelector('#status').textContent,handMode:document.querySelector('#stage').dataset.handMode,side:document.querySelector('#stage').dataset.handSide,visible:document.querySelector('#stage').dataset.visibleLayers})));await page.screenshot({path:`test-results/anatomiespiegel-arm-real-${expectedMode}-failure-${facing}-${kind}.png`});throw error;}
+ }
+ await useHandFixture('wave-hand.jpg','environment','hand-only',451,650);
+ await useHandFixture('wave-hand.jpg','user','hand-only',451,650);
+ await useHandFixture('wave-upper.jpg','environment','joined',650,578);
+ console.log('Hand-only rear/front and combined rear prerecorded positive model inference; no physical webcam measurement.');
+
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}
