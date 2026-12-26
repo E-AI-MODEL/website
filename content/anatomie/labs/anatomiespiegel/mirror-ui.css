@@ -307,3 +307,6 @@ body{font-family:system-ui,-apple-system,sans-serif}
 .glass-rail[data-rail-dim=true] .tool-rail{opacity:.22}
 .glass-rail .tool-rail:hover,.glass-rail .tool-rail:focus-within{opacity:1!important}
 @media(prefers-reduced-motion:reduce){.glass-rail .tool-rail{transition:none}}
+
+/* Cancel legacy absolute camera-button offsets inside the new rail. */
+.glass-rail.single-rail #stage-stop{inset:auto!important;margin:0!important}

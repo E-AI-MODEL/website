@@ -37,7 +37,7 @@ export function bindTabs(root=document){
  const body=button('Lichaam','body');body.id='glass-body';body.className='glass-primary';main.prepend(body);
  const prepare=(b,label,icon)=>{b.innerHTML=svg(icon)+'<span class="tab-text"></span>';b.querySelector('span').textContent=label;b.setAttribute('aria-label',label);b.classList.add('glass-primary');};
  prepare(layers,'Lagen','layers');prepare(view,'Beeld','view');prepare(dial,'Afstellen','dial');main.insertBefore(dial,learn);
- prepare(learn,'Info','info');
+ prepare(learn,'Info','info');main.append(body,layers,view,dial,learn);
  for(const b of [toggle,peek]){b.replaceChildren();const img=make('img');img.src='/assets/eai-logo.svg';img.alt='';b.append(img);b.setAttribute('aria-label',b===toggle?'Menu sluiten':'Menu openen');}
  const wheel=make('div');wheel.className='glass-wheel';wheel.hidden=true;wheel.setAttribute('role','group');rail.append(wheel);
  const primary=[body,layers,view,dial,learn],technical=$('data'),technicalParent=technical?.parentElement;

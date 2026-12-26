@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync,readFileSync } from 'node:fs';
 const root=resolve(process.argv[2]||'site-build');
 const kind=process.argv[3]||'chromium';
 const base='http://127.0.0.1:8796';
@@ -80,6 +80,34 @@ try {
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.locator('#learn-tab').isHidden());
       await page.locator('#stage-stop').click();
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+    }
+    if(width===1280){
+      // Held-out public-domain still with unobscured ears, fed through the real
+      // VIDEO pipeline. No private camera material or identity recognition.
+      const photo=readFileSync(new URL('./anatomiespiegel_arm/fixtures/head-pose-fixture.jpg',import.meta.url)).toString('base64');
+      await page.setViewportSize({width:640,height:800});
+      await page.evaluate(async data=>{
+        const image=new Image();image.src='data:image/jpeg;base64,'+data;await image.decode();
+        navigator.mediaDevices.getUserMedia=async constraints=>{
+          window.cameraRequests++;window.cameraConstraints=constraints;
+          const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
+          const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+          const stream=c.captureStream(12),track=stream.getVideoTracks()[0];window.cameraTracks.push(track);
+          const timer=setInterval(()=>{if(track.readyState==='ended'){clearInterval(timer);return;}ctx.drawImage(image,0,0);},80);
+          return stream;
+        };
+      },photo);
+      await openPane('[aria-controls="pane-settings"]');await choose('Meer');await choose('Gegevens');
+      await page.locator('#start').click();
+      try{
+        await page.waitForFunction(()=>document.querySelector('#stage').dataset.poseAssist==='associated'&&document.querySelector('#stage').dataset.earObservations==='2'&&!document.querySelector('#freeze').disabled,null,{timeout:55000});
+        console.log('Face and Pose same-frame association: two estimated ear landmarks, no scalp or skull measurement.');
+        await page.screenshot({path:`test-results/anatomiespiegel-head-pose-${kind}.png`});
+        await page.locator('#freeze').click();
+        assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+        assert.equal(await page.locator('#stage').getAttribute('data-ear-observations'),'0');
+        await page.locator('#stage-stop').click();
+      }catch(error){console.log('Head-Pose diagnostic',await page.evaluate(()=>({status:document.querySelector('#status').textContent,pose:document.querySelector('#stage').dataset.poseAssist,ears:document.querySelector('#stage').dataset.earObservations,tracking:document.querySelector('#data').textContent})));throw error;}
     }
     if(kind==='chromium'&&width===320){
       await page.locator('#demo').click();await page.waitForFunction(()=>!document.querySelector('#freeze').disabled,null,{timeout:35000});await openPane('[aria-controls="pane-layers"]');if(await page.locator('#L_brain').isChecked())await choose('Hersenen');if(!await page.locator('#L_skull').isChecked())await choose('Schedel');await page.locator('#freeze').click();await page.locator('#lesson-atlas').click();

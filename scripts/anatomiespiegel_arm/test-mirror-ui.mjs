@@ -26,3 +26,23 @@ for(const [w,h] of [[1280,720],[320,568]]){
 }
 assert.equal(fitFaceProjection([],1280,720),null);
 console.log('PASS projected face anchors fitted in screen pixels, invalid landmarks rejected');
+const {associateHeadPose,cameraCoverProjection,headPoseDue}=await import('../../content/anatomie/labs/anatomiespiegel/head-registration.mjs');
+const face=[];face[473]={x:.56,y:.4};face[468]={x:.44,y:.4};face[1]={x:.5,y:.48};
+const pose=[];const point=(x,y,v=.95)=>({x,y,visibility:v,presence:v});
+pose[0]=point(.50,.48);pose[2]=point(.555,.405);pose[5]=point(.445,.405);pose[7]=point(.61,.46);pose[8]=point(.39,.46);
+for(const [w,h] of [[1280,720],[720,1280],[390,844]]){
+ const associated=associateHeadPose(face,[pose],w,h);assert.equal(associated.state,'associated');assert.equal(associated.ears.length,2);
+ const other=pose.map(p=>p&&({...p,x:p.x+.3}));assert.equal(associateHeadPose(face,[other],w,h).state,'unmatched');
+ assert.equal(associateHeadPose(face,[pose,pose],w,h).state,'ambiguous');
+ assert.equal(associateHeadPose(face,[other,pose],w,h).state,'associated');
+ const hidden=structuredClone(pose);hidden[8].visibility=.2;assert.equal(associateHeadPose(face,[hidden],w,h).ears.length,1);
+ const noNose=structuredClone(pose);noNose[0].visibility=.3;assert.equal(associateHeadPose(face,[noNose],w,h).state,'unmatched');
+ const cropped=structuredClone(pose);cropped[7].x=1.1;assert.equal(associateHeadPose(face,[cropped],w,h).ears.length,1);
+ const native=cameraCoverProjection(1280,720,w,h);
+ assert(Math.abs(native.sx/native.sy-1280/720*h/w)<1e-10);
+ assert(Math.abs(native.sx*w/1280-native.sy*h/720)<1e-10,'One physical pixel scale after cover');
+}
+assert.equal(associateHeadPose(null,[],640,480).state,'unavailable');
+assert.equal(cameraCoverProjection(0,720,640,480),null);
+assert(headPoseDue(500,0,20));assert(!headPoseDue(200,0,20));assert(!headPoseDue(500,0,80));
+console.log('PASS photo geometry cover, paired face/pose association, one/two-person ambiguity, occlusion and sampling budget');

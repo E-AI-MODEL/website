@@ -162,7 +162,7 @@ class AnatomyPublishTests(unittest.TestCase):
                 self.assertEqual(data[mesh[offset]:mesh[offset]+size], source[old[offset]:old[offset]+size])
 
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-ui.mjs")], check=True)
-        for name in ("mirror-ui.css","mirror-ui.mjs","hand-registration.mjs"):
+        for name in ("mirror-ui.css","mirror-ui.mjs","hand-registration.mjs","head-registration.mjs"):
             self.assertTrue((lab / name).is_file())
 
     def test_anatomiespiegel_handoff_allowlist(self):

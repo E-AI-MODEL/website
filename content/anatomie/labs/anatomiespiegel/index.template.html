@@ -185,6 +185,7 @@
 
 <script type="module">
 import {bindTabs,showSelectionInfo,normalizeCover,fitFaceProjection} from "./mirror-ui.mjs";
+import {associateHeadPose,cameraCoverProjection,headPoseDue} from "./head-registration.mjs";
 if(new URLSearchParams(location.search).get("body")==="arm" && document.getElementById("arm-mode")) {
   const template=document.getElementById("arm-mode");
   document.querySelector(".lab-layout").replaceWith(template.content.cloneNode(true));
@@ -252,6 +253,7 @@ syncUI();
 
 // ------------------------------ 3D scene ------------------------------
 let THREE, renderer, headScene, handScene, cam, ortho, headGroup, jawPivot, baseProj;
+let projectionSource = "";
 let W = 640, H = 480;
 const meshes = {};                 // name -> { mesh, layer, xray color, solid color }
 const handRigs = [];               // two hands, each: { group, palm, bones[] }
@@ -378,12 +380,23 @@ function applyStyle() {
   });
 }
 
+function refreshCameraProjection(){
+  if(!cam)return;
+  const native=mode==="live"&&video.videoWidth>0&&video.videoHeight>0;
+  const vw=native?video.videoWidth:W,vh=native?video.videoHeight:H;
+  const key=[vw,vh,W,H].join(":");
+  if(projectionSource===key)return;
+  projectionSource=key;
+  const crop=cameraCoverProjection(vw,vh,W,H);
+  cam.aspect=crop.aspect;cam.updateProjectionMatrix();
+  baseProj=cam.projectionMatrix.clone().premultiply(new THREE.Matrix4().makeScale(crop.sx,crop.sy,1));
+}
 function resize() {
   W = Math.max(2, stage.clientWidth); H = Math.max(2,stage.clientHeight);
   if (renderer) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
-    cam.aspect = W / H; cam.updateProjectionMatrix(); baseProj = cam.projectionMatrix.clone();
+    refreshCameraProjection();
     ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
   }
   for (const id of ["shade", "hud"]) { const c = $(id); c.width = W; c.height = H; }
@@ -644,7 +657,7 @@ let pointer = null, frames = 0, fps = 0, fpsAt = 0, dataAt = 0;
 stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); pointer = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; });
 stage.addEventListener("pointerleave", () => { pointer = null; });
 
-function renderFrame(now, faceLms, hands, sides) {
+function renderFrame(now, faceLms, hands, sides, poseObservation=null) {
   // hands
   const sg = $("shade").getContext("2d"); sg.clearRect(0, 0, W, H);
   handRigs.forEach((rig, i) => {
@@ -685,6 +698,9 @@ function renderFrame(now, faceLms, hands, sides) {
   if (S.labels) drawLabels(g, lens);
   if (S.showdata) {
     if (faceLms) { g.fillStyle = "rgba(127,255,170,.85)"; for (const p of faceLms) if (p) g.fillRect((1 - p.x) * W - 1, p.y * H - 1, 2, 2); }
+    // Distinct cyan dots: current Pose ear observations only, not inferred ears
+    // on the model. The same-frame pose pass is intermittent by design.
+    if(poseObservation?.state==="associated"){g.fillStyle="#49e1f3";for(const p of poseObservation.ears){g.beginPath();g.arc((1-p.x)*W,p.y*H,5,0,Math.PI*2);g.fill();}}
     g.strokeStyle = "rgba(255,183,3,.9)"; g.fillStyle = "#ffb703"; g.lineWidth = 1.5;
     for (const lms of hands) {
       for (const c of [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]]) {
@@ -703,6 +719,7 @@ function renderFrame(now, faceLms, hands, sides) {
                   ["jaw open", head.jaw.toFixed(2)],
                   ["screen fit", "scale " + head.fitS.toFixed(3) + ", shift " + head.fitX.toFixed(3) + ", " + head.fitY.toFixed(3)]);
       } else rows.push(["face", "not found"]);
+      rows.push(["pose",stage.dataset.poseAssist||"geen meting"],["oren",stage.dataset.earObservations!=="0"?stage.dataset.earObservations+" laatst geschatte posepunten · geen schedelmeting":"geen oorpunten"]);
       rows.push(["hands", hands.length ? hands.map((h, i) => sides[i] ? "right" : "left").join(" + ") : "none"]);
       if (hands[0]) rows.push(["index fingertip", (1 - hands[0][8].x).toFixed(2) + ", " + hands[0][8].y.toFixed(2)]);
       rows.push(["layers", LAYERS.filter(k => S[k]).join(", ") || "none"], ["speed", fps + " frames/s"]);
@@ -716,7 +733,7 @@ function renderFrame(now, faceLms, hands, sides) {
 // ------------------------------ camera / demo lifecycle ------------------------------
 // Camera frames and landmarks never leave this page. Start is always a user gesture.
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
-let faceTracker = null, handTracker = null, stream = null, generation = 0, raf = 0;
+let faceTracker = null, handTracker = null, poseTracker = null, poseFactory=null, poseLoading=false, poseFailed=false, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve(), frozenPose = null;
 const closeTracker = tracker => { try { tracker?.close(); } catch (_) {} };
 const stopTracks = media => { media?.getTracks().forEach(track => track.stop()); };
@@ -742,6 +759,7 @@ function controls(next) {
 }
 function clearTracking() {
   head.found = false;
+  projectionSource="";stage.dataset.poseAssist="";stage.dataset.earObservations="0";
   head.lms = null;
   head.jaw = head.fitX = head.fitY = 0; head.fitS = head.fitYScale = 1;
   head.pos?.set(0,0,0); head.quat?.identity(); head.scl?.set(1,1,1);
@@ -767,8 +785,8 @@ function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = ""
   stopTracks(stream); stream = null;
   // srcObject is also cleared on denied, aborted and incomplete starts.
   video.pause(); video.srcObject = null; video.hidden = true;
-  closeTracker(faceTracker); closeTracker(handTracker);
-  faceTracker = handTracker = null; frozenPose = null;
+  closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
+  faceTracker = handTracker = poseTracker = null; poseFactory=null;poseLoading=poseFailed=false;frozenPose = null;
   clearTracking();
   controls("idle");
   setStatus(message, cls);
@@ -790,32 +808,69 @@ async function loadTrackers(token) {
     canvas:document.createElement("canvas"), runningMode:"VIDEO", numFaces:1, outputFacialTransformationMatrixes:true, outputFaceBlendshapes:true });
   const mkHand = d => vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: HAND_MODEL, delegate:d },
     canvas:document.createElement("canvas"), runningMode:"VIDEO", numHands:2 });
+  const mkPose = d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MP+"/models/pose_landmarker_lite.task",delegate:d},canvas:document.createElement("canvas"),runningMode:"VIDEO",numPoses:2,outputSegmentationMasks:false});
+  const gl=renderer?.getContext(),ext=gl?.getExtension("WEBGL_debug_renderer_info");
+  const software=ext&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)));
+  const create=async maker=>{if(software)return maker("CPU");try{return await maker("GPU");}catch(e){if(!current(token))return null;return maker("CPU");}};
   let face, hand;
   try {
-    try { face = await mkFace("GPU"); } catch (e) { if (!current(token)) return false; face = await mkFace("CPU"); }
+    face = await create(mkFace);
     if (!current(token)) return false;
     try {
-      try { hand = await mkHand("GPU"); } catch (e) { if (!current(token)) return false; hand = await mkHand("CPU"); }
+      hand = await create(mkHand);
     } catch (e) { hand = null; } // Face-only mode remains usable.
     if (!current(token)) return false;
+    // Lazy-load the already pinned arm Pose model only for a deliberate
+    // tracking-data check. Do not spend camera startup/frame budget on an
+    // auxiliary experiment that has not passed physical registration tests.
+    poseFactory=()=>create(mkPose);
     faceTracker = face; handTracker = hand; face = hand = null;
     return true;
   } finally { closeTracker(face); closeTracker(hand); }
 }
+function ensurePose(token){
+ if(!current(token)||poseTracker||poseLoading||poseFailed||!poseFactory)return;
+ poseLoading=true;stage.dataset.poseAssist="loading";
+ Promise.resolve().then(()=>poseFactory()).then(p=>{
+   if(current(token)&&p)poseTracker=p;else closeTracker(p);
+ }).catch(()=>{if(current(token)){poseFailed=true;stage.dataset.poseAssist="unavailable";}}).finally(()=>{if(current(token))poseLoading=false;});
+}
 function liveLoop(token) {
-  let lastTime = -1, lostAt = 0, said = "", lastFrameAt = performance.now();
+  let lastTime = -1, lostAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0;
+  const frameCanvas=document.createElement("canvas"),frameContext=frameCanvas.getContext("2d",{alpha:false});
   const say = (t,c) => { if (said !== t) { said = t; setStatus(t,c); } };
   function tick() {
+    let shared=false,processing=false;
     try {
       const now = performance.now();
       if (video.readyState < 2 || video.currentTime === lastTime) {
         if (now - lastFrameAt > 6000) { stop("Geen nieuw camerabeeld ontvangen. Camera gestopt.", "bad"); return; }
         schedule(token,tick); return;
       }
-      lastFrameAt = now; lastTime = video.currentTime;
+      refreshCameraProjection();lastTime = video.currentTime;processing=true;
       let faceLms = null, hands = [], sides = [];
       const wantFace=S.skull||S.brain||S.muscles||S.eyes||S.outline||S.showdata;
-      const fr = wantFace?faceTracker.detectForVideo(video, now):{};
+      // Pair pose and face only when due, using the identical ephemeral pixels.
+      // Keep high-frequency Face Landmarker execution between these samples.
+      if(S.showdata&&wantFace)ensurePose(token);else{stage.dataset.poseAssist="";stage.dataset.earObservations="0";}
+      const due=S.showdata&&wantFace&&poseTracker&&frameContext&&headPoseDue(now,lastPoseAt,poseCost);
+      if(due){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;frameContext.drawImage(video,0,0);shared=true;}
+      const input=shared?frameCanvas:video;
+      const fr = wantFace?faceTracker.detectForVideo(input, now):{};
+      let poseObservation=null;
+      if(due){
+        lastPoseAt=now;const started=performance.now();
+        try {
+          if(fr.faceLandmarks?.[0]){
+            const pr=poseTracker.detectForVideo(input,now);
+            const raw=associateHeadPose(fr.faceLandmarks[0],pr.landmarks||[],video.videoWidth,video.videoHeight);
+            const crop=cameraCoverProjection(video.videoWidth,video.videoHeight,W,H);
+            poseObservation={...raw,ears:raw.ears.map(p=>({...p,x:.5+(p.x-.5)*crop.sx,y:.5+(p.y-.5)*crop.sy}))};
+            stage.dataset.poseAssist=raw.state;stage.dataset.earObservations=String(raw.ears.length);
+          }else{stage.dataset.poseAssist="no-face";stage.dataset.earObservations="0";}
+        }catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;stage.dataset.poseAssist="unavailable";stage.dataset.earObservations="0";}
+        finally{poseCost=performance.now()-started;}
+      }
       if(!wantFace){head.found=false;headGroup.visible=false;}
       faceLms = normalizeCover(fr.faceLandmarks?.[0],video.videoWidth,video.videoHeight,W,H);
       const mat = fr.facialTransformationMatrixes?.[0];
@@ -824,11 +879,11 @@ function liveLoop(token) {
         for (const c of fr.faceBlendshapes?.[0]?.categories || []) if (c.categoryName === "jawOpen") jaw = c.score;
         updateHead(mat.data, faceLms, jaw); lostAt = 0;
       } else {
-        faceLms = null; if (!lostAt) lostAt = now;
+        faceLms = null;stage.dataset.poseAssist="no-face";stage.dataset.earObservations="0"; if (!lostAt) lostAt = now;
         if (now - lostAt > 150) { head.found = false; headGroup.visible = false; }
       }
       if (handTracker && (S.hands || S.reveal === "lens" || S.showdata)) {
-        const hr = handTracker.detectForVideo(video, now);
+        const hr = handTracker.detectForVideo(input, now);
         hands = (hr.landmarks || []).map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
         const hd = hr.handedness || hr.handednesses || [];
         sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Left");
@@ -837,10 +892,11 @@ function liveLoop(token) {
       say(head.found ? "Hoofd gevolgd." + (hands.length ? " Handbotten zichtbaar." : "") + (!handTracker ? " Handtracking niet beschikbaar." : "")
         : hands.length ? "Hand gevonden. Kijk naar de camera om het hoofdmodel te zien."
         : "Geen gezicht gevonden. Kijk naar de camera met voldoende licht.", head.found || hands.length ? "ok" : "");
-      renderFrame(now, faceLms, hands, sides);
+      renderFrame(now, faceLms, hands, sides,poseObservation);
       if(!faceLms&&!hands.length)$("gl").style.opacity=String(S.opacity*Math.max(0,1-(now-lostAt)/150));
       schedule(token,tick);
     } catch (error) { stop("Tracking is gestopt. Probeer opnieuw of gebruik de demo.", "bad"); }
+    finally{if(shared)frameContext.clearRect(0,0,frameCanvas.width,frameCanvas.height);if(processing)lastFrameAt=performance.now();}
   }
   tick();
 }
