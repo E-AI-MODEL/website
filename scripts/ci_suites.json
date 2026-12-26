@@ -62,6 +62,9 @@
     "eaispeak": []
   },
   "paths": {
+    ".github/workflows/deploy-anatomiespiegel-quick.yml": [
+      "anatomy"
+    ],
     ".github/workflows/audit-archive.yml": [
       "archive"
     ],

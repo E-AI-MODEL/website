@@ -1072,7 +1072,7 @@ function liveLoop(token) {
       if(runPose){
         lastPoseAt=now;const started=performance.now();
         try{poseResult=poseTracker.detectForVideo(input,now);}
-        catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;if(S.showdata)stage.dataset.poseAssist="unavailable";}
+        catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;figure?.clear();if(S.showdata)stage.dataset.poseAssist="unavailable";}
         finally{poseCost=performance.now()-started;}
       }
       // Several people: only the body that belongs to the tracked face counts.
