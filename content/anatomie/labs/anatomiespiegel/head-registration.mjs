@@ -11,19 +11,19 @@ export function associateHeadPose(face,poses,w,h){
  if(![left,right,nose].every(valid))return {state:'unavailable',ears:[]};
  const scale=distance(left,right,w,h);if(scale<10)return {state:'too-small',ears:[]};
  const candidates=[];
- for(const pose of poses){
+ for(const [index,pose] of poses.entries()){
   const pairs=[[nose,pose?.[0]],[left,pose?.[2]],[right,pose?.[5]]];
   if(!pairs.every(([f,p])=>valid(f)&&visible(p)))continue;
   const residuals=pairs.map(([f,p])=>distance(f,p,w,h)/scale);
   if(residuals.some(r=>r>.65))continue;
   const score=residuals.reduce((a,b)=>a+b,0)/3;
-  if(score<=.42)candidates.push({score,pose});
+  if(score<=.42)candidates.push({score,pose,index});
  }
  candidates.sort((a,b)=>a.score-b.score);
  if(candidates.length!==1)return {state:candidates.length?'ambiguous':'unmatched',ears:[]};
- const {score,pose}=candidates[0];
+ const {score,pose,index}=candidates[0];
  const ears=[{side:'left',point:pose[7]},{side:'right',point:pose[8]}].filter(({point})=>visible(point)&&point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1).map(({side,point})=>({side,x:point.x,y:point.y,visibility:point.visibility}));
- return {state:'associated',ears,residual:score};
+ return {state:'associated',ears,residual:score,index};
 }
 // Convert the camera's native perspective projection to the object's cover crop.
 // Preserve the same optical centre and pixel scale in portrait and landscape.

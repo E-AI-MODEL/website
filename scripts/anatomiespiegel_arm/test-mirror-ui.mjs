@@ -25,6 +25,7 @@ for(const [w,h] of [[1280,720],[720,1280],[390,844]]){
  const other=pose.map(p=>p&&({...p,x:p.x+.3}));assert.equal(associateHeadPose(face,[other],w,h).state,'unmatched');
  assert.equal(associateHeadPose(face,[pose,pose],w,h).state,'ambiguous');
  assert.equal(associateHeadPose(face,[other,pose],w,h).state,'associated');
+ assert.equal(associateHeadPose(face,[other,pose],w,h).index,1,'The mask must belong to the matched person');assert.equal(associated.index,0);
  const hidden=structuredClone(pose);hidden[8].visibility=.2;assert.equal(associateHeadPose(face,[hidden],w,h).ears.length,1);
  const noNose=structuredClone(pose);noNose[0].visibility=.3;assert.equal(associateHeadPose(face,[noNose],w,h).state,'unmatched');
  const cropped=structuredClone(pose);cropped[7].x=1.1;assert.equal(associateHeadPose(face,[cropped],w,h).ears.length,1);

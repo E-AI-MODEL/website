@@ -760,7 +760,7 @@ async function measurePerson(token, frame) {
     const left = pose.ears.find(e => e.side === "left"), right = pose.ears.find(e => e.side === "right");
     const yaw = Math.abs(new THREE.Euler().setFromQuaternion(head.quat, "YXZ").y);
     if (left && right && yaw < .35) { const wide = widthFromEars(project, toStage(left), toStage(right)); if (wide !== null) { person.wide = wide; found.push("oren"); } }
-    const mask = pose.state === "associated" && result.segmentationMasks?.[0];
+    const mask = pose.state === "associated" && result.segmentationMasks?.[pose.index];   // this person, not a bystander
     if (mask) {
       const a = mask.getAsFloat32Array(), mw = mask.width, mh = mask.height;
       const norm = (x, y) => [.5 + (x / W - .5) / crop.sx, .5 + (y / H - .5) / crop.sy];
