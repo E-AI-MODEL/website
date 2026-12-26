@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {registerArm,applyMatrix,coverTransform,projectPoint} from '../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs';
+import {registerArm,applyMatrix,coverTransform,projectPoint,fitFrozenPose} from '../../content/anatomie/labs/anatomiespiegel/arm-registration.mjs';
 const reference=JSON.parse(readFileSync(process.argv[2] || 'site-build/tools/anatomie/labs/anatomiespiegel/arm/arm-rig-reference.json'));
 const base={side:'r',reference,videoWidth:1280,videoHeight:720,viewWidth:640,viewHeight:360};
 function pose(side='r',pts=[[.2,.25],[.45,.5],[.65,.2]]){
@@ -90,3 +90,16 @@ console.log('PASS: conservative transformed mesh-sphere depth bounds enclose bot
 // provided by the other adjacent pair.
 const partial=pose('r',[[.2,.3],[.4,.3],[.6,.3]]);partial[12].z=0;partial[14].z=-.25;assert.equal(registerArm({...base,landmarks:partial}).reason,'depth_required');
 console.log('PASS: available partial-depth warning retained even if third Z is missing');
+
+// Frozen pose is letterboxed uniformly after rotation: preserve both segments,
+// shared elbow, side, depth and original geometry; repeat from original to avoid drift.
+const original={...portrait,viewWidth:400,viewHeight:800};
+const prior=JSON.stringify(original),resized=fitFrozenPose(original,800,400),scale=.5;
+for(const key of ['upper','forearm']){
+ const p=original.segments[key];const q=resized.segments[key];
+ for(const a of [p.sourceStart,p.sourceEnd]){const v=applyMatrix(p.matrix,a);approx(applyMatrix(q.matrix,a),[v[0]*scale+300,v[1]*scale,v[2]*scale]);}
+ approx([q.scale],[p.scale*scale]);
+}
+assert.equal(resized.side,original.side);assert.equal(resized.depthMode,original.depthMode);assert.equal(JSON.stringify(original),prior);
+for(const key of ['upper','forearm'])approx(fitFrozenPose(original,400,800).segments[key].matrix,original.segments[key].matrix);
+console.log('PASS frozen arm viewport refit; no original pose mutation');

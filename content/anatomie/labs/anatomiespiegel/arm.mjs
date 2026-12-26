@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
-import {registerArm,createDemoPose,depthBoundsForSphere} from './arm-registration.mjs';
+import {registerArm,createDemoPose,depthBoundsForSphere,fitFrozenPose} from './arm-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
 import {anatomyGuide} from './atlas-guide.mjs';
 import {bindTabs,showSelectionInfo} from './mirror-ui.mjs';
@@ -29,7 +29,7 @@ try {for(const sys of Object.keys(systems)){const gltf=await loader.loadAsync(`.
 finally{draco.dispose();}
 resize();blank();
 })().catch(error=>{init=null;for(const entry of meshes.splice(0)){entry.mesh.geometry.dispose();entry.mesh.material.dispose();}renderer?.dispose();renderer=null;throw error;});}return init;}
-function resize(){if(!renderer||!camera)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.right=w;camera.bottom=h;camera.updateProjectionMatrix();if(mode==='frozen'&&frozenPose)render(frozenPose);}
+function resize(){if(!renderer||!camera)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.right=w;camera.bottom=h;camera.updateProjectionMatrix();if(mode==='frozen'&&frozenPose)renderFrozen();}
 new ResizeObserver(resize).observe(stage);
 function render(result){
   if(!result.valid){blank();return false;}
@@ -45,7 +45,7 @@ function render(result){
   stage.dataset.visibleMeshes=String(visible.length);stage.dataset.visibleLayers=[...new Set(visible.map(m=>m.sys))].sort().join(',');stage.dataset.depthMode=result.depthMode;
   renderer.render(scene,camera);
   if(mode==='live'||mode==='demo'){
-    lastRendered=visible.length?{valid:true,side:result.side,depthMode:result.depthMode,segments:Object.fromEntries(Object.entries(result.segments).map(([k,v])=>[k,{matrix:[...v.matrix],scale:v.scale}]))}:null;
+    lastRendered=visible.length?{valid:true,side:result.side,depthMode:result.depthMode,viewWidth:stage.clientWidth,viewHeight:stage.clientHeight,segments:Object.fromEntries(Object.entries(result.segments).map(([k,v])=>[k,{matrix:[...v.matrix],scale:v.scale}]))}:null;
     $('freeze').disabled=!lastRendered;
   }return true;
 }
@@ -128,11 +128,12 @@ const layerInfo={skeletal:'Botten · Steunen je arm en vormen de gewrichten.',mu
 function updateLayerInfo(){const selected=Object.keys(systems).filter(k=>$(k).checked);$('arm-layer-info').textContent=structureSelect.value!=='all'?(functions[structureSelect.value]||''):selected.length===1?layerInfo[selected[0]]:selected.length?'Vergelijk de gekozen lagen in hetzelfde armbeeld.':'Kies een anatomische laag.';}
 for(const k of Object.keys(systems))$(k).addEventListener('change',()=>{if(k!=='skeletal'&&$(k).checked){structureSelect.value='all';atlasSelection();}updateLayerInfo();});
 structureSelect.addEventListener('change',updateLayerInfo);
+function renderFrozen(){if(stage.clientWidth>0&&stage.clientHeight>0)render(fitFrozenPose(frozenPose,stage.clientWidth,stage.clientHeight));}
 function refreshFrozenInfo(){
  const id=structureSelect.value, selected=Object.keys(systems).filter(k=>$(k).checked);
  const body=id!=='all'?(functions[id]||''):selected.map(k=>layerInfo[k]).join('\n')||'Kies een anatomische laag.';
  showSelectionInfo({title:'Naam en functie',body,href:id!=='all'?atlasLink.href:'/tools/anatomie/'});
- if(mode==='frozen'&&frozenPose)render(frozenPose);
+ if(mode==='frozen'&&frozenPose)renderFrozen();
 }
 for(const el of [structureSelect,...Object.keys(systems).map(k=>$(k))])el.addEventListener('change',refreshFrozenInfo);
 $('opacity').addEventListener('input',refreshFrozenInfo);

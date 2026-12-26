@@ -52,7 +52,11 @@ try{
  await page.locator('#freeze').click();assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('Bloedvaten'));
  assert.equal(await stage.getAttribute('data-visible-layers'),'cardiovascular');assert.equal(await page.locator('#structure').inputValue(),'all');
  await page.locator('#rail-back').click();await openPane('#learn-tab');assert.equal(await stage.getAttribute('data-visible-layers'),'cardiovascular');
- await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-freeze.png`});await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());
+ await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-freeze.png`});
+ await page.setViewportSize({width:780,height:390});await page.waitForFunction(()=>document.querySelector('#overlay').height===390&&document.querySelector('#stage').dataset.visibleLayers==='cardiovascular');
+ assert.equal(await page.locator('#structure').inputValue(),'all');assert((await page.locator('#lesson-body').textContent()).includes('Bloedvaten'));
+ await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-freeze-landscape.png`});await page.setViewportSize({width:390,height:780});await page.waitForFunction(()=>document.querySelector('#overlay').height===780);
+ await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());
  await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});await openPane('[aria-controls="pane-layers"]');
  for(const layer of layers){
    for(const other of layers)await page.locator('#'+other).setChecked(layer===other);
