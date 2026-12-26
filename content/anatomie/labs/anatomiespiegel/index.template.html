@@ -919,7 +919,7 @@ rail.setAligner({
 // ------------------------------ camera / demo lifecycle ------------------------------
 // Camera frames and landmarks never leave this page. Start is always a user gesture.
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
-let faceTracker = null, handTracker = null, poseTracker = null, poseFactory=null, poseLoading=false, poseFailed=false, stream = null, generation = 0, raf = 0;
+let faceTracker = null, handTracker = null, poseTracker = null, poseFactory=null, poseLoading=false, poseFailed=false, poseTries=0, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
 // A tracker that crashed inside WebAssembly never returns from close(): drop it.
 const crashed = new WeakSet();
@@ -986,7 +986,7 @@ function releaseCamera() {
   video.pause(); video.srcObject = null; video.hidden = true;
   closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
   closeTracker(calibration.tracker); calibration = newCalibration(); notice = null;
-  faceTracker = handTracker = poseTracker = null; poseFactory=null;poseLoading=poseFailed=false;
+  faceTracker = handTracker = poseTracker = null; poseFactory=null;poseLoading=poseFailed=false;poseTries=0;
 }
 function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = "") {
   ++generation;
@@ -1026,7 +1026,7 @@ async function loadTrackers(token) {
     // Lazy-load the already pinned arm Pose model only for a deliberate
     // tracking-data check. Do not spend camera startup/frame budget on an
     // auxiliary experiment that has not passed physical registration tests.
-    poseFactory=masks=>create(d=>mkPose(d,masks));
+    poseFactory=masks=>poseTries?mkPose("CPU",masks):create(d=>mkPose(d,masks));
     faceTracker = face; handTracker = hand; face = hand = null;
     return true;
   } finally { closeTracker(face); closeTracker(hand); }
@@ -1034,14 +1034,19 @@ async function loadTrackers(token) {
 const armLayersOn = () => S.skull || S.muscles || S.organs || S.vessels || S.nerves;
 function ensureFigure() {
   if (figure || figureLoading) return figureLoading;
-  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(() => {}).finally(() => { figureLoading = null; });
+  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(error => { console.warn("Anatomiespiegel: lichaam", String(error?.message || error).slice(0, 160)); return new Promise(done => setTimeout(done, 1500)); }).finally(() => { figureLoading = null; });
+}
+// One failed start must not cost the whole body: try again, without the GPU.
+function poseTrouble(error){
+ console.warn("Anatomiespiegel: lichaamsherkenning",poseTries+1,String(error?.message||error).slice(0,160));
+ poseFailed=++poseTries>=3;if(poseFailed)stage.dataset.poseAssist="unavailable";
 }
 function ensurePose(token){
  if(!current(token)||poseTracker||poseLoading||poseFailed||!poseFactory)return;
  poseLoading=true;if(S.showdata)stage.dataset.poseAssist="loading";
  (trackerQueue=trackerQueue.catch(()=>{}).then(()=>current(token)?poseFactory():null)).then(p=>{
    if(current(token)&&p)poseTracker=p;else closeTracker(p);
- }).catch(()=>{if(current(token)){poseFailed=true;stage.dataset.poseAssist="unavailable";}}).finally(()=>{if(current(token))poseLoading=false;});
+ }).catch(error=>{if(current(token))poseTrouble(error);}).finally(()=>{if(current(token))poseLoading=false;});
 }
 function liveLoop(token) {
   let lastTime = -1, lostAt = 0, goneAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,emptyAt=performance.now();
@@ -1079,7 +1084,7 @@ function liveLoop(token) {
       if(runPose){
         lastPoseAt=now;const started=performance.now();
         try{poseResult=detect(poseTracker,input,now);}
-        catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;figure?.clear();if(S.showdata)stage.dataset.poseAssist="unavailable";}
+        catch(error){closeTracker(poseTracker);poseTracker=null;poseTrouble(error);figure?.clear();}
         finally{poseCost=performance.now()-started;}
       }
       // Several people: only the body that belongs to the tracked face counts.
@@ -1128,6 +1133,7 @@ function liveLoop(token) {
       if (notice && now < notice.until) { emptyAt = now; say(notice.text, "done"); }
       else if (parts.length) { emptyAt = now; notice = null; say(parts.join(", ") + " gevolgd.", "ok"); }
       else if (now - emptyAt > 900) say(!armLayersOn() ? "Kijk naar de camera, met genoeg licht."
+        : poseFailed ? "Armen, romp en benen lukken nu niet. Stop en start opnieuw."
         : !figure || !poseTracker ? "De rest van je lichaam laden…"
         : S.skull || S.muscles ? "Breng je gezicht, hand, romp of arm in beeld." : "Breng je schouders in beeld.", "");
       if (holdWanted) holdFrame(token, {face:faceLms, raw:fr.faceLandmarks?.[0], mat:faceLms&&mat?Array.from(mat.data):null, jaw, hands, sides, W, H});

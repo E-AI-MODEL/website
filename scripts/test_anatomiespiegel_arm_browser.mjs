@@ -64,6 +64,13 @@ try{
  await page.setViewportSize({width:568,height:320});await page.waitForTimeout(300);assert.notEqual((await state()).arms,'');
  await page.setViewportSize({width:600,height:600});await page.locator('#stage-stop').click();assert(await page.locator('#start').isVisible());
 
+ // One failed start of the body tracker is tried again by itself.
+ if(kind==='chromium'){
+  await page.evaluate(()=>{const real=window.fetch;window.poseBlocked=0;window.fetch=(...a)=>String(a[0]?.url||a[0]).includes('pose_landmarker')&&!window.poseBlocked++?Promise.reject(new TypeError('test: niet bereikbaar')):real(...a);window.restoreFetch=()=>{window.fetch=real;};});
+  await film('warrior.jpg','user',600,600);await until('arm after a failed start',()=>window.poseBlocked>1&&document.querySelector('#stage').dataset.arms!=='');
+  await page.evaluate(()=>window.restoreFetch());await page.locator('#stage-stop').click();assert(await stopped());note('failed start of the body tracker recovered');
+ }
+
  // A real right hand must be drawn as a right hand, alone and on its arm.
  await page.locator('#L_skull').evaluate(e=>{if(!e.checked)e.click();});
  await film('wave-hand.jpg','user',451,650);await until('hand',()=>document.querySelector('#stage').dataset.hands==='r');note('hand photo '+JSON.stringify(await state()));
