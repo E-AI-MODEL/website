@@ -76,9 +76,9 @@ const skinChin=(chin,angle)=>{
  return toFace([0,y*c-z*s+py,y*s+z*c+pz]);
 };
 export const CHIN_DEFAULT=1.39,CHIN_RANGE=[-.4,3];
-/** Chin length (cm) for a closed mouth, or null when the view cannot show it. */
-export function chinLength(project,seen,pxPerCm){
- const a=project(skinChin(0,0)),b=project(skinChin(1,0)),d=[b[0]-a[0],b[1]-a[1]],n=d[0]**2+d[1]**2;
+/** Chin length (cm) at a known small mouth opening, or null when the view cannot show it. */
+export function chinLength(project,seen,pxPerCm,angle=0){
+ const a=project(skinChin(0,angle)),b=project(skinChin(1,angle)),d=[b[0]-a[0],b[1]-a[1]],n=d[0]**2+d[1]**2;
  if(![...d,seen?.[0],seen?.[1],pxPerCm].every(Number.isFinite)||n<(.55*pxPerCm)**2)return null;
  return clamp(((seen[0]-a[0])*d[0]+(seen[1]-a[1])*d[1])/n,...CHIN_RANGE);
 }

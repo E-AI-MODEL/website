@@ -46,6 +46,7 @@ const skin=(chin,angle)=>{const y=-8.28-chin-.8408,z=4.2+3.8002;return [0,y*Math
 for(const roll of [0,.5,-1.2])for(const pitch of [0,.3,-.3])for(const chin of [0,1.39,2.4]){
  const project=camera(20,roll,pitch);
  near(R.chinLength(project,project(skin(chin,0)),20),chin,1e-6,'Chin length must be recovered in any roll');
+ for(const angle of [.03,.07])near(R.chinLength(project,project(skin(chin,angle)),20,angle),chin,1e-6,'A slightly open mouth must not lengthen the chin');
  for(const angle of [0,.12,.3])near(R.jawAngle(project,project(skin(chin,angle)),chin),angle,.03,'Hinge must bring the chin onto the tracked chin');
 }
 near(R.chinLength(camera(),camera()([0,-9.4,4.26]),20),R.CHIN_DEFAULT,.01,'The canonical chin gives the default length');

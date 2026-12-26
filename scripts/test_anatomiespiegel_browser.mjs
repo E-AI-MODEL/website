@@ -142,7 +142,7 @@ try {
       await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:55000});
       await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');await page.keyboard.press('Escape');
       // Nobody opens Uitlijnen: the app calibrates itself on an ordinary frame.
-      await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured?.includes('oren'),null,{timeout:60000});
+      try{await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured?.includes('oren'),null,{timeout:60000});}catch(error){console.log('Calibration diagnostic',JSON.stringify(await page.evaluate(()=>({...document.querySelector('#stage').dataset,status:document.querySelector('#status').textContent}))));throw error;}
       console.log(`${process.env.GITHUB_ACTIONS?'::notice::':''}Anatomiespiegel ${kind} automatic calibration: ${await page.locator('#stage').getAttribute('data-measured')}`);
       await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');if(await page.locator('#L_brain').isChecked())await chip('L_brain');
       await tab('view');await page.locator('#pane-view summary').click();await chip('showdata');

@@ -371,10 +371,10 @@ function updateHead(matrixData, lms, jawOpen) {
   if(mode==="live"&&chin){
     const q=[chin.x*W,chin.y*H],a=project([-1,2.6,3.8]),b=project([1,2.6,3.8]),cm=Math.hypot(a[0]-b[0],a[1]-b[1])/2;
     const lips=lms[13]&&lms[14]?Math.hypot((lms[13].x-lms[14].x)*W,(lms[13].y-lms[14].y)*H)/(cm||1):0;
-    if(jawOpen<.08&&lips<1.3||jawOpen<.03&&lips<2.2){       // a smile shows teeth, but the jaw is closed
-      const seen=chinLength(project,q,cm);
+    if(jawOpen<.2&&lips<1.3||jawOpen<.1&&lips<2.2){         // a smile shows teeth, but the jaw is almost closed
+      const seen=chinLength(project,q,cm,jawOpen*.36);
       if(seen!==null){person.chin+=(seen-person.chin)*(person.chinSeen<12?.35:.04);person.chinSeen++;if(!person.topSeen)person.top=crownFromChin(person.chin);}
-      head.jaw+=(0-head.jaw)*.6;
+      head.jaw+=((jawOpen<.06?0:jawOpen*.36)-head.jaw)*.6;
     }else head.jaw+=((person.chinSeen?jawAngle(project,q,person.chin,head.jaw):jawOpen*.36)-head.jaw)*.8;
   }else head.jaw+=(jawOpen*.36-head.jaw)*.8;
 
@@ -843,7 +843,8 @@ function calibrate(token, now, raw, jawOpen) {
   if (c.done || holdWanted || !headLayersOn()) return;
   const turn = new THREE.Euler().setFromQuaternion(head.quat, "YXZ"), spot = head.pos.clone();
   const still = c.last && c.last.distanceTo(spot) < Math.abs(spot.z) * .012; c.last = spot;
-  c.calm = still && jawOpen < .08 && Math.abs(turn.y) < .3 && Math.abs(turn.x) < .4 ? c.calm + 1 : 0;
+  c.calm = still && jawOpen < .3 && Math.abs(turn.y) < .3 && Math.abs(turn.x) < .4 ? c.calm + 1 : 0;
+  stage.dataset.calibration = c.tracker ? "klaar" : c.loading ? "laden" : "wachten"; stage.dataset.calm = String(c.calm);
   if (person.chinSeen < 6 && c.calm < 40 || now - c.at < 2500) return;
   if (!c.tracker) {
     if (c.loading || !poseFactory) return;
