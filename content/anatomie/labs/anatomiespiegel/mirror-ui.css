@@ -228,3 +228,109 @@ body{font-family:system-ui,-apple-system,sans-serif}
 /* A frozen pose can describe several selected layers without changing them. */
 .single-rail #lesson-body{white-space:pre-line}
 .single-rail.lab-layout .lab-tabs button[hidden]{display:none!important}
+
+.single-rail .lab-nav [data-body-part="arm-hand"]{white-space:normal;text-align:center;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+
+/* Blueprint 2.1: one frosted rail, contextual round wheel, bare text/precision
+   controls. No camera rescaling, page scrolling or secondary menu backdrop. */
+.glass-rail .stage{background:radial-gradient(ellipse at 42% 42%,#85877b,#3e433b)!important}
+.glass-rail.single-rail .tool-rail,.glass-rail.single-rail[data-collapsed=false] .tool-rail,.glass-rail.single-rail .tool-rail:has(.rail-status[open]){
+ width:62px!important;right:max(7px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));padding:5px!important;gap:3px!important;
+ overflow:visible!important;max-height:none!important;
+ border-radius:32px!important;background:rgba(250,250,242,.48)!important;backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
+ border:1px solid rgba(255,255,255,.72);box-shadow:0 6px 22px #20251f33;color:#303b34;color-scheme:light;
+}
+.glass-rail .rail-root,.glass-rail .rail-camera-controls,.glass-rail .rail-footer,.glass-rail .lab-tabs,.glass-rail .rail-actions{gap:3px!important;align-items:center!important;padding:0!important;border:0!important;width:100%!important;flex-direction:column!important}
+.glass-rail .lab-nav,.glass-rail .rail-subhead,.glass-rail .rail-content,.glass-rail .rail-side{display:none!important}
+.glass-rail.single-rail.lab-layout .lab-tabs .glass-primary,.glass-rail.single-rail .rail-actions button,.glass-rail.single-rail #stage-stop,.glass-rail.single-rail #menu-peek,.glass-rail.single-rail #panel-toggle{
+ display:flex!important;position:relative!important;flex-direction:column!important;align-items:center;justify-content:center;flex:0 0 46px!important;width:46px!important;height:46px!important;min-height:44px!important;min-width:44px!important;
+ border-radius:50%!important;border:1px solid #ffffffa8!important;padding:3px!important;background:rgba(251,251,246,.67)!important;color:#303b34!important;box-shadow:0 2px 6px #26302618!important;overflow:visible!important;transform:none!important;touch-action:manipulation!important;cursor:pointer!important;
+}
+.glass-rail.single-rail.lab-layout .lab-tabs .glass-primary[aria-pressed=true]{background:rgba(231,220,245,.87)!important;color:#624a77!important}
+.glass-rail .glass-primary svg,.glass-rail .rail-actions svg{height:20px!important;width:20px!important;flex-shrink:0}
+.glass-rail .glass-primary .tab-text,.glass-rail .glass-primary>span,.glass-rail .rail-actions button>span{position:static!important;inset:auto!important;display:block!important;background:none!important;border:none!important;border-radius:0!important;font:650 9px/1.1 system-ui!important;color:inherit!important;clip-path:none!important;white-space:normal!important;text-align:center;overflow:visible!important;width:auto!important;height:auto!important}
+.glass-rail .glass-primary.menu-dial::after{display:none!important}
+.glass-rail.single-rail #stage-stop:not([hidden]){background:rgba(249,207,207,.88)!important;color:#9e3b45!important}
+.glass-rail.single-rail #start:not(:disabled){background:rgba(229,219,245,.89)!important;color:#624a77!important}
+.glass-rail button:disabled{opacity:.42}
+.glass-rail #menu-peek img,.glass-rail #panel-toggle img{width:28px;height:28px;display:block}
+.glass-rail.single-rail[data-menu-hidden=true] .tool-rail{width:58px!important;height:58px!important;padding:5px!important;border-radius:50%!important}
+.glass-rail.single-rail[data-menu-hidden=true] .rail-root,.glass-rail.single-rail[data-menu-hidden=true] .rail-camera-controls,.glass-rail.single-rail[data-menu-hidden=true] .rail-footer{display:none!important}
+.glass-rail.single-rail[data-menu-hidden=true] #menu-peek{display:flex!important}
+.glass-rail.single-rail [hidden],.glass-rail.single-rail.lab-layout .lab-tabs button[hidden],.glass-rail.single-rail #menu-peek[hidden],.glass-rail.single-rail #panel-toggle[hidden],.glass-rail.single-rail .rail-actions #stop{display:none!important}
+.glass-rail[data-camera-mode=idle] #freeze,.glass-rail[data-camera-mode=frozen] #freeze,.glass-rail:not([data-camera-mode=idle]) #demo,.glass-rail[data-camera-mode=live] #start,.glass-rail[data-camera-mode=demo] #start,.glass-rail[data-camera-mode=loading] #start{display:none!important}
+.glass-rail.single-rail .rail-status{margin:0!important;padding:0!important;width:100%!important}
+.glass-rail.single-rail .rail-status summary{min-height:10px;height:12px;color:#acae9f}
+.glass-rail.single-rail .rail-status[data-state=ok] summary{color:#2e8c67}
+.glass-rail.single-rail .rail-status[data-state=bad] summary{color:#b43e48}
+.glass-rail.single-rail .rail-status #status{position:absolute!important;right:calc(100% + 10px);bottom:62px;width:min(210px,calc(100vw - 90px))!important;background:transparent!important;color:#fff!important;text-shadow:0 1px 3px #000,0 0 6px #000;line-height:1.35;font-size:13px;border:0!important;box-shadow:none!important;text-align:right}
+.glass-rail .glass-wheel{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+.glass-rail .glass-choice{
+ position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;box-sizing:border-box;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.86);background:rgba(253,253,248,.79);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#354039;font:650 10px/1.1 system-ui;cursor:pointer;pointer-events:auto;box-shadow:0 3px 12px #242b232e;padding:3px;text-align:center;
+}
+.glass-rail .glass-choice svg{width:21px;height:21px}
+.glass-rail .glass-choice span{overflow-wrap:anywhere;max-width:48px}
+.glass-rail .glass-choice[aria-pressed=true]{background:rgba(231,220,245,.92);color:#624a77}
+.glass-rail .glass-choice[aria-pressed=true]::after{content:"✓";position:absolute;right:2px;top:2px;border-radius:50%;background:#fbfff9;color:#43835d;width:15px;height:15px;font:700 10px/15px system-ui}
+.glass-rail .glass-choice:disabled{opacity:.44;cursor:not-allowed}
+.glass-rail .glass-choice:focus-visible,.glass-rail button:focus-visible,.glass-rail a:focus-visible{outline:2px solid #a477cc!important;outline-offset:1px!important}
+.glass-rail .glass-precision{
+ position:absolute;display:grid;grid-template-columns:44px 68px 44px;grid-template-rows:auto 68px auto;align-items:center;justify-items:center;gap:5px;
+ width:166px;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:auto;color:#fff;text-shadow:0 1px 3px #000,0 0 7px #000;
+}
+.glass-rail .glass-value-label{grid-column:1/-1;font:700 13px/1.2 system-ui}
+.glass-rail .glass-value,.glass-rail .glass-round{
+ display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:rgba(250,250,243,.81);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#303b34;box-shadow:0 3px 12px #282d2433;cursor:pointer;text-shadow:none;
+}
+.glass-rail .glass-value{width:68px;height:68px;touch-action:none;background:repeating-conic-gradient(#888e8088 0deg 2deg,#fafaf5bb 2deg 14deg);box-shadow:inset 0 0 0 8px #f4f4ebaa,0 3px 12px #282d2433;font:700 15px system-ui}
+.glass-rail .glass-round{width:44px;height:44px;font:600 24px system-ui}
+.glass-rail .glass-reset{grid-column:1/-1;border:0;background:transparent;color:#fff;text-shadow:0 1px 3px #000,0 0 7px #000;font:650 12px system-ui;min-height:44px;padding:2px 12px;cursor:pointer}
+.glass-rail .glass-info-text,.glass-rail.single-rail .glass-wheel #pane-learn{
+ position:absolute!important;width:min(206px,calc(100vw - 93px))!important;max-height:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:5px!important;margin:0!important;color:#fdfdf9!important;text-shadow:0 1px 3px #000,0 0 7px #000;pointer-events:auto;font:14px/1.4 system-ui;
+}
+.glass-rail .glass-info-text h2,.glass-rail .glass-wheel #lesson-title{font:700 17px/1.25 system-ui!important;color:#fff;margin:3px 0!important}
+.glass-rail .glass-info-text p,.glass-rail .glass-wheel #lesson-body{font:14px/1.35 system-ui!important;color:#fff;margin:6px 0!important}
+.glass-rail .glass-wheel .lesson-kicker{color:#f7f9f4!important;font:11px system-ui}
+.glass-rail .glass-info-text a,.glass-rail .glass-wheel .lesson-actions a{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 3px #000,0 0 7px #000;display:inline-flex!important;align-items:center;min-height:44px;padding:2px 0!important;font:650 12px system-ui!important}
+.glass-rail .glass-wheel .lesson-actions{display:block!important}
+@media (max-height:430px){.glass-rail.single-rail .tool-rail{gap:1px!important;padding:3px!important}.glass-rail .rail-root,.glass-rail .lab-tabs,.glass-rail .rail-actions,.glass-rail .rail-camera-controls,.glass-rail .rail-footer{gap:1px!important}.glass-rail.single-rail.lab-layout .lab-tabs .glass-primary,.glass-rail.single-rail .rail-actions button,.glass-rail.single-rail #stage-stop,.glass-rail.single-rail #panel-toggle{width:44px!important;height:44px!important;flex-basis:44px!important}}
+
+.glass-rail.single-rail #stage-stop[hidden]{display:none!important}
+.glass-rail .glass-info-text #data{background:transparent!important;color:#fff;text-shadow:0 1px 3px #000;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.3 system-ui;max-height:180px;overflow:auto}
+
+/* Keep the actual camera background; the introduction uses neutral glass tones. */
+.glass-rail .stage #intro,.glass-rail .arm-intro{background:transparent!important;color:#fff;text-shadow:0 1px 5px #242b23}
+.glass-rail .stage #intro p,.glass-rail .arm-intro p{color:#f6f7f2!important;font-size:clamp(14px,2vw,17px)}
+.glass-rail .mirror-brand{width:62px;height:62px;border-radius:20px;opacity:.94;object-fit:contain}
+.glass-rail.single-rail .glass-wheel #pane-learn{inset:auto;right:auto!important;bottom:auto!important;transform:none!important;min-height:0!important;height:auto!important;overflow:visible!important}
+.glass-rail .tool-rail{transition:opacity 220ms ease}
+.glass-rail[data-rail-dim=true] .tool-rail{opacity:.22}
+.glass-rail .tool-rail:hover,.glass-rail .tool-rail:focus-within{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.glass-rail .tool-rail{transition:none}}
+
+/* Cancel legacy absolute camera-button offsets inside the new rail. */
+.glass-rail.single-rail #stage-stop{inset:auto!important;margin:0!important}
+
+/* A single compact two-column rail for short landscape (e.g. 568 × 320).
+   Keep 44px targets, no page/rail scroll and the wheel outside the rail. */
+@media (max-height:430px){
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true])[data-collapsed=false] .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail:has(.rail-status[open]){
+  width:104px!important;border-radius:26px!important;padding:5px!important;gap:3px!important;
+ }
+ .glass-rail.single-rail .lab-tabs,.glass-rail.single-rail .rail-actions{
+  display:grid!important;grid-template-columns:repeat(2,44px);justify-content:center;justify-items:center;gap:2px!important;
+ }
+ .glass-rail.single-rail .rail-footer{justify-content:center}
+ .glass-rail .glass-info-text,.glass-rail.single-rail .glass-wheel #pane-learn{
+  max-height:calc(100dvh - 16px)!important;overflow:auto!important;overscroll-behavior:contain;
+ }
+ .glass-rail .glass-info-text p,.glass-rail .glass-wheel #lesson-body{font-size:12px!important}
+}
+@media (max-height:250px) and (min-width:440px){
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true])[data-collapsed=false] .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail:has(.rail-status[open]){width:150px!important}
+ .glass-rail.single-rail .lab-tabs,.glass-rail.single-rail .rail-actions{grid-template-columns:repeat(3,44px)}
+}
