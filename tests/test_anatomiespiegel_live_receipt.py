@@ -15,7 +15,7 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         lab = self.root / LAB.lstrip("/")
         lab.mkdir(parents=True)
-        css = b".glass-rail{width:62px}"
+        css = b".tool-rail{width:62px}"
         asset = f"/tools/anatomie/assets/anatomiespiegel-mirror-ui.{digest(css)[:16]}.css"
         destination = self.root / asset.lstrip("/")
         destination.parent.mkdir(parents=True)
@@ -30,9 +30,9 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
             modules.append("/tools/anatomie/assets/"+name)
         (lab / "index.html").write_text(
             '<!doctype html><link rel="stylesheet" href="' + asset + '">'
-            '<template id="arm-mode"></template><a href="./?body=arm">arm</a>' + ''.join('<script type="module" src="'+url+'"></script>' for url in modules)
+            '<section id="start-screen"></section>' + ''.join('<script type="module" src="'+url+'"></script>' for url in modules)
         )
-        (lab / "arm.html").write_text('<meta http-equiv="refresh" content="0;url=./?body=arm">')
+        (lab / "arm.html").write_text('<meta http-equiv="refresh" content="0;url=./">')
         for module in MODULES:
             (lab / module).write_text("// " + module)
         self.css_path = destination
