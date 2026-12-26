@@ -30,58 +30,87 @@ try {
     const legacyRequests=[];
     await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|arm|arm-registration|head-registration|hand-registration|arm-deformation|atlas-guide)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
     await page.goto(base+path);
-    const openPane=async(id)=>{const b=page.locator(id);if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await b.getAttribute('aria-pressed')!=='true')await b.click();};
-    const choose=async(key)=>page.locator('.glass-wheel').getByRole('button',{name:key,exact:true}).click();
-    const inBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.glass-wheel button:not([hidden]),.glass-wheel a:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
-    const railInBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.tool-rail button,.tool-rail a,.tool-rail summary')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
-    const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
-    assert(await page.locator('#start').evaluate(e=>!!e.closest('.tool-rail')));
-    assert.equal(await page.locator('.tool-rail').count(),1);
-    assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
-    assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('.rail-subhead').isVisible()));
-    assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.tool-rail')));
-    assert(await page.locator('#lesson-body').evaluate(e=>!!e.closest('.tool-rail')));
+    await page.waitForSelector('.menu-ready');
+    const tab=async name=>{const b=page.locator('#tab-'+name);if(await b.getAttribute('aria-expanded')!=='true')await b.click();assert(await page.locator('#tray').isVisible());};
+    const chip=id=>page.locator('label.chip:has(#'+id+')').click();
+    const val=id=>page.locator('#'+id).evaluate(e=>Number(e.value));
+    // A real hit test: visible in the DOM is not enough, a finger must reach it.
+    const reachable=selector=>page.evaluate(q=>[...document.querySelectorAll(q)].filter(e=>e.getClientRects().length&&!e.disabled&&getComputedStyle(e).visibility==='visible').map(e=>{const b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;return {id:e.id||e.textContent.trim(),ok:b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1&&!!document.elementFromPoint(x,y)?.closest(q)};}).filter(r=>!r.ok).map(r=>r.id),selector);
+    const initial=await page.locator('#stage').boundingBox();assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1,'Camera must occupy the entire fixed screen');
 
+    // Start screen: only the choices that matter now, all within reach.
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
-    assert(await page.locator('#start').isVisible());
-    assert(await page.locator('#demo').isVisible());assert(await railInBounds());
+    assert(await page.locator('#start-screen').isVisible());assert(await page.locator('.tool-rail').isHidden());
+    assert.deepEqual(await reachable('.start-screen button,.start-screen a'),[]);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1),'Document overflow');
+    await page.waitForFunction(()=>document.querySelector('#gl').width>300||document.querySelector('#gl').style.opacity==='1',null,{timeout:35000});
+    await page.screenshot({path:`test-results/anatomiespiegel-start-${kind}-${width}.png`});
     await page.locator('#demo').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Demo')&&!document.querySelector('#freeze').disabled,null,{timeout:35000});
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
-    assert(await page.locator('#stage-stop').isVisible());assert(await railInBounds());
-    // No learning submenu during the camera/demo phase, including via the dial.
-    assert(await page.locator('#learn-tab').isHidden());
-    await page.locator('#menu-dial').click();assert.equal(await page.locator('#menu-dial').getAttribute('aria-pressed'),'true');assert(await inBounds());await choose('Schaal');assert(await page.locator('.glass-precision').isVisible());assert.equal(await page.locator('.glass-precision').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');const previous=Number(await page.locator('#fs').inputValue());const slider=page.getByRole('slider',{name:'Schaal'});await slider.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert(await slider.evaluate(e=>document.activeElement===e));assert(Number(await page.locator('#fs').inputValue())>previous);await page.getByRole('button',{name:'Schaal verhogen'}).click();await page.locator('.glass-reset').click();assert.equal(Number(await page.locator('#fs').inputValue()),1);
-    assert(await page.locator('#pane-learn').isHidden());
-    assert.equal(await page.locator('#real').inputValue(),'1');
-    await openPane('[aria-controls="pane-settings"]');await choose('Doorzichtigheid');const opacity=page.getByRole('slider',{name:'Doorzichtigheid'});await opacity.focus();await page.keyboard.press('End');
-    await page.waitForFunction(()=>Number(document.querySelector('#gl').style.opacity)===1);
-    await page.locator('.glass-reset').click();await page.waitForFunction(()=>Number(document.querySelector('#gl').style.opacity)===0.7);await page.keyboard.press('Escape');assert.equal(await page.locator('#bright').inputValue(),'0.85');
-    if(width<600){const before=(await page.locator('#stage').boundingBox()).height;await page.locator('#panel-toggle').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.collapsed==='true');const after=(await page.locator('#stage').boundingBox()).height;assert(Math.abs(after-before)<=1);assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#menu-peek img[src="/assets/eai-logo.svg"]').isVisible());assert(await page.locator('#stage-stop').isHidden());await page.locator('#menu-peek').click();assert(await page.locator('#stage-stop').isVisible());}
-    await openPane('[aria-controls="pane-layers"]');await choose('Schedel');await choose('Hersenen');assert(await inBounds());
+    assert(await page.locator('#start-screen').isHidden());assert.deepEqual(await reachable('.dock button,.quick button'),[]);
+    assert(await page.locator('#tab-learn').isHidden(),'No lesson during camera or demo');
+
+    // Regression 26 December: hiding the menu lost the logo and left no way back.
+    const logo=await page.locator('#panel-toggle').boundingBox();
+    for(let i=0;i<3;i++){
+      await page.mouse.click(logo.x+logo.width/2,logo.y+logo.height/2);
+      await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true'&&getComputedStyle(document.querySelector('#dock-bar')).visibility==='hidden');
+      assert.deepEqual(await page.locator('#panel-toggle').boundingBox(),logo,'The logo must stay where it was tapped');
+      assert.deepEqual(await reachable('#panel-toggle'),[]);
+      assert(await page.locator('#panel-toggle img[src="/assets/eai-logo.svg"]').evaluate(e=>e.complete&&e.naturalWidth>0));
+      await page.mouse.click(logo.x+logo.width/2,logo.y+logo.height/2);
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('#dock-bar')).visibility==='visible');
+      assert.deepEqual(await reachable('.dock button'),[]);
+    }
+    // Tapping the picture is the second way out and back.
+    await page.mouse.click(20,60);assert.equal(await page.locator('.lab-layout').getAttribute('data-menu-hidden'),'true');
+    await page.mouse.click(20,60);assert.equal(await page.locator('.lab-layout').getAttribute('data-menu-hidden'),'false');
+
+    // One tap, one layer; everything together switches to a readable style and back.
+    const preset=k=>page.locator('.quick [data-preset='+k+']').click(),on=()=>page.evaluate(()=>['skull','brain','muscles','eyes','hands'].filter(k=>document.querySelector('#L_'+k).checked).join());
+    await preset('muscles');assert.equal(await on(),'muscles');await preset('all');assert.equal(await on(),'skull,brain,muscles,eyes,hands');assert.equal(await page.locator('[data-style=xray]').getAttribute('aria-pressed'),'true');
+    await preset('skull');assert.equal(await on(),'skull');assert.equal(await page.locator('[data-style=solid]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.quick [data-preset=skull]').getAttribute('aria-pressed'),'true');
+
+    // Direct manipulation, handles, reset and the way out.
+    await tab('fit');assert(await page.locator('.dock').isHidden());assert.deepEqual(await reachable('#fit-done,#fitreset,#fit-more'),[]);
+    await page.waitForFunction(()=>!document.querySelector('#fit-handles').hidden);
+    const at=[40,Math.round(height*.35)];await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
+    assert(await val('fx')>0&&await val('fy')<0,'The model follows the finger');
+    const before=await val('fs');
+    await page.locator('#stage').evaluate((el,[x,y])=>{const f=(t,id,X,Y)=>el.dispatchEvent(new PointerEvent(t,{pointerId:id,clientX:X,clientY:Y,bubbles:true,cancelable:true,pointerType:'touch'}));f('pointerdown',71,x,y);f('pointerdown',72,x+60,y);f('pointermove',72,x+75,y);f('pointerup',71,x,y);f('pointerup',72,x+75,y);},at);
+    assert(await val('fs')>before*1.1,'Pinching resizes the model');
+    const crown=page.locator('[data-handle="top"]');await crown.focus();await page.keyboard.press('ArrowUp');assert(await val('ft')>0,'The crown handle also works from the keyboard');
+    await page.screenshot({path:`test-results/anatomiespiegel-align-${kind}-${width}.png`});
+    await page.locator('#fit-more').click();assert(await page.locator('#fc').isVisible());assert.deepEqual(await reachable('#fit-done'),[],'Done stays in view');
+    await page.locator('#fitreset').click();assert.deepEqual([await val('fs'),await val('fx'),await val('fy'),await val('ft')],[1,0,0,0]);
+    await page.locator('#fit-done').click();assert(await page.locator('.dock').isVisible());assert(await page.locator('#fit-handles').isHidden());
+
+    await tab('view');const opacity=page.getByRole('slider',{name:'Model zichtbaar'});await opacity.focus();await page.keyboard.press('End');
+    await page.waitForFunction(()=>Number(document.querySelector('#gl').style.opacity)===1);assert(await opacity.evaluate(e=>document.activeElement===e));
+    await page.keyboard.press('Escape');assert(await page.locator('#tray').isHidden());
+    await tab('layers');await chip('L_brain');assert((await page.locator('#layer-info').textContent()).includes('achter de schedel'),'Explain why nothing seems to change');await chip('L_skull');
     assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
+    await page.screenshot({path:`test-results/anatomiespiegel-layers-${kind}-${width}.png`});
     await page.locator('#freeze').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Modelpose'));
     assert.equal(await page.evaluate(()=>!!document.querySelector('video').srcObject),false);
     assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('Hersenen'));
-    assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
-    assert(await page.locator('#pane-learn').evaluate(e=>e.closest('.tool-rail')&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'));assert(await inBounds());assert(await railInBounds());
-    await page.keyboard.press('Escape');assert(await page.locator('#learn-tab').isVisible());await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');assert(await page.locator('#L_brain').isChecked());
+    assert(await page.locator('#tab-fit').isHidden());assert(await page.locator('#resume').isVisible());assert.deepEqual(await reachable('.dock button'),[]);
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
-    if(height===320){assert(await railInBounds());await page.keyboard.press('Escape');await openPane('#glass-body');assert(await inBounds());assert(await page.locator('.glass-wheel [data-wheel-key="body-1"]').isVisible());await page.keyboard.press('Escape');assert(await railInBounds());}
     await page.locator('#stage-stop').click();
-    assert(await page.locator('#start').isVisible());assert(await page.locator('#learn-tab').isHidden());
+    assert(await page.locator('#start').isVisible());assert(await page.locator('.tool-rail').isHidden());
     if(kind==='chromium'&&width===1280){
       await page.evaluate(()=>window.denyTestCamera=true);
       await page.locator('#start').click();
       await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen cameratoegang'));
+      assert(await page.locator('#start-status').isVisible(),'The refusal is shown where the person is looking');
       assert.equal(await page.evaluate(()=>!!document.querySelector('video').srcObject),false);
       await page.evaluate(()=>window.denyTestCamera=false);
       await page.locator('#start').click();
       await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:50000});
       assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.kind==='video'&&t.readyState==='live')));
-      assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.locator('#learn-tab').isHidden());
+      assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
       await page.locator('#stage-stop').click();
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
@@ -101,12 +130,24 @@ try {
           return stream;
         };
       },photo);
-      await openPane('[aria-controls="pane-settings"]');await choose('Meer');await choose('Gegevens');
-      await page.locator('#start').click();
+      await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:55000});
+      await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');if(await page.locator('#L_brain').isChecked())await chip('L_brain');
+      await tab('view');await page.locator('#pane-view summary').click();await chip('showdata');
       try{
         await page.waitForFunction(()=>document.querySelector('#stage').dataset.poseAssist==='associated'&&document.querySelector('#stage').dataset.earObservations==='2'&&!document.querySelector('#freeze').disabled,null,{timeout:55000});
         console.log('Face and Pose same-frame association: two estimated ear landmarks, no scalp or skull measurement.');
         await page.screenshot({path:`test-results/anatomiespiegel-head-pose-${kind}.png`});
+        // Align on a real photograph: still picture, measured crown/ears, then resume.
+        await chip('showdata');await tab('fit');
+        await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured,null,{timeout:55000});
+        const measured=await page.locator('#stage').getAttribute('data-measured');
+        console.log(`${process.env.GITHUB_ACTIONS?'::notice::':''}Anatomiespiegel ${kind} photo measurement: ${measured}`);
+        assert(measured.includes('kin')&&measured.includes('oren'),'Face and ear points must drive the alignment');
+        assert(!measured.includes('kruin'),'Hair must not be taken for a bare crown');
+        assert(await page.evaluate(()=>document.querySelector('video').paused&&window.cameraTracks.some(t=>t.readyState==='live')));
+        await page.screenshot({path:`test-results/anatomiespiegel-aligned-${kind}.png`});
+        await page.locator('#fit-done').click();await page.waitForFunction(()=>!document.querySelector('video').paused);
+        await page.waitForFunction(()=>!document.querySelector('#freeze').disabled);
         await page.locator('#freeze').click();
         assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
         assert.equal(await page.locator('#stage').getAttribute('data-ear-observations'),'0');
@@ -114,7 +155,7 @@ try {
       }catch(error){console.log('Head-Pose diagnostic',await page.evaluate(()=>({status:document.querySelector('#status').textContent,pose:document.querySelector('#stage').dataset.poseAssist,ears:document.querySelector('#stage').dataset.earObservations,tracking:document.querySelector('#data').textContent})));throw error;}
     }
     if(kind==='chromium'&&width===320){
-      await page.locator('#demo').click();await page.waitForFunction(()=>!document.querySelector('#freeze').disabled,null,{timeout:35000});await openPane('[aria-controls="pane-layers"]');if(await page.locator('#L_brain').isChecked())await choose('Hersenen');if(!await page.locator('#L_skull').isChecked())await choose('Schedel');await page.locator('#freeze').click();await page.locator('#lesson-atlas').click();
+      await page.locator('#demo').click();await page.waitForFunction(()=>!document.querySelector('#freeze').disabled,null,{timeout:35000});await tab('layers');if(await page.locator('#L_brain').isChecked())await chip('L_brain');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');await page.locator('#freeze').click();await page.locator('#lesson-atlas').click();
       await page.waitForURL(base+'/tools/anatomie/?structure=mandible');
       await page.waitForFunction(()=>window.__EAI_ANATOMY_UI_READY===true,null,{timeout:60000});
       await page.waitForFunction(()=>document.querySelector('.callout-layer.is-visible .callout')?.textContent.toLowerCase().includes('onderkaak'),null,{timeout:20000});

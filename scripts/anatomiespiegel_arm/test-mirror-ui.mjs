@@ -7,16 +7,6 @@ assert(b[0].y<0&&b[1].y>1);
 const same=normalizeCover([{x:.1,y:.6,z:.02}],640,480,640,480);assert(Math.abs(same[0].x-.1)<1e-10);
 assert.equal(normalizeCover(null,0,0,0,0),null);
 console.log('PASS camera cover projection preserves centre, crop and depth scale on both orientations');
-const {wheelPositions}=await import('../../content/anatomie/labs/anatomiespiegel/mirror-ui.mjs');
-for(const [w,h] of [[320,568],[390,844],[780,390],[568,320],[568,240],[1280,800]])for(let n=1;n<=6;n++){
- for(const y of [65,h/2,h-65]){
-  const points=wheelPositions(n,w-38,y,w,h);
-  assert(points.every(p=>p.x>=27&&p.x<=w-27&&p.y>=27&&p.y<=h-27));
-  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)assert(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)>=44);
- }
-}
-console.log('PASS: wheel hit targets remain separated within phone, rotated phone and desktop viewports');
-
 const {fitFaceProjection}=await import('../../content/anatomie/labs/anatomiespiegel/mirror-ui.mjs');
 const pairs=[[100,100],[200,100],[140,150],[120,180],[190,200],[220,130],[170,110]].map((p,i)=>({id:[33,263,1,152,291,454,168][i],p,q:[p[0]*1.15+45,p[1]*.92+15]}));
 for(const [w,h] of [[1280,720],[320,568]]){
@@ -35,6 +25,7 @@ for(const [w,h] of [[1280,720],[720,1280],[390,844]]){
  const other=pose.map(p=>p&&({...p,x:p.x+.3}));assert.equal(associateHeadPose(face,[other],w,h).state,'unmatched');
  assert.equal(associateHeadPose(face,[pose,pose],w,h).state,'ambiguous');
  assert.equal(associateHeadPose(face,[other,pose],w,h).state,'associated');
+ assert.equal(associateHeadPose(face,[other,pose],w,h).index,1,'The mask must belong to the matched person');assert.equal(associated.index,0);
  const hidden=structuredClone(pose);hidden[8].visibility=.2;assert.equal(associateHeadPose(face,[hidden],w,h).ears.length,1);
  const noNose=structuredClone(pose);noNose[0].visibility=.3;assert.equal(associateHeadPose(face,[noNose],w,h).state,'unmatched');
  const cropped=structuredClone(pose);cropped[7].x=1.1;assert.equal(associateHeadPose(face,[cropped],w,h).ears.length,1);
@@ -47,9 +38,30 @@ assert.equal(cameraCoverProjection(0,720,640,480),null);
 assert(headPoseDue(500,0,20));assert(!headPoseDue(200,0,20));assert(!headPoseDue(500,0,80));
 console.log('PASS photo geometry cover, paired face/pose association, one/two-person ambiguity, occlusion and sampling budget');
 
-for(const [w,h,railW] of [[568,320,104],[780,390,104],[568,240,150]])for(let n=1;n<=6;n++){
- const left=w-7-railW, points=wheelPositions(n,left-10,h/2,w,h);
- assert(points.every(p=>p.x+27<=left&&p.y>=27&&p.y+27<=h),'Wheel must stay outside short-view rail');
- for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)assert(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)>=44);
+const R=await import('../../content/anatomie/labs/anatomiespiegel/head-registration.mjs');
+// A known pose: 20 px per cm, optional roll, y down on screen.
+const camera=(k=20,roll=0,pitch=0)=>([x,y,z])=>{const Y=y*Math.cos(pitch)-z*Math.sin(pitch),c=Math.cos(roll),s=Math.sin(roll);return [300+k*(x*c-Y*s),400-k*(x*s+Y*c)];};
+const near=(a,b,e,m)=>assert(Math.abs(a-b)<=e,`${m}: ${a} vs ${b}`);
+const skin=(chin,angle)=>{const y=-8.28-chin-.8408,z=4.2+3.8002;return [0,y*Math.cos(angle)-z*Math.sin(angle)+.8408+.27,y*Math.sin(angle)+z*Math.cos(angle)-3.8002];};
+for(const roll of [0,.5,-1.2])for(const pitch of [0,.3,-.3])for(const chin of [0,1.39,2.4]){
+ const project=camera(20,roll,pitch);
+ near(R.chinLength(project,project(skin(chin,0)),20),chin,1e-6,'Chin length must be recovered in any roll');
+ for(const angle of [0,.12,.3])near(R.jawAngle(project,project(skin(chin,angle)),chin),angle,.03,'Hinge must bring the chin onto the tracked chin');
 }
-console.log('PASS short-height wheel clearance with compact rail');
+near(R.chinLength(camera(),camera()([0,-9.4,4.26]),20),R.CHIN_DEFAULT,.01,'The canonical chin gives the default length');
+assert.equal(R.chinLength(camera(20,0,1.4),[300,400],20),null,'Too foreshortened to measure');
+assert.deepEqual(R.warpBone([3,2.4,3],{chin:2,top:2,wide:.08},true),[3,2.4,3],'Orbits stay rigid');
+near(R.warpBone([0,-7.58,4],{chin:1.5},true)[1],-9.08,.001,'Chin body moves the full length');
+near(R.warpBone([0,14.2,-4],{top:1},false)[1],15.2,.001,'Crown moves the full height');
+assert.equal(R.warpBone([0,-7,4],{chin:2},false)[1],-7,'Only the lower jaw gets a longer chin');
+const eyes=[{p:[200,300],q:[214,322]},{p:[320,304],q:[330,318]}],locked=R.lockEyes({sx:1,sy:1,tx:0,ty:0},eyes,600,800);
+const place=([x,y])=>[(locked.sx*(x*2/600-1)+locked.tx+1)*300,(1-(locked.sy*(1-y*2/800)+locked.ty))*400];
+const m=eyes.map(e=>place(e.p));near((m[0][0]+m[1][0])/2,272,1e-6,'Eye midpoint x is exact');near((m[0][1]+m[1][1])/2,320,1e-6,'Eye midpoint y is exact');
+const head=(x,y)=>x<0||y<0||x>600||y>800?null:Math.hypot((x-300)/160,(y-300)/220)<1;
+near(R.crownExtent(head,[300,300],[0,-20],20).cm,11,.15,'Crown found along the head axis');
+assert.equal(R.crownExtent((x,y)=>y<150?null:true,[300,300],[0,-20],20),null,'A cropped head gives no crown');
+assert(R.looksLikeSkin([200,150,120],[210,160,130]));assert(!R.looksLikeSkin([60,50,45],[210,160,130]),'Dark hair is not a bare crown');
+near(R.widthFromEars(camera(),[300-8.42*1.035*20*1.1,300],[300+8.42*1.035*20*1.1,300]),.05,.002,'Ear width counts for half');
+assert(R.crownFromChin(1.39)<0&&R.crownFromChin(3)<=1.4);
+assert(Object.keys(R.FACE_ANCHORS).length>=40);
+console.log('PASS chin, hinge, crown, ear width and eye lock recover known shapes');

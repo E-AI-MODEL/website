@@ -31,3 +31,7 @@ Official interfaces: [Landmark (world)](https://developers.google.com/edge/api/m
 ## Release candidate: lessons from the isolated comparison
 
 Sandbox PR #465, commit 87dc4e0d2b799ff691f9c79f80b137ec71299f37, Actions run 51852328723. On 27 identical licensed frames in Chromium and WebKit, Lite accepted 15/54 arm attempts in both; Full 18/54 and 17/54, on a small unrepresentative set. Approximate manually placed visible anchors on one photo gave Lite 7.20/7.47 px vs Full 6.73/6.70 px. These are not anatomical accuracy measurements; Full entails a larger model and slower observed CPU inference. Retain Lite. Reject multiple detected persons (22/54 arm attempts in both models and browsers); keep depth and confidence gates. The suggested palm roll matched its own inferred cue on only 3–5 attempts; independent accuracy is not established, so do not transfer it to live layers. An explicit HTML canvas corrected the observed WebKit MediaPipe GLctx failure; both sandboxes passed afterward. The release arm tracker uses the tested CPU delegate, explicit canvas and two-person detection. Local EAI guide, lexicon and allowlisted exact bone links are reused, rather than inventing reference content. Actual device performance remains unmeasured.
+
+### Manual correction (Uitlijnen)
+
+Dragging and pinching move or scale the arm picture as a whole, through the orthographic view window. The registered joints, matrices and validity gates above are not changed. Offsets are stored in centimetres of the limb, so they scale with distance.
