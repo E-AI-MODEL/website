@@ -33,6 +33,9 @@ for(const [w,h] of [[1280,720],[720,1280],[390,844]]){
  assert(Math.abs(native.sx/native.sy-1280/720*h/w)<1e-10);
  assert(Math.abs(native.sx*w/1280-native.sy*h/720)<1e-10,'One physical pixel scale after cover');
 }
+const {sameHead}=await import('../../content/anatomie/labs/anatomiespiegel/head-registration.mjs');
+const whole=[];whole[1]={x:.5,y:.5};whole[234]={x:.45,y:.5};whole[454]={x:.55,y:.5};whole[10]={x:.5,y:.4};whole[152]={x:.5,y:.62};
+assert(sameHead(whole,[{x:.52,y:.51}],1280,720),'A turned head keeps its own body');assert(!sameHead(whole,[{x:.8,y:.5}],1280,720),'A neighbour is not this person');assert(!sameHead(whole,[],1280,720));
 assert.equal(associateHeadPose(null,[],640,480).state,'unavailable');
 assert.equal(cameraCoverProjection(0,720,640,480),null);
 assert(headPoseDue(500,0,20));assert(!headPoseDue(200,0,20));assert(!headPoseDue(500,0,80));

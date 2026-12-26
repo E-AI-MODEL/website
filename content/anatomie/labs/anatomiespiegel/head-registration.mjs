@@ -25,6 +25,12 @@ export function associateHeadPose(face,poses,w,h){
  const ears=[{side:'left',point:pose[7]},{side:'right',point:pose[8]}].filter(({point})=>visible(point)&&point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1).map(({side,point})=>({side,x:point.x,y:point.y,visibility:point.visibility}));
  return {state:'associated',ears,residual:score,index};
 }
+/** Whether one visible body carries this face, also when eyes or ears are hidden. */
+export function sameHead(face,pose,w,h){
+ const nose=face?.[1],left=face?.[234],right=face?.[454],seen=pose?.[0],top=face?.[10],chin=face?.[152];
+ if(![nose,left,right,seen,top,chin].every(valid))return false;
+ return distance(nose,seen,w,h)<.6*Math.max(distance(left,right,w,h),distance(top,chin,w,h));
+}
 // Convert the camera's native perspective projection to the object's cover crop.
 // Preserve the same optical centre and pixel scale in portrait and landscape.
 export function cameraCoverProjection(vw,vh,w,h){

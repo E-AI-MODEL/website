@@ -84,9 +84,11 @@ try {
     // Direct manipulation, handles, reset and the way out.
     await tab('fit');assert(await page.locator('.dock').isHidden());assert.deepEqual(await reachable('#fit-done,#fitreset,#fit-more'),[]);
     await page.waitForFunction(()=>!document.querySelector('#fit-handles').hidden);
-    const at=[Math.round(width/2),Math.round(height*.62)];await page.locator('#fit-target + .seg [data-value=head]').click();
-    if(await page.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('#tray'),at)){at[0]=30;at[1]=30;}await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
+    // An empty spot moves the chosen part; touching the trunk would move the body.
+    const at=[30,34];await page.locator('#fit-target + .seg [data-value=head]').click();await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
     assert(await val('fx')>0&&await val('fy')<0,'The model follows the finger');
+    await page.locator('#fitreset').click();if(width===390){await page.mouse.move(195,400);await page.mouse.down();await page.mouse.move(215,400,{steps:3});await page.mouse.up();assert(await val('ax')>0,'Touching the trunk moves the body');assert.equal(await val('fx'),0);await page.locator('#fitreset').click();await page.locator('#fit-target + .seg [data-value=head]').click();}
+    await page.mouse.move(...at);await page.mouse.down();await page.mouse.move(at[0]+24,at[1]+12,{steps:4});await page.mouse.up();
     const before=await val('fs');
     await page.locator('#stage').evaluate((el,[x,y])=>{const f=(t,id,X,Y)=>el.dispatchEvent(new PointerEvent(t,{pointerId:id,clientX:X,clientY:Y,bubbles:true,cancelable:true,pointerType:'touch'}));f('pointerdown',71,x,y);f('pointerdown',72,x+60,y);f('pointermove',72,x+75,y);f('pointerup',71,x,y);f('pointerup',72,x+75,y);},at);
     assert(await val('fs')>before*1.1,'Pinching resizes the model');

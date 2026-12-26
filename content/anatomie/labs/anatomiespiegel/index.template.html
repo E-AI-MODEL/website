@@ -66,7 +66,7 @@
 
 <script type="module">
 import {bindMenu,showSelectionInfo,normalizeCover,fitFaceProjection} from "./mirror-ui.mjs";
-import {associateHeadPose,cameraCoverProjection,headPoseDue,FACE_ANCHORS,BONE,CHIN_DEFAULT,warpBone,toFace,lockEyes,chinLength,jawAngle,crownFromChin,crownExtent,looksLikeSkin,widthFromEars} from "./head-registration.mjs";
+import {associateHeadPose,sameHead,cameraCoverProjection,headPoseDue,FACE_ANCHORS,BONE,CHIN_DEFAULT,warpBone,toFace,lockEyes,chinLength,jawAngle,crownFromChin,crownExtent,looksLikeSkin,widthFromEars} from "./head-registration.mjs";
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
 function setStatus(text, cls) { statusEl.textContent = text; statusEl.dataset.state = cls || ""; $("start-status").textContent = cls === "bad" ? text : ""; }
@@ -1100,7 +1100,9 @@ function liveLoop(token) {
       }
       if (figure && !wantArm) figure.clear();
       else if (figure && poseResult) {
-        const one = link?.state === "associated" ? link.index : people.length === 1 ? 0 : -1;
+        // A turned head hides eyes and ears; then the nose decides whether it is one person.
+        const raw = fr.faceLandmarks?.[0];
+        const one = link?.state === "associated" ? link.index : people.length === 1 && (!raw || sameHead(raw, people[0], video.videoWidth, video.videoHeight)) ? 0 : -1;
         figure.track({ landmarks: people[one], worldLandmarks: poseResult.worldLandmarks?.[one], hands: rawHands, vw: video.videoWidth, vh: video.videoHeight, w: W, h: H, now });
         for (const part of figure.present()) seen[part.startsWith("arm") ? "arm" : "trunk"] = now;
       }
@@ -1212,7 +1214,7 @@ $("flip-camera").onclick = async () => {
   clearTracking(); setStatus("Andere camera…");
   try {
     try { if (!await openCamera(token)) return; }
-    catch (error) { if (!current(token)) return; facing = before; if (!await openCamera(token)) return; }
+    catch (error) { if (!current(token)) return; facing = before; stopTracks(stream); stream = null; video.pause(); video.srcObject = null; if (!await openCamera(token)) return; }
     projectionSource = ""; resize(); liveLoop(token);
   } catch (error) { console.warn("Anatomiespiegel camera:", error?.name, error?.message); if (current(token)) stop("Kon niet van camera wisselen. Start opnieuw.", "bad"); }
   finally { $("flip-camera").disabled = false; }
