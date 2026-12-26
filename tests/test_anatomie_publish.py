@@ -153,6 +153,15 @@ class AnatomyPublishTests(unittest.TestCase):
         self.assertIn(f'href="/tools/anatomie/assets/{filename}"', (lab / "index.html").read_text())
         self.assertNotIn('href="./mirror-ui.css"', (lab / "index.html").read_text())
         self.assertEqual((ATLAS / "assets" / filename).read_bytes(), css)
+        # Also validate the exact complete artifact contract that the live
+        # component receipt will use, not merely a handcrafted test fixture.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("verify_anatomiespiegel_live", ROOT / "scripts" / "verify_anatomiespiegel_live.py")
+        receipt = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(receipt)
+        checks = receipt.expected_checks(OUT)
+        self.assertEqual(len(checks), 4 + len(receipt.MODULES))
+
 
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-hand-registration.mjs"), str(arm)], check=True)
