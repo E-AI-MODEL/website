@@ -1,0 +1,138 @@
+name: Publiceer alleen de Anatomiespiegel
+# Handmatige, gerichte publicatie van een al gecontroleerde hoofdversie. De
+# gewone volledige publicatie blijft bestaan en levert dezelfde bestanden.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bouw de Anatomiespiegel uit de vastgelegde bronnen
+        run: |
+          set -euo pipefail
+          pip install beautifulsoup4
+          python scripts/build_site.py --sources content/legacy --out site-build
+          mkdir -p site-build/tools
+          rm -rf site-build/tools/anatomie
+          cp -a tools/anatomie site-build/tools/anatomie
+          python scripts/build_anatomiespiegel.py --out site-build/tools/anatomie/labs/anatomiespiegel
+          python scripts/build_anatomiespiegel_arm.py --atlas site-build/tools/anatomie
+          node scripts/anatomiespiegel_arm/test-mirror-ui.mjs
+          python scripts/prepare_ui.py --root site-build
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          from verify_anatomiespiegel_live import expected_checks
+          print(len(expected_checks('site-build')), 'onderdelen compleet')
+          PY
+      - name: Leg de vooraf gecontroleerde overdrachtsbestanden vast
+        run: |
+          set -euo pipefail
+          python3 scripts/recovery_files.py create site-build/tools/anatomie/labs/anatomiespiegel site-build/tools/anatomie/assets/anatomiespiegel-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            recovery-files/
+            recovery-manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: prepare
+    environment: theory7-herstel
+    concurrency:
+      group: theory7-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controleer de goedkeuring van de eigenaar
+        env:
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg id "$OWNER_ID" 'any(.[]; .state == "approved" and (.user.id|tostring) == $id and any(.environments[]; .name == "theory7-herstel"))'
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: python3 scripts/recovery_files.py verify
+      - name: Installeer FTPS-client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp openssl
+      - name: Controleer FTPS-certificaat van de bestaande host
+        shell: bash
+        env:
+          HOST: web0102.theory7.net
+        run: |
+          set -euo pipefail
+          expected="4D:F5:15:4C:F3:11:5E:5B:DD:91:BD:5F:BD:0F:0E:A7:35:71:5C:32"
+          actual="$(openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2)"
+          test "$actual" = "$expected"
+      - name: Zet eerst de versievaste bestanden klaar, daarna de pagina
+        shell: bash
+        env:
+          HOST: web0102.theory7.net
+          FTP_USER: ${{ secrets.THEORY7_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.THEORY7_FTP_PASSWORD }}
+        working-directory: recovery-files/site-build/tools/anatomie
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$HOST:21" <<'EOF'
+          set cmd:fail-exit yes
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set ssl:check-hostname true
+          set net:timeout 20
+          set net:max-retries 1
+          set xfer:use-temp-file yes
+          mirror -R --parallel=3 --verbose assets/ /tools/anatomie/assets/
+          mirror -R --parallel=3 --verbose --exclude-glob *.html labs/anatomiespiegel/ /tools/anatomie/labs/anatomiespiegel/
+          put labs/anatomiespiegel/arm.html -o /tools/anatomie/labs/anatomiespiegel/arm.html
+          put labs/anatomiespiegel/index.html -o /tools/anatomie/labs/anatomiespiegel/index.html
+          bye
+          EOF
+      - name: Controleer dat de nieuwe versie live staat
+        shell: python3 -I {0}
+        run: |
+          # The host may add its own scripts to the page, so compare the page's own
+          # program and every versioned file byte for byte instead of the whole HTML.
+          import os, re, sys, time, urllib.request
+          from pathlib import Path
+          root, site = Path('recovery-files/site-build'), 'https://eaimodel.nl'
+          page = 'tools/anatomie/labs/anatomiespiegel/'
+          def live(path):
+              request = urllib.request.Request(f"{site}/{path}?release={os.environ['GITHUB_SHA']}", headers={'Cache-Control': 'no-cache', 'User-Agent': 'EAI-publication-check'})
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return response.read()
+          html = (root / page / 'index.html').read_text()
+          program = max(re.findall(r'<script[^>]*>(.*?)</script>', html, re.S), key=len).strip()
+          files = sorted((root / 'tools/anatomie/assets').glob('anatomiespiegel-*'))
+          if len(program) < 10000 or len(files) < 6:
+              sys.exit('Onvolledige publicatie.')
+          problem = ''
+          for _ in range(6):
+              try:
+                  old = [] if program in live(page).decode() else ['pagina']
+                  old += [f.name for f in files if live(f.relative_to(root).as_posix()) != f.read_bytes()]
+                  if not old:
+                      print('Live: pagina en', len(files), 'bestanden'); sys.exit(0)
+                  problem = 'Nog niet vernieuwd: ' + ', '.join(old)
+              except OSError as error:
+                  problem = str(error)
+              time.sleep(10)
+          sys.exit(problem)

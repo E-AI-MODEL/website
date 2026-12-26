@@ -785,7 +785,7 @@ function holdFrame(token, frame) {
 function measureOn(tracker, canvas, raw) {
   const found = person.chinSeen ? ["ogen", "kin"] : ["ogen"];
   const vw = canvas.width, vh = canvas.height, g = canvas.getContext("2d");
-  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = tracker.detectForVideo(canvas, performance.now() + i); }
+  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = detect(tracker, canvas, performance.now() + i); }
   const crop = cameraCoverProjection(vw, vh, W, H), toStage = p => [(.5 + (p.x - .5) * crop.sx) * W, (.5 + (p.y - .5) * crop.sy) * H];
   const pose = associateHeadPose(raw, result.landmarks || [], vw, vh);
   // project() reads the current smoothed pose, which is this still picture.
@@ -820,7 +820,8 @@ function measureOn(tracker, canvas, raw) {
   stage.dataset.measured = found.join(",");
   return found;
 }
-const pictureOf = () => { const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0); return c; };
+// The Pose model aborts on a mask whose width is not a multiple of four.
+const pictureOf = () => { const c = document.createElement("canvas"); c.width = Math.max(4, video.videoWidth & ~3); c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height); return c; };
 const measuringTracker = same => trackerQueue = trackerQueue.catch(() => {}).then(() => same() && poseFactory ? poseFactory(true) : null);
 async function measurePerson(token, frame) {
   if (!poseFactory || frame.measured) return;
@@ -918,9 +919,15 @@ rail.setAligner({
 // ------------------------------ camera / demo lifecycle ------------------------------
 // Camera frames and landmarks never leave this page. Start is always a user gesture.
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
-let faceTracker = null, handTracker = null, poseTracker = null, poseFactory=null, poseLoading=false, poseFailed=false, stream = null, generation = 0, raf = 0;
+let faceTracker = null, handTracker = null, poseTracker = null, handFactory=null, poseFactory=null, poseLoading=false, poseFailed=false, poseTries=0, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
-const closeTracker = tracker => { try { tracker?.close(); } catch (_) {} };
+// A tracker that crashed inside WebAssembly never returns from close(): drop it.
+const crashed = new WeakSet();
+const closeTracker = tracker => { if (!tracker || crashed.has(tracker)) return; try { tracker.close(); } catch (_) {} };
+const detect = (tracker, input, at) => {
+  try { return tracker.detectForVideo(input, at); }
+  catch (error) { if (error instanceof WebAssembly.RuntimeError || /abort/i.test(error?.message)) crashed.add(tracker); throw error; }
+};
 const stopTracks = media => { media?.getTracks().forEach(track => track.stop()); };
 const current = token => token === generation && !document.hidden;
 // Slow device: lower the sharpness first, and always leave room for a tap.
@@ -979,7 +986,7 @@ function releaseCamera() {
   video.pause(); video.srcObject = null; video.hidden = true;
   closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
   closeTracker(calibration.tracker); calibration = newCalibration(); notice = null;
-  faceTracker = handTracker = poseTracker = null; poseFactory=null;poseLoading=poseFailed=false;
+  faceTracker = handTracker = poseTracker = null; handFactory=poseFactory=null;poseLoading=poseFailed=false;poseTries=0;
 }
 function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = "") {
   ++generation;
@@ -1019,7 +1026,8 @@ async function loadTrackers(token) {
     // Lazy-load the already pinned arm Pose model only for a deliberate
     // tracking-data check. Do not spend camera startup/frame budget on an
     // auxiliary experiment that has not passed physical registration tests.
-    poseFactory=masks=>create(d=>mkPose(d,masks));
+    handFactory=()=>mkHand("CPU");
+    poseFactory=masks=>poseTries?mkPose("CPU",masks):create(d=>mkPose(d,masks));
     faceTracker = face; handTracker = hand; face = hand = null;
     return true;
   } finally { closeTracker(face); closeTracker(hand); }
@@ -1027,17 +1035,22 @@ async function loadTrackers(token) {
 const armLayersOn = () => S.skull || S.muscles || S.organs || S.vessels || S.nerves;
 function ensureFigure() {
   if (figure || figureLoading) return figureLoading;
-  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(() => {}).finally(() => { figureLoading = null; });
+  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(error => { console.warn("Anatomiespiegel: lichaam", String(error?.message || error).slice(0, 160)); return new Promise(done => setTimeout(done, 1500)); }).finally(() => { figureLoading = null; });
+}
+// One failed start must not cost the whole body: try again, without the GPU.
+function poseTrouble(error){
+ console.warn("Anatomiespiegel: lichaamsherkenning",poseTries+1,String(error?.message||error).slice(0,160));
+ poseFailed=++poseTries>=3;if(poseFailed)stage.dataset.poseAssist="unavailable";
 }
 function ensurePose(token){
  if(!current(token)||poseTracker||poseLoading||poseFailed||!poseFactory)return;
  poseLoading=true;if(S.showdata)stage.dataset.poseAssist="loading";
  (trackerQueue=trackerQueue.catch(()=>{}).then(()=>current(token)?poseFactory():null)).then(p=>{
    if(current(token)&&p)poseTracker=p;else closeTracker(p);
- }).catch(()=>{if(current(token)){poseFailed=true;stage.dataset.poseAssist="unavailable";}}).finally(()=>{if(current(token))poseLoading=false;});
+ }).catch(error=>{if(current(token))poseTrouble(error);}).finally(()=>{if(current(token))poseLoading=false;});
 }
 function liveLoop(token) {
-  let lastTime = -1, lostAt = 0, goneAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,emptyAt=performance.now();
+  let lastTime = -1, lostAt = 0, goneAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,lastTurn=performance.now(),emptyAt=performance.now();
   const seen={face:-1e9,hand:-1e9,arm:-1e9,trunk:-1e9};
   const frameCanvas=document.createElement("canvas"),frameContext=frameCanvas.getContext("2d",{alpha:false});
   const say = (t,c) => { if (said !== t) { said = t; setStatus(t,c); } };
@@ -1059,20 +1072,22 @@ function liveLoop(token) {
       // One loop for the whole body. A part in view is tracked every frame; a part
       // that is not there is only looked for now and then, which keeps it quick.
       const wantFace=headLayersOn()||S.showdata,wantArm=armLayersOn();
-      const wantHand=!!handTracker&&(S.skull||S.reveal==="lens"||S.showdata||wantArm&&now-seen.arm<900);
+      // "Just seen" lasts a few pictures, also on a device that manages only one a second.
+      const keep=Math.max(900,Math.min(5000,4*(now-lastTurn)));lastTurn=now;stage.dataset.pace=String(Math.round(keep/4));
+      const wantHand=!!handTracker&&(S.skull||S.reveal==="lens"||S.showdata||wantArm&&now-seen.arm<keep);
       if(wantArm)ensureFigure();if(wantArm||S.showdata)ensurePose(token);
       if(!S.showdata){stage.dataset.poseAssist="";stage.dataset.earObservations="0";}
-      const all=holdWanted||settle>0,recent=k=>all||now-seen[k]<900;turn++;
+      const all=holdWanted||settle>0,recent=k=>all||now-seen[k]<keep;turn++;
       const runFace=wantFace&&(recent("face")||turn%3===0),runHand=wantHand&&(recent("hand")||turn%4===1);
       const runPose=!!poseTracker&&(wantArm&&(recent("arm")||(recent("trunk")?turn%2===0:turn%5===2))||S.showdata&&headPoseDue(now,lastPoseAt,poseCost));
       if((runHand||runPose)&&frameContext){if(frameCanvas.width!==video.videoWidth||frameCanvas.height!==video.videoHeight){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;}frameContext.drawImage(video,0,0);shared=true;}
       const input=shared?frameCanvas:video;
-      const fr = runFace?faceTracker.detectForVideo(input, now):{};
+      const fr = runFace?detect(faceTracker, input, now):{};
       let poseObservation=null,poseResult=null;
       if(runPose){
         lastPoseAt=now;const started=performance.now();
-        try{poseResult=poseTracker.detectForVideo(input,now);}
-        catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;if(S.showdata)stage.dataset.poseAssist="unavailable";}
+        try{poseResult=detect(poseTracker,input,now);}
+        catch(error){closeTracker(poseTracker);poseTracker=null;poseTrouble(error);figure?.clear();}
         finally{poseCost=performance.now()-started;}
       }
       // Several people: only the body that belongs to the tracked face counts.
@@ -1100,12 +1115,17 @@ function liveLoop(token) {
       let rawHands = [];
       if (runHand) {
         try {
-          const hr = handTracker.detectForVideo(input, now), hd = hr.handedness || hr.handednesses || [];
+          const hr = detect(handTracker, input, now), hd = hr.handedness || hr.handednesses || [];
           rawHands = hr.landmarks || [];
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
           sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Right");   // checked on a real right hand in CI
           if (hands.length) seen.hand = now;
-        } catch { closeTracker(handTracker); handTracker = null; }
+        } catch (error) {
+          // The same rescue as for the body: once more, without the GPU.
+          console.warn("Anatomiespiegel: handherkenning", String(error?.message || error).slice(0, 160));
+          closeTracker(handTracker); handTracker = null;
+          if (handFactory) { const again = handFactory; handFactory = null; (trackerQueue = trackerQueue.catch(() => {}).then(() => current(token) ? again() : null)).then(h => { if (current(token) && h) handTracker = h; else closeTracker(h); }).catch(() => {}); }
+        }
       }
       if (figure && !wantArm) figure.clear();
       else if (figure && poseResult) {
@@ -1121,6 +1141,7 @@ function liveLoop(token) {
       if (notice && now < notice.until) { emptyAt = now; say(notice.text, "done"); }
       else if (parts.length) { emptyAt = now; notice = null; say(parts.join(", ") + " gevolgd.", "ok"); }
       else if (now - emptyAt > 900) say(!armLayersOn() ? "Kijk naar de camera, met genoeg licht."
+        : poseFailed ? "Armen, romp en benen lukken nu niet. Stop en start opnieuw."
         : !figure || !poseTracker ? "De rest van je lichaam laden…"
         : S.skull || S.muscles ? "Breng je gezicht, hand, romp of arm in beeld." : "Breng je schouders in beeld.", "");
       if (holdWanted) holdFrame(token, {face:faceLms, raw:fr.faceLandmarks?.[0], mat:faceLms&&mat?Array.from(mat.data):null, jaw, hands, sides, W, H});
