@@ -187,3 +187,21 @@ export function fitFrozenPose(pose,width,height) {
   }));
   return {...pose,viewWidth:width,viewHeight:height,segments};
 }
+
+/** One shared adaptive gain for current image and model-world landmarks.
+ * Suppresses small stationary jitter, follows fast movement, never invents
+ * missing data and resets when the camera frame/side/time continuity changes.
+ */
+export function filterArmFrame({side,landmarks,worldLandmarks,previous,time,width,height}){
+ const ids=IDS[side],fresh={side,landmarks,worldLandmarks:worldLandmarks||null,time,width,height};
+ if(!ids||!previous||previous.side!==side||previous.width!==width||previous.height!==height||
+   !finite(time)||time<=previous.time||time-previous.time>250||
+   Boolean(previous.worldLandmarks)!==Boolean(worldLandmarks))return fresh;
+ const displacement=Math.max(...ids.map(i=>{const a=landmarks?.[i],b=previous.landmarks?.[i];return a&&b&&[a.x,a.y,b.x,b.y].every(finite)?Math.hypot((a.x-b.x)*width,(a.y-b.y)*height):Infinity;}));
+ if(!finite(displacement))return fresh;
+ const velocity=displacement/Math.max(1,time-previous.time)/Math.max(width,height);
+ // Engineering starting points; not empirically calibrated for a specific phone.
+ const gain=.25+.65*Math.min(1,velocity/.0011);
+ const smooth=(points,old)=>{if(!points)return null;const out=[...points];for(const id of ids){const p=points[id],q=old?.[id];if(!p||!q)continue;out[id]={...p};for(const k of ['x','y','z'])if(finite(p[k])&&finite(q[k]))out[id][k]=q[k]+gain*(p[k]-q[k]);}return out;};
+ return {...fresh,landmarks:smooth(landmarks,previous.landmarks),worldLandmarks:smooth(worldLandmarks,previous.worldLandmarks)};
+}

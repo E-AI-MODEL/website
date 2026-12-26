@@ -144,8 +144,23 @@ class AnatomyPublishTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
         self.assertIn('arm.html', (lab / "index.html").read_text())
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
+        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-hand-registration.mjs"), str(arm)], check=True)
+        import base64
+        import re
+        html = (lab / "index.html").read_text()
+        field = lambda name: re.search(rf'<script id="{name}" type="[^"]+">(.*?)</script>', html, re.S)[1]
+        source = base64.b64decode(field("meshdata"))
+        source_meta = {m["name"]: m for m in json.loads(field("meshmeta"))["meshes"]}
+        hand = json.loads((arm / "hand-meshes.json").read_text())
+        data = base64.b64decode(hand["data"])
+        self.assertEqual(len(hand["meshes"]), 16)
+        for mesh in hand["meshes"]:
+            old = source_meta[mesh["name"]]
+            for offset, size in (("offV",mesh["nv"]*6),("offI",mesh["ni"]*2)):
+                self.assertEqual(data[mesh[offset]:mesh[offset]+size], source[old[offset]:old[offset]+size])
+
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-ui.mjs")], check=True)
-        for name in ("mirror-ui.css","mirror-ui.mjs"):
+        for name in ("mirror-ui.css","mirror-ui.mjs","hand-registration.mjs"):
             self.assertTrue((lab / name).is_file())
 
     def test_anatomiespiegel_handoff_allowlist(self):

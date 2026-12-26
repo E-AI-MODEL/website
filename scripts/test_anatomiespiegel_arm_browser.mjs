@@ -43,7 +43,13 @@ try{
  await page.locator('#arm-intro').evaluate(el=>el.hidden=true);
  const empty=await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-empty.png`});
  await page.locator('#arm-intro').evaluate(el=>el.hidden=false);
- await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');await page.screenshot({path:`test-results/anatomiespiegel-arm-root-${kind}.png`});
+ await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');await page.waitForFunction(()=>document.querySelector('#stage').dataset.handMode==='joined',null,{timeout:10000});await page.screenshot({path:`test-results/anatomiespiegel-arm-root-${kind}.png`});
+ await page.locator('#freeze').click();assert.equal(await stage.getAttribute('data-hand-mode'),'joined');assert(await page.locator('#lesson-body').isVisible());
+ await page.setViewportSize({width:780,height:390});await page.waitForFunction(()=>document.querySelector('#overlay').height===390);assert.equal(await stage.getAttribute('data-hand-mode'),'joined');
+ await page.screenshot({path:`test-results/anatomiespiegel-arm-hand-frozen-${kind}.png`});
+ await page.setViewportSize({width:390,height:780});await page.waitForFunction(()=>document.querySelector('#overlay').height===780);
+ await page.locator('#stage-stop').click();await page.locator('#demo').click();await page.waitForFunction(()=>document.querySelector('#stage').dataset.handMode==='joined',null,{timeout:45000});
+ 
  assert(await page.locator('#learn-tab').isHidden());
  await page.locator('#menu-dial').click();assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');assert(await page.locator('#pane-learn').isHidden());
  const before=(await stage.boundingBox()).height;await page.locator('#panel-toggle').click();const after=(await stage.boundingBox()).height;assert(Math.abs(after-before)<=1,'Rail open/close must not resize camera');const rail=await page.locator('.tool-rail').boundingBox();assert(rail&&rail.y>=0&&rail.y+rail.height<=780+1,'Single rail must stay in viewport while hidden');await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true');assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('all');assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));
@@ -72,7 +78,7 @@ try{
  for(const layer of layers)await page.locator('#'+layer).check();await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='cardiovascular,muscular,nervous,skeletal');
  const pane=await page.locator('#pane-layers').boundingBox(),container=await page.locator('.tool-rail').boundingBox();assert(pane&&container&&pane.x>=container.x&&pane.x+pane.width<=container.x+container.width+1,'Layer menu inside rail');assert(!(await page.locator('.rail-root').isVisible()));await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-combined.png`});await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}.png`});
  assert.equal(await page.evaluate(()=>window.cameraRequests),0);await page.locator('#stage-stop').click();assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
- if(kind==='chromium'){await openPane('[aria-controls="pane-settings"]');await page.locator('#camera').selectOption('user');await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen betrouwbare armregistratie')||document.querySelector('#status').textContent.includes('Arm gevolgd'),null,{timeout:50000});assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.readyState==='live'&&t.kind==='video')));await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));}
+ if(kind==='chromium'){await openPane('[aria-controls="pane-settings"]');await page.locator('#camera').selectOption('user');await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Geen betrouwbare armregistratie')||/Arm gevolgd|Arm en hand gevolgd/.test(document.querySelector('#status').textContent),null,{timeout:50000});assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.readyState==='live'&&t.kind==='video')));await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));}
  // Feed identical licensed prerecorded pixels through the real VIDEO model path.
  // This is a camera-stream simulation, not direct hardware or anatomical validation.
  const photo=readFileSync(new URL('./anatomiespiegel_arm/fixtures/warrior.jpg',import.meta.url)).toString('base64');
@@ -88,7 +94,7 @@ try{
    };
  },photo);
  await openPane('[aria-controls="pane-settings"]');await page.locator('#camera').selectOption('environment');await page.locator('#side').selectOption('r');await page.locator('#start').click();
- await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Arm gevolgd')&&Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:55000});
+ await page.waitForFunction(()=>/Arm gevolgd|Arm en hand gevolgd/.test(document.querySelector('#status').textContent)&&Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:55000});
  assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
  await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-prerecorded-positive.png`});
  await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('Ulna');

@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse, json, shutil, subprocess, sys
 from build_anatomiespiegel import SOURCE, locked_bytes
 from anatomiespiegel_arm.extract_arm import BASE_NAMES, extract
+from anatomiespiegel_arm.extract_hand import extract_hand
 
 
 def build_arm(atlas: Path, cache: Path | None = None):
@@ -11,6 +12,7 @@ def build_arm(atlas: Path, cache: Path | None = None):
     output = lab / 'arm'
     output.mkdir(parents=True, exist_ok=True)
     models = atlas / 'models'
+    extract_hand(lab/'index.html',output/'hand-meshes.json')
     manifest = {'description':'Genuine atlas reference meshes, not a medical model of the camera subject; both sides, neutral reference pose.', 'layers':[]}
     for system in BASE_NAMES:
         report = extract(models/f'{system}.glb', output/f'arm-{system}.glb',system)
@@ -20,7 +22,7 @@ def build_arm(atlas: Path, cache: Path | None = None):
     for asset in json.loads((SOURCE/'arm-assets.lock.json').read_text())['assets']:
         path = lab/asset['path']; path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(locked_bytes(asset,cache))
-    for name in ('arm.html','arm.mjs','arm-registration.mjs','arm-deformation.mjs','arm-assets.lock.json'):
+    for name in ('arm.html','arm.mjs','arm-registration.mjs','arm-deformation.mjs','hand-registration.mjs','arm-assets.lock.json'):
         shutil.copyfile(SOURCE/name,lab/name)
     shutil.copyfile(SOURCE.parents[1]/'guide.js', lab/'atlas-guide.mjs')
     for source,name in [(atlas/'NOTICE.txt','atlas-NOTICE.txt'),(atlas/'LICENSE.txt','atlas-LICENSE.txt'),(models/'License.txt','atlas-model-License.txt')]:
