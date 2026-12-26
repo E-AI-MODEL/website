@@ -26,7 +26,10 @@ try{
  browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
  const page=await browser.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,hasTouch:true});const errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
  await page.addInitScript(()=>{window.cameraRequests=0;window.cameraTracks=[];if(!navigator.mediaDevices?.getUserMedia)return;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{window.cameraRequests++;window.cameraConstraints=c;const media=await original(c);window.cameraTracks.push(...media.getTracks());return media;};});
- await page.goto(url);await page.waitForSelector(".glass-rail #arm-intro");assert(new URL(page.url()).searchParams.get("body")==="arm");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
+ // Verify the actual legacy bookmark navigation first, not just its HTML text.
+ await page.goto(base+'/tools/anatomie/labs/anatomiespiegel/arm.html');
+ await page.waitForURL(url,{timeout:15000});
+ await page.waitForSelector(".glass-rail #arm-intro");assert(new URL(page.url()).searchParams.get("body")==="arm");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
  mkdirSync('test-results',{recursive:true});
  // Record the real stage before and during the demo. Capture individual layers
  // with the stage visible so the artifact does not merely contain controls.
@@ -144,3 +147,4 @@ try{
 
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}
+
