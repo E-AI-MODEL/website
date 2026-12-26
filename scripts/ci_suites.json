@@ -219,6 +219,9 @@
     "scripts/build_anatomiespiegel_arm.py": [
       "anatomy"
     ],
+    "scripts/verify_anatomiespiegel_live.py": [
+      "anatomy"
+    ],
     "scripts/audit_anatomie*": [
       "anatomy"
     ],
