@@ -44,9 +44,16 @@ try{
  const empty=await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-empty.png`});
  await page.locator('#arm-intro').evaluate(el=>el.hidden=false);
  await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');await page.screenshot({path:`test-results/anatomiespiegel-arm-root-${kind}.png`});
- await page.locator('#menu-dial').click();assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('opperarmbeen'));
- await page.locator('#lesson-next').click();assert.equal(await page.locator('#structure').inputValue(),'Radius');assert((await page.locator('#lesson-atlas').getAttribute('href')).endsWith('radius-r'));
+ assert(await page.locator('#learn-tab').isHidden());
+ await page.locator('#menu-dial').click();assert.equal(await page.locator('[aria-controls="pane-settings"]').getAttribute('aria-pressed'),'true');assert(await page.locator('#pane-learn').isHidden());
  const before=(await stage.boundingBox()).height;await page.locator('#panel-toggle').click();const after=(await stage.boundingBox()).height;assert(Math.abs(after-before)<=1,'Rail open/close must not resize camera');const rail=await page.locator('.tool-rail').boundingBox();assert(rail&&rail.y>=0&&rail.y+rail.height<=780+1,'Single rail must stay in viewport while hidden');await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true');assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#stage-stop').isVisible());await page.locator('#menu-peek').click();await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('all');assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));
+ for(const layer of layers)await page.locator('#'+layer).setChecked(layer==='cardiovascular');
+ await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='cardiovascular');
+ await page.locator('#freeze').click();assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('Bloedvaten'));
+ assert.equal(await stage.getAttribute('data-visible-layers'),'cardiovascular');assert.equal(await page.locator('#structure').inputValue(),'all');
+ await page.locator('#rail-back').click();await openPane('#learn-tab');assert.equal(await stage.getAttribute('data-visible-layers'),'cardiovascular');
+ await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-freeze.png`});await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());
+ await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});await openPane('[aria-controls="pane-layers"]');
  for(const layer of layers){
    for(const other of layers)await page.locator('#'+other).setChecked(layer===other);
    await page.waitForFunction(layer=>document.querySelector('#stage').dataset.visibleLayers===layer,layer);
@@ -80,7 +87,13 @@ try{
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Arm gevolgd')&&Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:55000});
  assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
  await stage.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-prerecorded-positive.png`});
- await page.locator('#stage-stop').click();assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+ await openPane('[aria-controls="pane-layers"]');await page.locator('#structure').selectOption('Ulna');
+ await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='skeletal'&&!document.querySelector('#freeze').disabled);
+ assert(await page.locator('#learn-tab').isHidden());await page.locator('#freeze').click();
+ assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
+ assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert((await page.locator('#lesson-body').textContent()).includes('Ellepijp'));assert((await page.locator('#lesson-atlas').getAttribute('href')).endsWith('ulna-r'));
+ await page.locator('#menu-dial').press('ArrowRight');await page.locator('#menu-dial').press('ArrowLeft');assert.equal(await page.locator('#structure').inputValue(),'Ulna');assert(await page.locator('#lesson-body').isVisible());
+ await page.locator('#stage-stop').click();assert(await page.locator('#learn-tab').isHidden());assert.equal(await stage.getAttribute('data-visible-meshes'),'0');
  console.log('Preregistered public still through real VIDEO mode: positive overlay; released tracks.');
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}
