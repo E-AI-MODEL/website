@@ -145,6 +145,15 @@ class AnatomyPublishTests(unittest.TestCase):
         self.assertIn('href="./?body=arm"', (lab / "index.html").read_text())
         self.assertIn('<template id="arm-mode">', (lab / "index.html").read_text())
         self.assertIn('url=./?body=arm', (lab / "arm.html").read_text())
+        # Exact content-addressed stylesheet must be in the atlas assets sent
+        # before HTML by Theory7, and retain the old URL for cached pages.
+        css = (lab / "mirror-ui.css").read_bytes()
+        fingerprint = hashlib.sha256(css).hexdigest()[:16]
+        filename = f"anatomiespiegel-mirror-ui.{fingerprint}.css"
+        self.assertIn(f'href="/tools/anatomie/assets/{filename}"', (lab / "index.html").read_text())
+        self.assertNotIn('href="./mirror-ui.css"', (lab / "index.html").read_text())
+        self.assertEqual((ATLAS / "assets" / filename).read_bytes(), css)
+
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-hand-registration.mjs"), str(arm)], check=True)
         import base64
@@ -415,3 +424,4 @@ class AnatomyPublishTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
