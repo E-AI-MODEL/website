@@ -210,6 +210,15 @@
     "scripts/anatomie_*": [
       "anatomy"
     ],
+    "scripts/anatomiespiegel_arm/*": [
+      "anatomy"
+    ],
+    "scripts/build_anatomiespiegel.py": [
+      "anatomy"
+    ],
+    "scripts/build_anatomiespiegel_arm.py": [
+      "anatomy"
+    ],
     "scripts/audit_anatomie*": [
       "anatomy"
     ],
@@ -634,3 +643,4 @@
     ]
   }
 }
+
