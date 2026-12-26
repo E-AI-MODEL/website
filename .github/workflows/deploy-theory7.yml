@@ -79,6 +79,7 @@ jobs:
           TREE: ${{ steps.release.outputs.tree }}
         run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .commit.tree.sha)" = "$TREE"
       - name: Publish assets before HTML
+        id: publish_assets
         if: steps.deployment.outputs.id != ''
         shell: bash
         env:
@@ -342,9 +343,25 @@ jobs:
           print('Online anatomische modellen gecontroleerd')
           PY
 
+      # A failed unrelated post-upload check must not suppress the camera
+      # component receipt; a failed/aborted upload must never produce one.
+      - name: Verify live Anatomiespiegel independently
+        id: anatomiespiegel_receipt
+        if: always() && !cancelled() && steps.deployment.outputs.id != '' && steps.publish_assets.outcome == 'success'
+        run: python scripts/verify_anatomiespiegel_live.py --root candidate/site-build --out candidate/anatomiespiegel-live-receipt.json
+      - name: Preserve Anatomiespiegel live receipt
+        if: always() && !cancelled() && steps.deployment.outputs.id != '' && steps.publish_assets.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: anatomiespiegel-live-receipt-${{ github.run_attempt }}
+          path: candidate/anatomiespiegel-live-receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Registreer de uitkomst na de livecontroles
         if: always() && steps.deployment.outputs.id != ''
         env:
           ID: ${{ steps.deployment.outputs.id }}
           RESULT: ${{ job.status }}
         run: python scripts/release_deployment.py finish
+

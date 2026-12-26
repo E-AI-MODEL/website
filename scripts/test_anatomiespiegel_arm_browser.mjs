@@ -26,7 +26,12 @@ try{
  browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
  const page=await browser.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,hasTouch:true});const errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
  await page.addInitScript(()=>{window.cameraRequests=0;window.cameraTracks=[];if(!navigator.mediaDevices?.getUserMedia)return;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{window.cameraRequests++;window.cameraConstraints=c;const media=await original(c);window.cameraTracks.push(...media.getTracks());return media;};});
- await page.goto(url);await page.waitForSelector(".glass-rail #arm-intro");assert(new URL(page.url()).searchParams.get("body")==="arm");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
+ const legacyRequests=[];
+ await page.route(/\/labs\/anatomiespiegel\/(mirror-ui\.css|(?:mirror-ui|arm|arm-registration|head-registration|hand-registration|arm-deformation|atlas-guide)\.mjs)$/,request=>{legacyRequests.push(request.request().url());return request.abort();});
+ // Verify the actual legacy bookmark navigation first, not just its HTML text.
+ await page.goto(base+'/tools/anatomie/labs/anatomiespiegel/arm.html');
+ await page.waitForURL(url,{timeout:15000});
+ await page.waitForSelector(".glass-rail #arm-intro");assert(new URL(page.url()).searchParams.get("body")==="arm");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
  mkdirSync('test-results',{recursive:true});
  // Record the real stage before and during the demo. Capture individual layers
  // with the stage visible so the artifact does not merely contain controls.
@@ -34,14 +39,18 @@ try{
  const stage=page.locator('#stage');
  const openPane=async(id)=>{const b=page.locator(id);if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await b.getAttribute('aria-pressed')!=='true')await b.click();};
  const key=k=>page.locator('.glass-wheel [data-wheel-key="'+k+'"]');
- const chooseSelect=async(id,value)=>{await openPane(id==='structure'?'[aria-controls="pane-layers"]':'[aria-controls="pane-settings"]');await key(id).click();await key(id+':'+value).click();};
+ const chooseSelect=async(id,value)=>{if(id==='side'){await openPane('#glass-body');await key('side:'+value).click();await page.keyboard.press('Escape');return;}await openPane(id==='structure'?'[aria-controls="pane-layers"]':'[aria-controls="pane-settings"]');await key(id).click();await key(id+':'+value).click();};
  const checkLayer=async(id,want)=>{await openPane('[aria-controls="pane-layers"]');if((await page.locator('#'+id).isChecked())!==want)await key(id).click();};
  const inBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.glass-wheel button:not([hidden]),.glass-wheel a:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
  const railInBounds=()=>page.evaluate(()=>[...document.querySelectorAll(".tool-rail button,.tool-rail a,.tool-rail summary")].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
  const initial=await stage.boundingBox();console.log('Arm fixed viewport',JSON.stringify(initial));assert(initial&&Math.abs(initial.width-390)<=1&&Math.abs(initial.height-780)<=1,'Arm camera must occupy the whole fixed screen');
- assert.equal(await page.locator('.tool-rail').count(),1);await openPane('#glass-body');assert(await key('body-1').isVisible());assert(await inBounds());await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.tool-rail').count(),1);await openPane('#glass-body');assert(await key('body-1').isVisible());assert(await key('side:l').isVisible());assert(await key('side:r').isVisible());assert.equal(await key('side:r').getAttribute('aria-pressed'),'true');assert(await inBounds());await page.keyboard.press('Escape');
     assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
     assert(await page.locator('.rail-root').isVisible());assert(!(await page.locator('.rail-subhead').isVisible()));
+    assert(await page.locator('.lab-nav').isHidden());assert(await page.locator('.rail-content').isHidden());
+    assert(await page.locator('#side').isHidden());assert(await page.locator('.glass-primary').first().evaluate(e=>getComputedStyle(e).borderRadius==='50%'));
+    assert(await page.evaluate(()=>[...document.styleSheets].some(s=>s.href?.match(/anatomiespiegel-mirror-ui\.[0-9a-f]{16}\.css$/))));
+    await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-idle-rail.png`});
     assert(await page.locator('#stage-stop').evaluate(e=>!!e.closest('.tool-rail')));
  assert(await page.locator('#structure').evaluate(e=>!!e.closest('.tool-rail')));
 
@@ -57,7 +66,7 @@ try{
  await page.locator('#stage-stop').click();await page.locator('#demo').click();await page.waitForFunction(()=>document.querySelector('#stage').dataset.handMode==='joined',null,{timeout:45000});
  
  assert(await page.locator('#learn-tab').isHidden());
- await page.locator('#menu-dial').click();assert.equal(await page.locator('#menu-dial').getAttribute('aria-pressed'),'true');await key('opacity').click();const slider=page.getByRole('slider',{name:'Helderheid anatomie'});await slider.focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowRight');assert(await slider.evaluate(e=>document.activeElement===e));assert(await page.locator('#pane-learn').isHidden());
+ assert(await page.locator('#menu-dial').isDisabled());await openPane('[aria-controls="pane-settings"]');await key('opacity').click();const slider=page.getByRole('slider',{name:'Doorzichtigheid'});await slider.focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowRight');assert(await slider.evaluate(e=>document.activeElement===e));assert(await page.locator('#pane-learn').isHidden());
  const before=(await stage.boundingBox()).height;await page.locator('#panel-toggle').click();const after=(await stage.boundingBox()).height;assert(Math.abs(after-before)<=1,'Rail open/close must not resize camera');const rail=await page.locator('.tool-rail').boundingBox();assert(rail&&rail.y>=0&&rail.y+rail.height<=780+1,'Single rail must stay in viewport while hidden');await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.menuHidden==='true');assert(await page.locator('#menu-peek').isVisible());assert(await page.locator('#menu-peek img[src="/assets/eai-logo.svg"]').isVisible());assert(await page.locator('#stage-stop').isHidden());await page.locator('#menu-peek').click();assert(await page.locator('#stage-stop').isVisible());await openPane('[aria-controls="pane-layers"]');await chooseSelect('structure','all');assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollHeight<=innerHeight+1));
  for(const layer of layers)await checkLayer(layer,layer==='cardiovascular');
  await page.waitForFunction(()=>document.querySelector('#stage').dataset.visibleLayers==='cardiovascular');
@@ -142,5 +151,7 @@ try{
  await useHandFixture('wave-upper.jpg','environment','joined',650,578);
  console.log('Hand-only rear/front and combined rear prerecorded positive model inference; no physical webcam measurement.');
 
- assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
+ assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);assert.deepEqual(legacyRequests,[]);console.log('Arm demo: actual atlas render pixel sanity, four layers, both sides, visible mobile stage and local requests. Actual prerecorded pixel pose inference and fake-camera lifecycle; no physical camera or tissue fidelity validated.');
 }finally{await browser?.close();server.kill();}
+
+

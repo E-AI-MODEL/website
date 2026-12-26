@@ -43,6 +43,8 @@ jobs:
             args+=(--all)
           fi
           python3 scripts/ci_pr_scope.py --output "$GITHUB_OUTPUT" "${args[@]}"
+      - name: Test onafhankelijke Anatomiespiegel-publicatiecontrole
+        run: python3 -m unittest discover -s tests -p test_anatomiespiegel_live_receipt.py -v
 
   eaispeak-check:
     needs: scope
@@ -249,3 +251,4 @@ jobs:
           name: test-uitslagen-${{ github.run_id }}-${{ github.run_attempt }}
           path: test-uitslagen.json
           if-no-files-found: error
+
