@@ -16,7 +16,7 @@ try {
   assert(ready,'Lab is not in the build');
   browser=kind==='webkit'? await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
   mkdirSync('test-results',{recursive:true});
-  for(const [width,height] of [[320,568],[390,844],[1280,800]]){
+  for(const [width,height] of [[320,568],[390,844],[568,320],[1280,800]]){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<600});
     const errors=[],remote=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -31,6 +31,7 @@ try {
     const openPane=async(id)=>{const b=page.locator(id);if(await page.locator('#menu-peek').isVisible())await page.locator('#menu-peek').click();if(await b.getAttribute('aria-pressed')!=='true')await b.click();};
     const choose=async(key)=>page.locator('.glass-wheel').getByRole('button',{name:key,exact:true}).click();
     const inBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.glass-wheel button:not([hidden]),.glass-wheel a:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
+    const railInBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.tool-rail button,.tool-rail a,.tool-rail summary')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
     const initial=await page.locator('#stage').boundingBox();console.log('Fixed viewport',width,height,JSON.stringify(initial));assert(initial&&Math.abs(initial.width-width)<=1&&Math.abs(initial.height-height)<=1&&initial.x<=1&&initial.y<=1,'Camera must occupy the entire fixed screen');
     assert(await page.locator('#start').evaluate(e=>!!e.closest('.tool-rail')));
     assert.equal(await page.locator('.tool-rail').count(),1);
@@ -41,12 +42,12 @@ try {
 
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
     assert(await page.locator('#start').isVisible());
-    assert(await page.locator('#demo').isVisible());
+    assert(await page.locator('#demo').isVisible());assert(await railInBounds());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1),'Document overflow');
     await page.locator('#demo').click();
     await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Demo')&&!document.querySelector('#freeze').disabled,null,{timeout:35000});
     assert.equal(await page.evaluate(()=>window.cameraRequests),0);
-    assert(await page.locator('#stage-stop').isVisible());
+    assert(await page.locator('#stage-stop').isVisible());assert(await railInBounds());
     // No learning submenu during the camera/demo phase, including via the dial.
     assert(await page.locator('#learn-tab').isHidden());
     await page.locator('#menu-dial').click();assert.equal(await page.locator('#menu-dial').getAttribute('aria-pressed'),'true');assert(await inBounds());await choose('Schaal');assert(await page.locator('.glass-precision').isVisible());assert.equal(await page.locator('.glass-precision').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');const previous=Number(await page.locator('#fs').inputValue());const slider=page.getByRole('slider',{name:'Schaal'});await slider.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert(await slider.evaluate(e=>document.activeElement===e));assert(Number(await page.locator('#fs').inputValue())>previous);await page.getByRole('button',{name:'Schaal verhogen'}).click();await page.locator('.glass-reset').click();assert.equal(Number(await page.locator('#fs').inputValue()),1);
@@ -63,9 +64,10 @@ try {
     assert.equal(await page.evaluate(()=>!!document.querySelector('video').srcObject),false);
     assert(await page.locator('#lesson-body').isVisible());assert((await page.locator('#lesson-body').textContent()).includes('Hersenen'));
     assert(await page.locator('#L_brain').isChecked());assert(!(await page.locator('#L_skull').isChecked()));
-    assert(await page.locator('#pane-learn').evaluate(e=>e.closest('.tool-rail')&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'));assert(await inBounds());
+    assert(await page.locator('#pane-learn').evaluate(e=>e.closest('.tool-rail')&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'));assert(await inBounds());assert(await railInBounds());
     await page.keyboard.press('Escape');assert(await page.locator('#learn-tab').isVisible());await page.screenshot({path:`test-results/anatomiespiegel-root-${kind}-${width}.png`});await openPane('#learn-tab');assert(await page.locator('#L_brain').isChecked());
     await page.screenshot({path:`test-results/anatomiespiegel-${kind}-${width}.png`});
+    if(height===320){assert(await railInBounds());await page.keyboard.press('Escape');await openPane('#glass-body');assert(await inBounds());assert(await page.locator('.glass-wheel [data-wheel-key="body-1"]').isVisible());await page.keyboard.press('Escape');assert(await railInBounds());}
     await page.locator('#stage-stop').click();
     assert(await page.locator('#start').isVisible());assert(await page.locator('#learn-tab').isHidden());
     if(kind==='chromium'&&width===1280){

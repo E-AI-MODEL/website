@@ -8,7 +8,7 @@ const same=normalizeCover([{x:.1,y:.6,z:.02}],640,480,640,480);assert(Math.abs(s
 assert.equal(normalizeCover(null,0,0,0,0),null);
 console.log('PASS camera cover projection preserves centre, crop and depth scale on both orientations');
 const {wheelPositions}=await import('../../content/anatomie/labs/anatomiespiegel/mirror-ui.mjs');
-for(const [w,h] of [[320,568],[390,844],[780,390],[1280,800]])for(let n=1;n<=6;n++){
+for(const [w,h] of [[320,568],[390,844],[780,390],[568,320],[568,240],[1280,800]])for(let n=1;n<=6;n++){
  for(const y of [65,h/2,h-65]){
   const points=wheelPositions(n,w-38,y,w,h);
   assert(points.every(p=>p.x>=27&&p.x<=w-27&&p.y>=27&&p.y<=h-27));
@@ -46,3 +46,10 @@ assert.equal(associateHeadPose(null,[],640,480).state,'unavailable');
 assert.equal(cameraCoverProjection(0,720,640,480),null);
 assert(headPoseDue(500,0,20));assert(!headPoseDue(200,0,20));assert(!headPoseDue(500,0,80));
 console.log('PASS photo geometry cover, paired face/pose association, one/two-person ambiguity, occlusion and sampling budget');
+
+for(const [w,h,railW] of [[568,320,104],[780,390,104],[568,240,150]])for(let n=1;n<=6;n++){
+ const left=w-7-railW, points=wheelPositions(n,left-10,h/2,w,h);
+ assert(points.every(p=>p.x+27<=left&&p.y>=27&&p.y+27<=h),'Wheel must stay outside short-view rail');
+ for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)assert(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)>=44);
+}
+console.log('PASS short-height wheel clearance with compact rail');

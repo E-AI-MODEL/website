@@ -37,6 +37,7 @@ try{
  const chooseSelect=async(id,value)=>{await openPane(id==='structure'?'[aria-controls="pane-layers"]':'[aria-controls="pane-settings"]');await key(id).click();await key(id+':'+value).click();};
  const checkLayer=async(id,want)=>{await openPane('[aria-controls="pane-layers"]');if((await page.locator('#'+id).isChecked())!==want)await key(id).click();};
  const inBounds=()=>page.evaluate(()=>[...document.querySelectorAll('.glass-wheel button:not([hidden]),.glass-wheel a:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
+ const railInBounds=()=>page.evaluate(()=>[...document.querySelectorAll(".tool-rail button,.tool-rail a,.tool-rail summary")].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1;}));
  const initial=await stage.boundingBox();console.log('Arm fixed viewport',JSON.stringify(initial));assert(initial&&Math.abs(initial.width-390)<=1&&Math.abs(initial.height-780)<=1,'Arm camera must occupy the whole fixed screen');
  assert.equal(await page.locator('.tool-rail').count(),1);await openPane('#glass-body');assert(await key('body-1').isVisible());assert(await inBounds());await page.keyboard.press('Escape');
     assert(await page.evaluate(()=>[...document.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).every(e=>e.closest('.tool-rail'))),'All visible controls must be inside one rail');
@@ -49,7 +50,8 @@ try{
  await page.locator('#arm-intro').evaluate(el=>el.hidden=false);
  await page.locator('#demo').click();await page.waitForFunction(()=>Number(document.querySelector('#stage').dataset.visibleMeshes)>0,null,{timeout:45000});assert.equal(await stage.getAttribute('data-depth-mode'),'estimated-depth');await page.waitForFunction(()=>document.querySelector('#stage').dataset.handMode==='joined',null,{timeout:10000});await page.screenshot({path:`test-results/anatomiespiegel-arm-root-${kind}.png`});
  await page.locator('#freeze').click();assert.equal(await stage.getAttribute('data-hand-mode'),'joined');assert(await page.locator('#lesson-body').isVisible());
- await page.setViewportSize({width:780,height:390});await page.waitForFunction(()=>document.querySelector('#overlay').height===390);assert.equal(await stage.getAttribute('data-hand-mode'),'joined');
+ await page.setViewportSize({width:568,height:320});await page.waitForFunction(()=>document.querySelector('#overlay').height===320);assert.equal(await stage.getAttribute('data-hand-mode'),'joined');assert(await railInBounds());
+ await page.keyboard.press('Escape');await openPane('#glass-body');assert(await inBounds());assert(await key('body-0').isVisible());await page.keyboard.press('Escape');await openPane('#learn-tab');assert(await railInBounds());
  await page.screenshot({path:`test-results/anatomiespiegel-arm-hand-frozen-${kind}.png`});
  await page.setViewportSize({width:390,height:780});await page.waitForFunction(()=>document.querySelector('#overlay').height===780);
  await page.locator('#stage-stop').click();await page.locator('#demo').click();await page.waitForFunction(()=>document.querySelector('#stage').dataset.handMode==='joined',null,{timeout:45000});

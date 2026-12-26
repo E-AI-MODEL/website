@@ -310,3 +310,27 @@ body{font-family:system-ui,-apple-system,sans-serif}
 
 /* Cancel legacy absolute camera-button offsets inside the new rail. */
 .glass-rail.single-rail #stage-stop{inset:auto!important;margin:0!important}
+
+/* A single compact two-column rail for short landscape (e.g. 568 × 320).
+   Keep 44px targets, no page/rail scroll and the wheel outside the rail. */
+@media (max-height:430px){
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true])[data-collapsed=false] .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail:has(.rail-status[open]){
+  width:104px!important;border-radius:26px!important;padding:5px!important;gap:3px!important;
+ }
+ .glass-rail.single-rail .lab-tabs,.glass-rail.single-rail .rail-actions{
+  display:grid!important;grid-template-columns:repeat(2,44px);justify-content:center;justify-items:center;gap:2px!important;
+ }
+ .glass-rail.single-rail .rail-footer{justify-content:center}
+ .glass-rail .glass-info-text,.glass-rail.single-rail .glass-wheel #pane-learn{
+  max-height:calc(100dvh - 16px)!important;overflow:auto!important;overscroll-behavior:contain;
+ }
+ .glass-rail .glass-info-text p,.glass-rail .glass-wheel #lesson-body{font-size:12px!important}
+}
+@media (max-height:250px) and (min-width:440px){
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true])[data-collapsed=false] .tool-rail,
+ .glass-rail.single-rail:not([data-menu-hidden=true]) .tool-rail:has(.rail-status[open]){width:150px!important}
+ .glass-rail.single-rail .lab-tabs,.glass-rail.single-rail .rail-actions{grid-template-columns:repeat(3,44px)}
+}

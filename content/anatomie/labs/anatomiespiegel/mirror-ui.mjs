@@ -20,6 +20,14 @@ const ICONS={
 const svg=(name)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.select}</svg>`;
 export function wheelPositions(count,cx,cy,width,height){
  const r=124,size=54;
+ // Very short viewports cannot fit a half-circle with six 54px targets.
+ // Use a compact 3-column group left of the rail without shrinking targets.
+ if(height<300&&count>1){
+  const cols=Math.min(3,count),rows=Math.ceil(count/cols),gap=58;
+  const startX=Math.max(31,Math.min(width-31-(cols-1)*gap,cx-31-(cols-1)*gap));
+  const startY=Math.max(31,Math.min(height-31-(rows-1)*gap,cy-(rows-1)*gap/2));
+  return Array.from({length:count},(_,i)=>({x:startX+i%cols*gap,y:startY+Math.floor(i/cols)*gap}));
+ }
  const centerY=Math.min(Math.max(cy,Math.min(height/2,r+size/2+8)),Math.max(height/2,height-r-size/2-8));
  return Array.from({length:count},(_,i)=>{const sweep=Math.min(138,(count-1)*38+38),a=(count===1?180:180-sweep/2+i*sweep/(count-1))*Math.PI/180;
   const x=Math.max(size/2+4,Math.min(width-size/2-4,cx-13+r*Math.cos(a)));
@@ -71,7 +79,7 @@ export function bindTabs(root=document){
    elem.style.setProperty('left',Math.max(8,railBox.left-w-12)-railBox.left+'px','important');
    elem.style.setProperty('top',Math.max(8,Math.min(innerHeight-h-8,cy-h/2))-railBox.top+'px','important');return;
   }
-  const pos=wheelPositions(choices.length,cx,cy,innerWidth,innerHeight);
+  const pos=wheelPositions(choices.length,railBox.width>85?railBox.left-10:cx,cy,innerWidth,innerHeight);
   [...wheel.children].forEach((b,i)=>{b.style.left=pos[i].x-railBox.left-27+'px';b.style.top=pos[i].y-railBox.top-27+'px';});
  }
  function refresh(){[...wheel.querySelectorAll('[data-wheel-key]')].forEach((b,i)=>{const a=choices[i];if(!a)return;b.disabled=!!a.disabled();b.setAttribute('aria-pressed',String(!!a.state()));});}
