@@ -69,6 +69,8 @@ try{
  await film('wave-hand.jpg','user',451,650);await until('hand',()=>document.querySelector('#stage').dataset.hands==='r');note('hand photo '+JSON.stringify(await state()));
  await page.screenshot({path:`test-results/anatomiespiegel-hand-${kind}.png`});await page.locator('#stage-stop').click();assert(await stopped());
  await film('wave-upper.jpg','user',650,578);await until('arm and hand',()=>document.querySelector('#stage').dataset.hands==='r'&&document.querySelector('#stage').dataset.arms.includes('r'));
+ // This picture is 650 wide: a width that is no multiple of four once crashed the measurement and froze the page.
+ await until('measured at an odd width',()=>document.querySelector('#stage').dataset.measured?.includes('ogen'));
  await page.screenshot({path:`test-results/anatomiespiegel-arm-hand-${kind}.png`});await page.locator('#stage-stop').click();assert(await stopped());
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
  note('one app: arm, hand, both cameras, still picture and pause passed');

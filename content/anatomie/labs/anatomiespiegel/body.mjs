@@ -107,10 +107,13 @@ export async function createBody(base){
    for(const key of Object.keys(limbs)){
     const p=parts[key],ids=POINTS[key],isArm=key.startsWith('arm'),side=key.slice(-1);
     // Legs use the same three-joint registration under the arm's point numbers.
-    const own=isArm?shareWrist(landmarks,side,hands,vw,vh).marks:landmarks,slots=side==='r'?[12,14,16]:[11,13,15];
+    const wrist=isArm?shareWrist(landmarks,side,hands,vw,vh):{marks:landmarks,hand:-1},own=wrist.marks,slots=side==='r'?[12,14,16]:[11,13,15];
     const pick=list=>{if(isArm||!list)return list;const out=[];ids.forEach((from,i)=>{out[slots[i]]=list[from];});return out;};
     const marks=pick(own),world=pick(worldLandmarks),reference={sides:{[side]:limbs[key]}};
-    const fit=(m,q)=>registerArm({side,landmarks:m,worldLandmarks:q,reference,...size,mirrored:false});
+    // A tracked hand on this wrist, or a limb that was just drawn, is evidence of its
+    // own; otherwise an elbow at the edge of the picture makes the limb blink.
+    const threshold=wrist.hand>=0||p.result?.5:.65;
+    const fit=(m,q)=>registerArm({side,threshold,landmarks:m,worldLandmarks:q,reference,...size,mirrored:false});
     let result=marks?fit(marks,world):{valid:false};
     if(result.valid){
      const frame={side,landmarks:marks,worldLandmarks:world,previous:p.previous,time:now,width:vw,height:vh},calm=filterArmFrame(frame),better=fit(calm.landmarks,calm.worldLandmarks);

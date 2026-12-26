@@ -785,7 +785,7 @@ function holdFrame(token, frame) {
 function measureOn(tracker, canvas, raw) {
   const found = person.chinSeen ? ["ogen", "kin"] : ["ogen"];
   const vw = canvas.width, vh = canvas.height, g = canvas.getContext("2d");
-  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = tracker.detectForVideo(canvas, performance.now() + i); }
+  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = detect(tracker, canvas, performance.now() + i); }
   const crop = cameraCoverProjection(vw, vh, W, H), toStage = p => [(.5 + (p.x - .5) * crop.sx) * W, (.5 + (p.y - .5) * crop.sy) * H];
   const pose = associateHeadPose(raw, result.landmarks || [], vw, vh);
   // project() reads the current smoothed pose, which is this still picture.
@@ -820,7 +820,8 @@ function measureOn(tracker, canvas, raw) {
   stage.dataset.measured = found.join(",");
   return found;
 }
-const pictureOf = () => { const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0); return c; };
+// The Pose model aborts on a mask whose width is not a multiple of four.
+const pictureOf = () => { const c = document.createElement("canvas"); c.width = Math.max(4, video.videoWidth & ~3); c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height); return c; };
 const measuringTracker = same => trackerQueue = trackerQueue.catch(() => {}).then(() => same() && poseFactory ? poseFactory(true) : null);
 async function measurePerson(token, frame) {
   if (!poseFactory || frame.measured) return;
@@ -920,7 +921,13 @@ rail.setAligner({
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
 let faceTracker = null, handTracker = null, poseTracker = null, poseFactory=null, poseLoading=false, poseFailed=false, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
-const closeTracker = tracker => { try { tracker?.close(); } catch (_) {} };
+// A tracker that crashed inside WebAssembly never returns from close(): drop it.
+const crashed = new WeakSet();
+const closeTracker = tracker => { if (!tracker || crashed.has(tracker)) return; try { tracker.close(); } catch (_) {} };
+const detect = (tracker, input, at) => {
+  try { return tracker.detectForVideo(input, at); }
+  catch (error) { if (error instanceof WebAssembly.RuntimeError || /abort/i.test(error?.message)) crashed.add(tracker); throw error; }
+};
 const stopTracks = media => { media?.getTracks().forEach(track => track.stop()); };
 const current = token => token === generation && !document.hidden;
 // Slow device: lower the sharpness first, and always leave room for a tap.
@@ -1067,11 +1074,11 @@ function liveLoop(token) {
       const runPose=!!poseTracker&&(wantArm&&(recent("arm")||(recent("trunk")?turn%2===0:turn%5===2))||S.showdata&&headPoseDue(now,lastPoseAt,poseCost));
       if((runHand||runPose)&&frameContext){if(frameCanvas.width!==video.videoWidth||frameCanvas.height!==video.videoHeight){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;}frameContext.drawImage(video,0,0);shared=true;}
       const input=shared?frameCanvas:video;
-      const fr = runFace?faceTracker.detectForVideo(input, now):{};
+      const fr = runFace?detect(faceTracker, input, now):{};
       let poseObservation=null,poseResult=null;
       if(runPose){
         lastPoseAt=now;const started=performance.now();
-        try{poseResult=poseTracker.detectForVideo(input,now);}
+        try{poseResult=detect(poseTracker,input,now);}
         catch{closeTracker(poseTracker);poseTracker=null;poseFailed=true;figure?.clear();if(S.showdata)stage.dataset.poseAssist="unavailable";}
         finally{poseCost=performance.now()-started;}
       }
@@ -1100,7 +1107,7 @@ function liveLoop(token) {
       let rawHands = [];
       if (runHand) {
         try {
-          const hr = handTracker.detectForVideo(input, now), hd = hr.handedness || hr.handednesses || [];
+          const hr = detect(handTracker, input, now), hd = hr.handedness || hr.handednesses || [];
           rawHands = hr.landmarks || [];
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
           sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Right");   // checked on a real right hand in CI
