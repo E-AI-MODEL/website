@@ -14,3 +14,8 @@
   .header .eai-lab-link { padding-inline: 5px; }
   #systemsOpen { padding-inline: 6px; }
 }
+
+
+.header .eai-mirror-link {display:inline-flex;align-items:center;gap:5px;border-radius:999px;}
+.header .eai-mirror-link svg {width:17px;height:17px;flex-shrink:0;}
+@media (max-width:680px){.header .eai-mirror-link svg{width:15px;height:15px}}
