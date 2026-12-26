@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anatomiespiegel | EAI Science Observatory</title>
 <meta name="author" content="Hashem Al-Ghaili">
-<style>
+<style id="head-style">
   :root { --bg:#090c13; --panel:#141926; --line:#262d42; --fg:#eef1f8; --dim:#8b95b2;
           --accent:#7fd1ff; --ok:#57d98a; --bad:#ff5d73; }
   * { box-sizing:border-box; }
@@ -82,10 +82,11 @@
       <canvas id="gl"></canvas>
       <canvas id="hud" aria-hidden="true"></canvas>
       <div id="intro">
-        <h2>Kijk naar binnen</h2>
-        <p>Beweeg, vergelijk de lagen en ontdek wat ze doen.</p>
-        <p>Tik op de camera of de afspeelknop in de bedieningsrail.</p>
-        <p class="small">Je camera gaat alleen aan na jouw keuze.</p>
+        <img class="mirror-brand" src="/assets/eai-logo.svg" alt="EAI">
+        <h2>Anatomiespiegel</h2>
+        <p>Bekijk botten, spieren en andere structuren terwijl je beweegt.</p>
+        <p>Kies een lichaamsdeel en start de camera of demo.</p>
+        <p class="small">Een anatomisch referentiemodel, geen medische scan.</p>
       </div>
     </div>
   </div>
@@ -93,7 +94,7 @@
   <aside class="tool-rail" aria-label="Anatomiespiegel bediening">
     <h1 class="rail-sr">Anatomiespiegel</h1>
     <button id="menu-peek" type="button" hidden aria-label="Menu tonen" title="Menu tonen">⋯</button>
-    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./arm.html" data-body-part="arm-hand" aria-label="Arm en hand">Arm + hand</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" hidden data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
+    <div class="rail-root"><nav class="lab-nav" aria-label="Lichaamsdeel"><span aria-current="page" title="Hoofd en hand">Hoofd</span><a id="arm-link" href="./?body=arm" data-body-part="arm-hand" aria-label="Arm en hand">Arm + hand</a></nav><nav class="lab-tabs" data-tab-group aria-label="Functies"><button data-tab="layers" aria-controls="pane-layers" aria-label="Lagen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-text">Lagen</span></button><button id="learn-tab" hidden data-tab="learn" aria-controls="pane-learn" aria-label="Naam en functie" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span class="tab-text">Naam en functie</span></button><button data-tab="settings" aria-controls="pane-settings" aria-label="Instellingen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#121e2c"/><circle cx="15" cy="12" r="2" fill="#121e2c"/><circle cx="10" cy="17" r="2" fill="#121e2c"/></svg><span class="tab-text">Instellingen</span></button></nav></div>
     <div class="rail-subhead" hidden><button type="button" id="rail-back" aria-label="Terug naar hoofdfuncties" title="Terug">‹</button><span id="rail-title"></span></div>
     <div class="rail-content">
     <section id="pane-layers" class="lab-pane">    <div class="panel">
@@ -146,6 +147,7 @@
           <option value="lens">Verkenlens (volgt je vingertop)</option>
         </select>
       </div>
+      <div class="row"><label for="opacity">Doorzichtigheid model</label><input id="opacity" type="range" min="0.05" max="1" step="0.05" value="0.7"></div>
       <div class="row" id="cutrow"><label for="cut" id="cutlabel">Positie doorsnede</label><input id="cut" type="range" min="0" max="1" step="0.005"></div>
     </div>
 
@@ -182,7 +184,15 @@
 <script id="meshdata" type="application/octet-stream">__EAI_MESHDATA__</script>
 
 <script type="module">
-import {bindTabs,showSelectionInfo,normalizeCover} from "./mirror-ui.mjs";
+import {bindTabs,showSelectionInfo,normalizeCover,fitFaceProjection} from "./mirror-ui.mjs";
+if(new URLSearchParams(location.search).get("body")==="arm" && document.getElementById("arm-mode")) {
+  const template=document.getElementById("arm-mode");
+  document.querySelector(".lab-layout").replaceWith(template.content.cloneNode(true));
+  document.getElementById("arm-style").media="all";
+  document.getElementById("head-style").media="not all";
+  template.remove();
+  await import("./arm.mjs");
+} else {
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
 function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; const d=$("status-details");if(d){d.dataset.state=cls||"";d.querySelector("summary").title=text;if(cls==="bad")d.open=true;} }
@@ -194,14 +204,14 @@ const META = JSON.parse($("meshmeta").textContent);
 
 // ------------------------------ settings ------------------------------
 const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: false, outline: false, hands: false,
-                   style: "solid", bright: 0.85, real: 1, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
+                   style: "solid", bright: 0.85, real: 1, opacity: 0.7, feather: 0.45, reveal: "whole", cut: 0.5, showdata: false,
                    fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, labels: false };
 let S = Object.assign({}, DEFAULTS);
 let focusedLabel=null;
 // All settings remain in this session; no camera or tracking data is persisted.
 function save() {}
 const LAYERS = ["skull", "brain", "muscles", "eyes", "outline", "hands"];
-const SLIDERS = ["bright", "real", "feather", "cut", "fs", "fw", "fh", "fd", "fx", "fy", "fz"];
+const SLIDERS = ["bright", "real", "opacity", "feather", "cut", "fs", "fw", "fh", "fd", "fx", "fy", "fz"];
 
 function syncUI() {
   for (const k of LAYERS) $("L_" + k).checked = S[k];
@@ -278,7 +288,7 @@ void main() {
     vec3 fn = gl_FrontFacing ? n : -n;
     float d = max(dot(fn, normalize(vec3(0.35, 0.55, 0.76))), 0.0);
     float rim = pow(1.0 - ndv, 2.5);
-    gl_FragColor = vec4(uSolidColor * (0.28 + 0.78 * d) * uGain + vec3(0.25) * rim, uOpacity * soft);
+    gl_FragColor = vec4(uSolidColor * (0.28 + 0.78 * d) * uGain + vec3(0.25) * rim, uOpacity * fade * soft);
   } else {                                             // x-ray: edges glow, flat areas stay see-through
     float rim = pow(1.0 - ndv, 2.1);
     float a = clamp((0.035 + 0.95 * rim) * uGain * uOpacity * fade, 0.0, 1.0);
@@ -381,7 +391,7 @@ function resize() {
 new ResizeObserver(resize).observe(stage);
 
 // ------------------------------ head tracking ------------------------------
-const head = { found: false, pos: null, quat: null, scl: null, fitS: 1, fitX: 0, fitY: 0, jaw: 0, lms: null };
+const head = { found: false, pos: null, quat: null, scl: null, fitS: 1, fitYScale: 1, fitX: 0, fitY: 0, jaw: 0, lms: null };
 let tmpM, tmpP, tmpQ, tmpS, tmpV, fitM, corr;
 function initMath() {
   tmpM = new THREE.Matrix4(); tmpP = new THREE.Vector3(); tmpQ = new THREE.Quaternion(); tmpS = new THREE.Vector3();
@@ -395,31 +405,28 @@ function updateHead(matrixData, lms, jawOpen) {
   const e = tmpM.elements;                               // accept either memory layout
   if (Math.abs(e[12]) + Math.abs(e[13]) + Math.abs(e[14]) < 1e-6 && Math.abs(e[3]) + Math.abs(e[7]) + Math.abs(e[11]) > 1e-3) tmpM.transpose();
   tmpM.decompose(tmpP, tmpQ, tmpS);
-  if (!head.found) { head.pos.copy(tmpP); head.quat.copy(tmpQ); head.scl.copy(tmpS); head.fitS = 1; head.fitX = head.fitY = 0; }
+  if (!head.found) { head.pos.copy(tmpP); head.quat.copy(tmpQ); head.scl.copy(tmpS); head.fitS = head.fitYScale = 1; head.fitX = head.fitY = 0; }
   else { head.pos.lerp(tmpP, 0.78); head.quat.slerp(tmpQ, 0.76); head.scl.lerp(tmpS, 0.7); }
   head.found = true;
   head.jaw += (jawOpen - head.jaw) * 0.8;
   tmpM.compose(head.pos, head.quat, head.scl);           // smoothed pose
 
-  // Pin the model to the face on screen: compare where key face points land with where the tracker saw them.
-  let pmx = 0, pmy = 0, qmx = 0, qmy = 0; const P = [], Q = [];
+  // Fit the projected reference in physical screen pixels; a landscape
+  // viewport must not overweight its vertical axis. Eye/nose anchors have
+  // higher weight than moving jaw and distant contour anchors.
+  const pairs=[];
   for (const id of FIT_IDS) {
     tmpV.fromArray(META.fit[id]).applyMatrix4(tmpM).applyMatrix4(baseProj);
-    const q = lms[id]; if (!q) continue;
-    P.push([tmpV.x, tmpV.y]); Q.push([q.x * 2 - 1, 1 - q.y * 2]);
+    const q=lms[id];
+    if(q) pairs.push({id,p:[(tmpV.x+1)*W/2,(1-tmpV.y)*H/2],q:[q.x*W,q.y*H]});
   }
-  for (let i = 0; i < P.length; i++) { pmx += P[i][0]; pmy += P[i][1]; qmx += Q[i][0]; qmy += Q[i][1]; }
-  pmx /= P.length; pmy /= P.length; qmx /= P.length; qmy /= P.length;
-  let num = 0, den = 0;
-  for (let i = 0; i < P.length; i++) {
-    const ax = P[i][0] - pmx, ay = P[i][1] - pmy;
-    num += ax * (Q[i][0] - qmx) + ay * (Q[i][1] - qmy); den += ax * ax + ay * ay;
-  }
-  const s = Math.max(0.6, Math.min(1.6, den > 1e-9 ? num / den : 1));
-  head.fitS += (s - head.fitS) * 0.72;
-  head.fitX += (qmx - head.fitS * pmx - head.fitX) * 0.7;
-  head.fitY += (qmy - head.fitS * pmy - head.fitY) * 0.7;
-  corr.set(head.fitS, 0, 0, head.fitX,  0, head.fitS, 0, head.fitY,  0, 0, 1, 0,  0, 0, 0, 1);
+  const fitted=fitFaceProjection(pairs,W,H);
+  if(!fitted){head.found=false;headGroup.visible=false;return;}
+  head.fitS += (fitted.sx-head.fitS)*0.82;
+  head.fitYScale += (fitted.sy-head.fitYScale)*0.82;
+  head.fitX += (fitted.tx-head.fitX)*0.82;
+  head.fitY += (fitted.ty-head.fitY)*0.82;
+  corr.set(head.fitS,0,0,head.fitX, 0,head.fitYScale,0,head.fitY, 0,0,1,0, 0,0,0,1);
   cam.projectionMatrix.copy(baseProj).premultiply(corr);
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
 
@@ -666,6 +673,7 @@ function renderFrame(now, faceLms, hands, sides) {
   }
   for (const id of ["gl", "shade"]) { const st = $(id).style; st.maskImage = mask; st.webkitMaskImage = mask; }
 
+  $("gl").style.opacity = String(S.opacity);
   renderer.clear();
   renderer.render(headScene, cam);
   renderer.clearDepth();
@@ -735,7 +743,7 @@ function controls(next) {
 function clearTracking() {
   head.found = false;
   head.lms = null;
-  head.jaw = head.fitX = head.fitY = 0; head.fitS = 1;
+  head.jaw = head.fitX = head.fitY = 0; head.fitS = head.fitYScale = 1;
   head.pos?.set(0,0,0); head.quat?.identity(); head.scl?.set(1,1,1);
   if (headGroup) headGroup.visible = false;
   if (jawPivot) jawPivot.rotation.x = 0;
@@ -817,7 +825,7 @@ function liveLoop(token) {
         updateHead(mat.data, faceLms, jaw); lostAt = 0;
       } else {
         faceLms = null; if (!lostAt) lostAt = now;
-        if (now - lostAt > 250) { head.found = false; headGroup.visible = false; }
+        if (now - lostAt > 150) { head.found = false; headGroup.visible = false; }
       }
       if (handTracker && (S.hands || S.reveal === "lens" || S.showdata)) {
         const hr = handTracker.detectForVideo(video, now);
@@ -830,6 +838,7 @@ function liveLoop(token) {
         : hands.length ? "Hand gevonden. Kijk naar de camera om het hoofdmodel te zien."
         : "Geen gezicht gevonden. Kijk naar de camera met voldoende licht.", head.found || hands.length ? "ok" : "");
       renderFrame(now, faceLms, hands, sides);
+      if(!faceLms&&!hands.length)$("gl").style.opacity=String(S.opacity*Math.max(0,1-(now-lostAt)/150));
       schedule(token,tick);
     } catch (error) { stop("Tracking is gestopt. Probeer opnieuw of gebruik de demo.", "bad"); }
   }
@@ -930,6 +939,7 @@ window.addEventListener("pagehide", () => { if (mode !== "idle") stop(); });
 for(const id of ["atlas","lesson-atlas","arm-link"]) $(id).addEventListener("click", () => { if (mode !== "idle") stop(); });
 $("gl").addEventListener("webglcontextlost", event => { event.preventDefault(); stop("De 3D-weergave is onderbroken. Laad de pagina opnieuw.", "bad"); });
 controls("idle");
+}
 
 </script>
 </body>

@@ -142,7 +142,9 @@ class AnatomyPublishTests(unittest.TestCase):
             data = (lab / asset["path"]).read_bytes()
             self.assertEqual(len(data), asset["bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
-        self.assertIn('arm.html', (lab / "index.html").read_text())
+        self.assertIn('href="./?body=arm"', (lab / "index.html").read_text())
+        self.assertIn('<template id="arm-mode">', (lab / "index.html").read_text())
+        self.assertIn('url=./?body=arm', (lab / "arm.html").read_text())
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-hand-registration.mjs"), str(arm)], check=True)
         import base64

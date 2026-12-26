@@ -297,3 +297,13 @@ body{font-family:system-ui,-apple-system,sans-serif}
 
 .glass-rail.single-rail #stage-stop[hidden]{display:none!important}
 .glass-rail .glass-info-text #data{background:transparent!important;color:#fff;text-shadow:0 1px 3px #000;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.3 system-ui;max-height:180px;overflow:auto}
+
+/* Keep the actual camera background; the introduction uses neutral glass tones. */
+.glass-rail .stage #intro,.glass-rail .arm-intro{background:transparent!important;color:#fff;text-shadow:0 1px 5px #242b23}
+.glass-rail .stage #intro p,.glass-rail .arm-intro p{color:#f6f7f2!important;font-size:clamp(14px,2vw,17px)}
+.glass-rail .mirror-brand{width:62px;height:62px;border-radius:20px;opacity:.94;object-fit:contain}
+.glass-rail.single-rail .glass-wheel #pane-learn{inset:auto;right:auto!important;bottom:auto!important;transform:none!important;min-height:0!important;height:auto!important;overflow:visible!important}
+.glass-rail .tool-rail{transition:opacity 220ms ease}
+.glass-rail[data-rail-dim=true] .tool-rail{opacity:.22}
+.glass-rail .tool-rail:hover,.glass-rail .tool-rail:focus-within{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.glass-rail .tool-rail{transition:none}}

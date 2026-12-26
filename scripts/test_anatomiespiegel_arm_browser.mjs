@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 import {mkdirSync,readFileSync} from 'node:fs';
-const base='http://127.0.0.1:8795',root=resolve(process.argv[2]||'site-build'),kind=process.argv[3]||'chromium',url=base+'/tools/anatomie/labs/anatomiespiegel/arm.html';
+const base='http://127.0.0.1:8795',root=resolve(process.argv[2]||'site-build'),kind=process.argv[3]||'chromium',url=base+'/tools/anatomie/labs/anatomiespiegel/?body=arm';
 const server=spawn('python3',['-m','http.server','8795','--bind','127.0.0.1','--directory',root],{stdio:'ignore'});let browser;
 const layers=['skeletal','muscular','cardiovascular','nervous'];
 // Check actual compositor pixels, not just DOM counters. This is a coarse
@@ -26,7 +26,7 @@ try{
  browser=kind==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,args:['--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
  const page=await browser.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,hasTouch:true});const errors=[],remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))remote.push(r.url());});
  await page.addInitScript(()=>{window.cameraRequests=0;window.cameraTracks=[];if(!navigator.mediaDevices?.getUserMedia)return;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{window.cameraRequests++;window.cameraConstraints=c;const media=await original(c);window.cameraTracks.push(...media.getTracks());return media;};});
- await page.goto(url);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
+ await page.goto(url);await page.waitForSelector(".glass-rail #arm-intro");assert(new URL(page.url()).searchParams.get("body")==="arm");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1));assert.equal(await page.evaluate(()=>window.cameraRequests),0);
  mkdirSync('test-results',{recursive:true});
  // Record the real stage before and during the demo. Capture individual layers
  // with the stage visible so the artifact does not merely contain controls.

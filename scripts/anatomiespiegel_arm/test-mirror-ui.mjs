@@ -16,3 +16,13 @@ for(const [w,h] of [[320,568],[390,844],[780,390],[1280,800]])for(let n=1;n<=6;n
  }
 }
 console.log('PASS: wheel hit targets remain separated within phone, rotated phone and desktop viewports');
+
+const {fitFaceProjection}=await import('../../content/anatomie/labs/anatomiespiegel/mirror-ui.mjs');
+const pairs=[[100,100],[200,100],[140,150],[120,180],[190,200],[220,130],[170,110]].map((p,i)=>({id:[33,263,1,152,291,454,168][i],p,q:[p[0]*1.15+45,p[1]*.92+15]}));
+for(const [w,h] of [[1280,720],[320,568]]){
+ const fit=fitFaceProjection(pairs,w,h);assert(fit);assert(fit.sx>1&&fit.sy<1.10);
+ const error=pairs.reduce((sum,{p,q})=>sum+Math.hypot((fit.sx*(p[0]*2/w-1)+fit.tx+1)*w/2-q[0],(1-(fit.sy*(1-p[1]*2/h)+fit.ty))*h/2-q[1]),0)/pairs.length;
+ assert(error<5,'Pixel-space registration should closely match projected anchors');
+}
+assert.equal(fitFaceProjection([],1280,720),null);
+console.log('PASS projected face anchors fitted in screen pixels, invalid landmarks rejected');

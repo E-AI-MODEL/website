@@ -68,8 +68,8 @@ export function bindTabs(root=document){
   if(precision||active==='info'||active==='frozen'){
    const elem=wheel.firstElementChild;if(!elem)return;
    const box=elem.getBoundingClientRect(),w=box.width,h=box.height;
-   elem.style.left=Math.max(8,railBox.left-w-8)-railBox.left+'px';
-   elem.style.top=Math.max(8,Math.min(innerHeight-h-8,cy-h/2))-railBox.top+'px';return;
+   elem.style.setProperty('left',Math.max(8,railBox.left-w-12)-railBox.left+'px','important');
+   elem.style.setProperty('top',Math.max(8,Math.min(innerHeight-h-8,cy-h/2))-railBox.top+'px','important');return;
   }
   const pos=wheelPositions(choices.length,cx,cy,innerWidth,innerHeight);
   [...wheel.children].forEach((b,i)=>{b.style.left=pos[i].x-railBox.left-27+'px';b.style.top=pos[i].y-railBox.top-27+'px';});
@@ -115,7 +115,7 @@ export function bindTabs(root=document){
   const a=make('a');a.href='./NOTICE.md';a.textContent='Bronnen en licenties ↗';p.append(h,t,a);wheel.append(p);position();
  }
  const infoItem=()=>action('about','Info','info',showInfo);
- const headView=()=>[source('[data-style="xray"]','Röntgen','view'),source('[data-style="solid"]','Dekkend','view'),range('bright','Helderheid',.85,true),range('real','Camera',1,true),selectOption('reveal','Uitsnede','view'),group('view-more','Meer',()=>[range('feather','Zachte rand',.2,true),range('cut','Doorsnede',.5,true),action('showdata','Gegevens','info',showTechnical,()=>!!$('showdata')?.checked),infoItem()])];
+ const headView=()=>[source('[data-style="xray"]','Röntgen','view'),source('[data-style="solid"]','Dekkend','view'),range('opacity','Doorzichtigheid',.7,true),range('real','Camera',1,true),selectOption('reveal','Uitsnede','view'),group('view-more','Meer',()=>[range('feather','Zachte rand',.45,true),range('bright','Helderheid',.85,true),range('cut','Doorsnede',.5,true),action('showdata','Gegevens','info',showTechnical,()=>!!$('showdata')?.checked),infoItem()])];
  const armView=()=>[selectOption('camera','Camera','camera'),range('opacity','Helderheid',.8,true),selectOption('side','Armzijde','body'),infoItem()];
  const fitItems=()=>isArm?[range('opacity','Helderheid anatomie',.8,true)]:[range('fs','Schaal',1,true),range('fw','Breedte',1,true),range('fh','Hoogte',1,true),range('fd','Diepte',1,true),group('position','Positie',()=>[range('fx','Links/rechts',0),range('fy','Omhoog/omlaag',0),range('fz','Voor/achter',0)]),action('fit-reset','Reset','reset',()=>{$('fitreset').click();close();})];
  function openFrozen(){
@@ -130,6 +130,17 @@ export function bindTabs(root=document){
  $('status-details')?.addEventListener('toggle',e=>{if(e.target.open&&e.target.dataset.state==='bad'&&hidden())setHidden(false,false);});
  $('start')?.addEventListener('click',()=>close());
  $('demo')?.addEventListener('click',()=>close());
+ let idleTimer;
+ function wakeRail(){
+  layout.dataset.railDim='false';clearTimeout(idleTimer);
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)idleTimer=setTimeout(()=>{
+   if(['live','demo'].includes(layout.dataset.cameraMode)&&wheel.hidden&&!rail.matches(':hover')&&!rail.querySelector(':focus-visible'))layout.dataset.railDim='true';
+  },2500);
+ }
+ layout.addEventListener('pointermove',wakeRail,{passive:true});
+ layout.addEventListener('pointerdown',wakeRail,{passive:true});
+ rail.addEventListener('focusin',wakeRail);rail.addEventListener('focusout',wakeRail);rail.addEventListener('pointerleave',wakeRail);
+ new MutationObserver(wakeRail).observe(layout,{attributes:true,attributeFilter:['data-camera-mode','data-collapsed']});
  window.addEventListener('resize',position);
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(position).observe(rail);
  function showFrozenInfo(show){learn.hidden=!show;const text=$('start')?.querySelector('span');if(text)text.textContent=show?'Verder':'Camera';if(show)openFrozen();else if(active==='frozen')close();}
@@ -146,4 +157,32 @@ export function showSelectionInfo({title,body,href='/tools/anatomie/'},root=docu
  root.getElementById('lesson-title').textContent=title;
  root.getElementById('lesson-body').textContent=body;
  const link=root.getElementById('lesson-atlas');link.href=href;link.textContent='Atlas ↗';
+}
+
+// Pixel-space robust affine scale/translation; preserve rotation and cap
+// anisotropy to avoid reshaping the generic anatomy to a noisy landmark.
+export function fitFaceProjection(pairs,w,h){
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
+ const points=pairs.filter(({p,q})=>[...p,...q].every(Number.isFinite));
+ if(points.length<5)return null;
+ const weight=id=>[33,263,133,362,168,1,2].includes(id)?2:[61,291,152].includes(id)?.65:1;
+ let weights=points.map(a=>weight(a.id)),result;
+ for(let pass=0;pass<3;pass++){
+  let sw=0,px=0,py=0,qx=0,qy=0;
+  points.forEach(({p,q},i)=>{const a=weights[i];sw+=a;px+=a*p[0];py+=a*p[1];qx+=a*q[0];qy+=a*q[1];});
+  if(sw<=0)return null;px/=sw;py/=sw;qx/=sw;qy/=sw;
+  let xx=0,yy=0,nx=0,ny=0;
+  points.forEach(({p,q},i)=>{const a=weights[i],x=p[0]-px,y=p[1]-py;xx+=a*x*x;yy+=a*y*y;nx+=a*x*(q[0]-qx);ny+=a*y*(q[1]-qy);});
+  if(xx+yy<1e-4)return null;
+  const bound=(x,min,max)=>Math.min(max,Math.max(min,x));
+  const common=bound((nx+ny)/(xx+yy),.6,1.6);
+  const sx=bound((nx+common*xx*.25)/Math.max(xx*1.25,1e-9),common*.83,common*1.2);
+  const sy=bound((ny+common*yy*.25)/Math.max(yy*1.25,1e-9),common*.83,common*1.2);
+  const dx=qx-sx*px,dy=qy-sy*py;
+  result={sx,sy,tx:2*dx/w+sx-1,ty:1-sy-2*dy/h};
+  const residuals=points.map(({p,q})=>Math.hypot(sx*p[0]+dx-q[0],sy*p[1]+dy-q[1]));
+  const med=[...residuals].sort((a,b)=>a-b)[Math.floor(residuals.length/2)],limit=Math.max(4,med*2.5);
+  weights=points.map((a,i)=>weight(a.id)*Math.min(1,limit/Math.max(residuals[i],1e-9)));
+ }
+ return Object.values(result).every(Number.isFinite)?result:null;
 }
