@@ -31,3 +31,9 @@ not outer-ear landmarks; no arbitrary correspondence is introduced. Scalp,
 behind-ear and occluded anatomy remain reference-model estimates. The auxiliary
 model is loaded only on request in the technical-data view and is closed on
 Stop/Freeze/navigation. No image, observation or identity is persisted.
+
+## Registratie op de persoon (december 2026)
+
+De plaatsing gebruikt 43 vaste punten van het canonieke gezichtsmodel van MediaPipe (`canonical_face_model.obj`, Google, Apache-2.0; zie `mediapipe-Apache-2.0.txt`). De vaste correctie tussen dat gezicht en de gepinde botmodellen (oogkassen 0,27 cm hoger en 3,5% breder) is op de modellen zelf bepaald. De onderrand van de kaak volgt het kinpunt met een aangenomen weefseldikte van ongeveer 0,7 cm. Het deel van het gepinde schedelmodel dat bij het ondertandvlees hoort, beweegt nu met de onderkaak mee; de modelgegevens zelf zijn niet gewijzigd.
+
+Bij Uitlijnen staat het camerabeeld stil en meet het bestaande Pose-model eenmalig de oorpunten en, alleen als de bovenkant van het hoofd de kleur van het voorhoofd heeft, de kruin. Bij haar blijft de schedelhoogte een schatting. Dit zijn weergavecorrecties van een algemeen model, geen metingen van iemands schedel. Beeldpunten en verhoudingen blijven in het geheugen van de pagina.

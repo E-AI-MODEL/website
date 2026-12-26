@@ -75,7 +75,7 @@ def integrate_mirror(lab: Path):
     # Even absent CSS or interrupted module loading, never expose old form
     # panels and half-initialized menus. Controls become visible only after
     # the cohesive rail has bound successfully.
-    html = html.replace('</head>', '<style>.lab-layout:not(.glass-rail) .tool-rail{visibility:hidden}.tool-rail [inert]{display:none!important}</style></head>', 1)
+    html = html.replace('</head>', '<style>.lab-layout:not(.menu-ready) .tool-rail,.lab-layout:not(.menu-ready) .start-screen{visibility:hidden}</style></head>', 1)
     urls = publish_mirror_modules(lab, assets)
     for module, url in urls.items():
         html = html.replace('"./'+module+'"', '"'+url+'"')
