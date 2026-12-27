@@ -93,7 +93,7 @@ try{
  const negatives=await page.evaluate(async images=>{
   const vision=await import('./vendor/vision_bundle.mjs'),checks=await import('./hand-validation.mjs');
   const files=await vision.FilesetResolver.forVisionTasks(new URL('./vendor/wasm',location.href).href);
-  const tracker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:new URL('./vendor/models/hand_landmarker.task',location.href).href,delegate:'CPU'},runningMode:'IMAGE',numHands:2,minHandDetectionConfidence:.7,minHandPresenceConfidence:.7,minTrackingConfidence:.65});
+  const tracker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:new URL('./vendor/models/hand_landmarker.task',location.href).href,delegate:'CPU'},canvas:document.createElement('canvas'),runningMode:'IMAGE',numHands:2,minHandDetectionConfidence:.7,minHandPresenceConfidence:.7,minTrackingConfidence:.65});
   const counts=[];
   try{for(let i=0;i<images.length;i++){
    const image=new Image();image.src='data:image/jpeg;base64,'+images[i];await image.decode();const c=document.createElement('canvas');c.width=400;c.height=400;
