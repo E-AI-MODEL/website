@@ -11,6 +11,8 @@ on:
       - 'scripts/anatomiespiegel_arm/**'
       - 'scripts/test_anatomiespiegel*_browser.mjs'
       - 'tests/test_anatomie_publish.py'
+      - 'tests/test_anatomiespiegel_live_receipt.py'
+      - 'scripts/verify_anatomiespiegel_live.py'
       - '.github/workflows/anatomiespiegel-preview.yml'
   workflow_dispatch:
 permissions:
@@ -36,10 +38,12 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /.github/actions/browser-runtime/
+            /.github/workflows/deploy-theory7.yml
             /content/anatomie/
             /tools/anatomie/
             /scripts/
             /tests/test_anatomie_publish.py
+            /tests/test_anatomiespiegel_live_receipt.py
             /tests/test_anatomie_handoff.mjs
             /assets/site-analytics.js
             /assets/eai-logo.svg

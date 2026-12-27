@@ -34,16 +34,23 @@ try{
   bodyGeo.dispose();headGeo.dispose();bodyMat.dispose();headMat.dispose();renderer.dispose();return result;
  });
  assert(depth.front[0]>depth.front[2]&&depth.behind[2]>depth.behind[0]&&depth.hand[0]>depth.hand[2],`Shared shader depth failed: ${JSON.stringify(depth)}`);
+ const waitReveal=reveal=>page.waitForFunction(async reveal=>{
+  const gl=document.querySelector('#gl'),hud=document.querySelector('#hud');
+  if(reveal==='lens')return gl.style.maskImage.includes('radial-gradient');
+  const {revealMask}=await import('./mirror-view.mjs'),style=document.createElement('i').style;
+  style.maskImage=revealMask({reveal,cut:Number(document.querySelector('#cut').value),feather:Number(document.querySelector('#feather').value)},hud.width,hud.height,document.querySelector('#stage').classList.contains('mirrored'));
+  return gl.style.maskImage===style.maskImage;
+ },reveal);
  await page.locator('#tab-view').click();
  for(const reveal of ['left','right','top','bottom','lens','whole']){
   await page.locator(`#reveal + .seg [data-value=${reveal}]`).click();
-  await page.waitForFunction(reveal=>{const mask=document.querySelector('#gl').style.maskImage;return reveal==='whole'?mask==='none':mask.includes('gradient');},reveal);
-  assert.equal(await page.locator('#gl').evaluate(e=>e.style.maskImage),await page.locator('#shade').evaluate(e=>e.style.maskImage));
+  await waitReveal(reveal);
+  const masks=await page.evaluate(()=>['gl','shade'].map(id=>document.getElementById(id).style.maskImage));assert.equal(masks[0],masks[1]);
   if(reveal!=='whole')assert((await page.locator('#hud').evaluate(e=>e.style.maskImage)).includes('gradient'),'Names use the same reveal boundary');
  }
- await page.locator('#reveal + .seg [data-value=left]').click();await page.locator('#tab-view').click();
+ await page.locator('#reveal + .seg [data-value=left]').click();await waitReveal('left');await page.locator('#tab-view').click();
  mkdirSync('test-results',{recursive:true});await page.screenshot({path:`test-results/anatomiespiegel-half-body-${kind}.png`});
- await page.locator('#tab-view').click();await page.locator('#reveal + .seg [data-value=whole]').click();await page.locator('#tab-view').click();
+ await page.locator('#tab-view').click();await page.locator('#reveal + .seg [data-value=whole]').click();await waitReveal('whole');await page.locator('#tab-view').click();
  await page.locator('[data-preset=organs]').click();await page.locator('#tab-layers').click();
  assert.equal(await page.locator('#organ-focus').inputValue(),'heart');
  for(const focus of ['lungs','digestive','urinary','all','heart']){
