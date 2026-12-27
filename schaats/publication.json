@@ -1,7 +1,7 @@
 {
   "schema": "schaats-publication/1",
   "repository": "https://github.com/E-AI-MODEL/schaats",
-  "commit": "a075322e43d261a0be2a9abd5080e44145a35cd4",
+  "commit": "fd1cde78ef640d1da2d0ec5a3d64ba0807d772f2",
   "version": "0.1.0",
   "status": "experimental",
   "files": {
@@ -10,7 +10,7 @@
     "icon.svg": "077dda863b34f6afa250e1f647a7a0cbd9995ec9fd74235c2743148d15a69189",
     "manifest.webmanifest": "6674bdec3b1fd33309e7261b3bbe0e5b0e4779232746989873325683660a1420",
     ".htaccess": "8b3a41a4ae77558c62912b00dfa9b97b19872f3a3d63bf72758f4e65cf84dab0",
-    "src/app.mjs": "198c0efc71b9022dd00a63bfd7c2533f6ef7505ee9c0be89469e0aebe845d536",
+    "src/app.mjs": "7f56c52866c3fb83dcccf1b9fd089257c9ccaeb13cb7b6bc7d20c10544ce17a5",
     "src/geometry.mjs": "e260e28733a87f9e3a81d875f4838db2f08de5ccf79bbae4a0c5d2a93fc1e3c3",
     "src/vision.mjs": "36eaa6f0c43a0888288e1c19ac0221c2947a360cbb18246a97a42e503bcbaa7c"
   }

@@ -62,6 +62,10 @@ function takeFrame(source, sourceWidth, sourceHeight) {
   const factor = Math.min(1, 2560 / sourceWidth, 1920 / sourceHeight);
   const w = Math.round(sourceWidth * factor), h = Math.round(sourceHeight * factor);
   if (frame.width !== w || frame.height !== h) {
+    if (state.cal) {
+      resetMeasurement();
+      status('Beeldformaat veranderd', 'De telefoon of camera is gedraaid. Zet het beeld vast en kies de referentie opnieuw.', 'warning');
+    }
     frame.width = w; frame.height = h; $('overlay').setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
   ctx.drawImage(source, 0, 0, w, h);
@@ -79,6 +83,9 @@ async function openCamera() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 3840}, height: {ideal: 2160}}, audio: false});
     state.stream = stream; $('video').srcObject = stream;
+    for (const track of stream.getVideoTracks()) track.addEventListener('ended', () => {
+      closeCamera(); resetMeasurement(); status('Camerabeeld gestopt', 'Open de camera opnieuw en stel het meetvlak opnieuw in.', 'warning');
+    });
     await $('video').play();
     state.demo = false; state.frozen = false; resetMeasurement();
     setSource('CAMERA'); status('Zet je telefoon vast', 'Zorg voor een scherpe rand en referentie. Zet het beeld vast om de meetpunten te kiezen.'); controls();
@@ -225,8 +232,10 @@ function liveToggle() {
   } else {state.frozen = true; noCurrent(); status('Volgen gepauzeerd', 'Het beeld staat stil. Start een losse meting of zet het volgen weer aan.');}
   controls();
 }
+let lastPreviewFrame = 0;
 function tick(time) {
-  if (state.stream && !state.frozen && $('video').readyState >= 2 && !document.hidden) {
+  if (state.stream && !state.frozen && $('video').readyState >= 2 && !document.hidden && time - lastPreviewFrame >= 120) {
+    lastPreviewFrame = time;
     takeFrame($('video'), $('video').videoWidth, $('video').videoHeight);
     if (state.live && time - state.lastAnalysis > 700) {
       state.lastAnalysis = time;
