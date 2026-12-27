@@ -26,7 +26,7 @@ export function createHandFilter(){
     const palm=distance(hand[0],hand[9],w,h),side=sides[i];
     // Software/older phones can take over a second for a combined inference.
     // Confirm observations, not an assumed frame rate; empty results clear them.
-    const matches=previous.map((p,j)=>({p,j,d:distance(p.at,hand[0],w,h)})).filter(({p,j,d})=>!used.has(j)&&p.side===side&&now>p.atTime&&now-p.atTime<2500&&d<Math.max(p.palm,palm)*1.5).sort((a,b)=>a.d-b.d);
+    const matches=previous.map((p,j)=>({p,j,d:distance(p.at,hand[0],w,h)})).filter(({p,j,d})=>!used.has(j)&&p.side===side&&now>p.atTime&&now-p.atTime<10000&&d<Math.max(p.palm,palm)*1.5).sort((a,b)=>a.d-b.d);
     const match=matches[0];if(match)used.add(match.j);
     const record={at:{...hand[0]},palm,side,atTime:now,since:match?match.p.since:now,count:match?match.p.count+1:1};next.push(record);
     if(record.count>=3&&now-record.since>=100){accepted.push(hand);acceptedSides.push(side);}

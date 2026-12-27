@@ -39,7 +39,8 @@ filter.clear();assert.equal(filter.inspect([good],[true],640,480,200).hands.leng
 filter.inspect([],[],640,480,250);assert.equal(filter.inspect([good],[true],640,480,300).hands.length,0);
 assert.equal(filter.inspect([good],[true],640,480,2000).hands.length,0,'Stale history is not confirmation');
 const slow=createHandFilter();slow.inspect([good],[true],640,480,0);slow.inspect([good],[true],640,480,1200);assert.equal(slow.inspect([good],[true],640,480,2400).hands.length,1,'Slow combined tracking still confirms a real hand');
-assert.equal(slow.inspect([good],[true],640,480,6000).hands.length,0,'A long interruption requires new confirmation');
+assert.equal(slow.inspect([good],[true],640,480,14000).hands.length,0,'A long interruption requires new confirmation');
+const verySlow=createHandFilter();verySlow.inspect([good],[true],640,480,0);verySlow.inspect([good],[true],640,480,3500);assert.equal(verySlow.inspect([good],[true],640,480,7000).hands.length,1,'Consecutive observations also work with slow software rendering');
 const marks=[];marks[16]={x:.48,y:.65,visibility:.99};marks[15]={x:.52,y:.65,visibility:.99};
 assert.deepEqual(pairHands(marks,[good],640,480),{l:-1,r:-1},'One hand between two wrists is ambiguous');
 marks[15]={x:.9,y:.65,visibility:.99};assert.deepEqual(pairHands(marks,[good],640,480),{l:-1,r:0});

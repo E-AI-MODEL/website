@@ -34,19 +34,27 @@ try{
   bodyGeo.dispose();headGeo.dispose();bodyMat.dispose();headMat.dispose();renderer.dispose();return result;
  });
  assert(depth.front[0]>depth.front[2]&&depth.behind[2]>depth.behind[0]&&depth.hand[0]>depth.hand[2],`Shared shader depth failed: ${JSON.stringify(depth)}`);
- const waitReveal=reveal=>page.waitForFunction(async reveal=>{
-  const gl=document.querySelector('#gl'),hud=document.querySelector('#hud');
-  if(reveal==='lens')return gl.style.maskImage.includes('radial-gradient');
-  const {revealMask}=await import('./mirror-view.mjs'),style=document.createElement('i').style;
-  style.maskImage=revealMask({reveal,cut:Number(document.querySelector('#cut').value),feather:Number(document.querySelector('#feather').value)},hud.width,hud.height,document.querySelector('#stage').classList.contains('mirrored'));
-  return gl.style.maskImage===style.maskImage;
- },reveal);
+ const waitReveal=async reveal=>{
+  // waitForFunction polls a synchronous predicate. Import first; an async
+  // predicate itself is a truthy Promise before the mask has actually changed.
+  const expected=await page.evaluate(async reveal=>{
+   if(reveal==='lens')return {reveal};
+   const {revealMask}=await import('./mirror-view.mjs'),style=document.createElement('i').style,hud=document.querySelector('#hud');
+   const settings={reveal,cut:Number(document.querySelector('#cut').value),feather:Number(document.querySelector('#feather').value)};
+   style.maskImage=revealMask(settings,hud.width,hud.height,document.querySelector('#stage').classList.contains('mirrored'));
+   const raw=style.maskImage;style.maskImage=revealMask(settings,hud.width,hud.height,false);return {reveal,raw,screen:style.maskImage};
+  },reveal);
+  await page.waitForFunction(({reveal,raw,screen})=>{
+   const masks=['gl','shade','hud'].map(id=>document.getElementById(id).style.maskImage);
+   return reveal==='lens'?masks.every(mask=>mask.includes('radial-gradient')):masks[0]===raw&&masks[1]===raw&&masks[2]===screen;
+  },expected);
+ };
  await page.locator('#tab-view').click();
  for(const reveal of ['left','right','top','bottom','lens','whole']){
   await page.locator(`#reveal + .seg [data-value=${reveal}]`).click();
   await waitReveal(reveal);
-  const masks=await page.evaluate(()=>['gl','shade'].map(id=>document.getElementById(id).style.maskImage));assert.equal(masks[0],masks[1]);
-  if(reveal!=='whole')assert((await page.locator('#hud').evaluate(e=>e.style.maskImage)).includes('gradient'),'Names use the same reveal boundary');
+  const masks=await page.evaluate(()=>['gl','shade','hud'].map(id=>document.getElementById(id).style.maskImage));assert.equal(masks[0],masks[1]);
+  if(reveal!=='whole')assert(masks[2].includes('gradient'),`Names use the same reveal boundary (${reveal}): ${JSON.stringify(masks)}`);
  }
  await page.locator('#reveal + .seg [data-value=left]').click();await waitReveal('left');await page.locator('#tab-view').click();
  mkdirSync('test-results',{recursive:true});await page.screenshot({path:`test-results/anatomiespiegel-half-body-${kind}.png`});

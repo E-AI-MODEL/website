@@ -683,6 +683,7 @@ function renderFrame(now, faceLms, hands, sides, poseObservation=null) {
   stage.dataset.arms = sidesOf("arm"); stage.dataset.legs = sidesOf("leg"); stage.dataset.torso = String(parts.includes("torso"));
   stage.dataset.hands = handRigs.filter(r => r.group.visible).map(r => r.right ? "r" : "l").join(",");
   stage.dataset.head = String(headGroup.visible);
+  stage.dataset.layers = LAYERS.filter(k=>S[k]).join(',');
 
   // heads-up layer: lens ring, and the tracking points when switched on
   const g = $("hud").getContext("2d"); g.clearRect(0, 0, W, H);
@@ -1080,6 +1081,7 @@ function ensurePose(token){
  }).catch(error=>{if(current(token))poseTrouble(error);}).finally(()=>{if(current(token))poseLoading=false;});
 }
 function liveLoop(token) {
+  let handPending=false;
   let lastTime = -1, lostAt = 0, goneAt = 0, said = "", lastFrameAt = performance.now(),lastPoseAt=-10000,poseCost=0,turn=0,lastTurn=performance.now(),emptyAt=performance.now();
   const seen={face:-1e9,hand:-1e9,arm:-1e9,trunk:-1e9};
   const frameCanvas=document.createElement("canvas"),frameContext=frameCanvas.getContext("2d",{alpha:false});
@@ -1108,7 +1110,7 @@ function liveLoop(token) {
       if(wantArm)ensureFigure();if(wantArm||S.showdata)ensurePose(token);
       if(!S.showdata){stage.dataset.poseAssist="";stage.dataset.earObservations="0";}
       const all=holdWanted||settle>0,recent=k=>all||now-seen[k]<keep;turn++;
-      const runFace=wantFace&&(recent("face")||turn%3===0),runHand=wantHand&&(recent("hand")||turn%4===1);
+      const runFace=wantFace&&(recent("face")||turn%3===0),runHand=wantHand&&(handPending||recent("hand")||turn%4===1);
       const runPose=!!poseTracker&&(wantArm&&(recent("arm")||(recent("trunk")?turn%2===0:turn%5===2))||S.showdata&&headPoseDue(now,lastPoseAt,poseCost));
       if((runHand||runPose)&&frameContext){if(frameCanvas.width!==video.videoWidth||frameCanvas.height!==video.videoHeight){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;}frameContext.drawImage(video,0,0);shared=true;}
       const input=shared?frameCanvas:video;
@@ -1149,6 +1151,8 @@ function liveLoop(token) {
           const pose=people.length===1?people[0]:null;
           const proposed=(hr.landmarks||[]).map((points,i)=>({points,side:hd[i]?.[0]?.categoryName==='Right'})).filter(h=>handMatchesPose(h.points,pose,video.videoWidth,video.videoHeight));
           const checked=handFilter.inspect(proposed.map(h=>h.points),proposed.map(h=>h.side),video.videoWidth,video.videoHeight,now);
+          handPending=checked.observed>0;
+          stage.dataset.handProposals=String(hr.landmarks?.length||0);stage.dataset.handCandidates=String(checked.observed);
           rawHands=checked.hands;sides=checked.sides;
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
           // Pending valid candidates need consecutive observations too. Waiting
@@ -1157,7 +1161,7 @@ function liveLoop(token) {
         } catch (error) {
           // The same rescue as for the body: once more, without the GPU.
           console.warn("Anatomiespiegel: handherkenning", String(error?.message || error).slice(0, 160));
-          closeTracker(handTracker); handTracker = null;
+          closeTracker(handTracker); handTracker = null;handPending=false;
           if (handFactory) { const again = handFactory; handFactory = null; (trackerQueue = trackerQueue.catch(() => {}).then(() => current(token) ? again() : null)).then(h => { if (current(token) && h) handTracker = h; else closeTracker(h); }).catch(() => {}); }
         }
       }
