@@ -335,9 +335,10 @@ function demo() {
   $('ref-width').value = 400; $('ref-height').value = 50; $('direction').value = '1'; $('plane-check').checked = true;
   setSource('REKENVOORBEELD');
   // The example uses exact mathematical points, deliberately not a camera claim.
-  const worldPoints = Array.from({length: 401}, (_, x) => ({x, y: arcHeight(x, 400, 23)}));
+  const exampleImagePoints = Array.from({length: 401}, (_, x) => ({x: 100 + x * 4, y: 340 + arcHeight(x, 400, 23) * 4}));
+  const worldPoints = exampleImagePoints.map(p => project(state.cal.forward, p));
   state.result = analyzeProfile(worldPoints, radius(), 1);
-  state.latest = {worldPoints, imagePoints: worldPoints.map(p => ({x: 100 + p.x * 4, y: 340 + p.y * 4})), radiusM: radius(), direction: 1, mode: $('mode').value, skate: $('skate').value, cal: structuredClone(state.cal), demo: true};
+  state.latest = {worldPoints, imagePoints: worldPoints.map(p => project(state.cal.inverse, p)), radiusM: radius(), direction: 1, mode: $('mode').value, skate: $('skate').value, cal: structuredClone(state.cal), demo: true};
   state.measuredAt = new Date().toISOString(); state.fresh = true;
   $('radius-metric').textContent = `${fmt(state.result.radiusEstimate)} m`; $('delta-metric').textContent = `${fmt(state.result.maxDelta, 3)} mm`;
   $('save').disabled = false; $('export').disabled = false;
