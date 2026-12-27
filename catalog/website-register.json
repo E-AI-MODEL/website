@@ -15,6 +15,21 @@
   },
   "pages": [
     {
+      "id": "page:/pentest/",
+      "url": "/pentest/",
+      "file": "pentest/index.html",
+      "title": "EAI · Pentest",
+      "kind": "toepassing",
+      "category": null,
+      "review": "noindex_in_bron_gecontroleerd",
+      "parent": null,
+      "family": "technisch",
+      "robots_noindex_in_html": true,
+      "page_status": "niet_voor_zoekmachines",
+      "in_committed_sitemap": false,
+      "search_scope": "niet_indexeren"
+    },
+    {
       "id": "page:/work/",
       "url": "/work/",
       "file": "work/index.html",

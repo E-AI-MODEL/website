@@ -2872,6 +2872,15 @@ def build(sources: Path, out: Path) -> None:
         shutil.copytree(eaispeak_dist, out / "tools" / "eaispeak", dirs_exist_ok=True)
         write(out, "tools/delf-live/index.html", redirect("/tools/eaispeak/"))
     finish_generated_pages(out)
+    # Pentest is a deliberately unlisted static, passive browser review tool.
+    # Publish only static sources; no server, credentials or attack harness.
+    for filename in ("index.html", "style.css", "app.js", "worker.js", "review.py.txt", "LICENSE.txt"):
+        source = repo_root / "pentest" / filename
+        if not source.is_file():
+            raise FileNotFoundError(f"Missing Pentest browser source: {source}")
+        destination = out / "pentest" / filename
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
     # EAIgit is a separate browser wizard: publish only its four intended pages.
     # Do not let the general site generator rewrite their UI or JavaScript.
     eai_routes = (
