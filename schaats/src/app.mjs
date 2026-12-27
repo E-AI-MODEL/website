@@ -1,10 +1,10 @@
 import {arcHeight, calibration, project, analyzeProfile, validateRecord} from './geometry.mjs';
-import {traceEdge, frameSignature, frameDifference} from './vision.mjs';
+import {traceEdge, frameSignature, frameDifference, edgeGuide, detectEdgeCandidate} from './vision.mjs';
 
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
 const storageKey = 'schaatsradius.records.v1';
-const state = {image: null, cal: null, corners: [], edge: [], picking: null, stream: null, frozen: true, demo: false, result: null, latest: null, previousSignature: null, baseline: null, stable: 0, lastAnalysis: 0, live: false, comparison: null, records: [], measuredAt: null, fresh: false};
+const state = {image: null, cal: null, corners: [], edge: [], picking: null, stream: null, frozen: true, demo: false, result: null, latest: null, previousSignature: null, baseline: null, stable: 0, lastAnalysis: 0, live: false, comparison: null, records: [], measuredAt: null, fresh: false, autoEnabled: true, candidate: null, lastAuto: 0};
 const frame = $('frame'), ctx = frame.getContext('2d', {willReadFrequently: true});
 const fmt = (v, digits = 1) => new Intl.NumberFormat('nl-NL', {maximumFractionDigits: digits, minimumFractionDigits: digits}).format(v);
 const radius = () => {
@@ -21,7 +21,9 @@ function node(name, attrs = {}, text) {
   return n;
 }
 function status(title, text, level = '') {
-  $('status-title').textContent = title; $('status-text').textContent = text; $('status').className = `status ${level}`;
+  if ($('status-title').textContent !== title) $('status-title').textContent = title;
+  if ($('status-text').textContent !== text) $('status-text').textContent = text;
+  $('status').className = `status ${level}`;
 }
 function fail(error) {status('Meting gestopt', error.message || String(error), 'error');}
 function noCurrent() {
@@ -35,49 +37,96 @@ function invalidate(text) {
   if (text) status('Opnieuw meten', text, 'warning');
   drawChart(); controls();
 }
+function fitFrame() {
+  const stage = $('stage'), surface = $('camera-surface');
+  const scale = Math.min(stage.clientWidth / frame.width, stage.clientHeight / frame.height);
+  if (scale > 0) {surface.style.width = `${frame.width * scale}px`; surface.style.height = `${frame.height * scale}px`;}
+}
+function showTray(name) {
+  $('tray').hidden = !name;
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== name;
+  for (const button of document.querySelectorAll('.tray-tabs [data-tray]')) button.setAttribute('aria-pressed', String(button.dataset.tray === name));
+  $('menu-open').setAttribute('aria-expanded', String(Boolean(name)));
+  if (name) $('tray').querySelector('.tray-scroll').scrollTop = 0;
+}
 function controls() {
   const image = Boolean(state.image), frozen = state.frozen;
   $('calibrate').disabled = !image || !frozen || !$('plane-check').checked || state.live;
   $('pick-edge').disabled = !state.cal || !frozen || state.live;
   $('measure').disabled = !state.cal || state.edge.length !== 3 || !frozen || Boolean(state.picking) || !modeReady();
   $('freeze').disabled = !state.stream || state.live || Boolean(state.picking);
-  $('freeze').textContent = frozen ? 'Camera weergeven' : 'Beeld vastzetten';
+  $('freeze').querySelector('span').textContent = frozen ? 'Camera weergeven' : 'Beeld vastzetten';
+  $('freeze').setAttribute('aria-label', frozen ? 'Camera weergeven' : 'Beeld vastzetten');
   $('live').disabled = !state.stream || !state.cal || state.edge.length !== 3 || !modeReady() || state.demo || Boolean(state.picking);
   $('undo').hidden = !state.picking;
-  $('camera').textContent = state.stream ? 'Sluit camera' : 'Open camera';
+  $('camera').querySelector('span').textContent = state.stream ? 'Sluit camera' : 'Open camera';
+  $('camera').setAttribute('aria-label', state.stream ? 'Sluit camera' : 'Open camera');
+  $('auto-scan').disabled = !image || state.live || Boolean(state.picking);
+  $('accept-edge').hidden = !state.candidate || Boolean(state.picking);
+  $('accept-edge').textContent = state.stream && !state.frozen ? 'Zet beeld vast' : state.cal ? 'Gebruik rand' : 'Kalibreer';
   $('camera-surface').classList.toggle('selecting', Boolean(state.picking));
 }
 function resetMeasurement() {
-  state.cal = null; state.corners = []; state.edge = []; state.picking = null; state.baseline = null; state.stable = 0;
+  state.cal = null; state.corners = []; state.edge = []; state.picking = null; state.baseline = null; state.stable = 0; state.autoEnabled = true; state.candidate = null;
   $('plane-check').checked = false;
   stopLive(); invalidate(); drawOverlay();
 }
 function setSource(name) {
   $('source-tag').textContent = name;
   $('source-tag').classList.toggle('demo', state.demo);
-  $('empty-state').hidden = true;
+  $('empty-state').hidden = true; fitFrame(); drawOverlay();
 }
 function takeFrame(source, sourceWidth, sourceHeight) {
   // Keep the entire frame; no CSS crop or second coordinate system.
   const factor = Math.min(1, 2560 / sourceWidth, 1920 / sourceHeight);
   const w = Math.round(sourceWidth * factor), h = Math.round(sourceHeight * factor);
   if (frame.width !== w || frame.height !== h) {
+    state.candidate = null;
     if (state.cal) {
       resetMeasurement();
-      status('Beeldformaat veranderd', 'De telefoon of camera is gedraaid. Zet het beeld vast en kies de referentie opnieuw.', 'warning');
+      status('Beeldformaat veranderd', 'Stel het meetvlak opnieuw in.', 'warning');
     }
-    frame.width = w; frame.height = h; $('overlay').setAttribute('viewBox', `0 0 ${w} ${h}`);
+    frame.width = w; frame.height = h; $('overlay').setAttribute('viewBox', `0 0 ${w} ${h}`); fitFrame();
   }
   ctx.drawImage(source, 0, 0, w, h);
   state.image = ctx.getImageData(0, 0, w, h);
 }
+function scanCandidate() {
+  if (!state.image || !state.autoEnabled || state.picking || state.live || state.edge.length) return false;
+  try {
+    state.candidate = detectEdgeCandidate(state.image);
+    status('Randkandidaat gevonden', state.cal ? 'Controleer de gestippelde lijn.' : 'Controleer de lijn en stel het meetvlak in.', 'warning');
+  } catch (error) {
+    state.candidate = null;
+    status('Zoekt snijrand', error.message, 'warning');
+  }
+  drawOverlay(); controls(); return Boolean(state.candidate);
+}
+function autoScan() {
+  if (!state.image || state.picking || state.live) return;
+  state.edge = []; state.candidate = null; state.autoEnabled = true; invalidate(); showTray(null); scanCandidate();
+}
+function acceptCandidate() {
+  if (!state.candidate) return;
+  // Freeze and re-detect first. Confirmation applies only to the actual frame now visible.
+  if (state.stream && !state.frozen) {freezeToggle(); return;}
+  if (!state.cal) {
+    showTray('settings'); status('Meetvlak instellen', 'Bevestig de referentiematen en kies vier hoeken.', 'warning'); return;
+  }
+  if (!state.candidate) return;
+  // The confirmed preview is still not an identity guarantee. The final trace is revalidated by measure().
+  state.edge = state.candidate.anchors; state.candidate = null; state.autoEnabled = false;
+  status('Rand gekozen', 'Controleer de groene lijn na de meting.'); drawOverlay(); controls();
+  if (modeReady()) measure(); else status('Machine stilzetten', 'Bevestig stilstand in Instellen.', 'warning');
+}
 function closeCamera() {
   stopLive();
   if (state.stream) for (const track of state.stream.getTracks()) track.stop();
-  state.stream = null; $('video').srcObject = null; state.frozen = true;
+  state.stream = null; $('video').srcObject = null; state.frozen = true; state.candidate = null;
   noCurrent(); controls();
 }
 async function openCamera() {
+  showTray(null);
   if (state.stream) {closeCamera(); resetMeasurement(); status('Camera gesloten', 'Het laatste beeld staat stil. Kalibreer opnieuw om het als foto te gebruiken.'); return;}
   if (!navigator.mediaDevices?.getUserMedia) {fail(new Error('De camera vraagt HTTPS en een browser met cameratoegang. Je kunt ook een foto openen.')); return;}
   try {
@@ -87,8 +136,8 @@ async function openCamera() {
       closeCamera(); resetMeasurement(); status('Camerabeeld gestopt', 'Open de camera opnieuw en stel het meetvlak opnieuw in.', 'warning');
     });
     await $('video').play();
-    state.demo = false; state.frozen = false; resetMeasurement();
-    setSource('CAMERA'); status('Zet je telefoon vast', 'Zorg voor een scherpe rand en referentie. Zet het beeld vast om de meetpunten te kiezen.'); controls();
+    state.demo = false; state.frozen = false; state.image = null; resetMeasurement();
+    setSource('CAMERA'); status('Zoekt snijrand', 'Plaats begin en einde glijdeel op de strookranden.'); controls();
   } catch (error) {
     closeCamera();
     const message = error.name === 'NotAllowedError' ? 'Cameratoegang is niet toegestaan. Geef deze website toegang in je browser, of open een foto.' : 'De camera kon niet openen. Sluit andere camera-apps en probeer opnieuw, of open een foto.';
@@ -101,14 +150,17 @@ function freezeToggle() {
   state.frozen = !state.frozen;
   if (state.frozen) {
     if ($('video').videoWidth) takeFrame($('video'), $('video').videoWidth, $('video').videoHeight);
-    status('Beeld staat stil', state.cal ? 'De meetpunten blijven staan zolang de camera en schaats niet verplaatsen.' : 'Vul de werkelijke referentiematen in en kies de vier hoeken.');
+    if (state.cal && state.baseline && frameDifference(frameSignature(state.image),state.baseline)>12) {resetMeasurement(); status('Opstelling gewijzigd', 'Stel het meetvlak opnieuw in.', 'warning');return;}
+    status('Beeld staat stil', state.cal ? 'Controleer de rand.' : 'Stel het meetvlak in.');
+    if (state.autoEnabled && !state.edge.length) scanCandidate();
   } else {
-    noCurrent(); status('Camera loopt', 'Zet het beeld vast voor een nieuwe losse meting.');
+    noCurrent(); state.candidate = null; status('Camera loopt', 'Plaats begin en einde glijdeel op de strookranden.');
   }
   controls();
 }
 
 async function loadPhoto(event) {
+  showTray(null);
   const file = event.target.files?.[0]; event.target.value = '';
   if (!file) return;
   if (file.size > 40 * 1024 * 1024) {fail(new Error('Deze foto is groter dan 40 MB. Open een kleinere originele JPEG of PNG.')); return;}
@@ -119,13 +171,13 @@ async function loadPhoto(event) {
     if (img.naturalWidth < 640 || img.naturalHeight < 240) throw new Error('Deze foto is te klein. Open een scherp origineel van minstens 640 × 240 pixels.');
     takeFrame(img, img.naturalWidth, img.naturalHeight);
     state.demo = false; state.frozen = true; setSource('FOTO');
-    status('Foto geopend', 'Vul de werkelijke referentiematen in en wijs de referentie aan. Kalibratie van een vorige foto wordt niet hergebruikt.'); controls();
+    status('Foto geopend', 'Zoekt de snijrand.'); controls(); scanCandidate();
   } catch (error) {state.image = null; $('empty-state').hidden = false; controls(); fail(new Error(`Foto niet geopend. ${error.message}`));}
   finally {URL.revokeObjectURL(url);}
 }
 
 function startPicking(kind) {
-  stopLive(); invalidate();
+  stopLive(); state.candidate = null; state.autoEnabled = false; invalidate(); showTray(null);
   state.picking = kind;
   if (kind === 'calibration') {state.cal = null; state.corners = []; state.edge = [];}
   else state.edge = [];
@@ -134,9 +186,9 @@ function startPicking(kind) {
 function pickStatus() {
   if (state.picking === 'calibration') {
     const labels = ['linksboven', 'rechtsboven', 'rechtsonder', 'linksonder'];
-    status(`Referentie: hoek ${state.corners.length + 1} van 4`, `Tik precies op de hoek ${labels[state.corners.length]}. Gebruik de vergroting van je browser zo nodig.`, 'warning');
+    status(`Hoek ${state.corners.length + 1}/4`, `Tik ${labels[state.corners.length]}.`, 'warning');
   } else if (state.picking === 'edge') {
-    const prompts = ['Tik op het begin van het te meten glijgedeelte. Laat de afgeronde punt buiten de meting.', 'Tik op het andere uiteinde van het glijgedeelte.', 'Tik op de echte snijrand in het middelste deel, niet op de schaduw.'];
+    const prompts = ['Tik begin glijgedeelte (zonder punt).', 'Tik einde glijgedeelte.', 'Tik midden op de snijrand.'];
     status(`IJzerrand: punt ${state.edge.length + 1} van 3`, prompts[state.edge.length], 'warning');
   }
 }
@@ -151,12 +203,12 @@ function pointClick(event) {
         state.cal = calibration(state.corners, Number($('ref-width').value), Number($('ref-height').value));
         state.picking = null;
         state.baseline = frameSignature(state.image);
-        status('Meetvlak ingesteld', 'Wijs nu het glijgedeelte en de ijzerrand aan. Schaal en perspectief zijn ingesteld; lensvervorming blijft ongecorrigeerd.', 'warning');
+        state.autoEnabled = true; status('Meetvlak ingesteld', 'Zoekt de snijrand.', 'warning'); scanCandidate();
       } catch (error) {state.corners = []; state.cal = null; fail(error);}
     } else pickStatus();
   } else {
     state.edge.push(p);
-    if (state.edge.length === 3) {state.picking = null; status('Rand aangewezen', 'Meet dit beeld en controleer de gevonden lijn. Alleen een vrij zichtbare snijrand is bruikbaar.');}
+    if (state.edge.length === 3) {state.picking = null; status('Rand aangewezen', 'Tik Meet. Controleer de groene lijn.');}
     else pickStatus();
   }
   drawOverlay(); controls();
@@ -165,6 +217,11 @@ function pointClick(event) {
 function drawOverlay() {
   const svg = $('overlay'); svg.replaceChildren();
   const scale = Math.max(.6, frame.width / 1000);
+  if (state.image && state.autoEnabled && !state.picking && !state.edge.length) {
+    const g = edgeGuide(state.image);
+    svg.append(node('rect',{x:g.x0,y:g.y0,width:g.x1-g.x0,height:g.y1-g.y0,class:'overlay-guide','stroke-width':scale*1.2}));
+    if (state.candidate) svg.append(node('polyline',{points:state.candidate.points.map(p=>`${p.x},${p.y}`).join(' '),class:'overlay-candidate','stroke-width':scale*2.7}));
+  }
   if (state.corners.length) svg.append(node('polyline', {points: state.corners.map(p => `${p.x},${p.y}`).join(' ') + (state.cal ? ` ${state.corners[0].x},${state.corners[0].y}` : ''), class: 'overlay-ref', 'stroke-width': scale * 1.5}));
   if (state.result && state.cal) {
     const target = state.result.profile.map(p => project(state.cal.inverse, state.result.toWorld(p.x, p.target)));
@@ -197,14 +254,14 @@ function measure(isLive = false) {
     $('delta-metric').textContent = `${fmt(result.maxDelta, 3)} mm`;
     $('save').disabled = false; $('export').disabled = false;
     const wrongBulge = result.bulge !== Number($('direction').value);
-    status(state.demo ? 'Rekenvoorbeeld, geen echte schaats' : isLive ? 'Nieuw stabiel beeld vergeleken' : 'Proefmeting berekend', wrongBulge ? 'De gemeten boog loopt de andere kant op dan je doel. Controleer de instelling ‘Boog in beeld’ en de gevonden rand.' : 'Controleer de lijn op de echte snijrand. Dit resultaat is nog niet fysiek gevalideerd en geeft geen slijpgoedkeuring.', 'warning');
+    status(state.demo ? 'Rekenvoorbeeld, geen echte schaats' : isLive ? 'Nieuw stabiel beeld vergeleken' : 'Proefmeting berekend', wrongBulge ? 'Controleer boogrichting en rand.' : 'Controleer de lijn op de snijrand.', 'warning');
     drawOverlay(); drawChart();
   } catch (error) {state.result = null; state.latest = null; drawOverlay(); drawChart(); fail(error);}
 }
 
 function drawChart() {
   const svg = $('chart'); svg.replaceChildren();
-  if (!state.result) {svg.append(node('text', {x: 450, y: 125, 'text-anchor': 'middle', class: 'chart-empty'}, 'Je profiel verschijnt na de meting.')); return;}
+  if (!state.result) {svg.append(node('text', {x: 450, y: 125, 'text-anchor': 'middle', class: 'chart-empty'}, 'Geen meting')); return;}
   const result = state.result, comparison = state.comparison;
   const extent = Math.max(.02, result.maxDelta * 1.2, comparison?.maxDelta * 1.2 || 0);
   const xp = x => 72 + x / result.length * 800, yp = y => 117 - y / extent * 77;
@@ -220,7 +277,7 @@ function drawChart() {
   svg.append(node('text', {x: 870, y: 239, 'text-anchor': 'end', fill: '#718177', 'font-size': 10}, `Positie over ${fmt(result.length, 0)} mm glijgedeelte`));
   if (comparison) svg.append(node('polyline', {points: comparison.profile.map(p => `${xp(p.x / comparison.length * result.length)},${yp(p.delta)}`).join(' '), fill: 'none', stroke: '#98a9b5', 'stroke-width': 2, 'stroke-dasharray': '4 4'}));
   svg.append(node('polyline', {points: result.profile.map(p => `${xp(p.x)},${yp(p.delta)}`).join(' '), fill: 'none', stroke: '#127b70', 'stroke-width': 2, opacity: state.fresh ? 1 : .4}));
-  $('result-note').textContent = `*Vormverschil na uitlijning van hoogte en kanteling. Meetlengte ${fmt(result.length, 1)} mm. De verticale schaal is vergroot. Geen slijpaanwijzing.${comparison ? ' De grijze stippellijn is de gekozen eerdere meting. Vergelijk alleen dezelfde fysieke meetposities.' : ''}`;
+  $('result-note').textContent = `Meetlengte ${fmt(result.length, 1)} mm · vormverschil na uitlijning · hoogte uitvergroot.${comparison ? ' Grijs: eerdere meting. Zelfde fysieke meetposities nodig.' : ''}`;
 }
 
 function stopLive() {state.live = false; $('live').checked = false; state.stable = 0;}
@@ -228,8 +285,8 @@ function liveToggle() {
   state.live = $('live').checked;
   if (state.live) {
     state.frozen = false; state.previousSignature = null; state.stable = 0; noCurrent();
-    status('Wacht op stabiel beeld', 'Haal handen en steen uit beeld. De camera, referentie en schaats moeten op dezelfde plek blijven.', 'warning');
-  } else {state.frozen = true; noCurrent(); status('Volgen gepauzeerd', 'Het beeld staat stil. Start een losse meting of zet het volgen weer aan.');}
+    status('Wacht op stabiel beeld', 'Maak de rand vrij; houd de opstelling vast.', 'warning');
+  } else {state.frozen = true; noCurrent(); status('Volgen gepauzeerd', 'Tik Meet of hervat volgen.');}
   controls();
 }
 let lastPreviewFrame = 0;
@@ -237,6 +294,7 @@ function tick(time) {
   if (state.stream && !state.frozen && $('video').readyState >= 2 && !document.hidden && time - lastPreviewFrame >= 120) {
     lastPreviewFrame = time;
     takeFrame($('video'), $('video').videoWidth, $('video').videoHeight);
+    if (!state.live && state.autoEnabled && !state.edge.length && !state.picking && time-state.lastAuto>850) {state.lastAuto=time;scanCandidate();}
     if (state.live && time - state.lastAnalysis > 700) {
       state.lastAnalysis = time;
       const signature = frameSignature(state.image);
@@ -244,7 +302,7 @@ function tick(time) {
       state.previousSignature = signature;
       if (!modeReady() || motion > 2.5 || shifted > 12) {
         state.stable = 0; noCurrent();
-        status('Wacht: beeld veranderd of afgedekt', 'Haal handen en steen weg. Controleer bij verplaatsing opnieuw het meetvlak. De vorige meting is niet actueel.', 'warning');
+        status('Wacht: beeld veranderd of afgedekt', 'Maak de rand vrij. Controleer het meetvlak.', 'warning');
       } else if (++state.stable >= 3) measure(true);
     }
   }
@@ -268,7 +326,7 @@ function saveRecord() {
     const old = state.records; state.records = next;
     if (!persistRecords()) {state.records = old; return;}
     $('history-status').textContent = 'Meting bewaard op dit apparaat. Er is plaats voor de twaalf recentste metingen.';
-    renderRecords();
+    renderRecords(); status('Meting bewaard', 'Op dit apparaat.');
   } catch (error) {fail(error);}
 }
 function exportRecord() {
@@ -329,7 +387,7 @@ function demo() {
   for (let i = 400; i >= 0; i--) ctx.lineTo(100 + i * 4, 340 + arcHeight(i, 400, 23, 1) * 4);
   ctx.closePath(); ctx.fillStyle = '#1a2c39'; ctx.fill();
   ctx.fillStyle = '#829088'; ctx.font = '18px sans-serif'; ctx.fillText('SYNTHETISCH BEELD · 23 m · GEEN ECHTE SCHAATS', 100, 100);
-  state.image = ctx.getImageData(0, 0, 1800, 700); state.demo = true; state.frozen = true;
+  state.image = ctx.getImageData(0, 0, 1800, 700); state.demo = true; state.frozen = true; state.autoEnabled = false;
   state.cal = calibration(corners, 400, 50); state.corners = corners;
   state.edge = [{x: 100, y: 340}, {x: 1700, y: 340}, {x: 900, y: 340 + arcHeight(200, 400, 23) * 4}];
   $('ref-width').value = 400; $('ref-height').value = 50; $('direction').value = '1'; $('plane-check').checked = true;
@@ -342,7 +400,7 @@ function demo() {
   state.measuredAt = new Date().toISOString(); state.fresh = true;
   $('radius-metric').textContent = `${fmt(state.result.radiusEstimate)} m`; $('delta-metric').textContent = `${fmt(state.result.maxDelta, 3)} mm`;
   $('save').disabled = false; $('export').disabled = false;
-  status('Rekenvoorbeeld, geen echte schaats', 'De getoonde boog is exact berekend met 23 meter radius. Dit voorbeeld bewijst niets over de nauwkeurigheid van een camera.', 'warning');
+  status('Rekenvoorbeeld, geen echte schaats', '23 m berekend, geen camerameting.', 'warning');
   drawOverlay(); drawChart(); controls();
 }
 
@@ -350,12 +408,18 @@ $('camera').addEventListener('click', openCamera);
 $('photo').addEventListener('change', loadPhoto);
 $('freeze').addEventListener('click', freezeToggle);
 $('calibrate').addEventListener('click', () => startPicking('calibration'));
+$('auto-scan').addEventListener('click',autoScan);
+$('accept-edge').addEventListener('click',acceptCandidate);
+for(const button of document.querySelectorAll('[data-tray]'))button.addEventListener('click',()=>showTray(button.dataset.tray));
+$('tray-close').addEventListener('click',()=>showTray(null));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showTray(null);});
+new ResizeObserver(fitFrame).observe($('stage'));
 $('pick-edge').addEventListener('click', () => startPicking('edge'));
 $('overlay').addEventListener('click', pointClick);
 $('measure').addEventListener('click', () => measure());
 $('live').addEventListener('change', liveToggle);
 $('undo').addEventListener('click', () => {const points = state.picking === 'calibration' ? state.corners : state.edge; points.pop(); pickStatus(); drawOverlay();});
-$('demo').addEventListener('click', () => {try {radius(); demo();} catch (error) {fail(error);}});
+$('demo').addEventListener('click', () => {try {radius(); demo();showTray(null);} catch (error) {fail(error);}});
 $('save').addEventListener('click', saveRecord); $('export').addEventListener('click', exportRecord);
 $('import').addEventListener('change', importRecord);
 $('clear-history').addEventListener('click', () => {
@@ -384,4 +448,4 @@ window.addEventListener('pagehide', closeCamera);
 try {const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(saved)) state.records = saved.slice(0, 12).filter(r => {try {validateRecord(r); return true;} catch {return false;}});}
 catch {$('history-status').textContent = 'Bewaarde metingen konden niet worden gelezen. Je kunt een geëxporteerd bestand importeren.';}
 $('radius-metric').textContent = '-'; $('delta-metric').textContent = '-';
-renderRecords(); controls(); requestAnimationFrame(tick);
+renderRecords(); controls(); fitFrame(); requestAnimationFrame(tick);
