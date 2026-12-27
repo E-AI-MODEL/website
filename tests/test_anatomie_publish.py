@@ -176,6 +176,8 @@ class AnatomyPublishTests(unittest.TestCase):
 
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-arm-registration.mjs"), str(arm / "arm-rig-reference.json")], check=True)
         subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-ui.mjs")], check=True)
+        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-mirror-regressions.mjs")], check=True)
+        subprocess.run(["node", str(ROOT / "scripts/anatomiespiegel_arm/test-body-state.mjs"), str(OUT)], check=True)
         for name in ("mirror-ui.css","mirror-ui.mjs","head-registration.mjs","body.mjs"):
             self.assertTrue((lab / name).is_file())
 

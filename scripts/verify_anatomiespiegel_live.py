@@ -20,8 +20,33 @@ STYLE = re.compile(
     r'<link\s+rel="stylesheet"\s+href="(/tools/anatomie/assets/anatomiespiegel-mirror-ui\.([0-9a-f]{16})\.css)">'
 )
 MODULES = ("mirror-ui.mjs", "body.mjs", "arm-registration.mjs",
-           "head-registration.mjs", "arm-deformation.mjs")
+           "head-registration.mjs", "arm-deformation.mjs", "mirror-view.mjs", "hand-validation.mjs")
 MODULE_REF = re.compile(r"(/tools/anatomie/assets/anatomiespiegel-([a-z-]+)\.([0-9a-f]{16})\.mjs)")
+
+# The site's search service inserts this exact metadata block after publication.
+# No wildcard removal: scripts, changed values, duplicate tags and other bytes
+# must still fail the release comparison.
+SEARCH_META = (
+    b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">'
+    b'<meta name="agent:endpoint" content="https://eaimodel.nl/.well-known/search?q={query}">'
+    b'<meta name="agent:method" content="GET">'
+    b'<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
+)
+
+
+def mirror_html_matches_release(data, expected_digest):
+    from verify_ui import html_matches_release
+    matched, beacon = html_matches_release(data, expected_digest)
+    if matched:
+        return matched, beacon
+    head_end = data.find(b'</head>')
+    at = data.find(SEARCH_META)
+    if at < 0 or head_end < 0 or at > head_end or data.count(SEARCH_META) != 1:
+        return False, False
+    remaining = data.replace(SEARCH_META, b'', 1)
+    if re.search(rb'<meta\b[^>]*\bname\s*=\s*["\x27]agent:', remaining, re.I):
+        return False, False
+    return html_matches_release(remaining, expected_digest)
 
 
 def digest(data):
@@ -86,8 +111,7 @@ def verify_component(root, fetch=live_fetch, html_match=None):
     if html_match is None:
         # Use the site's existing exact-byte classifier, including its tightly
         # validated Cloudflare RUM beacon exception.
-        from verify_ui import html_matches_release
-        html_match = html_matches_release
+        html_match = mirror_html_matches_release
     receipt = {"component": "anatomiespiegel", "scope": "live HTTP representation; not hardware camera test",
                "verified_at": datetime.now(timezone.utc).isoformat(), "checks": []}
     try:

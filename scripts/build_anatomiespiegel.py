@@ -54,7 +54,7 @@ def build_mirror(destination: Path, cache: Path | None = None):
             path = destination / asset['path']
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
-    for name in ('assets.lock.json', 'NOTICE.md', 'xray-mirror-MIT.txt', 'three-MIT.txt', 'mediapipe-Apache-2.0.txt', 'mirror-ui.css', 'mirror-ui.mjs', 'head-registration.mjs'):
+    for name in ('assets.lock.json', 'NOTICE.md', 'xray-mirror-MIT.txt', 'three-MIT.txt', 'mediapipe-Apache-2.0.txt', 'mirror-ui.css', 'mirror-ui.mjs', 'head-registration.mjs', 'mirror-view.mjs', 'hand-validation.mjs'):
         shutil.copyfile(SOURCE / name, destination / name)
     (destination / 'index.html').write_text(template, encoding='utf-8')
 

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anatomiespiegel | EAI Science Observatory</title>
 <meta name="author" content="Hashem Al-Ghaili">
 <link rel="stylesheet" href="./mirror-ui.css">
@@ -12,6 +12,7 @@
 <div class="lab-layout" data-menu-hidden="false">
   <div class="stage mirrored" id="stage">
     <video id="video" playsinline muted autoplay hidden></video>
+    <canvas id="camera" aria-hidden="true"></canvas>
     <canvas id="shade"></canvas>
     <canvas id="gl"></canvas>
     <canvas id="hud" aria-hidden="true"></canvas>
@@ -31,15 +32,18 @@
   </section>
   <aside class="tool-rail" aria-label="Bediening van de anatomiespiegel" hidden>
     <div id="status" role="status" aria-live="polite"></div>
+    <div id="model-load" role="status" aria-live="polite" hidden><span id="model-load-text"></span><button type="button" id="retry-models" hidden>Opnieuw laden</button></div>
     <div id="quick" class="quick" role="group" aria-label="Kies wat je ziet"><button type="button" data-preset="skull" aria-pressed="false">Botten</button><button type="button" data-preset="muscles" aria-pressed="false">Spieren</button><button type="button" data-preset="organs" aria-pressed="false">Organen</button><button type="button" data-preset="vessels" aria-pressed="false">Vaten</button><button type="button" data-preset="nerves" aria-pressed="false">Zenuwen</button><button type="button" data-preset="all" aria-pressed="false">Alles</button></div>
     <div id="tray" hidden>
 <section id="pane-layers" class="lab-pane" hidden aria-label="Lagen"><div class="chips"><label class="chip"><input type="checkbox" id="L_skull"><span>Botten</span></label><label class="chip"><input type="checkbox" id="L_muscles"><span>Spieren</span></label><label class="chip"><input type="checkbox" id="L_organs"><span>Organen</span></label><label class="chip"><input type="checkbox" id="L_vessels"><span>Vaten</span></label><label class="chip"><input type="checkbox" id="L_nerves"><span>Zenuwen</span></label><label class="chip"><input type="checkbox" id="L_brain"><span>Hersenen</span></label><label class="chip"><input type="checkbox" id="L_eyes"><span>Ogen</span></label><label class="chip"><input type="checkbox" id="L_outline"><span>Contour</span></label><label class="chip"><input type="checkbox" id="labels"><span>Namen</span></label></div>
-<p id="layer-info"></p></section>
+<p id="layer-info"></p>
+<div id="organ-controls" hidden><select id="organ-focus" data-seg aria-label="Welke organen"><option value="heart">Hart</option><option value="lungs">Longen</option><option value="digestive" data-short="Buik">Spijsvertering</option><option value="urinary" data-short="Nieren">Nieren en blaas</option><option value="all">Alle</option></select>
+<label class="slide" id="lung-row" hidden><span>Longen in overzicht</span><output aria-hidden="true"></output><input id="lungOpacity" type="range" min="0" max="1" step="0.05" value="0.2" aria-label="Longen in overzicht"></label><p>Kies een groep om die vrij te bekijken. Bij Alle kun je de longen doorzichtig maken.</p></div></section>
 <section id="pane-view" class="lab-pane" hidden aria-label="Beeld"><div class="seg" id="style" role="group" aria-label="Weergave"><button type="button" data-style="solid">Dekkend</button><button type="button" data-style="xray">Röntgenstijl</button></div>
 <label class="slide"><span>Model zichtbaar</span><output aria-hidden="true"></output><input id="opacity" type="range" min="0.05" max="1" step="0.05" value="0.7" aria-label="Model zichtbaar"></label>
 <label class="slide"><span>Camerabeeld zichtbaar</span><output aria-hidden="true"></output><input id="real" type="range" min="0" max="1" step="0.01" value="1" aria-label="Camerabeeld zichtbaar"></label>
-<select id="reveal" data-seg aria-label="Welk deel van het hoofd"><option value="whole" data-short="Geheel">Volledig hoofd</option><option value="left" data-short="Links">Linkerhelft</option><option value="right" data-short="Rechts">Rechterhelft</option><option value="top" data-short="Boven">Bovenkant</option><option value="bottom" data-short="Onder">Onderkant</option><option value="lens" data-short="Lens">Verkenlens, volgt je vingertop</option></select>
-<div id="cutrow"><label class="slide"><span id="cutlabel">Plaats van de snede</span><output aria-hidden="true"></output><input id="cut" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Plaats van de snede"></label></div>
+<select id="reveal" data-seg aria-label="Welk deel van het beeld"><option value="whole" data-short="Geheel">Hele anatomie</option><option value="left" data-short="Links">Linkerhelft van het beeld</option><option value="right" data-short="Rechts">Rechterhelft van het beeld</option><option value="top" data-short="Boven">Bovenkant</option><option value="bottom" data-short="Onder">Onderkant</option><option value="lens" data-short="Lens">Verkenlens, volgt je vingertop</option></select>
+<div id="cutrow"><label class="slide"><span id="cutlabel">Plaats van de verdeling</span><output aria-hidden="true"></output><input id="cut" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Plaats van de verdeling"></label></div>
 <details><summary>Meer beeld en bronnen</summary><div><label class="slide"><span>Helderheid</span><output aria-hidden="true"></output><input id="bright" type="range" min="0.3" max="2.2" step="0.01" value="0.85" aria-label="Helderheid"></label><label class="slide"><span>Zachte randen</span><output aria-hidden="true"></output><input id="feather" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="Zachte randen"></label><label class="chip"><input type="checkbox" id="showdata"><span>Trackinggegevens tonen</span></label><pre id="data" hidden></pre>
 <p class="about">Pauze stopt de camera en bewaart alleen de stand van het algemene 3D-model, geen camerabeeld.</p><p class="about">Gebaseerd op X-Ray Mirror van Hashem Al-Ghaili.</p><p class="about">Het model toont de typische ligging van anatomische structuren, op basis van openbare 3D-atlassen. Spierspanning, polsdraai en fysieke diepte van je arm worden niet gemeten. Het is geen echte scan, meting van je eigen anatomie of medisch hulpmiddel. Camerabeelden worden lokaal verwerkt en niet verzonden of opgeslagen.</p>
 <p class="about">Anatomische modellen: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC Attribution-Share Alike 2.1 Japan</a>. De modellen zijn vereenvoudigd en opnieuw uitgelijnd door de oorspronkelijke maker. Code: <a href="https://github.com/Hashem-Al-Ghaili/xray-mirror">Hashem Al-Ghaili / X-Ray Mirror</a> (MIT), lokaal aangepast voor EAI.</p>
@@ -66,6 +70,8 @@
 
 <script type="module">
 import {bindMenu,showSelectionInfo,normalizeCover,fitFaceProjection} from "./mirror-ui.mjs";
+import {coverRect,revealMask} from "./mirror-view.mjs";
+import {createHandFilter,handMatchesPose} from "./hand-validation.mjs";
 import {associateHeadPose,sameHead,cameraCoverProjection,headPoseDue,FACE_ANCHORS,BONE,CHIN_DEFAULT,warpBone,toFace,lockEyes,chinLength,jawAngle,crownFromChin,crownExtent,looksLikeSkin,widthFromEars} from "./head-registration.mjs";
 const $ = id => document.getElementById(id);
 const statusEl = $("status"), video = $("video"), stage = $("stage");
@@ -80,7 +86,7 @@ const META = JSON.parse($("meshmeta").textContent);
 const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: false, outline: false, organs: false, vessels: false, nerves: false,
                    style: "solid", bright: 0.85, real: 1, opacity: 0.7, feather: 0.45, reveal: "whole", cut: 0.5, showdata: false,
                    fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, ft: 0, fc: 0,
-                   hs: 1, hx: 0, hy: 0, as: 1, ax: 0, ay: 0, labels: false };
+                   hs: 1, hx: 0, hy: 0, as: 1, ax: 0, ay: 0, labels: false, organFocus: "heart", lungOpacity: .2 };
 const FIT = { head: ["fs", "fw", "fh", "fd", "fx", "fy", "fz", "ft", "fc"], hand: ["hs", "hx", "hy"], arm: ["as", "ax", "ay"] };
 // Selfie and demo are shown as a mirror, the rear camera is not. Everything is
 // drawn in camera pixels; onStage() turns such an x into what the person sees.
@@ -92,7 +98,7 @@ let focusedLabel=null;
 // All settings remain in this session; no camera or tracking data is persisted.
 function save() {}
 const LAYERS = ["skull", "muscles", "organs", "brain", "vessels", "nerves", "eyes", "outline"];
-const SLIDERS = ["bright", "real", "opacity", "feather", "cut", ...FIT.head, ...FIT.hand, ...FIT.arm];
+const SLIDERS = ["bright", "real", "opacity", "feather", "cut", "lungOpacity", ...FIT.head, ...FIT.hand, ...FIT.arm];
 
 function syncUI() {
   for (const k of LAYERS) $("L_" + k).checked = S[k];
@@ -103,8 +109,11 @@ function syncUI() {
   $("labels").checked = S.labels;
   $("reveal").value = S.reveal; $("showdata").checked = S.showdata; $("data").hidden = !S.showdata;
   $("cutrow").hidden = S.reveal === "whole";
-  $("cutlabel").textContent = S.reveal === "lens" ? "Lensgrootte" : "Plaats van de snede";
+  $("cutlabel").textContent = S.reveal === "lens" ? "Lensgrootte" : "Plaats van de verdeling";
   $("layer-info").textContent = layerInfo();
+  $("organ-controls").hidden=!S.organs;
+  $("organ-focus").value=S.organFocus;
+  $("lung-row").hidden=S.organFocus!=="all";
   rail.refresh();
   refreshFrozenInfo();
 }
@@ -114,6 +123,7 @@ for (const b of $("style").children) b.onclick = () => { autoXray = false; S.sty
 for (const k of SLIDERS) $(k).oninput = e => { S[k] = parseFloat(e.target.value); save(); syncUI(); };
 $("labels").onchange = e => { focusedLabel=null; S.labels = e.target.checked; save(); };
 $("reveal").onchange = e => { S.reveal = e.target.value; S.cut = 0.5; save(); syncUI(); };
+$("organ-focus").onchange=e=>{S.organFocus=e.target.value;save();syncUI();};
 $("showdata").onchange = e => { S.showdata = e.target.checked; save(); syncUI(); };
 $("fitreset").onclick = () => { for (const k of FIT[fitTarget]) S[k] = DEFAULTS[k]; save(); syncUI(); };
 // Hidden layers are the usual reason a switch seems to do nothing: say so.
@@ -127,6 +137,7 @@ let autoXray=false;
 const inPreset=(p,k)=>p==="all"?k!=="outline":p===k||p==="nerves"&&k==="brain";
 function setPreset(p,labels=S.labels,focus=null){
  focusedLabel=focus;
+ if(p==='all')S.organFocus='all';
  for(const k of LAYERS)S[k]=inPreset(p,k);
  S.labels=labels;lastLayer=p==="all"?"skull":p;
  // Everything at once is only readable in X-ray style; a single layer goes back.
@@ -135,7 +146,9 @@ function setPreset(p,labels=S.labels,focus=null){
 }
 for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>setPreset(b.dataset.preset);
 const HEAD_INFO={skull:'Botten · Dragen je lichaam en beschermen je hersenen, hart en longen.',brain:'Hersenen · Verwerken informatie en sturen veel lichaamsfuncties aan.',muscles:'Spieren · Trekken aan botten en huid: zo beweeg je je armen en je gezicht.',organs:'Organen · Hart, longen, lever, maag, darmen en nieren. Te zien in je romp.',vessels:'Vaten · Slagaders (rood) brengen bloed van het hart weg, aders (blauw) brengen het terug.',nerves:'Zenuwen · Geleiden signalen tussen je lichaam, ruggenmerg en hersenen.',eyes:'Ogen · Vangen licht op en zetten dit om in zenuwsignalen.',outline:'Hoofdcontour · Geeft de buitenvorm van het referentiemodel weer.'};
-let figure=null, figureLoading=null;                    // torso, arms and legs; loaded once something is shown
+let figure=null, figureLoading=null, figureError=false; // torso, arms and legs
+const handFilter=createHandFilter();
+$("retry-models").onclick=()=>{figureError=false;figure?.retryLoads();ensureFigure();};
 const head = { found: false, pos: null, quat: null, scl: null, fitS: 1, fitYScale: 1, fitX: 0, fitY: 0, jaw: 0, lms: null };
 const rail=bindMenu();
 function refreshFrozenInfo(){
@@ -153,8 +166,8 @@ const handRigs = [];               // two hands, each: { group, palm, bones[] }
 const BONES = [[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[9,10],[10,11],[11,12],[13,14],[14,15],[15,16],[17,18],[18,19],[19,20]];
 
 const VERT = `
-uniform mat4 uToHead; uniform float uOrtho, uChin, uTop, uWide;
-varying vec3 vN; varying vec3 vV; varying vec3 vL;
+uniform mat4 uToHead; uniform float uOrtho, uChin, uTop, uWide, uDepthOrigin, uDepthScale, uDepthAnchor;
+varying vec3 vN; varying vec3 vV; varying vec3 vL; varying float vDepth;
 void main() {
   vec3 p = position;                                     // same local warp as warpBone()
   float c = clamp((-4.4 - p.y) / 3.18, 0.0, 1.6), t = clamp((p.y - 4.5) / 9.7, 0.0, 1.0);
@@ -162,6 +175,7 @@ void main() {
   p.y += uTop * t * t - uChin * c * c;
   vL = (uToHead * vec4(p, 1.0)).xyz;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  vDepth = uOrtho > .5 ? mv.z + uDepthAnchor : (mv.z - uDepthOrigin) * uDepthScale + uDepthAnchor;
   vN = normalize(normalMatrix * normal);
   vV = uOrtho > 0.5 ? vec3(0.0, 0.0, 1.0) : normalize(-mv.xyz);
   gl_Position = projectionMatrix * mv;
@@ -169,8 +183,9 @@ void main() {
 const FRAG = `
 uniform vec3 uColor; uniform vec3 uSolidColor;
 uniform float uOpacity, uGain, uMode, uClipOn, uFade, uFeather, uCutSoft; uniform vec4 uClip;
-varying vec3 vN; varying vec3 vV; varying vec3 vL;
+varying vec3 vN; varying vec3 vV; varying vec3 vL; varying float vDepth;
 void main() {
+  gl_FragDepthEXT = clamp(.5-vDepth/40000.,.01,.99);
   float soft = 1.0;                                    // edge feather: 1 = fully drawn, 0 = faded out
   if (uClipOn > 0.5) {
     float dcut = dot(uClip.xyz, vL) - uClip.w;         // distance (cm) inside the cut
@@ -199,8 +214,10 @@ function makeMat(xray, solid, mode) {
   return new THREE.ShaderMaterial({
     uniforms: { uColor: { value: new THREE.Color(xray) }, uSolidColor: { value: new THREE.Color(solid) },
                 uOpacity: { value: 1 }, uGain: { value: 1 }, uMode: { value: mode || 0 }, uOrtho: { value: 0 }, uFade: { value: 0 }, uFeather: { value: 0 }, uCutSoft: { value: 0 }, uChin: { value: 0 }, uTop: { value: 0 }, uWide: { value: 0 },
+                uDepthOrigin:{value:0},uDepthScale:{value:1},uDepthAnchor:{value:0},
                 uClipOn: { value: 0 }, uClip: { value: new THREE.Vector4(1, 0, 0, 0) }, uToHead: { value: new THREE.Matrix4() } },
     vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: true,
+    extensions: { fragDepth: true },
     depthTest: false, depthWrite: false, blending: mode === 2 ? THREE.NormalBlending : THREE.AdditiveBlending
   });
 }
@@ -312,7 +329,7 @@ function resize() {
     refreshCameraProjection();
     ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
   }
-  for (const id of ["shade", "hud"]) { const c = $(id); c.width = W; c.height = H; }
+  for (const id of ["camera", "shade", "hud"]) { const c = $(id); c.width = W; c.height = H; }
 }
 new ResizeObserver(() => { resize(); heroDraw(); }).observe(stage);
 
@@ -394,12 +411,8 @@ const clipState = { on: 0, x: 1, y: 0, w: 0 };
 let jawM = null;
 const XRAY_GAIN = { outline: 0.55, muscles: 0.5, cerebrum: 0.36, hindbrain: 0.6, eyes: 0.9 };
 function applyLayers() {
-  const reveal = S.reveal;
-  let clipOn = 0, cx = 1, cy = 0, cz = 0, cw = 0;
-  if (reveal === "left")   { clipOn = 1; cx = 1;  cy = 0; cw = (S.cut - 0.5) * 16; }      // your left = +x
-  if (reveal === "right")  { clipOn = 1; cx = -1; cy = 0; cw = (S.cut - 0.5) * 16; }
-  if (reveal === "top")    { clipOn = 1; cx = 0; cy = 1;  cw = -9 + (1 - S.cut) * 22; }
-  if (reveal === "bottom") { clipOn = 1; cx = 0; cy = -1; cw = -(-9 + S.cut * 22); }
+  // Reveal belongs to the whole rendered picture, not to local skull geometry.
+  const clipOn = 0, cx = 1, cy = 0, cz = 0, cw = 0;
   clipState.on = clipOn; clipState.x = cx; clipState.y = cy; clipState.w = cw;
   jawPivot.updateMatrix(); meshes.jaw.mesh.updateMatrix();
   jawM.copy(jawPivot.matrix).multiply(meshes.jaw.mesh.matrix);
@@ -407,13 +420,16 @@ function applyLayers() {
   const share = 1 / (0.4 + 0.6 * Math.max(1, heavy));        // several glowing layers at once would wash out to white
   for (const k in meshes) {
     const { mesh, layer } = meshes[k], u = mesh.material.uniforms;
-    mesh.visible = layer === "veil" ? S.real<0.995 : !!S[layer];
+    mesh.visible = layer === "veil" ? false : !!S[layer];
     // x-ray light adds up, so layers with many overlapping surfaces get a lower share
     u.uGain.value = (S.style === "solid" && k !== "outline") ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * (XRAY_GAIN[k] || 1) * (layer === "outline" ? 1 : share);
     u.uOpacity.value = layer === "veil" ? 1 - S.real : 1;
     u.uClipOn.value = clipOn; u.uClip.value.set(cx, cy, cz, cw);
     u.uFeather.value = S.feather * 0.75; u.uCutSoft.value = S.feather * 5;   // outline softness, and up to 5 cm of fade at a cut
     u.uChin.value = ["jaw","gum","muscles"].includes(k) ? chinNow() : 0; u.uTop.value = topNow(); u.uWide.value = person.wide;
+    tmpV.set(0,2.63,3.8).applyMatrix4(headGroup.matrix);
+    u.uDepthOrigin.value=tmpV.z;u.uDepthScale.value=W*Math.abs(baseProj.elements[0])/(2*Math.max(1,-tmpV.z));
+    u.uDepthAnchor.value=figure?.headDepth()??0;
     if (k === "jaw" || k === "gum") u.uToHead.value.copy(jawPivot.matrix).multiply(mesh.matrix); else u.uToHead.value.identity();
   }
 }
@@ -606,7 +622,7 @@ stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRe
 stage.addEventListener("pointerleave", () => { pointer = null; });
 
 function lookHand(rig) {
-  for (const m of [rig.palm, ...rig.bones]) { m.material.uniforms.uGain.value = S.style === "solid" ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * 1.15; m.material.uniforms.uFeather.value = S.feather * 0.75; }
+  for (const m of [rig.palm, ...rig.bones]) { m.material.uniforms.uGain.value = S.style === "solid" ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * 1.15; m.material.uniforms.uFeather.value = S.feather * 0.75; m.material.uniforms.uDepthAnchor.value=figure?.wristDepth(rig.right?'r':'l')??0; }
 }
 const lookHands = () => handRigs.forEach(lookHand);
 // Reference hand placed at a wrist, for the start screen and the demo.
@@ -615,11 +631,22 @@ function demoHand(x, y, angle, pxPerCm, side) {
   return META.demoHand.map(p => { const a = -(p[2] - o[2]) * k, b = (p[0] - o[0]) * k * (side === "r" ? 1 : -1); return { x: (x + a * Math.cos(angle) - b * Math.sin(angle)) / W, y: (y + a * Math.sin(angle) + b * Math.cos(angle)) / H, z: (p[1] - o[1]) * k / W }; });
 }
 function renderFrame(now, faceLms, hands, sides, poseObservation=null) {
+  figure?.update({ ...S, flip }, W, H);
+  if(mode==='live'&&video.readyState>=2){
+    const c=$('camera'),g=c.getContext('2d'),r=coverRect(video.videoWidth,video.videoHeight,W,H);
+    if(r){g.drawImage(video,r.x,r.y,r.width,r.height);c.style.opacity=String(S.real);stage.dataset.cameraPainted='true';}
+  }
+  const loading=figure?.loadStatus(S),failed=figureError||!!loading?.failed.length;
+  $('model-load').hidden=!failed&&!loading?.loading;
+  $('retry-models').hidden=!failed;
+  const regionNames={torso:'Romp',arms:'Armen',legs:'Benen'},systemNames={skeletal:'botten',muscular:'spieren',visceral:'organen',lymphatic:'milt',cardiovascular:'hart en vaten',nervous:'zenuwen'};
+  const missing=loading?.failed.map(o=>regionNames[o.region]+' ('+systemNames[o.system]+')').join(', ');
+  $('model-load-text').textContent=figureError?'Het lichaamsmodel kon niet laden.':failed?'Niet geladen: '+missing+'.':loading?.loading?'Anatomie laden…':'';
   // hands
   const sg = $("shade").getContext("2d"); sg.clearRect(0, 0, W, H);
   handRigs.forEach((rig, i) => {
     const lms = hands?.[i];                               // null: a paused model keeps its last hands
-    if (lms) { updateHand(rig, lms, sides[i]); if(S.skull&&S.real<0.995)drawHandVeil(sg, lms, (1 - S.real) * 0.92); }
+    if (lms) { updateHand(rig, lms, sides[i]); }
     else if (hands) rig.live = false;
     rig.group.visible = !!rig.live && S.skull;
     if (rig.group.visible) {
@@ -631,7 +658,7 @@ function renderFrame(now, faceLms, hands, sides, poseObservation=null) {
   applyLayers();
 
   // x-ray lens: a round window; outside it you see the plain camera picture
-  let mask = "none", lens = null;
+  let lens = null;
   if (S.reveal === "lens") {
     const rad = (0.07 + 0.38 * S.cut) * W;
     let cx, cy;                                              // in the canvas's own (unmirrored) pixel space
@@ -639,19 +666,18 @@ function renderFrame(now, faceLms, hands, sides, poseObservation=null) {
     else if (pointer) { cx = onStage(pointer.x); cy = pointer.y; }
     else if (faceLms) { cx = faceLms[1].x * W; cy = faceLms[1].y * H; }
     else { cx = W / 2; cy = H / 2; }
-    mask = "radial-gradient(circle " + rad.toFixed(1) + "px at " + cx.toFixed(1) + "px " + cy.toFixed(1) + "px, #000 " + (98 - 78 * S.feather).toFixed(0) + "%, transparent 100%)";
     lens = { x: onStage(cx), y: cy, r: rad };
   }
+  const mask=revealMask(S,W,H,flip,lens);
   for (const id of ["gl", "shade"]) { const st = $(id).style; st.maskImage = mask; st.webkitMaskImage = mask; }
+  $('hud').style.maskImage=$('hud').style.webkitMaskImage=revealMask(S,W,H,false,lens);
 
   $("gl").style.opacity = String(S.opacity);
   renderer.clear();
-  figure?.update({ ...S, flip }, W, H);
   const parts = figure?.shown() || [];
-  if (parts.includes("torso")) { renderer.render(figure.trunk, figure.camera); renderer.clearDepth(); }
+  if (parts.includes("torso")) renderer.render(figure.trunk, figure.camera);
   renderer.render(headScene, cam);
-  renderer.clearDepth();
-  if (parts.length) { renderer.render(figure.scene, figure.camera); renderer.clearDepth(); }
+  if (parts.length) renderer.render(figure.scene, figure.camera);
   renderer.render(handScene, ortho);
   const sidesOf = kind => parts.filter(p => p.startsWith(kind)).map(p => p.slice(-1)).join(",");
   stage.dataset.arms = sidesOf("arm"); stage.dataset.legs = sidesOf("leg"); stage.dataset.torso = String(parts.includes("torso"));
@@ -955,6 +981,7 @@ function controls(next) {
   $("modebadge").textContent = ({ loading:"Voorbereiden", live:"Camera actief", demo:"Demo · camera uit", frozen:"Modelpose · camera uit" })[next] || "";
 }
 function clearTracking() {
+  handFilter.clear();
   head.found = false;
   projectionSource="";stage.dataset.poseAssist="";stage.dataset.earObservations="0";
   head.lms = null;
@@ -972,7 +999,8 @@ function clearTracking() {
   // The hand veil temporary canvas contains no video pixels, but clear it too.
   holdWanted=false;held=null;settle=0;
   if (drawHandVeil.sc) drawHandVeil.sc.getContext("2d").clearRect(0,0,drawHandVeil.sc.width,drawHandVeil.sc.height);
-  for (const id of ["shade","hud"]) $(id).getContext("2d").clearRect(0,0,W,H);
+  for (const id of ["camera","shade","hud"]) $(id).getContext("2d").clearRect(0,0,W,H);
+  stage.dataset.cameraPainted='false';
   if (renderer && cam && baseProj) {
     cam.projectionMatrix.copy(baseProj); cam.projectionMatrixInverse.copy(baseProj).invert();
     try { renderer.clear(); } catch (_) {}
@@ -984,6 +1012,8 @@ function releaseCamera() {
   stopTracks(stream); stream = null;
   // srcObject is also cleared on denied, aborted and incomplete starts.
   video.pause(); video.srcObject = null; video.hidden = true;
+  $('camera').getContext('2d').clearRect(0,0,W,H);stage.dataset.cameraPainted='false';
+  handFilter.clear();
   closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
   closeTracker(calibration.tracker); calibration = newCalibration(); notice = null;
   faceTracker = handTracker = poseTracker = null; handFactory=poseFactory=null;poseLoading=poseFailed=false;poseTries=0;
@@ -1011,7 +1041,7 @@ async function loadTrackers(token) {
   const mkFace = d => vision.FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: FACE_MODEL, delegate: d },
     canvas:document.createElement("canvas"), runningMode:"VIDEO", numFaces:1, outputFacialTransformationMatrixes:true, outputFaceBlendshapes:true });
   const mkHand = d => vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: HAND_MODEL, delegate:d },
-    canvas:document.createElement("canvas"), runningMode:"VIDEO", numHands:2 });
+    canvas:document.createElement("canvas"), runningMode:"VIDEO", numHands:2,minHandDetectionConfidence:.7,minHandPresenceConfidence:.7,minTrackingConfidence:.65 });
   const mkPose = (d,masks)=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MP+"/models/pose_landmarker_lite.task",delegate:d},canvas:document.createElement("canvas"),runningMode:"VIDEO",numPoses:2,outputSegmentationMasks:!!masks});
   const software=isSoftwareGL();
   const create=async maker=>{if(software)return maker("CPU");try{return await maker("GPU");}catch(e){if(!current(token))return null;return maker("CPU");}};
@@ -1034,8 +1064,8 @@ async function loadTrackers(token) {
 }
 const armLayersOn = () => S.skull || S.muscles || S.organs || S.vessels || S.nerves;
 function ensureFigure() {
-  if (figure || figureLoading) return figureLoading;
-  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(error => { console.warn("Anatomiespiegel: lichaam", String(error?.message || error).slice(0, 160)); return new Promise(done => setTimeout(done, 1500)); }).finally(() => { figureLoading = null; });
+  if (figure || figureLoading || figureError) return figureLoading;
+  return figureLoading = import("./body.mjs").then(m => m.createBody("./arm/")).then(a => { figure = a; }).catch(error => { figureError=true;console.warn("Anatomiespiegel: lichaam", String(error?.message || error).slice(0, 160)); }).finally(() => { figureLoading = null; });
 }
 // One failed start must not cost the whole body: try again, without the GPU.
 function poseTrouble(error){
@@ -1116,10 +1146,14 @@ function liveLoop(token) {
       if (runHand) {
         try {
           const hr = detect(handTracker, input, now), hd = hr.handedness || hr.handednesses || [];
-          rawHands = hr.landmarks || [];
+          const pose=people.length===1?people[0]:null;
+          const proposed=(hr.landmarks||[]).map((points,i)=>({points,side:hd[i]?.[0]?.categoryName==='Right'})).filter(h=>handMatchesPose(h.points,pose,video.videoWidth,video.videoHeight));
+          const checked=handFilter.inspect(proposed.map(h=>h.points),proposed.map(h=>h.side),video.videoWidth,video.videoHeight,now);
+          rawHands=checked.hands;sides=checked.sides;
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
-          sides = hands.map((h,i) => hd[i]?.[0]?.categoryName === "Right");   // checked on a real right hand in CI
-          if (hands.length) seen.hand = now;
+          // Pending valid candidates need consecutive observations too. Waiting
+          // until acceptance would only run every fourth frame and reset them.
+          if (checked.observed) seen.hand = now;
         } catch (error) {
           // The same rescue as for the body: once more, without the GPU.
           console.warn("Anatomiespiegel: handherkenning", String(error?.message || error).slice(0, 160));
@@ -1198,6 +1232,7 @@ function frozenLoop(token) {
 $("freeze").onclick = () => {
   if ($("freeze").disabled || !["live","demo"].includes(mode)) return;
   releaseCamera();
+  figure?.clearHistory();
   for (const rig of handRigs) if (rig.pts) rig.pts = null;
   head.lms = null; holdWanted = false; held = null; settle = 0;
   const token = ++generation;

@@ -59,6 +59,10 @@ jobs:
           cp assets/site-analytics.js assets/eai-logo.svg site-build/assets/
           python scripts/build_anatomiespiegel.py --out site-build/tools/anatomie/labs/anatomiespiegel
           python scripts/build_anatomiespiegel_arm.py --atlas site-build/tools/anatomie
+          python -m pip install beautifulsoup4
+          node scripts/anatomiespiegel_arm/test-mirror-regressions.mjs
+          node scripts/anatomiespiegel_arm/test-body-state.mjs site-build
+          python -m unittest discover -s tests -p test_anatomiespiegel_live_receipt.py -v
           python -m unittest discover -s tests -p test_anatomie_publish.py -k anatomiespiegel -v
       - uses: ./.github/actions/browser-runtime
         with:
@@ -69,6 +73,7 @@ jobs:
         run: |
           node scripts/test_anatomiespiegel_browser.mjs site-build "$BROWSER"
           node scripts/test_anatomiespiegel_arm_browser.mjs site-build "$BROWSER"
+          node scripts/test_anatomiespiegel_regressions_browser.mjs site-build "$BROWSER"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
