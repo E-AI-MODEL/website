@@ -1,0 +1,5 @@
+AddType text/javascript .mjs
+<IfModule mod_headers.c>
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

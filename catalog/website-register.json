@@ -2706,6 +2706,20 @@
       "public_title_nl": "Stellair Observatorium: Leeuw",
       "in_committed_sitemap": true,
       "search_scope": "algemeen"
+    },
+    {
+      "id": "page:/schaats/",
+      "url": "/schaats/",
+      "file": "schaats/index.html",
+      "title": "Schaatsradius",
+      "kind": "toepassing",
+      "category": "Sport en bewegen",
+      "review": "proefversie_niet_fysiek_gevalideerd",
+      "parent": "page:/tools/sport-en-bewegen/",
+      "family": "sport-en-bewegen",
+      "in_committed_sitemap": true,
+      "public_title_nl": "Schaatsradius",
+      "search_scope": "algemeen"
     }
   ],
   "embedded_items": [
