@@ -66,7 +66,10 @@ export function calibration(corners, width, height) {
 }
 
 export function chordCoordinates(points) {
-  const start = points[0], end = points.at(-1);
+  // Use one physical orientation regardless of which endpoint was tapped first.
+  const first = points[0], last = points.at(-1);
+  const ordered = first.x > last.x || (first.x === last.x && first.y > last.y) ? [...points].reverse() : points;
+  const start = ordered[0], end = ordered.at(-1);
   const dx = end.x - start.x, dy = end.y - start.y;
   const length = Math.hypot(dx, dy);
   if (!(length >= 50 && length <= 700)) throw new Error('Kies een zichtbaar glijgedeelte van 50–700 mm. Controleer de schaal.');
@@ -74,7 +77,7 @@ export function chordCoordinates(points) {
   const normal = {x: -tangent.y, y: tangent.x};
   return {
     length,
-    points: points.map(p => ({x: (p.x - start.x) * tangent.x + (p.y - start.y) * tangent.y, y: (p.x - start.x) * normal.x + (p.y - start.y) * normal.y})),
+    points: ordered.map(p => ({x: (p.x - start.x) * tangent.x + (p.y - start.y) * tangent.y, y: (p.x - start.x) * normal.x + (p.y - start.y) * normal.y})),
     toWorld: (x, y) => ({x: start.x + tangent.x * x + normal.x * y, y: start.y + tangent.y * x + normal.y * y})
   };
 }

@@ -31,7 +31,7 @@ function noCurrent() {
   drawOverlay();
 }
 function invalidate(text) {
-  noCurrent(); state.latest = null; state.result = null;
+  noCurrent(); state.latest = null; state.result = null; state.comparison = null;
   if (text) status('Opnieuw meten', text, 'warning');
   drawChart(); controls();
 }
