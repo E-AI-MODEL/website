@@ -163,8 +163,11 @@ class ICTScanTests(unittest.TestCase):
                     if line.strip() and not line.lstrip().startswith('#')]
         header_uploads = [(index, command) for index, command in enumerate(commands)
                           if command[0] == 'put' and any('.htaccess' in word for word in command)]
-        self.assertEqual(len(header_uploads), 1, 'Only the ICT directory headers may be uploaded explicitly')
-        upload_index, upload = header_uploads[0]
+        self.assertCountEqual([command for _, command in header_uploads], [
+            ['put', 'candidate/site-build/tools/ict-scan/.htaccess', '-o', '/tools/ict-scan/.htaccess'],
+            ['put', 'candidate/site-build/schaats/.htaccess', '-o', '/schaats/.htaccess'],
+        ], 'Only the explicitly owned ICT and Schaatsradius directory headers may be uploaded')
+        upload_index, upload = next(item for item in header_uploads if item[1][-1] == '/tools/ict-scan/.htaccess')
         self.assertEqual(upload, ['put', 'candidate/site-build/tools/ict-scan/.htaccess', '-o', '/tools/ict-scan/.htaccess'])
         directory_index = commands.index(['mkdir', '-p', '/tools/ict-scan'])
         self.assertLess(directory_index, upload_index)
