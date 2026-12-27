@@ -11,6 +11,10 @@ import shutil
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+if __package__:
+    from .schaats_publication import publish_schaats
+else:
+    from schaats_publication import publish_schaats
 
 BASE_URL = "https://eaimodel.nl"
 EMAIL = "vis@emmauscollege.nl"
@@ -2945,6 +2949,9 @@ def build(sources: Path, out: Path) -> None:
     private_leif_sources = out / "leif" / "multitenant"
     if private_leif_sources.is_dir():
         shutil.rmtree(private_leif_sources)
+    # Keep the separately tested camera app intact, including its local-only CSP.
+    publish_schaats(repo_root, out)
+    urls.append('/schaats/')
     items = "".join(f"<url><loc>{BASE_URL}{path}</loc></url>" for path in urls)
     write(out, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>')
     add_cloudflare_beacon_to_public_routes(out, urls)
@@ -2960,6 +2967,7 @@ EAI_FIRST_PARTY_TRACKER = '<script defer src="/assets/site-analytics.js"></scrip
 # These are reviewed standalone HTML files whose publication tests require exact bytes.
 # They may get RUM later through an explicit, separately tested source change.
 CLOUDFLARE_EXACT_SOURCE_ROUTES = {
+    "/schaats/",
     # EAIgit analyses potentially private ZIPs locally; no site analytics.
     "/tools/eaigit/",
     "/tools/eaigit/hulp/",
