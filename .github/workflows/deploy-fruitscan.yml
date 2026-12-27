@@ -1,0 +1,126 @@
+name: Publish Fruitscan only
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Validated Fruitscan commit (40 hex characters, on main)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FRUITSCAN_SHA: ${{ inputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate source revision and check successful source CI
+        run: |
+          set -euo pipefail
+          [[ "$FRUITSCAN_SHA" =~ ^[0-9a-f]{40}$ ]]
+          curl --fail --silent --show-error --retry 2 "https://api.github.com/repos/E-AI-MODEL/Fruitscan/actions/workflows/validate.yml/runs?head_sha=$FRUITSCAN_SHA&status=success" | jq -e --arg sha "$FRUITSCAN_SHA" 'any(.workflow_runs[]; .head_sha == $sha and .conclusion == "success")'
+      - uses: actions/checkout@v4
+        with:
+          repository: E-AI-MODEL/Fruitscan
+          ref: ${{ inputs.source_commit }}
+          path: fruitscan-source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact current main tree
+        working-directory: fruitscan-source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FRUITSCAN_SHA"
+          git fetch origin main
+          selected_tree=$(git rev-parse 'HEAD^{tree}')
+          current_tree=$(git rev-parse 'FETCH_HEAD^{tree}')
+          test "$selected_tree" = "$current_tree"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: fruitscan-source/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Fruitscan, using only the verified source and model
+        working-directory: fruitscan-source
+        run: |
+          npm ci
+          npm run build
+      - name: Package immutable route and validate the manifest
+        run: |
+          python3 scripts/fruitscan_publication.py package fruitscan-source/dist publication "$FRUITSCAN_SHA"
+          python3 scripts/fruitscan_publication.py verify publication "$FRUITSCAN_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fruitscan-${{ inputs.source_commit }}
+          path: publication/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: prepare
+    concurrency:
+      group: theory7-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FRUITSCAN_SHA: ${{ inputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fruitscan-${{ inputs.source_commit }}
+          path: publication
+      - run: python3 scripts/fruitscan_publication.py verify publication "$FRUITSCAN_SHA"
+      - name: Check that the selected source remains current
+        run: |
+          set -euo pipefail
+          selected_tree=$(curl --fail --silent --show-error "https://api.github.com/repos/E-AI-MODEL/Fruitscan/git/commits/$FRUITSCAN_SHA" | jq -er .tree.sha)
+          current_tree=$(curl --fail --silent --show-error "https://api.github.com/repos/E-AI-MODEL/Fruitscan/commits/main" | jq -er .commit.tree.sha)
+          test "$selected_tree" = "$current_tree"
+      - name: Install FTPS client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp openssl
+      - name: Verify the certificate of the existing Theory7 hosting endpoint
+        shell: bash
+        env:
+          HOST: web0102.theory7.net
+        run: |
+          set -euo pipefail
+          expected="4D:F5:15:4C:F3:11:5E:5B:DD:91:BD:5F:BD:0F:0E:A7:35:71:5C:32"
+          actual="$(openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2)"
+          test "$actual" = "$expected"
+      - name: Upload only /fruitscan, entry point last
+        shell: bash
+        env:
+          HOST: web0102.theory7.net
+          FTP_USER: ${{ secrets.THEORY7_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.THEORY7_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$FRUITSCAN_SHA" =~ ^[0-9a-f]{40}$ ]]
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$HOST:21" <<EOF_FTP
+          set cmd:fail-exit yes
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set ssl:check-hostname true
+          set net:timeout 25
+          set net:max-retries 1
+          set xfer:use-temp-file yes
+          mirror -R --parallel=3 --verbose publication/releases/$FRUITSCAN_SHA/ /fruitscan/releases/$FRUITSCAN_SHA/
+          put publication/index.html -o /fruitscan/index.html
+          put publication/publication.json -o /fruitscan/publication.json
+          bye
+          EOF_FTP
+      - name: Verify both public hostnames and exact files
+        run: python3 scripts/fruitscan_publication.py live publication "$FRUITSCAN_SHA"
