@@ -71,6 +71,13 @@ jobs:
       - name: Test homepage and model rendering
         run: python -m unittest discover -s tests -p 'test_home_model.py' -v
 
+      - name: Controleer de vaste Schaatsradius-bron en publicatie
+        run: |
+          python -m unittest discover -s tests -p 'test_schaats_publish.py' -v
+          node --check schaats/src/app.mjs
+          node --check schaats/src/geometry.mjs
+          node --check schaats/src/vision.mjs
+
       - name: Check shared dashboard-card scope and homepage content
         if: ${{ !inputs.central_validation && steps.scope.outputs.home == 'true' }}
         run: python -m unittest discover -s tests -p 'test_dashboard_cards.py' -v
