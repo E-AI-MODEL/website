@@ -35,8 +35,17 @@ SEARCH_META = (
 
 
 def mirror_html_matches_release(data, expected_digest):
-    from verify_ui import html_matches_release
-    matched, beacon = html_matches_release(data, expected_digest)
+    def match(candidate):
+        if digest(candidate) == expected_digest:
+            return True, False
+        # Keep the lightweight artifact checker independent of the site's HTML
+        # parser unless an actual RUM-beacon candidate needs that validation.
+        if b'https://static.cloudflareinsights.com/beacon.min.js/v' not in candidate:
+            return False, False
+        from verify_ui import html_matches_release
+        return html_matches_release(candidate, expected_digest)
+
+    matched, beacon = match(data)
     if matched:
         return matched, beacon
     head_end = data.find(b'</head>')
@@ -46,7 +55,7 @@ def mirror_html_matches_release(data, expected_digest):
     remaining = data.replace(SEARCH_META, b'', 1)
     if re.search(rb'<meta\b[^>]*\bname\s*=\s*["\x27]agent:', remaining, re.I):
         return False, False
-    return html_matches_release(remaining, expected_digest)
+    return match(remaining)
 
 
 def digest(data):
