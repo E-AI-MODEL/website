@@ -46,6 +46,9 @@ class SchaatsPublication(unittest.TestCase):
         prepare = (ROOT / "scripts/prepare_ui.py").read_text()
         self.assertIn("'schaats'", prepare.split("ALIASES =")[0])
         self.assertIn('"/schaats/",', (ROOT / "scripts/build_site.py").read_text())
+        deploy = (ROOT / ".github/workflows/deploy-theory7.yml").read_text()
+        self.assertIn('put candidate/site-build/schaats/.htaccess -o /schaats/.htaccess', deploy)
+        self.assertIn('python scripts/verify_schaats_live.py --root candidate/site-build', deploy)
 
 
 if __name__ == "__main__":

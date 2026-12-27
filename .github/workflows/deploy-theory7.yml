@@ -116,6 +116,9 @@ jobs:
           # root .htaccess remains excluded from the site-wide mirror.
           mkdir -p /tools/ict-scan
           put candidate/site-build/tools/ict-scan/.htaccess -o /tools/ict-scan/.htaccess
+          # Schaatsradius uses native ES modules and limits camera access to itself.
+          mkdir -p /schaats
+          put candidate/site-build/schaats/.htaccess -o /schaats/.htaccess
           # TOPO and NGBSE are published independently and cannot be overwritten by a whole-site deploy.
           mirror -R --parallel=3 --verbose --exclude-glob topo/ --exclude-glob 'topo/**' --exclude-glob ngbse/ --exclude-glob 'ngbse/**' --exclude-glob assets/ --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .htaccess --exclude-glob cgi-bin/ --exclude-glob .well-known/ candidate/site-build/ /
           # The general mirror intentionally preserves unrelated server files.
@@ -225,6 +228,9 @@ jobs:
       - name: Verify live HTML and exact asset hashes
         if: steps.deployment.outputs.id != ''
         run: python scripts/verify_ui.py --root candidate/site-build --url https://eaimodel.nl --timeout 90
+      - name: Controleer Schaatsradius en alle browserbestanden op de echte server
+        if: steps.deployment.outputs.id != ''
+        run: python scripts/verify_schaats_live.py --root candidate/site-build --url https://eaimodel.nl
       - name: Verify live anatomy JavaScript and stylesheets
         if: steps.deployment.outputs.id != ''
         run: |
