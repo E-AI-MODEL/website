@@ -6,9 +6,24 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from verify_anatomiespiegel_live import HOSTS, LAB, MODULES, digest, expected_checks, verify_component
+from verify_anatomiespiegel_live import SEARCH_META, mirror_html_matches_release
 
 
 class AnatomiespiegelReceiptTests(unittest.TestCase):
+    def test_exact_search_metadata_only(self):
+        original = b'<!doctype html><html><head><title>Mirror</title></head><body>model</body></html>'
+        injected = original.replace(b'</head>', SEARCH_META + b'</head>')
+        self.assertEqual(mirror_html_matches_release(injected, digest(original)), (True, False))
+        for altered in (
+            injected.replace(b'name="agent:method" content="GET"', b'name="agent:method" content="POST"'),
+            injected.replace(b'model', b'changed'),
+            injected.replace(b'</head>', SEARCH_META + b'</head>'),
+            injected.replace(b'</head>', b'<script>alert(1)</script></head>'),
+            injected.replace(b'</head>', b'<meta name="agent:extra" content="anything"></head>'),
+            original.replace(b'</body>', SEARCH_META + b'</body>'),
+        ):
+            self.assertEqual(mirror_html_matches_release(altered, digest(original)), (False, False))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

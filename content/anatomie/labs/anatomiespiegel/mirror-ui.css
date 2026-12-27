@@ -15,11 +15,14 @@ a{color:var(--bone)}
 .lab-layout:not(.menu-ready) :is(.tool-rail,.start-screen){visibility:hidden}
 .stage{position:absolute;inset:0;overflow:hidden;overflow:clip;background:radial-gradient(120% 70% at 50% 32%,#2c4247 0,#16252a 46%,var(--ink) 82%)}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage video{object-fit:cover}
+.stage video{object-fit:cover;width:1px;height:1px;opacity:0;pointer-events:none}
+/* Draw the source into a canvas with the very same crop as the model. This
+   avoids Safari's native video surface keeping a smaller composited rectangle. */
+#camera{object-fit:fill}
 .stage canvas{pointer-events:none}
 /* X-ray style adds light, so it needs a darker picture to stay readable. */
-.stage.xray video{filter:brightness(.42) saturate(.55)}
-.mirrored :is(#video,#gl,#shade){transform:scaleX(-1)}
+.stage.xray #camera{filter:brightness(.42) saturate(.55)}
+.mirrored :is(#camera,#gl,#shade){transform:scaleX(-1)}
 [data-camera-mode=frozen] .stage canvas{object-fit:contain}
 #flip-camera{position:absolute;z-index:3;right:14px;top:max(14px,env(safe-area-inset-top));width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:opacity .18s,transform .1s}
 #flip-camera svg{width:24px;height:24px}
@@ -94,6 +97,9 @@ a{color:var(--bone)}
 .lab-pane{display:grid;gap:12px}
 .lab-pane p{margin:0;font-size:14px;line-height:1.4;color:#d3dbda}
 .lab-pane p:empty{display:none}
+#organ-controls{display:grid;gap:12px}
+#model-load{align-self:center;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass);font-size:13px;text-align:center}
+#model-load button{display:block;margin:6px auto 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .lab-pane h2{margin:0;font-size:18px;letter-spacing:-.01em}
 .lab-pane details{border-top:1px solid var(--line);padding-top:2px}
 .lab-pane summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;cursor:pointer;list-style:none}

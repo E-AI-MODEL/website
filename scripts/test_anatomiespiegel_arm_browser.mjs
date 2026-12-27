@@ -44,7 +44,7 @@ try{
  await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}.png`});
  for(const layer of ['muscles','vessels','nerves','skull']){await preset(layer);await until('layer '+layer,()=>document.querySelector('#stage').dataset.arms!=='');await page.screenshot({path:`test-results/anatomiespiegel-arm-${kind}-${layer}.png`});}
  // The trunk with its organs, on the same photograph and without choosing anything.
- await preset('organs');await until('torso',()=>document.querySelector('#stage').dataset.torso==='true');await page.screenshot({path:`test-results/anatomiespiegel-torso-${kind}.png`});note('torso photo '+JSON.stringify(await state()));await preset('skull');await until('arm after organs',()=>document.querySelector('#stage').dataset.arms!=='');
+ await preset('organs');await until('torso',()=>{const d=document.querySelector('#stage').dataset;return d.layers==='organs'&&d.torso==='true';});await page.screenshot({path:`test-results/anatomiespiegel-torso-${kind}.png`});note('torso photo '+JSON.stringify(await state()));await preset('skull');await until('arm after organs',()=>{const d=document.querySelector('#stage').dataset;return d.layers==='skull'&&d.arms!=='';});
  // The arm can be corrected by hand on a still picture.
  await page.locator('#tab-fit').click();await until('still picture',()=>document.querySelector('video').paused);await until('arm offered',()=>{const b=document.querySelector('#fit-target + .seg [data-value=arm]');return b&&!b.hidden;});
  if(await page.locator('#fit-target + .seg').isVisible())await page.locator('#fit-target + .seg [data-value=arm]').click();
@@ -60,7 +60,7 @@ try{
  // Pause keeps the drawn model and releases the camera.
  await until('pausable',()=>!document.querySelector('#freeze').disabled);await page.locator('#freeze').click();
  assert(await stopped());assert.notEqual((await state()).arms,'');assert((await page.locator('#lesson-body').textContent()).includes('Botten'));
- await page.locator('#tab-layers').click();await page.locator('label.chip:has(#L_nerves)').click();await page.locator('label.chip:has(#L_skull)').click();await until('paused layers',()=>document.querySelector('#stage').dataset.hands===''&&document.querySelector('#stage').dataset.arms!=='');
+ await page.locator('#tab-layers').click();await page.locator('label.chip:has(#L_nerves)').click();await page.locator('label.chip:has(#L_skull)').click();await until('paused layers',()=>{const d=document.querySelector('#stage').dataset;return d.layers==='nerves'&&d.hands===''&&d.arms!==''&&document.querySelector('#model-load').hidden;});
  await page.setViewportSize({width:568,height:320});await page.waitForTimeout(300);assert.notEqual((await state()).arms,'');
  await page.setViewportSize({width:600,height:600});await page.locator('#stage-stop').click();assert(await page.locator('#start').isVisible());
 

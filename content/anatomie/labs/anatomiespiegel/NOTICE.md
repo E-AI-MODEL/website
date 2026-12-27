@@ -43,3 +43,13 @@ Bij Uitlijnen staat het camerabeeld stil en meet het bestaande Pose-model eenmal
 Hoofd, handen en beide armen draaien in één camerabeeld met dezelfde lagen. Als hand en arm bij elkaar horen, gebruiken ze samen het polspunt van de Hand Landmarker, omdat dat nauwkeuriger is dan het polspunt van de Pose Landmarker. De eerdere aparte armpagina en haar eigen kopie van de handbotten zijn vervallen; oude links openen dezelfde app. Pauze bewaart alleen de plaatsing van het algemene model, geen beeld en geen herkenningspunten.
 
 De romp, organen en benen komen uit dezelfde vastgelegde atlasbestanden als de 3D-atlas (BodyParts3D en Z-Anatomy). De build kopieert de gekozen onderdelen ongewijzigd en legt per bestand een controlegetal vast in `arm/body-manifest.json`. Voortplantingsorganen zijn weggelaten. De romp volgt je schouders en, als die te zien zijn, je heupen. Zonder zichtbare heupen is de stand van de buik een aanname. Organen worden geplaatst op basis van het skelet en niet waargenomen.
+
+## Bediening en weergave (27 december 2026)
+
+Het camerabeeld wordt in een tijdelijk canvas getekend met dezelfde centrale uitsnede als de herkenningspunten en het model. Stop en Pauze wissen dat canvas. Links/rechts en boven/onder verdelen de hele anatomie over het scherm, inclusief namen. Dit is een vergelijking met het camerabeeld, geen anatomisch snijvlak.
+
+De orgaanweergave start met het hart. Longen, spijsvertering en nieren/blaas kunnen afzonderlijk worden gekozen. In het overzicht Alle kunnen de longen worden afgezwakt of verborgen. De algemene cameraschuif werkt op het hele camerabeeld.
+
+Handdetecties worden aanvullend gecontroleerd op geldige punten, redelijke verhoudingen en meerdere opeenvolgende waarnemingen. Een betrouwbare armwaarneming wordt gebruikt om een hand elders in het beeld af te wijzen. Losse handen in close-up blijven mogelijk. Beide armen krijgen samen een eenduidige handtoewijzing; een onduidelijke koppeling wordt weggelaten. Deze controles verminderen mogelijke foutdetecties, maar bewijzen niet dat een herkend lichaamsdeel altijd een hand is.
+
+De verschillende tekenrondes gebruiken een gedeelde relatieve diepte. De oorsprong is het midden tussen de schouders; hand- en hoofdplaatsing worden daarop aangesloten waar betrouwbare modelpunten beschikbaar zijn. Dit herstelt de vaste tekenvolgorde, maar blijft een schatting uit een RGB-camera. Pauze wist ook de eerdere herkenningspunten uit het lichaamsfilter en houdt de modelmatrices vast.

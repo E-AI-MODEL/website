@@ -7,6 +7,8 @@ import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {DRACOLoader} from './vendor/loaders/DRACOLoader.js';
 import {registerArm,registerTorso,filterArmFrame,applyMatrix} from './arm-registration.mjs';
 import {elbowWeights} from './arm-deformation.mjs';
+import {organGroup,organAppearance} from './mirror-view.mjs';
+import {pairHands} from './hand-validation.mjs';
 // Atlas system -> shared layer, X-ray colour, solid colour, draw order.
 const LOOK={skeletal:['skull',0xbfe3ff,0xe9e2cf,0],visceral:['organs',0xffb48a,0xc98b74,1],lymphatic:['organs',0xc79bff,0x7d4a63,1],cardiovascular:['vessels',0xff5a68,0xc22f3a,2],nervous:['nerves',0xffe08a,0xe6bd4c,3],muscular:['muscles',0xff6b5e,0xb5453c,4]};
 const REGIONS={arms:['skeletal','muscular','cardiovascular','nervous'],torso:['skeletal','visceral','lymphatic','cardiovascular','nervous','muscular'],legs:['skeletal','muscular','cardiovascular','nervous']};
@@ -21,13 +23,14 @@ const LABELS={'Humerus':'Opperarmbeen','Radius':'Spaakbeen','Ulna':'Ellepijp','C
  'Left ventricle':'Hart','Superior lobe of left lung':'Long','Superior lobe of right lung':'Long','Liver':'Lever','Stomach':'Maag','Spleen':'Milt','Kidney':'Nier','Transverse colon':'Dikke darm','Jejunum':'Dunne darm','Urinary bladder':'Blaas',
  'Aortic arch':'Aorta','Superior vena cava':'Bovenste holle ader','Brachial artery':'Bovenarmslagader','Radial artery':'Spaakbeenslagader','Femoral artery':'Dijslagader','White matter of spinal cord':'Ruggenmerg','Median nerve':'Middelste armzenuw','Ulnar nerve':'Ellepijpzenuw','Sciatic nerve':'Heupzenuw'};
 export const POINTS={'arm-r':[12,14,16],'arm-l':[11,13,15],'leg-r':[24,26,28],'leg-l':[23,25,27]};
-const VERT=`uniform mat4 upper;uniform mat4 lower;attribute float armMix;varying vec3 vN;
-void main(){vec4 p=vec4(position,1.);vN=mix(mat3(upper)*normal,mat3(lower)*normal,armMix);gl_Position=projectionMatrix*viewMatrix*mix(upper*p,lower*p,armMix);}`;
+const VERT=`uniform mat4 upper;uniform mat4 lower;attribute float armMix;varying vec3 vN;varying float vDepth;
+void main(){vec4 p=vec4(position,1.);vec4 placed=mix(upper*p,lower*p,armMix);vDepth=placed.z;vN=mix(mat3(upper)*normal,mat3(lower)*normal,armMix);gl_Position=projectionMatrix*viewMatrix*placed;}`;
 // Same two looks as the head: lit and solid, or glowing edges.
-const FRAG=`uniform vec3 uColor,uSolid;uniform float uMode,uGain,uFeather;varying vec3 vN;
+const FRAG=`uniform vec3 uColor,uSolid;uniform float uMode,uGain,uFeather,uOpacity;varying vec3 vN;varying float vDepth;
 void main(){vec3 n=normalize(vN);if(n.z<0.)n=-n;float soft=uFeather>.001?smoothstep(0.,uFeather,n.z):1.;
-if(uMode>.5){float d=max(dot(n,normalize(vec3(.35,-.55,.76))),0.);gl_FragColor=vec4(uSolid*(.28+.78*d)*uGain+vec3(.25)*pow(1.-n.z,2.5),soft);}
-else gl_FragColor=vec4(uColor,clamp((.035+.95*pow(1.-n.z,2.1))*uGain,0.,1.)*soft);}`;
+gl_FragDepthEXT=clamp(.5-vDepth/40000.,.01,.99);
+if(uMode>.5){float d=max(dot(n,normalize(vec3(.35,-.55,.76))),0.);gl_FragColor=vec4(uSolid*(.28+.78*d)*uGain+vec3(.25)*pow(1.-n.z,2.5),soft*uOpacity);}
+else gl_FragColor=vec4(uColor,clamp((.035+.95*pow(1.-n.z,2.1))*uGain,0.,1.)*soft*uOpacity);}`;
 // Thin vessels and nerves catch little light; stacked muscles glow too much.
 const GAIN={skull:[1,.9],muscles:[1.15,.42],organs:[1.25,.55],vessels:[1.6,1],nerves:[1.5,1]};
 
@@ -35,11 +38,10 @@ const GAIN={skull:[1,.9],muscles:[1.15,.42],organs:[1.25,.55],vessels:[1.6,1],ne
 // hand clearly belongs to this wrist, both parts share exactly that point.
 export function shareWrist(marks,side,hands,vw,vh){
  const id=POINTS['arm-'+side][2],wrist=marks?.[id];if(!wrist)return {marks,hand:-1};
- const near=hands.map((points,i)=>{const at=p=>[p.x*vw,p.y*vh],[x,y]=at(points[0]),[mx,my]=at(points[9]),palm=Math.hypot(mx-x,my-y);return {i,palm,d:Math.hypot(x-wrist.x*vw,y-wrist.y*vh)};}).filter(h=>h.palm>8&&h.d<h.palm*.75).sort((a,b)=>a.d-b.d);
- if(!near.length)return {marks,hand:-1};
- const out=[...marks],p=hands[near[0].i][0];
+ const hand=pairHands(marks,hands,vw,vh)[side];if(hand<0)return {marks,hand:-1};
+ const out=[...marks],p=hands[hand][0];
  out[id]={...wrist,x:p.x,y:p.y,visibility:Math.max(wrist.visibility||0,.9)};
- return {marks:out,hand:near[0].i};
+ return {marks:out,hand};
 }
 // Scale and move a finished placement around its own elbow.
 export function adjusted(matrix,k,pivot,offset){
@@ -57,9 +59,9 @@ export async function createBody(base){
  for(const key of ['torso',...Object.keys(limbs)])parts[key]={upper:{value:new THREE.Matrix4()},lower:{value:new THREE.Matrix4()},result:null,previous:null,at:-1e9,unit:0};
  const draco=new DRACOLoader().setDecoderPath('/tools/anatomie/draco/');draco.setWorkerLimit(2);
  const loader=new GLTFLoader().setDRACOLoader(draco),materials=new Map();
- function material(key,upper,lower,solid,xray){
-  const id=[key,solid,xray].join();
-  if(!materials.has(id))materials.set(id,new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,side:THREE.DoubleSide,transparent:true,uniforms:{upper,lower,uColor:{value:new THREE.Color(xray)},uSolid:{value:new THREE.Color(solid)},uMode:{value:1},uGain:{value:1},uFeather:{value:0}}}));
+ function material(key,upper,lower,solid,xray,organ){
+  const id=[key,solid,xray,organ].join();
+  if(!materials.has(id))materials.set(id,new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,extensions:{fragDepth:true},side:THREE.DoubleSide,transparent:true,uniforms:{upper,lower,uColor:{value:new THREE.Color(xray)},uSolid:{value:new THREE.Color(solid)},uMode:{value:1},uGain:{value:1},uFeather:{value:0},uOpacity:{value:1}}}));
   return materials.get(id);
  }
  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
@@ -83,21 +85,25 @@ export async function createBody(base){
     mix=sys==='skeletal'?()=>/^(Humerus|Femur|Patella)$/.test(name)?0:1:blend;
    }
    weigh(geom,mix);geom.computeBoundingSphere();
-   const tint=TINT.find(([test])=>test.test(name)&&!(test.source.includes('vein|vena')&&/pulmonary vein/.test(name))),mesh=new THREE.Mesh(geom,material(id,upper,lower,tint?.[1]??solid,tint?.[2]??xray));
+   const organ=layer==='organs'||HEART.test(name)?organGroup(name):'',tint=TINT.find(([test])=>test.test(name)&&!(test.source.includes('vein|vena')&&/pulmonary vein/.test(name))),mesh=new THREE.Mesh(geom,material(id,upper,lower,tint?.[1]??solid,tint?.[2]??xray,organ));
    mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=order;(region==='torso'?trunk:scene).add(mesh);
-   meshes.push({mesh,key,layer,also:HEART.test(name)?'organs':'',side,name,bridge:bridge?bridge[1]+'-'+side:''});
+   meshes.push({mesh,key,layer,also:HEART.test(name)?'organs':'',side,name,organ,order,bridge:bridge?bridge[1]+'-'+side:''});
   });
  }
  const wants=(S,region)=>REGIONS[region].filter(sys=>S[LOOK[sys][0]]||S.organs&&region==='torso'&&sys==='cardiovascular');
  function need(S){
   for(const region of Object.keys(REGIONS)){
    const inView=region==='torso'?parts.torso.result:Object.keys(limbs).some(k=>k.startsWith(region.slice(0,3))&&parts[k].result);
-   if(inView)for(const sys of wants(S,region))loads[region+sys]??=load(region,sys).catch(()=>{setTimeout(()=>{delete loads[region+sys];},8000);});
+   if(inView)for(const sys of wants(S,region)){
+    const key=region+sys;if(loads[key])continue;
+    const state=loads[key]={region,sys,state:'loading'};
+    load(region,sys).then(()=>{state.state='ready';}).catch(()=>{state.state='error';});
+   }
   }
  }
  const place=(key,m)=>applyMatrix(m.elements,limbs[key].elbow.xyz);
  const joints=key=>{const r=limbs[key],p=parts[key];return [applyMatrix(p.upper.value.elements,r.shoulder.xyz),place(key,p.lower.value),applyMatrix(p.lower.value.elements,r.wrist.xyz)];};
- let shown=[];
+ let shown=[],headDepth=null;
  const chest=[0,1.25,0];
  return {
   camera,scene,trunk,
@@ -119,6 +125,12 @@ export async function createBody(base){
      const frame={side,landmarks:marks,worldLandmarks:world,previous:p.previous,time:now,width:vw,height:vh},calm=filterArmFrame(frame),better=fit(calm.landmarks,calm.worldLandmarks);
      if(better.valid){result=better;p.previous=calm;}else p.previous=filterArmFrame({...frame,previous:null});
      p.result={upper:[...result.segments.upper.matrix],lower:[...result.segments.forearm.matrix]};p.unit=result.segments.forearm.scale/100;p.at=now;
+     // Every segment shares the shoulder-midpoint depth origin of the torso.
+     const a=worldLandmarks?.[11],b=worldLandmarks?.[12],joint=world?.[slots[0]];
+     if([a?.z,b?.z,joint?.z].every(Number.isFinite)){
+      const z=-(joint.z-(a.z+b.z)/2)*result.segments.upper.scale;
+      p.result.upper[14]+=z;p.result.lower[14]+=z;
+     }
     }else if(now-p.at>220){p.result=null;p.previous=null;}
    }
    const p=parts.torso,t=landmarks?registerTorso({landmarks,worldLandmarks,reference:rest,...size}):{valid:false};
@@ -127,8 +139,15 @@ export async function createBody(base){
     const old=p.result?.upper,move=old?Math.hypot(...[0,1,2].map(i=>applyMatrix(old,chest)[i]-applyMatrix(t.matrix,chest)[i]))/t.scale:1,gain=Math.min(1,.22+move*14);
     const m=old&&now-p.at<400?old.map((v,i)=>v+(t.matrix[i]-v)*gain):t.matrix;p.result={upper:m,lower:m,hips:t.hips};p.unit=t.scale/100;p.at=now;
    }else if(now-p.at>350)p.result=null;
+   const nose=worldLandmarks?.[0],left=worldLandmarks?.[11],right=worldLandmarks?.[12];
+   headDepth=p.result&&[nose?.z,left?.z,right?.z].every(Number.isFinite)?-(nose.z-(left.z+right.z)/2)*p.unit*100:null;
   },
-  clear(){for(const p of Object.values(parts)){p.result=null;p.previous=null;p.at=-1e9;}},
+  clear(){for(const p of Object.values(parts)){p.result=null;p.previous=null;p.at=-1e9;}headDepth=null;},
+  clearHistory(){for(const p of Object.values(parts))p.previous=null;},
+  wristDepth(side){const key='arm-'+side;return parts[key]?.result?joints(key)[2][2]:null;},
+  headDepth:()=>headDepth,
+  loadStatus(S){const active=Object.values(loads).filter(o=>wants(S,o.region).includes(o.sys));return {loading:active.some(o=>o.state==='loading'),failed:active.filter(o=>o.state==='error').map(o=>({region:o.region,system:o.sys}))};},
+  retryLoads(){for(const [key,state] of Object.entries(loads))if(state.state==='error')delete loads[key];},
   /** Apply the shared settings; returns the parts that are really drawn. */
   update(S,w,h){
    need(S);const seen=new Set();
@@ -141,10 +160,14 @@ export async function createBody(base){
    for(const key of Object.keys(limbs))if(!parts[key].result&&parts.torso.result)parts[key].upper.value.copy(parts.torso.upper.value);
    const solid=S.style==='solid';
    for(const m of meshes){
-    m.mesh.visible=!!parts[m.key].result&&!!(S[m.layer]||m.also&&S[m.also]);if(m.mesh.visible)seen.add(m.key);
+    const organ=m.organ?organAppearance(S,m.organ):{visible:true,opacity:1},asOrgan=S.organs&&!!m.organ;
+    m.mesh.visible=!!parts[m.key].result&&!!(S[m.layer]||m.also&&S[m.also])&&(!asOrgan||organ.visible||m.layer==='vessels'&&S.vessels);
+    const alpha=asOrgan?organ.opacity:1;if(alpha<=0)m.mesh.visible=false;
+    if(m.mesh.visible)seen.add(m.key);
     const mat=m.mesh.material,u=mat.uniforms,g=GAIN[m.also&&S.organs?'organs':m.layer];
-    u.uMode.value=solid?1:0;u.uGain.value=(solid?Math.min(1.25,.6+.4*S.bright):S.bright)*g[solid?0:1];u.uFeather.value=S.feather*.5;
-    if(mat.depthTest!==solid||mat.blending!==(solid?THREE.NormalBlending:THREE.AdditiveBlending)){mat.depthTest=mat.depthWrite=solid;mat.blending=solid?THREE.NormalBlending:THREE.AdditiveBlending;mat.needsUpdate=true;}
+    u.uMode.value=solid?1:0;u.uGain.value=(solid?Math.min(1.25,.6+.4*S.bright):S.bright)*g[solid?0:1];u.uFeather.value=S.feather*.5;u.uOpacity.value=alpha;
+    m.mesh.renderOrder=alpha<1?20:m.order;
+    if(mat.depthTest!==solid||mat.depthWrite!==(solid&&alpha===1)||mat.blending!==(solid?THREE.NormalBlending:THREE.AdditiveBlending)){mat.depthTest=solid;mat.depthWrite=solid&&alpha===1;mat.blending=solid?THREE.NormalBlending:THREE.AdditiveBlending;mat.needsUpdate=true;}
    }
    camera.right=w;camera.bottom=h;camera.updateProjectionMatrix();shown=[...seen];return shown;
   },

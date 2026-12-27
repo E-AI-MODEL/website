@@ -72,7 +72,8 @@ console.log('PASS chin, hinge, crown, ear width and eye lock recover known shape
 
 const {readFileSync}=await import('node:fs');
 const source=readFileSync(new URL('../../content/anatomie/labs/anatomiespiegel/body.mjs',import.meta.url),'utf8');
-const pure=[/export const POINTS=.*;/,/export function shareWrist[\s\S]*?\n}/,/export function adjusted[\s\S]*?\n}/].map(p=>source.match(p)[0]).join('\n');
+const handSource=readFileSync(new URL('../../content/anatomie/labs/anatomiespiegel/hand-validation.mjs',import.meta.url),'utf8');
+const pure=handSource+'\n'+[/export const POINTS=.*;/,/export function shareWrist[\s\S]*?\n}/,/export function adjusted[\s\S]*?\n}/].map(p=>source.match(p)[0]).join('\n');
 const {shareWrist,adjusted}=await import('data:text/javascript,'+encodeURIComponent(pure));
 const body=[];body[16]={x:.5,y:.5,visibility:.4};body[15]={x:.9,y:.5,visibility:.9};
 const handAt=(x,y)=>{const h=Array.from({length:21},()=>({x,y,z:0}));h[9]={x,y:y-.1,z:0};return h;};
