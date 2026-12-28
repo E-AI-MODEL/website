@@ -40,6 +40,10 @@ def get(url):
     with urllib.request.urlopen(req,timeout=40) as res:
         if res.status!=200:raise ValueError(res.status)
         return res.read()
+def page_title(html):
+    matches=re.findall(r'<title(?:\s[^>]*)?>([^<]*)</title>',html,re.IGNORECASE)
+    if len(matches)!=1 or not matches[0].strip():raise ValueError('missing or ambiguous page title')
+    return matches[0]
 def live(root,rev):
     m=verify(root,rev)
     for host in ('https://eaimodel.nl','https://www.eaimodel.nl'):
@@ -49,13 +53,13 @@ def live(root,rev):
             try:
                 current=json.loads(get(site+'publication.json?release='+rev));assert current==m
                 html=get(site+'?release='+rev).decode('utf-8');expected=(root/'index.html').read_text();
-                script=re.search(r'<script type="module"[^>]*src="([^"]+)"',expected);assert script and script.group(1) in html and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
+                script=re.search(r'<script type="module"[^>]*src="([^"]+)"',expected);assert script and script.group(1) in html and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
                 for name,r in m['files'].items():
                     if name=='index.html':continue
                     b=get(site+name+'?release='+rev)
                     if name.endswith('/index.html'):
                         # Source HTML may receive host metadata. Script URL and title must match, every asset is independently exact.
-                        if script.group(1) not in b.decode() or '<title>EAI Fruitscan</title>' not in b.decode():raise ValueError(name)
+                        if script.group(1) not in b.decode() or page_title(b.decode())!=page_title(expected):raise ValueError(name)
                     elif len(b)!=r['bytes'] or sha(b)!=r['sha256']:raise ValueError('mismatch '+name)
                 print(host,'verified',len(m['files']),'files and publication manifest');break
             except (OSError,ValueError,AssertionError) as e:
