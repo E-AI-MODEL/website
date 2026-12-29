@@ -39,4 +39,19 @@ class FruitscanPublicationTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'release asset'):pub.package(self.src,self.root/'bad-root',REV)
   path.write_text(original.replace('./assets/index-a.css','./assets/missing.css'))
   with self.assertRaisesRegex(ValueError,'release asset'):pub.package(self.src,self.root/'bad-css',REV)
+ def test_only_exact_live_cloudflare_beacon_is_ignored(self):
+  target=self.root/'publication';pub.package(self.src,target,REV);m=pub.verify(target,REV)
+  beacon='https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092'
+  def response(url):
+   relative=urlparse(url).path.removeprefix('/fruitscan/');file=target/(relative or 'index.html');b=file.read_bytes()
+   if file.name=='index.html':return b.replace(b'</head>',f'<link rel="modulepreload" href="{beacon}"><script type="module" src="{beacon}"></script></head>'.encode())
+   return b
+  with patch.object(pub,'get',side_effect=response):pub.live(target,REV)
+  source=(self.src/'index.html').read_text();listed={k:v for k,v in m['files'].items() if k.startswith('releases/'+REV+'/')};listed={k.removeprefix('releases/'+REV+'/'):v for k,v in listed.items()}
+  extra=f'<script type="module" src="{beacon}"></script>'
+  with self.assertRaises(ValueError):pub.entry_assets(source+extra,listed)
+  for invalid in (beacon.replace('static.cloudflareinsights.com','attacker.example'),beacon+'?x=1',beacon.replace('beacon.min.js','different.js')):
+   with self.assertRaises(ValueError):pub.entry_assets(source+f'<script type="module" src="{invalid}"></script>',listed,live=True)
+  with self.assertRaises(ValueError):pub.entry_assets(source.replace('./assets/index-a.js',beacon),listed,live=True)
+  with self.assertRaises(ValueError):pub.entry_assets(source+f'<link rel="stylesheet" href="{beacon}">',listed,live=True)
 if __name__=='__main__':unittest.main()
