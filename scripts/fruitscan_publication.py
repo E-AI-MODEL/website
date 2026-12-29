@@ -5,6 +5,9 @@ from html.parser import HTMLParser
 P=pathlib.Path
 HASH=re.compile(r'^[0-9a-f]{40}$')
 SAFE=re.compile(r'^[A-Za-z0-9._/-]+$')
+# Cloudflare can inject a versioned analytics beacon into the served document.
+# This exception is live-only and never satisfies a packaged-asset requirement.
+CF_BEACON=re.compile(r'https://static\.cloudflareinsights\.com/beacon\.min\.js/v[0-9a-f]{20,64}\Z')
 def sha(b):return hashlib.sha256(b).hexdigest()
 def entries(root):
     files={}
@@ -17,14 +20,23 @@ def entries(root):
     return files
 def check_revision(rev):
     if not HASH.fullmatch(rev):raise ValueError('revision not a full SHA')
-def entry_assets(html, listed):
+def entry_assets(html, listed, *, live=False):
     class Parser(HTMLParser):
-        def __init__(self):super().__init__();self.assets=[]
+        def __init__(self):super().__init__();self.assets=[];self.host_beacons=0
         def handle_starttag(self,tag,attrs):
             a=dict(attrs)
-            if tag=='script' and a.get('type')=='module':self.assets.append(('module',a.get('src','')))
-            elif tag=='link' and any(x in (a.get('rel') or '').split() for x in ('stylesheet','modulepreload','icon')):self.assets.append(('link',a.get('href','')))
+            if tag=='script' and a.get('type')=='module':
+                url=a.get('src','')
+                if live and CF_BEACON.fullmatch(url):
+                    self.host_beacons+=1;return
+                self.assets.append(('module',url))
+            elif tag=='link' and any(x in (a.get('rel') or '').split() for x in ('stylesheet','modulepreload','icon')):
+                url=a.get('href','')
+                if live and (a.get('rel') or '').split()==['modulepreload'] and CF_BEACON.fullmatch(url):
+                    self.host_beacons+=1;return
+                self.assets.append(('link',url))
     parser=Parser();parser.feed(html)
+    if parser.host_beacons>2:raise ValueError('unexpected duplicate host beacon')
     if not any(k=='module' for k,v in parser.assets):raise ValueError('missing module entry')
     out=[]
     for kind,url in parser.assets:
@@ -74,13 +86,13 @@ def live(root,rev):
                 current=json.loads(get(site+'publication.json?release='+rev));assert current==m
                 html=get(site+'?release='+rev).decode('utf-8');expected=(root/'index.html').read_text();
                 prefix='releases/'+rev+'/';listed={k.removeprefix(prefix):v for k,v in m['files'].items() if k.startswith(prefix)}
-                assert entry_assets(html,listed)==entry_assets(expected,listed) and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
+                assert entry_assets(html,listed,live=True)==entry_assets(expected,listed) and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
                 for name,r in m['files'].items():
                     if name=='index.html':continue
                     b=get(site+name+'?release='+rev)
                     if name.endswith('/index.html'):
                         # Source HTML may receive host metadata. Script URL and title must match, every asset is independently exact.
-                        if entry_assets(b.decode(),listed)!=entry_assets(expected,listed) or page_title(b.decode())!=page_title(expected):raise ValueError(name)
+                        if entry_assets(b.decode(),listed,live=True)!=entry_assets(expected,listed) or page_title(b.decode())!=page_title(expected):raise ValueError(name)
                     elif len(b)!=r['bytes'] or sha(b)!=r['sha256']:raise ValueError('mismatch '+name)
                 print(host,'verified',len(m['files']),'files and publication manifest');break
             except (OSError,ValueError,AssertionError) as e:
