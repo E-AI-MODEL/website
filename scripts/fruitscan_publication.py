@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic, route-only Fruitscan release. No credentials or remote writes."""
 import hashlib,json,pathlib,re,shutil,sys,time,urllib.request
+from html.parser import HTMLParser
 P=pathlib.Path
 HASH=re.compile(r'^[0-9a-f]{40}$')
 SAFE=re.compile(r'^[A-Za-z0-9._/-]+$')
@@ -16,6 +17,21 @@ def entries(root):
     return files
 def check_revision(rev):
     if not HASH.fullmatch(rev):raise ValueError('revision not a full SHA')
+def entry_assets(html, listed):
+    class Parser(HTMLParser):
+        def __init__(self):super().__init__();self.assets=[]
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag=='script' and a.get('type')=='module':self.assets.append(('module',a.get('src','')))
+            elif tag=='link' and any(x in (a.get('rel') or '').split() for x in ('stylesheet','modulepreload','icon')):self.assets.append(('link',a.get('href','')))
+    parser=Parser();parser.feed(html)
+    if not any(k=='module' for k,v in parser.assets):raise ValueError('missing module entry')
+    out=[]
+    for kind,url in parser.assets:
+        path=url.removeprefix('./')
+        if not path or path.startswith('/') or not SAFE.fullmatch(path) or '..' in P(path).parts or chr(92) in path or path not in listed:raise ValueError('release asset must be relative and packaged: '+url)
+        out.append((kind,path))
+    return out
 def package(src,root,rev):
     check_revision(rev)
     if root.exists():raise ValueError('publication must not already exist')
@@ -23,8 +39,9 @@ def package(src,root,rev):
     for need in ('index.html','model/model.json','fixtures/banana_orange.jpg'):
         if need not in listed:raise ValueError('missing '+need)
     if len([k for k in listed if k.startswith('model/group')])!=5:raise ValueError('model incomplete')
+    template=(src/'index.html').read_text();assert template.count('<head>')==1
+    entry_assets(template,listed)
     dest=root/'releases'/rev;shutil.copytree(src,dest)
-    template=(dest/'index.html').read_text();assert template.count('<head>')==1
     if '<base ' in template:raise ValueError('unexpected source base tag')
     index=template.replace('<head>',f'<head><base href="./releases/{rev}/"><meta name="fruitscan-source" content="{rev}">',1)
     (root/'index.html').write_text(index)
@@ -33,7 +50,10 @@ def package(src,root,rev):
     verify(root,rev)
 def verify(root,rev):
     check_revision(rev);m=json.loads((root/'publication.json').read_bytes());assert m['source']=='E-AI-MODEL/Fruitscan' and m['commit']==rev
-    files=entries(root);files.pop('publication.json');assert files==m['files'];assert all(k=='index.html' or k.startswith('releases/'+rev+'/') for k in files);assert '<base href="./releases/'+rev+'/">' in (root/'index.html').read_text();print('Verified',len(files),'release files for',rev)
+    files=entries(root);files.pop('publication.json');assert files==m['files'];assert all(k=='index.html' or k.startswith('releases/'+rev+'/') for k in files);assert '<base href="./releases/'+rev+'/">' in (root/'index.html').read_text()
+    prefix='releases/'+rev+'/';listed={k.removeprefix(prefix):v for k,v in files.items() if k.startswith(prefix)}
+    assert entry_assets((root/'index.html').read_text(),listed)==entry_assets((root/prefix/'index.html').read_text(),listed)
+    print('Verified',len(files),'release files for',rev)
     return m
 def get(url):
     req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'EAI-Fruitscan-Publication-Check'})
@@ -53,13 +73,14 @@ def live(root,rev):
             try:
                 current=json.loads(get(site+'publication.json?release='+rev));assert current==m
                 html=get(site+'?release='+rev).decode('utf-8');expected=(root/'index.html').read_text();
-                script=re.search(r'<script type="module"[^>]*src="([^"]+)"',expected);assert script and script.group(1) in html and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
+                prefix='releases/'+rev+'/';listed={k.removeprefix(prefix):v for k,v in m['files'].items() if k.startswith(prefix)}
+                assert entry_assets(html,listed)==entry_assets(expected,listed) and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
                 for name,r in m['files'].items():
                     if name=='index.html':continue
                     b=get(site+name+'?release='+rev)
                     if name.endswith('/index.html'):
                         # Source HTML may receive host metadata. Script URL and title must match, every asset is independently exact.
-                        if script.group(1) not in b.decode() or page_title(b.decode())!=page_title(expected):raise ValueError(name)
+                        if entry_assets(b.decode(),listed)!=entry_assets(expected,listed) or page_title(b.decode())!=page_title(expected):raise ValueError(name)
                     elif len(b)!=r['bytes'] or sha(b)!=r['sha256']:raise ValueError('mismatch '+name)
                 print(host,'verified',len(m['files']),'files and publication manifest');break
             except (OSError,ValueError,AssertionError) as e:
