@@ -1,11 +1,13 @@
 import json, pathlib, sys, tempfile, unittest
+from unittest.mock import patch
+from urllib.parse import urlparse
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 import fruitscan_publication as pub
 REV='a'*40
 class FruitscanPublicationTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(); self.root=pathlib.Path(self.tmp.name); self.src=self.root/'dist'; self.src.mkdir()
-  (self.src/'index.html').write_text('<html><head><title>EAI Fruitscan</title></head><body></body></html>')
+  (self.src/'index.html').write_text('<html><head><title>EAI Fruitscan</title><script type="module" src="./assets/index-a.js"></script><link rel="stylesheet" href="./assets/index-a.css"></head><body></body></html>'); (self.src/'assets').mkdir(); (self.src/'assets/index-a.js').write_bytes(b'test-js'); (self.src/'assets/index-a.css').write_bytes(b'test-css')
   (self.src/'model').mkdir(); (self.src/'model/model.json').write_text('{}'); (self.src/'fixtures').mkdir(); (self.src/'fixtures/banana_orange.jpg').write_bytes(b'test')
   for i in range(5): (self.src/f'model/group{i}').write_bytes(bytes([i]))
  def tearDown(self): self.tmp.cleanup()
@@ -18,4 +20,23 @@ class FruitscanPublicationTests(unittest.TestCase):
  def test_symlink_rejected(self):
   (self.src/'escape').symlink_to(self.root/'not-a-source')
   with self.assertRaises(ValueError):pub.package(self.src,self.root/'publication',REV)
+ def test_live_uses_validated_artifact_title_and_rejects_mismatch(self):
+  path=self.src/'index.html';path.write_text('<html><head><title>EAI Matter</title><script type="module" src="./assets/index-a.js"></script></head><body></body></html>')
+  target=self.root/'publication';pub.package(self.src,target,REV)
+  def response(url):
+   relative=urlparse(url).path.removeprefix('/fruitscan/');file=target/(relative or 'index.html');b=file.read_bytes()
+   if file.name=='index.html':return b.replace(b'</head>', b'<meta name="host-test" content="1"></head>')
+   return b
+  with patch.object(pub,'get',side_effect=response):pub.live(target,REV)
+  def wrong_title(url):
+   b=response(url)
+   if urlparse(url).path.endswith('/index.html'):return b.replace(b'<title>EAI Matter</title>',b'<title>Old title</title>')
+   return b
+  with patch.object(pub,'get',side_effect=wrong_title),patch.object(pub.time,'sleep'):
+   with self.assertRaises(ValueError):pub.live(target,REV)
+ def test_rejects_root_relative_module_and_missing_stylesheet(self):
+  path=self.src/'index.html'; original=path.read_text(); path.write_text(original.replace('./assets/index-a.js','/assets/index-a.js'))
+  with self.assertRaisesRegex(ValueError,'release asset'):pub.package(self.src,self.root/'bad-root',REV)
+  path.write_text(original.replace('./assets/index-a.css','./assets/missing.css'))
+  with self.assertRaisesRegex(ValueError,'release asset'):pub.package(self.src,self.root/'bad-css',REV)
 if __name__=='__main__':unittest.main()
