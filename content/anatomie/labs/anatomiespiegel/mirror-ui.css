@@ -183,3 +183,7 @@ a{color:var(--bone)}
 .product-meter{display:flex;height:3px;margin-top:3px;overflow:hidden;border-radius:3px}
 .product-meter i{display:block;height:100%}
 @media(max-width:340px){[data-camera-mode=live] #dock-bar #products-mode{font-size:8px}}
+/* One unobtrusive status indication on the existing product switch. */
+#products-mode{position:relative}
+#products-mode[data-state=loading]::after,#products-mode[data-state=failed]::after{content:"";position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:#ffe5a0}
+#products-mode[data-state=failed]::after{background:#ff917d}

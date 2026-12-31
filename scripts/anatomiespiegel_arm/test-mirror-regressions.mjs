@@ -50,7 +50,7 @@ const body=[];[[11,.7,.2],[13,.8,.4],[15,.9,.65]].forEach(([i,x,y])=>body[i]={x,
 assert(!handMatchesPose(good,body,640,480),'A reliable distant wrist rejects a hand proposed elsewhere');
 console.log('PASS invalid hand shapes, temporal confirmation, close-ups, pose consistency and unique/ambiguous wrist matching');
 
-const {productPoint,productObservations}=await import('../../content/anatomie/labs/anatomiespiegel/product-overlay.mjs');
+const {productPoint,productObservations,productHandRegions}=await import('../../content/anatomie/labs/anatomiespiegel/product-overlay.mjs');
 assert.deepEqual(productPoint([.25,.4],640,480,640,480,false),[160,192]);
 assert.deepEqual(productPoint([.25,.4],640,480,640,480,true),[480,192]);
 assert.equal(productPoint([0,.5],640,480,320,640,false),null);
@@ -59,3 +59,8 @@ assert.deepEqual(productObservations([{id:'1',name:'Appel',anchor:[2,0]}]),[]);
 
 assert.equal(productObservations([{id:'1',name:'Appel',anchor:[.25,.4]}])[0].proposed,true);
 assert.equal(productObservations([{id:'barcode',name:'Melk',anchor:[.25,.4]}])[0].proposed,false);
+
+const handRegions=productHandRegions([good,other]);assert.equal(handRegions.length,2);assert.ok(handRegions[0][0]<handRegions[1][0]);
+assert.deepEqual(productHandRegions([good.slice(0,7)]),[]);
+assert.deepEqual(productHandRegions([Array.from({length:21},()=>({x:.5,y:.5}))]),[]);
+console.log('PASS source-camera hand regions; no region from partial or degenerate input');
