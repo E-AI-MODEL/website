@@ -127,7 +127,38 @@ try {
       await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:50000});
       assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.kind==='video'&&t.readyState==='live')));
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
-      await page.locator('#stage-stop').click();
+      // Same live anatomy while the separate product engine reports camera-space positions.
+      await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><script>
+       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
+       parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
+       setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}]),100);
+      </script>`}));
+      const requests=await page.evaluate(()=>cameraRequests);
+      await page.locator('#products-mode').click();
+      await page.locator('#product-labels .product-caption').waitFor();
+      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
+      assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
+      assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
+      assert(await page.locator('.tool-rail').isVisible());
+      assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.lab-layout').getAttribute('data-camera-mode'),'live');
+      assert.equal(await page.locator('#stage').getAttribute('data-camera-painted'),'true');
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      const mark=await page.locator('.product-mark').evaluate(e=>({x:parseFloat(e.style.left),y:parseFloat(e.style.top),w:document.querySelector('#stage').clientWidth,vw:document.querySelector('#video').videoWidth,vh:document.querySelector('#video').videoHeight,h:document.querySelector('#stage').clientHeight,flip:document.querySelector('#stage').classList.contains('mirrored')}));
+      const scale=Math.max(mark.w/mark.vw,mark.h/mark.vh),raw=(mark.w-mark.vw*scale)/2+.25*mark.vw*scale;
+      assert(Math.abs(mark.x-(mark.flip?mark.w-raw:raw))<1);
+      await page.locator('#products-mode').click();await page.locator('#product-frame').waitFor({state:'detached'});
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')));
+      assert.equal(await page.locator('#product-labels .product-mark').count(),0);
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      await page.locator('#products-mode').click();await page.locator('#product-labels .product-caption').waitFor();
+      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
+      assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
+      await page.locator('#stage-stop').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.cameraMode==='idle');
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.every(t=>t.readyState==='ended')));
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      console.log('PASS concurrent anatomy and product overlay, selfie crop, one physical camera, toggle and stop release clone');
+
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
     if(width===1280){

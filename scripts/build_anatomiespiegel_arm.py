@@ -9,7 +9,7 @@ from anatomiespiegel_arm.extract_body import extract_body
 
 MIRROR_MODULES = (
     "mirror-ui.mjs", "head-registration.mjs", "body.mjs", "arm-registration.mjs", "arm-deformation.mjs",
-    "mirror-view.mjs", "hand-validation.mjs",
+    "mirror-view.mjs", "hand-validation.mjs", "product-overlay.mjs",
 )
 MIRROR_ASSETS = "/tools/anatomie/assets/"
 MIRROR_VENDOR = "/tools/anatomie/labs/anatomiespiegel/vendor/"
@@ -89,7 +89,7 @@ def build_arm(atlas: Path, cache: Path | None = None):
     for asset in json.loads((SOURCE/'arm-assets.lock.json').read_text())['assets']:
         path = lab/asset['path']; path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(locked_bytes(asset,cache))
-    for name in ('body.mjs','arm-registration.mjs','arm-deformation.mjs','mirror-view.mjs','hand-validation.mjs','arm-assets.lock.json'):
+    for name in ('body.mjs','arm-registration.mjs','arm-deformation.mjs','mirror-view.mjs','hand-validation.mjs','product-overlay.mjs','arm-assets.lock.json'):
         shutil.copyfile(SOURCE/name,lab/name)
     integrate_mirror(lab)
     for source,name in [(atlas/'NOTICE.txt','atlas-NOTICE.txt'),(atlas/'LICENSE.txt','atlas-LICENSE.txt'),(models/'License.txt','atlas-model-License.txt')]:

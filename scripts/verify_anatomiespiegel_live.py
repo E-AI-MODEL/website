@@ -20,7 +20,7 @@ STYLE = re.compile(
     r'<link\s+rel="stylesheet"\s+href="(/tools/anatomie/assets/anatomiespiegel-mirror-ui\.([0-9a-f]{16})\.css)">'
 )
 MODULES = ("mirror-ui.mjs", "body.mjs", "arm-registration.mjs",
-           "head-registration.mjs", "arm-deformation.mjs", "mirror-view.mjs", "hand-validation.mjs")
+           "head-registration.mjs", "arm-deformation.mjs", "mirror-view.mjs", "hand-validation.mjs", "product-overlay.mjs")
 MODULE_REF = re.compile(r"(/tools/anatomie/assets/anatomiespiegel-([a-z-]+)\.([0-9a-f]{16})\.mjs)")
 
 # The site's search service inserts this exact metadata block after publication.
