@@ -72,7 +72,8 @@ def groups(en: bool):
             ('Research', [('Research and evidence', '/en/research/'), ('Source register', '/bronnen/'),
                           ('Teaching tools research', '/en/research/teaching-tools/'),
                           ('LLMscan', '/en/llmscan/'), ('AI Model Monitor', '/en/model-monitor/'),
-                          ('Project SIL', '/en/project-sil/')]),
+                          ('Project SIL', '/en/project-sil/'),
+                          ('Beyond Explainability', '/tools/beyond-explainability/')]),
             ('Articles', [('Publications and media', '/en/publications/'),
                           ('The Act of Learning', '/publicaties/the-act-of-learning/'),
                           ('Research reviews', '/en/research/zhang-genai-language/')]),
@@ -83,14 +84,14 @@ def groups(en: bool):
                           ('Sport and movement', subjects + '#vak-sport-en-bewegen'),
                           ('How AI works', subjects + '#vak-ai'),
                           ('EAIgame (Dutch)', '/tools/eaigame/'), ('Topography (Dutch)', '/topo/'),
+                          ('Topography for secondary schools (Dutch)', '/topo/vo/'),
                           ('EAI 3Dscan: fruit and vegetables (Dutch)', '/fruitscan/')]),
             ('Create', [('Lessons and presentations', subjects + '#vak-lessen-en-presentaties'),
                         ('EAIstudio (Dutch)', '/tools/eaistudio/'), ('WiHTML lesson studio (Dutch)', '/tools/wihtml/'),
                         ('EAI Prompt Framework (Dutch)', '/tools/prompt-framework/'),
                         ('From process to prompt (Dutch)', '/tools/van-proces-naar-prompt/'),
                         ('EAIspeak (Dutch)', '/tools/eaispeak/'), ('EAIgit (Dutch)', '/tools/eaigit/'),
-                        ('EAIwork (Dutch)', '/tools/eaiwork/'), ('EAImesh (Dutch)', '/tools/eaimesh/'),
-                        ('Kader (Dutch)', '/tools/kader/')]),
+                        ('EAIwork (Dutch)', '/tools/eaiwork/'), ('EAImesh (Dutch)', '/tools/eaimesh/')]),
             ('About EAI', [('About EAI', '/en/about/'), ('Site insights', '/en/insights/')]),
         ]
     return [
@@ -102,7 +103,8 @@ def groups(en: bool):
         ('Onderzoek', [('Onderzoek en onderbouwing', '/nl/onderzoek/'), ('Bronnenregister', '/bronnen/'),
                         ('Onderzoek leermiddelen', '/nl/onderzoek/leermiddelen/'),
                         ('LLMscan', '/nl/llmscan/'), ('AI Model Monitor', '/nl/model-monitor/'),
-                        ('Project SIL', '/nl/project-sil/')]),
+                        ('Project SIL', '/nl/project-sil/'),
+                        ('Beyond Explainability', '/tools/beyond-explainability/')]),
         ('Artikelen', [('Artikelen en publicaties', '/nl/publicaties/'), ('Blog', '/nl/blog/'),
                        ('De vraag die we vergeten', '/publicaties/de-vraag-die-we-vergeten/'),
                        ('Wat dot-tie nou?', '/nl/blog/wat-dot-tie-nou/')]),
@@ -112,15 +114,14 @@ def groups(en: bool):
                        ('Oceanografie', subjects + '#vak-oceanografie'),
                        ('Sport en bewegen', subjects + '#vak-sport-en-bewegen'),
                        ('Hoe werkt AI?', subjects + '#vak-ai'),
-                       ('EAIgame', '/tools/eaigame/'), ('Topografie', '/topo/'),
+                       ('EAIgame', '/tools/eaigame/'), ('Topografie', '/topo/'), ('Topografie voor het VO', '/topo/vo/'),
                        ('EAI 3Dscan: groente en fruit', '/fruitscan/')]),
         ('Maken', [('Lessen en presentaties', subjects + '#vak-lessen-en-presentaties'),
                    ('EAIstudio', '/tools/eaistudio/'), ('WiHTML Docentstudio', '/tools/wihtml/'),
                    ('EAI Prompt Framework', '/tools/prompt-framework/'),
                    ('Van proces naar prompt', '/tools/van-proces-naar-prompt/'),
                    ('EAIspeak', '/tools/eaispeak/'), ('EAIgit', '/tools/eaigit/'),
-                   ('EAIwork', '/tools/eaiwork/'), ('EAImesh', '/tools/eaimesh/'),
-                   ('Kader', '/tools/kader/')]),
+                   ('EAIwork', '/tools/eaiwork/'), ('EAImesh', '/tools/eaimesh/')]),
         ('Over EAI', [('Over EAI', '/nl/over/'), ('Websitegebruik', '/nl/insights/')]),
     ]
 
@@ -374,7 +375,7 @@ def publish_kader(root: Path) -> None:
 
 
 def add_kader_link(soup: BeautifulSoup, en: bool) -> None:
-    """List Kader last among the other tools; it is a small extra, not a main route."""
+    """List Kader last among the other tools; it is part of this one page, not a menu item."""
     links = soup.select_one('aside.eai-explore-other > div')
     if links is None:
         raise ValueError('Andere hulpmiddelen ontbreekt op de hulpmiddelenpagina')

@@ -62,7 +62,7 @@ try {
       for (const deep of ['/tools/science-observatory/', '/tools/anatomie/']) {
         assert.equal(await page.locator('.eai-site-menu-panel a[href="'+deep+'"]').count(), 0, 'Subject applications live in the subject overview: '+deep);
       }
-      assert.equal(await page.locator('.eai-site-group').nth(5).locator('a[href="/tools/kader/"]').count(), 1, 'Create group offers Kader');
+      assert.equal(await page.locator('.eai-site-group').nth(5).locator('a[href="/tools/eaistudio/"]').count(), 1, 'Create group offers EAIstudio');
       assert((await page.locator('.eai-site-menu-panel a[href]').count()) <= 48, 'Keep menu short');
       if (width === 390 && path === '/') {
         assert(!(await page.locator('.eai-site-search').isVisible()), 'Search is not forced into the menu');

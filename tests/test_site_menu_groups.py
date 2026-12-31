@@ -23,8 +23,9 @@ class PublicMenuTests(unittest.TestCase):
                 self.assertEqual(list(discover.values())[0], overview)
                 self.assertNotIn('/tools/science-observatory/labs/natuurkunde/', discover.values())
                 create = dict(sections['Create' if en else 'Maken'])
-                # Kader is a small extra: last in its group, never a main route.
-                self.assertEqual(list(create.values())[-1], '/tools/kader/')
+                self.assertIn('/tools/eaistudio/', create.values())
+                # Kader belongs to the tools page only.
+                self.assertNotIn('/tools/kader/', [url for links in sections.values() for _, url in links])
                 # Every subject link opens a section that really exists in the overview.
                 page = BeautifulSoup((Path(__file__).resolve().parents[1] / overview.strip('/') / 'index.html')
                                      .read_text(encoding='utf-8'), 'html.parser')
@@ -32,7 +33,7 @@ class PublicMenuTests(unittest.TestCase):
                 self.assertEqual(sorted(anchors), sorted(tag['id'] for tag in page.select('[data-eai-detail]')))
                 addresses = [url for links in sections.values() for _, url in links]
                 self.assertEqual(len(addresses), len(set(addresses)))
-                self.assertLessEqual(max(map(len, sections.values())), 11)
+                self.assertLessEqual(max(map(len, sections.values())), 12)
                 header = BeautifulSoup(navigation(BeautifulSoup('<html><body></body></html>', 'html.parser'),
                                                    '/en/tools/' if en else '/nl/tools/', en), 'html.parser')
                 self.assertEqual(len(header.select('.eai-site-primary > a')), 6)
