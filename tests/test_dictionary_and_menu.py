@@ -33,14 +33,14 @@ class DictionaryAndMenuTests(unittest.TestCase):
     def test_alle_bestaande_routes_bewaard_en_nieuwe_woordenboekroutes_toegevoegd(self):
         nl = dict(groups(False))
         en = dict(groups(True))
-        self.assertEqual(len(nl), 6)
-        self.assertEqual(len(en), 6)
-        self.assertEqual(list(nl)[:5], ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Zelf aan de slag'])
-        self.assertEqual(list(en)[:5], ['The model', 'Education', 'Research', 'Articles', 'Explore & create'])
+        self.assertEqual(len(nl), 7)
+        self.assertEqual(len(en), 7)
+        self.assertEqual(list(nl)[:6], ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Ontdekken', 'Maken'])
+        self.assertEqual(list(en)[:6], ['The model', 'Education', 'Research', 'Articles', 'Discover', 'Create'])
         self.assertIn('/nl/begrippen/', dict(nl['Het model']).values())
         self.assertIn('/en/glossary/', dict(en['The model']).values())
         self.assertEqual(dict(nl['Artikelen'])['Artikelen en publicaties'], '/nl/publicaties/')
-        self.assertEqual(dict(nl['Zelf aan de slag'])['Kies een vakgebied of hulpmiddel'], '/nl/tools/')
+        self.assertEqual(dict(nl['Ontdekken'])['Zelf aan de slag: alle vakken'], '/nl/tools/')
         self.assertIn('/tools/science-observatory/', (ROOT / 'nl/tools/index.html').read_text(encoding='utf-8'))
 
     def test_begrippen_worden_als_directe_zoekresultaten_geindexeerd(self):

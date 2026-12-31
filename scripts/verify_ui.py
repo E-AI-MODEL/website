@@ -36,6 +36,9 @@ EAIGIT_REQUIRED_FILES = (
 )
 
 
+# Published by its own workflow (deploy-fruitscan.yml), so never part of this build.
+SEPARATELY_DEPLOYED = {'/fruitscan/'}
+
 def eaigit_asset_files(root: Path) -> set[str]:
     """Inventory the complete owned directories, not a list of entry modules."""
     files = set()
@@ -98,7 +101,7 @@ def check(root: Path):
         assert len(soup.select('header.eai-masthead')) == 1, rel
         assert not soup.select('header .eai-links'), rel
         assert len(soup.select('.eai-site-menu')) == 1, rel
-        assert len(soup.select('.eai-site-group')) == 6, rel
+        assert len(soup.select('.eai-site-group')) == 7, rel
         assert len(soup.select('.eai-site-language a')) == 2, rel
         assert len(soup.select('h1')) == 1, rel
         # Cloudflare rewrites unguarded mailto links, breaking exact HTML hashes.
@@ -107,7 +110,7 @@ def check(root: Path):
             opening, closing = email_link.previous_sibling, email_link.next_sibling
             assert isinstance(opening, Comment) and opening.strip() == 'email_off', f'{rel}: unguarded mailto link'
             assert isinstance(closing, Comment) and closing.strip() == '/email_off', f'{rel}: unguarded mailto link'
-        assert len(soup.select('.eai-site-primary a')) == 5, rel
+        assert len(soup.select('.eai-site-primary a')) == 6, rel
         ids = [tag['id'] for tag in soup.select('[id]')]
         assert len(ids) == len(set(ids)), f'Duplicate id: {rel}'
         for tag in soup.select('[href], [src]'):
@@ -115,6 +118,8 @@ def check(root: Path):
             if not url.startswith('/') or url.startswith('//'):
                 continue
             path = urlsplit(url).path.lstrip('/')
+            if '/' + path in SEPARATELY_DEPLOYED:
+                continue
             candidate = root / path
             if not path or path.endswith('/'):
                 candidate = candidate / 'index.html'

@@ -59,10 +59,11 @@ try {
       assert.equal(await page.locator('.eai-site-group').nth(3).locator('a[href="/nl/publicaties/"],a[href="/en/publications/"]').count(), 1);
       await page.locator('.eai-site-group').nth(4).locator(':scope > summary').click();
       assert.equal(await page.locator('.eai-site-group').nth(4).locator('a[href="/nl/tools/"], a[href="/en/tools/"]').count(), 1, 'One entry to the eight subject choices');
-      for (const deep of ['/tools/science-observatory/', '/tools/anatomie/', '/tools/eaistudio/', '/tools/wihtml/']) {
-        assert.equal(await page.locator('.eai-site-menu-panel a[href="'+deep+'"]').count(), 0, 'Application links live in the subject overview: '+deep);
+      for (const deep of ['/tools/science-observatory/', '/tools/anatomie/']) {
+        assert.equal(await page.locator('.eai-site-menu-panel a[href="'+deep+'"]').count(), 0, 'Subject applications live in the subject overview: '+deep);
       }
-      assert((await page.locator('.eai-site-menu-panel a[href]').count()) <= 28, 'Keep menu short');
+      assert.equal(await page.locator('.eai-site-group').nth(5).locator('a[href="/tools/kader/"]').count(), 1, 'Create group offers Kader');
+      assert((await page.locator('.eai-site-menu-panel a[href]').count()) <= 48, 'Keep menu short');
       if (width === 390 && path === '/') {
         assert(!(await page.locator('.eai-site-search').isVisible()), 'Search is not forced into the menu');
         await page.locator('.eai-site-search-trigger').click();
@@ -111,7 +112,7 @@ try {
     assert.equal(await homeRoutes.locator('a[href="'+target+'"]').count(), 0, 'Routes themselves are anchors, not nested links');
     assert.equal(await page.locator('.eai-landing-route[href="'+target+'"]').count(), 1, target);
   }
-  assert.equal(await page.locator('.eai-site-primary a').count(), 5, 'Five desktop links plus the complete menu');
+  assert.equal(await page.locator('.eai-site-primary a').count(), 6, 'Six desktop links plus the complete menu');
   assert.equal(await page.locator('#eai-blog .eai-reading-feature').count(), 1, 'Blog entry');
   assert.equal(await page.locator('.eh-case-output').count(), 0, 'Old homepage explorer is removed');
   const firstPageText = await page.locator('main').innerText();

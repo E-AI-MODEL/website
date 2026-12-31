@@ -9,18 +9,18 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from prepare_ui import LEGACY_HUB_REDIRECTS, groups, site_search_records
 
 class HubStructureTests(unittest.TestCase):
-    def test_primary_routes_are_five_and_each_has_one_owner(self):
+    def test_primary_routes_are_six_and_each_has_one_owner(self):
         dutch = groups(False)
         english = groups(True)
-        self.assertEqual([title for title, _ in dutch][:5],
-                         ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Zelf aan de slag'])
-        self.assertEqual([title for title, _ in english][:5],
-                         ['The model', 'Education', 'Research', 'Articles', 'Explore & create'])
-        self.assertEqual(len({links[0][1] for _, links in dutch[:5]}), 5)
-        self.assertEqual(len({links[0][1] for _, links in english[:5]}), 5)
-        self.assertEqual([links[0][1] for _, links in dutch[:5]],
+        self.assertEqual([title for title, _ in dutch][:6],
+                         ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Ontdekken', 'Maken'])
+        self.assertEqual([title for title, _ in english][:6],
+                         ['The model', 'Education', 'Research', 'Articles', 'Discover', 'Create'])
+        self.assertEqual(len({links[0][1] for _, links in dutch[:6]}), 6)
+        self.assertEqual(len({links[0][1] for _, links in english[:6]}), 6)
+        self.assertEqual([links[0][1] for _, links in dutch[:6]],
                          ['/nl/model/', '/nl/onderwijs/', '/nl/onderzoek/',
-                          '/nl/publicaties/', '/nl/tools/'])
+                          '/nl/publicaties/', '/nl/tools/', '/nl/tools/#vak-lessen-en-presentaties'])
 
     def test_english_and_dutch_home_expose_same_four_entry_tasks(self):
         for lang, choices in (

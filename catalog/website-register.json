@@ -1305,6 +1305,20 @@
       "search_scope": "algemeen"
     },
     {
+      "id": "page:/tools/anatomie/labs/anatomiespiegel/",
+      "url": "/tools/anatomie/labs/anatomiespiegel/",
+      "file": null,
+      "title": "Anatomiespiegel",
+      "kind": "gegenereerde_pagina",
+      "category": "Menselijk lichaam · Lichaam en hart",
+      "review": "bouwresultaat_controleren",
+      "parent": "page:/tools/anatomie/",
+      "family": "menselijk-lichaam",
+      "in_committed_sitemap": false,
+      "public_title_nl": "Anatomiespiegel",
+      "search_scope": "algemeen"
+    },
+    {
       "id": "page:/tools/beyond-explainability/",
       "url": "/tools/beyond-explainability/",
       "file": "tools/beyond-explainability/index.html",
@@ -1474,6 +1488,20 @@
       "family": "hulpmiddelen",
       "embedded_inventory": "40_componenten_3_startvoorbeelden_8_scenesjablonen",
       "in_committed_sitemap": true,
+      "search_scope": "algemeen"
+    },
+    {
+      "id": "page:/tools/kader/",
+      "url": "/tools/kader/",
+      "file": "tools/kader/index.html",
+      "title": "Kader · EAI",
+      "kind": "toepassing",
+      "category": "Hulpmiddelen · Lesmateriaal en prompts maken",
+      "review": "opgenomen_in_algemeen_hulpmiddelenoverzicht",
+      "parent": "page:/tools/",
+      "family": "hulpmiddelen",
+      "in_committed_sitemap": true,
+      "public_title_nl": "Kader · ontwerp vanaf een leeg vel",
       "search_scope": "algemeen"
     },
     {
@@ -1844,6 +1872,33 @@
       "family": "spelen-en-oefenen",
       "in_committed_sitemap": true,
       "search_scope": "algemeen"
+    },
+    {
+      "id": "page:/fruitscan/",
+      "url": "/fruitscan/",
+      "file": null,
+      "title": "EAI 3Dscan",
+      "kind": "gegenereerde_pagina",
+      "category": "Zelf aan de slag",
+      "review": "bouwresultaat_controleren",
+      "parent": null,
+      "family": "spelen-en-oefenen",
+      "in_committed_sitemap": false,
+      "public_title_nl": "EAI 3Dscan · groente en fruit in 3D",
+      "search_scope": "algemeen"
+    },
+    {
+      "id": "page:/ngbse/",
+      "url": "/ngbse/",
+      "file": null,
+      "title": "NGBSE · ontwikkelvoorvertoning",
+      "kind": "gegenereerde_pagina",
+      "category": null,
+      "review": "noindex_in_bron_gecontroleerd",
+      "parent": null,
+      "family": "te-beoordelen",
+      "in_committed_sitemap": false,
+      "search_scope": "niet_indexeren"
     },
     {
       "id": "page:/topo/instellingen/",

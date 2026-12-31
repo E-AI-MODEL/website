@@ -10,22 +10,35 @@ from prepare_ui import groups, navigation, experiment_sections, education_sectio
 
 
 class PublicMenuTests(unittest.TestCase):
-    def test_vijf_directe_hoofdroutes_en_compact_meer_menu(self):
+    def test_zes_directe_hoofdroutes_en_menu_naar_bezoekdoel(self):
         for en in (False, True):
             with self.subTest(taal='en' if en else 'nl'):
                 sections = dict(groups(en))
-                self.assertEqual(len(sections), 6)
-                self.assertEqual(list(sections)[:5],
-                    ['The model', 'Education', 'Research', 'Articles', 'Explore & create'] if en else
-                    ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Zelf aan de slag'])
-                main = dict(sections['Explore & create' if en else 'Zelf aan de slag'])
-                self.assertEqual(list(main.values()), ['/en/tools/' if en else '/nl/tools/'])
-                self.assertNotIn('/tools/science-observatory/labs/natuurkunde/', main.values())
+                self.assertEqual(len(sections), 7)
+                self.assertEqual(list(sections)[:6],
+                    ['The model', 'Education', 'Research', 'Articles', 'Discover', 'Create'] if en else
+                    ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Ontdekken', 'Maken'])
+                overview = '/en/tools/' if en else '/nl/tools/'
+                discover = dict(sections['Discover' if en else 'Ontdekken'])
+                self.assertEqual(list(discover.values())[0], overview)
+                self.assertNotIn('/tools/science-observatory/labs/natuurkunde/', discover.values())
+                create = dict(sections['Create' if en else 'Maken'])
+                self.assertIn('/tools/kader/', create.values())
+                # Every subject link opens a section that really exists in the overview.
+                page = BeautifulSoup((Path(__file__).resolve().parents[1] / overview.strip('/') / 'index.html')
+                                     .read_text(encoding='utf-8'), 'html.parser')
+                anchors = [url.split('#')[1] for links in sections.values() for _, url in links if '#' in url]
+                self.assertEqual(sorted(anchors), sorted(tag['id'] for tag in page.select('[data-eai-detail]')))
+                addresses = [url for links in sections.values() for _, url in links]
+                self.assertEqual(len(addresses), len(set(addresses)))
+                self.assertLessEqual(max(map(len, sections.values())), 11)
                 header = BeautifulSoup(navigation(BeautifulSoup('<html><body></body></html>', 'html.parser'),
                                                    '/en/tools/' if en else '/nl/tools/', en), 'html.parser')
-                self.assertEqual(len(header.select('.eai-site-primary > a')), 5)
-                self.assertEqual(len(header.select('.eai-site-menu .eai-site-group')), 6)
-                self.assertLessEqual(len(header.select('.eai-site-menu a')), 28)
+                self.assertEqual(len(header.select('.eai-site-primary > a')), 6)
+                self.assertEqual(len(header.select('.eai-site-menu .eai-site-group')), 7)
+                self.assertLessEqual(len(header.select('.eai-site-menu a')), 48)
+                self.assertEqual(len(header.select('.eai-site-group.is-current')), 1)
+                self.assertEqual(len(header.select('.eai-site-group a[aria-current]')), 1)
                 self.assertTrue(header.select_one('#eai-site-search-input[type=search]'))
 
     def test_proeven_hebben_allemaal_een_rechtstreekse_aanwezige_bestemming(self):
@@ -116,8 +129,8 @@ class PublicMenuTests(unittest.TestCase):
             with self.subTest(taal='en' if en else 'nl'):
                 soup = BeautifulSoup('<html><head></head><body></body></html>', 'html.parser')
                 header = BeautifulSoup(navigation(soup, path, en), 'html.parser')
-                self.assertEqual(len(header.select('.eai-site-primary > a')), 5)
-                self.assertEqual(len(header.select('.eai-site-menu .eai-site-group')), 6)
+                self.assertEqual(len(header.select('.eai-site-primary > a')), 6)
+                self.assertEqual(len(header.select('.eai-site-menu .eai-site-group')), 7)
                 self.assertTrue(header.select_one('#eai-site-search-input[type=search]'))
                 self.assertFalse(header.select('.eai-site-model-links'))
                 self.assertFalse(header.select('a[href*="/labs/natuurkunde/#"]'))
