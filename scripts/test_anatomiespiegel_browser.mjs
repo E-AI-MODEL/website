@@ -127,7 +127,36 @@ try {
       await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:50000});
       assert(await page.evaluate(()=>window.cameraTracks.some(t=>t.kind==='video'&&t.readyState==='live')));
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
-      await page.locator('#stage-stop').click();
+      // A stand-in for the separately versioned product engine exercises the
+      // host's real stream transfer and cleanup, without downloading product models.
+      await page.route('**/fruitscan/?mirror=1',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><button id="back">Anatomie</button><button id="stop">Stop</button><script>
+       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
+       parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
+       document.querySelector('#back').onclick=()=>bridge.back(window);
+       document.querySelector('#stop').onclick=()=>bridge.stop(window);
+      </script>`}));
+      const requests=await page.evaluate(()=>cameraRequests);
+      await page.locator('#products-mode').click();
+      const f=page.frameLocator('#product-frame');
+      await f.locator('#back').waitFor();
+      assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&cameraRequests>0));
+      assert(await page.locator('.tool-rail').isHidden());
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      await f.locator('#back').click();
+      await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.cameraMode==='live',null,{timeout:55000});
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')));
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      await page.locator('#products-mode').click();await f.locator('#stop').waitFor();
+      await f.locator('#stop').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.cameraMode==='idle');
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.every(t=>t.readyState==='ended')));
+      assert.equal(await page.evaluate(()=>cameraRequests),requests);
+      await page.locator('#products-start').click();await f.locator('#stop').waitFor();
+      assert.equal(await page.evaluate(()=>cameraRequests),requests+1);
+      assert.equal(await page.evaluate(()=>cameraConstraints.video.facingMode.ideal),'environment');
+      await f.locator('#stop').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.cameraMode==='idle');
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.every(t=>t.readyState==='ended')));
+      console.log('PASS product mode one physical camera, clone released on return, stop releases both');
+
       assert(await page.evaluate(()=>window.cameraTracks.every(t=>t.readyState==='ended')&&!document.querySelector('video').srcObject));
     }
     if(width===1280){
