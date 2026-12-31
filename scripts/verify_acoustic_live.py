@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import time
 from urllib.request import Request, urlopen
-from verify_ui import html_matches_release
+from verify_ui import first_difference, html_matches_release
 
 ROUTE = "tools/science-observatory/labs/akoestiek/"
 FILES = (
@@ -41,7 +41,7 @@ def verify(root, url):
             if name.endswith(".mjs"):
                 assert "javascript" in content_type or "ecmascript" in content_type, (name, content_type)
             matches = hashlib.sha256(body).hexdigest() == expected
-        assert matches, f"Live Acoustic Lab content mismatch: {name}"
+        assert matches, f"Live Acoustic Lab content mismatch: {name} ({first_difference(body, path.read_bytes())})"
         print(f"Acoustic Lab live verified: {name} ({len(body)} bytes)", flush=True)
 
 if __name__ == "__main__":
