@@ -145,6 +145,11 @@ def check(root: Path):
                 assert present, (rel, info['url'])
         assert not soup.find(href='/assets/site.css'), rel
         assert not soup.find(src='/assets/site-refresh.js'), rel
+    kader = Path(__file__).resolve().parent.parent / 'tools/kader/index.html'
+    assert (root / 'tools/kader/index.html').read_bytes() == kader.read_bytes(), 'Kader must be published unchanged'
+    for rel in ('nl/tools/index.html', 'en/tools/index.html'):
+        page = BeautifulSoup((root / rel).read_text(), 'html.parser')
+        assert len(page.select('main a[href="/tools/kader/"]')) == 1, f'{rel}: Kader link missing'
     handoff = root / 'houseoftalents/index.html'
     if handoff.exists():
         assert 'data-ui-version' not in handoff.read_text(), 'Handoff must be untouched'

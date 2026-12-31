@@ -45,6 +45,9 @@ STORY_PATHS = {
 DASH_CARD_PATHS = {'/nl/tools/', '/en/tools/', '/nl/onderwijs/', '/en/education/', '/nl/onderzoek/', '/en/research/', '/nl/toepassingen/', '/en/applications/', '/nl/publicaties/', '/en/publications/'}
 INDEX_PATHS = {'/nl/', '/en/', '/nl/model/', '/en/model/', '/nl/tools/', '/en/tools/', '/nl/onderwijs/', '/en/education/', '/nl/onderzoek/', '/en/research/', '/nl/toepassingen/', '/en/applications/', '/nl/over/', '/en/about/'}
 
+# Standalone editor: one file, published exactly as reviewed.
+KADER = 'tools/kader/index.html'
+
 def canonical(path: str) -> str:
     path = urlsplit(path).path.removesuffix('index.html')
     path = '/' + path.strip('/') + '/' if path.strip('/') else '/'
@@ -360,6 +363,28 @@ def populate_physics_topics(soup: BeautifulSoup, en: bool) -> None:
         holder.append(section)
 
 
+def publish_kader(root: Path) -> None:
+    """Copy the standalone editor byte for byte; its own link check runs in verify_ui."""
+    source = Path(__file__).resolve().parent.parent / KADER
+    target = root / KADER
+    if source.resolve() == target.resolve():
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source.read_bytes())
+
+
+def add_kader_link(soup: BeautifulSoup, en: bool) -> None:
+    """Offer Kader first among the lesson and presentation tools."""
+    links = soup.select_one('#vak-lessen-en-presentaties .eai-explore-links')
+    if links is None:
+        raise ValueError('Onderdeel Lessen en presentaties ontbreekt op de hulpmiddelenpagina')
+    if links.select_one('a[href="/tools/kader/"]'):
+        return
+    label = 'Kader · design from a blank page (Dutch)' if en else 'Kader · ontwerp vanaf een leeg vel'
+    links.insert(0, BeautifulSoup('<a href="/tools/kader/"><span>' + label +
+                                  '</span><span aria-hidden="true">↗</span></a>', 'html.parser').a)
+
+
 def site_search_records(root: Path) -> list:
     """Build a public, local search index from published paths and real module IDs."""
     records = {}
@@ -516,6 +541,7 @@ def footer(en: bool) -> str:
 
 def prepare(root: Path) -> dict:
     materialize_home_model(root)
+    publish_kader(root)
     assets = root / 'assets'
     manifest = {}
     for name in ASSETS:
@@ -543,7 +569,7 @@ def prepare(root: Path) -> dict:
             continue
         if relative.as_posix().startswith('tools/science-observatory/labs/akoestiek/'):
             continue  # standalone local-only Acoustic Lab; preserve exact bytes
-        if relative.as_posix() == 'tools/kader/index.html':
+        if relative.as_posix() == KADER:
             continue  # standalone editor with its own header; preserve exact bytes
         old_route = '/' + relative.as_posix().removesuffix('index.html')
         destination = LEGACY_HUB_REDIRECTS.get(old_route)
@@ -572,6 +598,7 @@ def prepare(root: Path) -> dict:
         soup = BeautifulSoup(original, 'html.parser')
         if canonical('/' + relative.as_posix()) in ('/nl/tools/', '/en/tools/'):
             populate_physics_topics(soup, soup.html.get('lang', '').startswith('en'))
+            add_kader_link(soup, soup.html.get('lang', '').startswith('en'))
         body = soup.body
         path = '/' + relative.as_posix()
         if not body or not review_archive(soup, canonical(path)):
