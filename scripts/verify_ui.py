@@ -206,8 +206,30 @@ _EDGE_RUM_SCRIPT = re.compile(
 )
 
 
+# Cloudflare's site search also adds this exact block to the head of a page. Only
+# the complete known block for one of our two hosts is removed, once, and only
+# from the head. Any other change still fails the comparison with the build.
+_SEARCH_META = (
+    b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">'
+    b'<meta name="agent:endpoint" content="https://{host}/.well-known/search?q={query}">'
+    b'<meta name="agent:method" content="GET">'
+    b'<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
+)
+
+
+def without_search_meta(data: bytes) -> bytes:
+    for host in (b'eaimodel.nl', b'www.eaimodel.nl'):
+        block = _SEARCH_META.replace(b'{host}', host)
+        if data.count(block) == 1 and data.find(block) < data.find(b'</head>'):
+            return data.replace(block, b'', 1)
+    return data
+
+
 def html_matches_release(data: bytes, digest: str) -> tuple[bool, bool]:
-    """(matches, was_edge_beacon_removed); all non-beacon bytes stay exact."""
+    """(matches, was_edge_beacon_removed); every other byte stays exact."""
+    if hashlib.sha256(data).hexdigest() == digest:
+        return True, False
+    data = without_search_meta(data)
     if hashlib.sha256(data).hexdigest() == digest:
         return True, False
     for match in _EDGE_RUM_SCRIPT.finditer(data):

@@ -85,13 +85,34 @@ function plot(rows,n){
  trend.setAttribute('viewBox','0 0 '+W+' '+H);trend.innerHTML=svg;
  xticks.textContent=new Date(ds[0]+'T00:00:00Z').toLocaleDateString(locale,{day:'numeric',month:'short',timeZone:'UTC'})+'   /   '+new Date(ds[ds.length-1]+'T00:00:00Z').toLocaleDateString(locale,{day:'numeric',month:'short',timeZone:'UTC'});
 }
+/* The service returns at most LIMIT rows per request, oldest day first. When an
+   answer is full, its last day may be cut off: keep the complete days and ask
+   again from that day on, so recent days are never silently missing. */
+var LIMIT=1000;
+async function readDays(n){
+ var result=await fetch(service+'?days='+n,{cache:'no-store'});
+ if(!result.ok)throw Error('No data');
+ var data=await result.json();
+ return Array.isArray(data.rows)?data.rows:[];
+}
+async function readAll(n){
+ var all=[],ask=n,ds=days(n);
+ for(var turn=0;turn<n;turn++){
+  var rows=await readDays(ask);
+  if(rows.length<LIMIT)return all.concat(rows);
+  var last=rows[rows.length-1].day,left=ds.length-ds.indexOf(last);
+  if(ds.indexOf(last)<0||left>=ask)throw Error('Incomplete data');
+  all=all.concat(rows.filter(function(r){return r.day!==last;}));
+  ask=left;
+ }
+ throw Error('Incomplete data');
+}
 async function update(n){
  current=n;document.querySelectorAll('[data-days]').forEach(function(b){var yes=Number(b.dataset.days)===n;b.setAttribute('aria-pressed',String(yes));});
  notice.textContent=I.loading;notice.dataset.status='loading';card('page','—');card('opens','—');card('read','—');card('mobile','—');
  try{
-  var result=await fetch(service+'?days='+n,{cache:'no-store'});
-  if(!result.ok)throw Error('No data');
-  var data=await result.json(),rows=Array.isArray(data.rows)?data.rows:[];
+  var rows=await readAll(n);
+  if(current!==n)return;
   var p=totals(rows,'pagina'),o=totals(rows,'tool'),r=totals(rows,'gelezen'),m=rows.filter(function(x){return x.event==='pagina'&&x.device==='mobiel';}).reduce(function(a,x){return a+Number(x.count||0);},0);
   card('page',format(p));card('opens',format(o));card('read',format(r));card('mobile',p?Math.round(100*m/p)+'%':'—');
   ranks(rows,'pagina','popular');ranks(rows,'tool','tools');plot(rows,n);

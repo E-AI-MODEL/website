@@ -14,9 +14,10 @@ from bs4 import BeautifulSoup
 from editorial_ui import apply_editorial
 from archive_review import review as review_archive
 from home_model import materialize as materialize_home_model
+import equal_cards
 from home_continuity import enhance as enhance_home_continuity, ROUTES as CONTINUITY_PATHS
 
-ASSETS = ('site.css', 'site-refresh.js', 'site-ui.css', 'site-responsive.css', 'site-redesign.css', 'site-editorial.css', 'site-archive.css', 'site-navigation.js', 'home-model.css', 'home-model.js', 'site-story-cards.css', 'site-story-cards.js', 'site-dashboard-cards.css', 'site-dashboard-cards.js', 'site-header.css')
+ASSETS = ('site.css', 'site-refresh.js', 'site-ui.css', 'site-responsive.css', 'site-redesign.css', 'site-editorial.css', 'site-archive.css', 'site-navigation.js', 'home-model.css', 'home-model.js', 'site-story-cards.css', 'site-story-cards.js', 'site-dashboard-cards.css', 'site-dashboard-cards.js', 'site-pages.css', 'site-header.css')
 SKIP = {'.git', '.github', 'content', 'scripts', 'tests', 'assets', 'handoff', 'houseoftalents', 'onderwijsin', 'leif', 'topo', 'site-build', 'schaats'}
 ALIASES = {'/': '/nl/', '/tools/': '/nl/tools/', '/publicaties/': '/nl/publicaties/', '/over/': '/nl/over/', '/onderwijs/': '/nl/onderwijs/', '/toepassingen/': '/nl/toepassingen/', '/kennis/': '/nl/onderzoek/', '/model-monitor/': '/nl/model-monitor/', '/llmscan/': '/nl/llmscan/'}
 # These are former index pages, not the many child routes underneath them.
@@ -128,7 +129,7 @@ MENU_NOTES = {
     '/nl/publicaties/': 'Analyses, essays en rapporten', '/en/publications/': 'Analyses, essays and reports',
     '/nl/blog/': 'Korte stukken uit de praktijk', '/en/research/zhang-genai-language/': 'What a study does and does not show',
     '/bronnen/': ('Waar we ons op baseren', 'What we build on (Dutch)'),
-    '/nl/llmscan/': 'Taalmodellen vergelijken', '/en/llmscan/': 'Compare language models',
+    '/nl/llmscan/': 'AI-toepassingen vergelijken', '/en/llmscan/': 'Compare AI applications',
     '/nl/model-monitor/': 'Wat verandert er bij AI?', '/en/model-monitor/': 'What is changing in AI?',
     '/nl/onderzoek/': 'Dossiers en onderbouwing', '/en/research/': 'Dossiers and evidence',
 }
@@ -162,17 +163,18 @@ def current_group(path: str, en: bool):
         if any('#' not in target and canonical(target) == here for _, target in links):
             return index
     raw = '/' + urlsplit(path).path.removesuffix('index.html').strip('/') + '/'
+    if raw.startswith('/tools/science-observatory/'):
+        return 2
     return FAMILY_GROUP.get(registered_pages().get(raw, {}).get('family'))
 
 
 def trail(soup: BeautifulSoup, path: str, en: bool) -> str:
-    """Show where a reading page sits. Hubs, tools and pages with their own trail stay as they are."""
+    """Show where a reading page sits. Overviews and applications stay as they are."""
     here = canonical(path)
     raw = '/' + urlsplit(path).path.removesuffix('index.html').strip('/') + '/'
     page = registered_pages().get(raw, {})
     group = current_group(path, en)
-    if (group is None or here in INDEX_PATHS or here in GROUP_HUB[en] or page.get('kind') == 'toepassing'
-            or soup.select_one('main [class*="breadcrumb"]')):
+    if (group is None or here in INDEX_PATHS or here in GROUP_HUB[en] or page.get('kind') == 'toepassing'):
         return ''
     menu = {canonical(target): label for _, links in groups(en) for label, target in links if '#' not in target}
     title = menu.get(here) or page.get('public_title_nl')
@@ -442,57 +444,6 @@ def publish_kader(root: Path) -> None:
     target.write_bytes(source.read_bytes())
 
 
-def complete_tools_page(soup: BeautifulSoup, en: bool) -> None:
-    """One complete list of tools and one of games: the targets of the menu overviews."""
-    if soup.select_one('#alle-hulpmiddelen'):
-        return
-    tools = soup.select_one('aside.eai-explore-other')
-    if tools is None:
-        raise ValueError('Lijst met hulpmiddelen ontbreekt op de hulpmiddelenpagina')
-    tools['id'] = 'alle-hulpmiddelen'
-    tools.h2.string = 'All tools' if en else 'Alle hulpmiddelen'
-    holder, dutch = tools.div, ' (Dutch)' if en else ''
-    present = {link['href'] for link in holder.select('a[href]')}
-    def link(url, label):
-        tag = soup.new_tag('a', href=url)
-        tag.string = label + dutch
-        return tag
-    first = [('/tools/eaistudio/', 'EAIstudio'), ('/tools/wihtml/', 'WiHTML'),
-             ('/tools/prompt-framework/', 'EAI Prompt Framework'),
-             ('/tools/van-proces-naar-prompt/', 'From process to prompt' if en else 'Van proces naar prompt')]
-    for position, (url, label) in enumerate(entry for entry in first if entry[0] not in present):
-        holder.insert(position, link(url, label))
-    for url, label in (('/tools/eaigit/', 'EAIgit'), ('/byowrapped/', 'BYO Wrapped'), ('/tools/kader/', 'Kader')):
-        if url not in present:
-            holder.append(link(url, label))
-    games = soup.new_tag('aside', attrs={'class': 'eai-explore-other', 'id': 'spellen'})
-    heading = soup.new_tag('h2')
-    heading.string = 'Games' if en else 'Spellen'
-    games.append(heading)
-    row = soup.new_tag('div')
-    for url, label in (('/tools/eaigame/', 'EAIgame'), ('/topo/', 'Topography' if en else 'Topografie'),
-                       ('/topo/vo/', 'Topography for secondary schools' if en else 'Topografie voor het VO'),
-                       ('/fruitscan/', 'EAI 3Dscan: fruit and vegetables' if en else 'EAI 3Dscan: groente en fruit')):
-        row.append(link(url, label))
-    games.append(row)
-    tools.insert_before(games)
-
-
-def complete_research_page(soup: BeautifulSoup, en: bool) -> None:
-    """Keep every research tool reachable from the research overview."""
-    if soup.select_one('.eai-hub-more'):
-        return
-    entries = [('/en/project-sil/' if en else '/nl/project-sil/', 'Project SIL'),
-               ('/tools/beyond-explainability/', 'Beyond Explainability'),
-               ('/en/llmscan/' if en else '/nl/llmscan/', 'LLMscan'),
-               ('/en/model-monitor/' if en else '/nl/model-monitor/', 'AI Model Monitor'),
-               ('/publicaties/the-act-of-learning/', 'The Act of Learning')]
-    links = ''.join(f'<a href="{url}">{label}</a>' for url, label in entries)
-    title = 'Research tools and projects' if en else 'Onderzoekshulpmiddelen en projecten'
-    soup.main.append(BeautifulSoup(f'<section class="eai-hub-more"><div><h2>{title}</h2><p>{links}</p></div></section>',
-                                   'html.parser').section)
-
-
 def site_search_records(root: Path) -> list:
     """Build a public, local search index from published paths and real module IDs."""
     records = {}
@@ -659,7 +610,7 @@ def prepare(root: Path) -> dict:
         (assets / target).write_bytes(data)
         manifest[name] = {'url': '/assets/' + target, 'sha256': digest}
     templates = Path(__file__).resolve().parent.parent / 'content' / 'home-model'
-    editorial_sources = ''.join(Path(__file__).with_name(name).read_text() for name in ('editorial_ui.py', 'archive_review.py', 'home_model.py'))
+    editorial_sources = ''.join(Path(__file__).with_name(name).read_text() for name in ('editorial_ui.py', 'archive_review.py', 'home_model.py', 'equal_cards.py'))
     editorial_sources += ''.join(p.read_text() for p in sorted(templates.glob('*.html')))
     revision = hashlib.sha256((json.dumps(manifest, sort_keys=True) + Path(__file__).read_text() + editorial_sources).encode()).hexdigest()[:12]
     # A single index for all public pages and every named model.
@@ -703,9 +654,13 @@ def prepare(root: Path) -> dict:
         soup = BeautifulSoup(original, 'html.parser')
         if canonical('/' + relative.as_posix()) in ('/nl/tools/', '/en/tools/'):
             populate_physics_topics(soup, soup.html.get('lang', '').startswith('en'))
-            complete_tools_page(soup, soup.html.get('lang', '').startswith('en'))
+            equal_cards.tools_page(soup, soup.html.get('lang', '').startswith('en'))
         if canonical('/' + relative.as_posix()) in ('/nl/onderzoek/', '/en/research/'):
-            complete_research_page(soup, soup.html.get('lang', '').startswith('en'))
+            equal_cards.research_page(soup, soup.html.get('lang', '').startswith('en'))
+        if canonical('/' + relative.as_posix()) == '/nl/blog/':
+            equal_cards.blog_page(soup)
+        if canonical('/' + relative.as_posix()) in ('/nl/publicaties/', '/en/publications/'):
+            equal_cards.publications_page(soup)
         body = soup.body
         path = '/' + relative.as_posix()
         if not body or not review_archive(soup, canonical(path)):
@@ -725,6 +680,9 @@ def prepare(root: Path) -> dict:
         header.replace_with(new_header)
         if where:
             new_header.insert_after(BeautifulSoup(where, 'html.parser').nav)
+        family = registered_pages().get(canonical(path), registered_pages().get('/' + relative.as_posix().removesuffix('index.html'), {})).get('family')
+        if where and family != 'ai' and not soup.select_one('.journey-next'):
+            equal_cards.onward(soup, en)
         old_footer = soup.select_one('footer.eai-site-footer, footer.site-footer')
         if old_footer:
             old_footer.replace_with(BeautifulSoup(footer(en), 'html.parser').footer)
@@ -744,7 +702,7 @@ def prepare(root: Path) -> dict:
             body['data-eai-story-layout'] = 'homepage-continuity-v1'
         body['class'] = classes
         body['data-ui-version'] = revision
-        css_pattern = re.compile(r'^/assets/(?:site|site-ui|site-responsive|site-redesign|site-editorial|site-archive|home-model|site-story-cards|site-dashboard-cards)(?:\.[a-f0-9]{12})?\.css(?:\?.*)?$')
+        css_pattern = re.compile(r'^/assets/(?:site|site-ui|site-responsive|site-redesign|site-editorial|site-archive|home-model|site-story-cards|site-dashboard-cards|site-pages|site-header)(?:\.[a-f0-9]{12})?\.css(?:\?.*)?$')
         for tag in list(soup.find_all('link', href=True)):
             if css_pattern.match(tag['href']):
                 tag.decompose()
@@ -772,6 +730,8 @@ def prepare(root: Path) -> dict:
             tag = soup.new_tag('script', src=manifest['site-dashboard-cards.js']['url'])
             tag['defer'] = ''
             soup.head.append(tag)
+        # One look for older and newer pages; header rules stay last.
+        soup.head.append(soup.new_tag('link', rel='stylesheet', href=manifest['site-pages.css']['url']))
         # Keep header rules after all editorial and dashboard CSS.
         soup.head.append(soup.new_tag('link', rel='stylesheet', href=manifest['site-header.css']['url']))
         if soup.main and soup.main.decode() != before_content:

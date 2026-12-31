@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from verify_anatomiespiegel_live import HOSTS, LAB, MODULES, digest, expected_checks, verify_component
-from verify_anatomiespiegel_live import SEARCH_META, mirror_html_matches_release
+from verify_anatomiespiegel_live import SEARCH_META, SEARCH_META_WWW, mirror_html_matches_release
 
 
 class AnatomiespiegelReceiptTests(unittest.TestCase):
@@ -21,6 +21,16 @@ class AnatomiespiegelReceiptTests(unittest.TestCase):
             injected.replace(b'</head>', b'<script>alert(1)</script></head>'),
             injected.replace(b'</head>', b'<meta name="agent:extra" content="anything"></head>'),
             original.replace(b'</body>', SEARCH_META + b'</body>'),
+        ):
+            self.assertEqual(mirror_html_matches_release(altered, digest(original)), (False, False))
+
+    def test_search_metadata_of_the_www_host(self):
+        original = b'<!doctype html><html><head><title>Mirror</title></head><body>model</body></html>'
+        injected = original.replace(b'</head>', SEARCH_META_WWW + b'</head>')
+        self.assertEqual(mirror_html_matches_release(injected, digest(original)), (True, False))
+        for altered in (
+            original.replace(b'</head>', SEARCH_META + SEARCH_META_WWW + b'</head>'),
+            original.replace(b'</head>', SEARCH_META.replace(b'eaimodel.nl', b'example.com') + b'</head>'),
         ):
             self.assertEqual(mirror_html_matches_release(altered, digest(original)), (False, False))
 
