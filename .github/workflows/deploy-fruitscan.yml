@@ -55,7 +55,7 @@ jobs:
         working-directory: fruitscan-source
         run: |
           npm ci
-          npm run build:contour
+          npm run build:combined
       - name: Package immutable route and validate the manifest
         run: |
           python3 scripts/fruitscan_publication.py package fruitscan-source/dist publication "$FRUITSCAN_SHA"

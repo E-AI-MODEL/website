@@ -12,7 +12,7 @@ class FruitscanPublicationTests(unittest.TestCase):
   for i in range(5): (self.src/f'model/group{i}').write_bytes(bytes([i]))
   (self.src/'produce-model').mkdir()
   for name in pub.ENGINE_FILES: (self.src/'produce-model'/name).write_bytes(name.encode())
-  self.stamp('contour')
+  self.stamp('combined')
  def stamp(self,engine): (self.src/'product-engine.json').write_text(json.dumps({'engine':engine,'files':{n:pub.sha(n.encode()) for n in pub.ENGINE_FILES}}))
  def tearDown(self): self.tmp.cleanup()
  def test_packages_only_release(self):
@@ -24,7 +24,7 @@ class FruitscanPublicationTests(unittest.TestCase):
  def test_only_the_whole_product_engine_goes_out(self):
   self.stamp('shipped')
   with self.assertRaisesRegex(ValueError,'wrong product engine'):pub.package(self.src,self.root/'old',REV)
-  self.stamp('contour');model=self.src/'produce-model/outline.onnx';model.write_bytes(b'other')
+  self.stamp('combined');model=self.src/'produce-model/outline.onnx';model.write_bytes(b'other')
   with self.assertRaisesRegex(ValueError,'incomplete'):pub.package(self.src,self.root/'altered',REV)
   model.unlink()
   with self.assertRaisesRegex(ValueError,'incomplete'):pub.package(self.src,self.root/'half',REV)

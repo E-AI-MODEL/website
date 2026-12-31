@@ -33,8 +33,8 @@ def entry_assets(html, listed):
         out.append((kind,path))
     return out
 # The engine that is published, and the files it cannot do without. A build with only part of them never goes out.
-ENGINE='contour'
-ENGINE_FILES={'outline.onnx','ort.wasm.min.mjs','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'}
+ENGINE='combined'
+ENGINE_FILES={'produce.onnx','outline.onnx','ort.wasm.min.mjs','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'}
 def check_engine(src,listed):
     if 'product-engine.json' not in listed:raise ValueError('missing product-engine.json')
     stamp=json.loads((src/'product-engine.json').read_bytes())
