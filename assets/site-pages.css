@@ -65,10 +65,11 @@ body.eai-ui .eai-equal-band .eai-equal-cards{grid-template-columns:repeat(4,minm
 body.eai-ui .eai-equal-cards,body.eai-ui .eai-equal-band .eai-equal-cards,body.eai-ui .eai-editorial-onward-grid{grid-template-columns:minmax(0,1fr);gap:11px}
 body.eai-ui .eai-equal-card{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:15px;padding:13px}
 body.eai-ui .eai-equal-art{grid-row:1/-1;height:auto;min-height:74px;margin:0;padding:4px 6px}
-body.eai-ui .eai-equal-card :is(small,strong,span){grid-column:2}
+body.eai-ui .eai-equal-card :is(small,strong,span){grid-column:2;min-width:0;overflow-wrap:anywhere}
 body.eai-ui.eai-ui .eai-equal-card strong{font-size:17px}
 body.eai-ui.eai-ui .eai-equal-card span{margin-top:3px;font-size:14px}
 }
+@media(max-width:360px){body.eai-ui .eai-equal-card{grid-template-columns:66px minmax(0,1fr);column-gap:12px}body.eai-ui.eai-ui .eai-equal-card strong{font-size:16px}}
 /* External articles: the picture area of all cards has the same height */
 body.eai-ui.eai-ui .publication-card>img{display:none}
 body.eai-ui.eai-ui .publication-card .publication-card__body{padding:0}
