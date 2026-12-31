@@ -208,7 +208,8 @@ _EDGE_RUM_SCRIPT = re.compile(
 
 # Cloudflare's site search also adds this exact block to the head of a page. Only
 # the complete known block for one of our two hosts is removed, once, and only
-# from the head. Any other change still fails the comparison with the build.
+# from the head. A page without a written </head> has no such boundary; there the
+# rest of the bytes must still match exactly. Any other change fails.
 _SEARCH_META = (
     b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">'
     b'<meta name="agent:endpoint" content="https://{host}/.well-known/search?q={query}">'
@@ -220,9 +221,17 @@ _SEARCH_META = (
 def without_search_meta(data: bytes) -> bytes:
     for host in (b'eaimodel.nl', b'www.eaimodel.nl'):
         block = _SEARCH_META.replace(b'{host}', host)
-        if data.count(block) == 1 and data.find(block) < data.find(b'</head>'):
+        head_end = data.find(b'</head>')
+        if data.count(block) == 1 and (head_end < 0 or data.find(block) < head_end):
             return data.replace(block, b'', 1)
     return data
+
+
+def first_difference(received: bytes, expected: bytes) -> str:
+    """Say what differs, so a failed live check can be explained from its log."""
+    start = next((i for i, (a, b) in enumerate(zip(received, expected)) if a != b), min(len(received), len(expected)))
+    return (f'{len(received)} bytes live, {len(expected)} in the build, first difference at {start}: '
+            f'live {received[start:start + 300]!r}, build {expected[start:start + 80]!r}')
 
 
 def html_matches_release(data: bytes, digest: str) -> tuple[bool, bool]:
@@ -270,7 +279,10 @@ def verify_live(base: str, manifest: dict, timeout: int, root: Path):
             for path, digest in expected_html.items():
                 data = get(path)
                 matched, edge_beacon = html_matches_release(data, digest)
-                assert matched, f'HTML content mismatch: {path}'
+                if not matched:
+                    local = root / path.lstrip('/')
+                    local = local / 'index.html' if path.endswith('/') else local
+                    raise AssertionError(f'HTML content mismatch: {path} ({first_difference(data, local.read_bytes())})')
                 if edge_beacon:
                     print(f'Cloudflare RUM injection verified without weakening HTML hash: {path}', flush=True)
                 if path in LEGACY_HUB_REDIRECTS:
