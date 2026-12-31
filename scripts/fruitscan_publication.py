@@ -32,6 +32,15 @@ def entry_assets(html, listed):
         if not path or path.startswith('/') or not SAFE.fullmatch(path) or '..' in P(path).parts or chr(92) in path or path not in listed:raise ValueError('release asset must be relative and packaged: '+url)
         out.append((kind,path))
     return out
+# The engine that is published, and the files it cannot do without. A build with only part of them never goes out.
+ENGINE='contour'
+ENGINE_FILES={'outline.onnx','ort.wasm.min.mjs','ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs'}
+def check_engine(src,listed):
+    if 'product-engine.json' not in listed:raise ValueError('missing product-engine.json')
+    stamp=json.loads((src/'product-engine.json').read_bytes())
+    if stamp.get('engine')!=ENGINE:raise ValueError('wrong product engine: '+str(stamp.get('engine')))
+    there={k.removeprefix('produce-model/'):v['sha256'] for k,v in listed.items() if k.startswith('produce-model/')}
+    if set(there)!=ENGINE_FILES or there!=stamp.get('files'):raise ValueError('product engine incomplete')
 def package(src,root,rev):
     check_revision(rev)
     if root.exists():raise ValueError('publication must not already exist')
@@ -39,6 +48,7 @@ def package(src,root,rev):
     for need in ('index.html','model/model.json','fixtures/banana_orange.jpg'):
         if need not in listed:raise ValueError('missing '+need)
     if len([k for k in listed if k.startswith('model/group')])!=5:raise ValueError('model incomplete')
+    check_engine(src,listed)
     template=(src/'index.html').read_text();assert template.count('<head>')==1
     entry_assets(template,listed)
     dest=root/'releases'/rev;shutil.copytree(src,dest)
