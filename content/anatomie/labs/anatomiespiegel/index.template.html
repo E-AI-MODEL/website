@@ -1059,7 +1059,7 @@ function renderProductLabels(){
   if(!el){el=document.createElement("div");el.className="product-mark";el.dataset.id=item.id;
     el.innerHTML='<i class="product-dot"></i><i class="product-line"></i><div class="product-caption"><strong></strong><small></small><div class="product-meter"></div></div>';root.append(el);}
   used.add(item.id);const c=el.querySelector(".product-caption"),name=c.querySelector("strong"),detail=c.querySelector("small"),meter=c.querySelector(".product-meter");
-  name.textContent=item.name;detail.textContent=item.properties.map(p=>p.name+(p.detail?' '+p.detail:'')).join(' · ');
+  name.textContent=item.name+(item.proposed?'?':'');name.setAttribute('aria-label',item.proposed?'Mogelijk '+item.name:item.name);c.title=item.proposed?'Voorgestelde herkenning · referentiewaarden':'';detail.textContent=item.properties.map(p=>p.name+(p.detail?' '+p.detail:'')).join(' · ');
   meter.replaceChildren(...item.condition.parts.map((v,i)=>{const a=document.createElement('i');a.style.width=(v*100)+'%';a.style.background=item.condition.colours[i]||'#aeb9c4';return a;}));
   meter.hidden=!item.condition.parts.length;meter.setAttribute('aria-label',item.condition.label);
   const width=Math.min(170,W-18),height=60,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

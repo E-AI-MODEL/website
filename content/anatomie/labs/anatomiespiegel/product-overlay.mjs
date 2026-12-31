@@ -15,6 +15,6 @@ export function productObservations(input){
   if(!o||!Array.isArray(o.anchor)||o.anchor.length!==2||!o.anchor.every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!str(o.id)||!str(o.name))return [];
   const c=o.condition||{},parts=Array.isArray(c.parts)&&c.parts.length<=5&&c.parts.every(v=>Number.isFinite(v)&&v>=0&&v<=1)?c.parts:[];
   const colours=Array.isArray(c.colours)?c.colours.slice(0,5).map(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)?v:'#aeb9c4'):[];
-  return [{id:str(o.id),name:str(o.name),anchor:o.anchor.slice(),properties:Array.isArray(o.properties)?o.properties.slice(0,3).filter(p=>p&&str(p.name)).map(p=>({name:str(p.name),detail:str(p.detail)})):[],condition:{label:str(c.label),parts,colours}}];
+  return [{id:str(o.id),name:str(o.name),proposed:o.id!=='barcode',anchor:o.anchor.slice(),properties:Array.isArray(o.properties)?o.properties.slice(0,3).filter(p=>p&&str(p.name)).map(p=>({name:str(p.name),detail:str(p.detail)})):[],condition:{label:str(c.label),parts,colours}}];
  });
 }

@@ -136,7 +136,8 @@ try {
       const requests=await page.evaluate(()=>cameraRequests);
       await page.locator('#products-mode').click();
       await page.locator('#product-labels .product-caption').waitFor();
-      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan');
+      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
+      assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
       assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
       assert(await page.locator('.tool-rail').isVisible());
       assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
@@ -151,7 +152,8 @@ try {
       assert.equal(await page.locator('#product-labels .product-mark').count(),0);
       assert.equal(await page.evaluate(()=>cameraRequests),requests);
       await page.locator('#products-mode').click();await page.locator('#product-labels .product-caption').waitFor();
-      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan');
+      assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
+      assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
       await page.locator('#stage-stop').click();await page.waitForFunction(()=>document.querySelector('.lab-layout').dataset.cameraMode==='idle');
       assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.every(t=>t.readyState==='ended')));
       assert.equal(await page.evaluate(()=>cameraRequests),requests);

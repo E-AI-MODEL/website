@@ -56,3 +56,6 @@ assert.deepEqual(productPoint([.25,.4],640,480,640,480,true),[480,192]);
 assert.equal(productPoint([0,.5],640,480,320,640,false),null);
 assert.deepEqual(productObservations([{id:'1',name:'Appel',anchor:[.25,.4],condition:{parts:[-1]}}])[0].condition.parts,[]);
 assert.deepEqual(productObservations([{id:'1',name:'Appel',anchor:[2,0]}]),[]);
+
+assert.equal(productObservations([{id:'1',name:'Appel',anchor:[.25,.4]}])[0].proposed,true);
+assert.equal(productObservations([{id:'barcode',name:'Melk',anchor:[.25,.4]}])[0].proposed,false);
