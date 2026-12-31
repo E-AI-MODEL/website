@@ -1,0 +1,87 @@
+/* One look for every reading page, older or newer: same type, colours, cards and ending.
+   Loaded after the page styles and before the shared header. */
+body.eai-ui{
+ --accent:#1f9b82;--soft:#eef5f0;--ink:#1f3a31;--muted:#566c61;--line:#d9e4dc;--blue:#17735f;
+ --page-sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+body.eai-ui.eai-ui{font-family:var(--page-sans)}
+body.eai-ui.eai-ui main :is(h1,h2,h3,h4,p,li,dt,dd,td,th,blockquote,figcaption,label,summary,strong,.case-map span,.case-signal span,.case-card>span,.knowledge-route span,.lede,.article-subtitle,.bridge,.eai-editorial-bridge),
+body.eai-ui.eai-ui .eai-editorial-onward :is(h2,p,strong,span){font-family:var(--page-sans)!important}
+body.eai-ui.eai-ui main :is(.kicker,.eyebrow,.meta,.eai-continuity-label){font-family:var(--page-sans)!important;color:#087d6d}
+body.eai-ui.eai-ui main :is(.lede,.article-subtitle){font-style:normal;color:#4b635a}
+/* The shared trail replaces the separate ones; hidden skip text stays hidden until focus */
+body.eai-ui .eb-breadcrumb,body.eai-ui .eai-story-breadcrumb,body.eai-ui .dot-article .dot-crumb{display:none!important}
+body.eai-ui a.sr-only:not(:focus){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The dots article brought its own red and blue */
+body.eai-ui.eai-ui main.dot-article{color:#2c463d}
+body.eai-ui.eai-ui main.dot-article :is(p,li,figcaption){color:#2c463d;font-style:normal}
+body.eai-ui.eai-ui main.dot-article h2::before{background:var(--accent)!important}
+/* Titles: one colour and weight, one size for overviews and one for articles */
+body.eai-ui.eai-ui main h1{color:#193b35;font-weight:780!important;letter-spacing:-.045em;text-wrap:balance}
+body.eai-ui.eai-ui main .section-head h2,body.eai-ui.eai-ui main .section h2{color:#193b35;font-weight:740!important;letter-spacing:-.03em}
+body.eai-ui.eai-archive-page main h1,body.eai-ui.eai-ui main.dot-article h1,body.eai-ui.eai-ui .article-header h1{font-size:clamp(33px,4.5vw,54px)!important;line-height:1.1!important;letter-spacing:-.04em!important}
+/* Opening area of older pages gets the background of the overviews */
+body.eai-ui:not(.eai-story-page) main>:is(.page-hero,.hero,.case-hero){background:linear-gradient(110deg,#eaf6f0,#f7faf6 74%,#f4f6ed)!important;border-bottom:1px solid #dce8e0}
+body.eai-ui.eai-ui .so-intro h1{color:#fff!important}
+/* Small grey labels were too light to read */
+body.eai-ui.eai-ui main :is(.route-chip,.toolbox-route>span,.didactic-model-button>span){color:#51685d}
+body.eai-ui.eai-ui main .hm-step-index{color:#4d7a69}
+body.eai-ui.eai-archive-page main h1 em{color:#087d6d;font-style:normal}
+/* Closing panel of the cases: readable text on a light surface */
+body.eai-ui.eai-ui .journey-next{background:#e9f2ed;color:#1f3a31;border-top:1px solid #d5e4db}
+body.eai-ui.eai-ui .journey-next h2{color:#193b35}
+body.eai-ui.eai-ui .journey-next span{color:#087d6d;font-family:var(--page-sans)}
+body.eai-ui.eai-ui .journey-next .button{background:#1f3a31;color:#fff;border-color:#1f3a31}
+body.eai-ui.eai-ui .journey-next .button.secondary{background:transparent;color:#1f3a31;border-color:#7f9b8d}
+/* Older pages limited the footer to the width of their text */
+body.eai-ui.eai-ui{max-width:none;padding-left:0;padding-right:0}
+body.eai-ui.eai-ui>.eai-site-footer,body.eai-ui.eai-ui>.eai-editorial-onward{box-sizing:border-box;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+/* The shared ending of a reading page */
+body.eai-ui .eai-editorial-onward{background:#f0f7f2;border-top:1px solid #dcebe1;padding:46px clamp(18px,2.8vw,32px)}
+body.eai-ui .eai-editorial-onward-inner{max-width:1156px;margin:auto}
+body.eai-ui.eai-ui .eai-editorial-onward h2{margin:0 0 6px;font-size:clamp(23px,2.6vw,31px);font-weight:740;letter-spacing:-.03em;line-height:1.2;color:#193b35}
+body.eai-ui .eai-editorial-onward p{margin:0 0 20px;font-size:15px;color:#566c61}
+body.eai-ui .eai-editorial-onward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body.eai-ui .eai-editorial-onward-grid a{display:flex;flex-direction:column;gap:4px;padding:17px 18px;border:1px solid #dce9e1;border-radius:11px;background:#fff;text-decoration:none;color:#1f3a31;transition:border-color .14s}
+body.eai-ui .eai-editorial-onward-grid a:hover{border-color:#8bccb6}
+body.eai-ui .eai-editorial-onward-grid strong{font-size:16px;line-height:1.35;letter-spacing:-.015em}
+body.eai-ui .eai-editorial-onward-grid span{font-size:14px;line-height:1.5;color:#566c61}
+/* Equal cards: every tool, game, project and article */
+body.eai-ui .eai-equal-section{padding:34px 0 0;scroll-margin-top:76px}
+body.eai-ui .eai-equal-section+.eai-equal-section{padding-bottom:60px}
+body.eai-ui.eai-ui .eai-equal-section>h2{margin:0 0 16px;font-size:clamp(24px,2.7vw,32px);line-height:1.2;font-weight:760;letter-spacing:-.035em;color:#193b35}
+body.eai-ui .eai-equal-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body.eai-ui .eai-equal-card{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:18px 18px 20px;border:1px solid #dce9e1;border-radius:11px;background:#fff;box-shadow:0 6px 23px #244c3c0d;text-decoration:none!important;color:#1f3a31;transition:border-color .14s,box-shadow .14s}
+body.eai-ui .eai-equal-card:hover{border-color:#8bccb6;box-shadow:0 12px 26px #21574418}
+body.eai-ui .eai-equal-art{display:flex;align-items:center;justify-content:center;height:92px;margin:0 0 14px;padding:6px 10px;border:1px solid #e2eee6;border-radius:8px;background:linear-gradient(110deg,#e7f5ee,#f6f8ef);overflow:hidden}
+body.eai-ui .eai-equal-art svg{display:block;width:min(100%,240px);height:100%}
+body.eai-ui.eai-ui .eai-equal-card small{display:block;margin:0 0 5px;font:600 12.5px/1.4 var(--page-sans);color:#087d6d}
+body.eai-ui.eai-ui .eai-equal-card strong{font:750 19px/1.27 var(--page-sans);letter-spacing:-.025em;color:#193b35}
+body.eai-ui.eai-ui .eai-equal-card span{margin-top:6px;font:400 14.5px/1.55 var(--page-sans);color:#566c61}
+body.eai-ui .eai-equal-band{max-width:1156px;margin:0 auto;padding:34px clamp(18px,2.8vw,32px) 60px}
+body.eai-ui .eai-equal-band .eai-equal-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){body.eai-ui .eai-equal-cards,body.eai-ui .eai-equal-band .eai-equal-cards,body.eai-ui .eai-editorial-onward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){
+body.eai-ui .eai-equal-cards,body.eai-ui .eai-equal-band .eai-equal-cards,body.eai-ui .eai-editorial-onward-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+body.eai-ui .eai-equal-card{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:15px;padding:13px}
+body.eai-ui .eai-equal-art{grid-row:1/-1;height:auto;min-height:74px;margin:0;padding:4px 6px}
+body.eai-ui .eai-equal-card :is(small,strong,span){grid-column:2}
+body.eai-ui.eai-ui .eai-equal-card strong{font-size:17px}
+body.eai-ui.eai-ui .eai-equal-card span{margin-top:3px;font-size:14px}
+}
+/* External articles: the picture area of all cards has the same height */
+body.eai-ui.eai-ui .publication-card>img{display:none}
+body.eai-ui.eai-ui .publication-card .publication-card__body{padding:0}
+/* EAI Toolkit was white text without its dark background */
+body.eai-ui #particles~.container{max-width:760px}
+body.eai-ui #particles,body.eai-ui #particles~.loader,body.eai-ui #loader{display:none}
+body.eai-ui.eai-ui #particles~.container h1{max-width:none;margin-left:auto;margin-right:auto;background:none;-webkit-text-fill-color:currentColor;color:#193b35;font-size:clamp(34px,5vw,56px);font-weight:780}
+body.eai-ui.eai-ui #particles~.container :is(h2,h3,p,.wv-title,.wv-uitleg,.wv-reflectie,.wv-voorbeeld,.terug-btn){color:#34504a}
+body.eai-ui.eai-ui #particles~.container :is(.intro-box,.werkvorm-content){background:#fff;border-color:#dce9e1;box-shadow:0 6px 23px #244c3c0d}
+body.eai-ui.eai-ui #particles~.container .wv-voorbeeld{background:#eef5f0;border-left-color:#1f9b82}
+body.eai-ui.eai-ui #particles~.container :is(.wv-voorbeeld,.wv-reflectie)::before{color:#193b35}
+body.eai-ui.eai-ui #particles~.container :is(.vaard-btn,.wv-btn){background:#fff;border-color:#dce9e1;color:#1f3a31}
+body.eai-ui.eai-ui #particles~.container :is(.vaard-btn,.wv-btn):hover{background:#eef5f0;border-color:#8bccb6}
+body.eai-ui.eai-ui #particles~.container .btn{background:#087d6d;border-color:#087d6d;color:#fff}
+body.eai-ui.eai-ui #particles~.container .generate-prompt-button{background:#1f3a31;color:#fff}
+@media(prefers-reduced-motion:reduce){body.eai-ui .eai-equal-card,body.eai-ui .eai-editorial-onward-grid a{transition:none}}

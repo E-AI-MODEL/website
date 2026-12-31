@@ -32,6 +32,7 @@ SEARCH_META = (
     b'<meta name="agent:method" content="GET">'
     b'<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
 )
+SEARCH_META_WWW = SEARCH_META.replace(b'https://eaimodel.nl/', b'https://www.eaimodel.nl/')
 
 
 def mirror_html_matches_release(data, expected_digest):
@@ -49,10 +50,11 @@ def mirror_html_matches_release(data, expected_digest):
     if matched:
         return matched, beacon
     head_end = data.find(b'</head>')
-    at = data.find(SEARCH_META)
-    if at < 0 or head_end < 0 or at > head_end or data.count(SEARCH_META) != 1:
+    # The endpoint in the block names the host that was asked: with or without www.
+    known = [block for block in (SEARCH_META, SEARCH_META_WWW) if block in data]
+    if len(known) != 1 or data.count(known[0]) != 1 or not data.find(known[0]) < head_end:
         return False, False
-    remaining = data.replace(SEARCH_META, b'', 1)
+    remaining = data.replace(known[0], b'', 1)
     if re.search(rb'<meta\b[^>]*\bname\s*=\s*["\x27]agent:', remaining, re.I):
         return False, False
     return match(remaining)

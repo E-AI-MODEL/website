@@ -14,6 +14,9 @@ class SiteInsightsTests(unittest.TestCase):
             self.assertIn("id=\"tools\"",source)
             self.assertIn("id=\"notice\"",source)
             self.assertNotIn("Math.random",source)
+    def test_long_periods_are_read_completely(self):
+        import subprocess
+        subprocess.run(["node", "--test", str(ROOT / "tests/test_insights_complete.mjs")], check=True, capture_output=True)
     def test_every_main_menu_has_insights(self):
         self.assertIn("/nl/insights/",(ROOT/"nl/index.html").read_text())
         self.assertIn("/nl/insights/",(ROOT/"index.html").read_text())

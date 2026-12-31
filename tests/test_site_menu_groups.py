@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from prepare_ui import (groups, menu_note, trail, complete_tools_page, navigation, experiment_sections, education_sections, site_search_records)
+from prepare_ui import (groups, menu_note, trail, navigation, experiment_sections, education_sections, site_search_records)
+from equal_cards import tools_page
 
 
 class PublicMenuTests(unittest.TestCase):
@@ -26,7 +27,7 @@ class PublicMenuTests(unittest.TestCase):
                     self.assertTrue(menu_note(url, en) or url in ('/nl/over/', '/en/about/', '/nl/insights/', '/en/insights/'), url)
                 overview = '/en/tools/' if en else '/nl/tools/'
                 page = BeautifulSoup((root / overview.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
-                complete_tools_page(page, en)
+                tools_page(page, en)
                 for anchor in (url.split('#')[1] for url in addresses if '#' in url):
                     self.assertEqual(len(page.select('#' + anchor)), 1, anchor)
                 self.assertEqual(len(page.select('main a[href="/tools/kader/"]')), 1)
