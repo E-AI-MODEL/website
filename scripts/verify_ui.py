@@ -102,7 +102,7 @@ def check(root: Path):
         assert len(soup.select('header.eai-masthead')) == 1, rel
         assert not soup.select('header .eai-links'), rel
         assert len(soup.select('.eai-site-menu')) == 1, rel
-        assert len(soup.select('.eai-site-group')) == 7, rel
+        assert len(soup.select('.eai-site-group')) == 5, rel
         assert len(soup.select('.eai-site-language a')) == 2, rel
         assert len(soup.select('h1')) == 1, rel
         # Cloudflare rewrites unguarded mailto links, breaking exact HTML hashes.
@@ -111,7 +111,7 @@ def check(root: Path):
             opening, closing = email_link.previous_sibling, email_link.next_sibling
             assert isinstance(opening, Comment) and opening.strip() == 'email_off', f'{rel}: unguarded mailto link'
             assert isinstance(closing, Comment) and closing.strip() == '/email_off', f'{rel}: unguarded mailto link'
-        assert len(soup.select('.eai-site-primary a')) == 6, rel
+        assert len(soup.select('.eai-site-primary > .eai-site-drop')) == 5, rel
         ids = [tag['id'] for tag in soup.select('[id]')]
         assert len(ids) == len(set(ids)), f'Duplicate id: {rel}'
         for tag in soup.select('[href], [src]'):

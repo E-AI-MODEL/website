@@ -67,9 +67,9 @@ test('Websitegenerator gebruikt de bronbestanden en aparte observatoriarubriek',
 
 test('Compact hoofdmenu behoudt de volledige proefcatalogus in zoeken', () => {
   const source = load('scripts/prepare_ui.py');
-  assert.match(source, /'Ontdekken', \[\('Zelf aan de slag: alle vakken'/);
-  assert.match(source, /'Discover', \[\('Explore & create: all subjects'/);
-  assert.match(source, /'Artikelen'/);
+  assert.match(source, /'Vakken en proeven', \[\('Natuurkunde'/);
+  assert.match(source, /'Subjects and labs', \[\('Physics'/);
+  assert.match(source, /'Onderzoek en artikelen'/);
   assert.match(source, /'Natuurkunde'/);
   assert.match(source, /maths\.append\(/);
   assert.match(source, /Wiskunde ' \+ variant.upper/);

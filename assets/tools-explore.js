@@ -17,6 +17,8 @@
     document.title=selected?selected.dataset.title+' · '+originalTitle:originalTitle;
     const changed=id!==previous;
     previous=id;
+    const section=!selected && id && document.getElementById(id);
+    if(section && overview.contains(section))requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
     if(changed && selected){
       requestAnimationFrame(()=>{
         window.scrollTo({top:0,behavior:'instant'});

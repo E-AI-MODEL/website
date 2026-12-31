@@ -9,18 +9,17 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from prepare_ui import LEGACY_HUB_REDIRECTS, groups, site_search_records
 
 class HubStructureTests(unittest.TestCase):
-    def test_primary_routes_are_six_and_each_has_one_owner(self):
-        dutch = groups(False)
-        english = groups(True)
-        self.assertEqual([title for title, _ in dutch][:6],
-                         ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Ontdekken', 'Maken'])
-        self.assertEqual([title for title, _ in english][:6],
-                         ['The model', 'Education', 'Research', 'Articles', 'Discover', 'Create'])
-        self.assertEqual(len({links[0][1] for _, links in dutch[:6]}), 6)
-        self.assertEqual(len({links[0][1] for _, links in english[:6]}), 6)
-        self.assertEqual([links[0][1] for _, links in dutch[:6]],
-                         ['/nl/model/', '/nl/onderwijs/', '/nl/onderzoek/',
-                          '/nl/publicaties/', '/nl/tools/', '/nl/tools/#vak-lessen-en-presentaties'])
+    def test_five_topics_and_each_route_has_one_owner(self):
+        for en, names, routes in (
+            (False, ['Het model', 'Onderwijs', 'Vakken en proeven', 'Zelf maken', 'Onderzoek en artikelen', 'Over EAI'],
+             ['/nl/model/', '/nl/onderwijs/', '/nl/tools/', '/nl/onderzoek/', '/nl/publicaties/', '/nl/over/']),
+            (True, ['The model', 'Education', 'Subjects and labs', 'Create', 'Research and articles', 'About EAI'],
+             ['/en/model/', '/en/education/', '/en/tools/', '/en/research/', '/en/publications/', '/en/about/']),
+        ):
+            self.assertEqual([title for title, _ in groups(en)], names)
+            targets = [url for _, links in groups(en) for _, url in links]
+            for route in routes:
+                self.assertEqual(targets.count(route), 1, route)
 
     def test_english_and_dutch_home_expose_same_four_entry_tasks(self):
         for lang, choices in (
@@ -60,7 +59,7 @@ class HubStructureTests(unittest.TestCase):
         old = '/nl/blog/wat-ons-werk-ons-werk-maakt/'
         for route in (new, old):
             self.assertTrue(blog.select(f'main a[href="{route}"]'), route)
-        self.assertIn(('Wat dot-tie nou?', new), dict(groups(False))['Artikelen'])
+        self.assertIn(('Blog', '/nl/blog/'), dict(groups(False))['Onderzoek en artikelen'])
         records = {record['url']: record for record in site_search_records(ROOT / 'does-not-exist')}
         self.assertEqual(records[new]['title'], 'Wat dot-tie nou?')
         for term in ('Outlook', 'Microsoft 365', 'Google Workspace'):

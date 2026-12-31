@@ -15,8 +15,8 @@ class UploadNavigationTests(unittest.TestCase):
         self.assertIn('class="eai-site-upload"', source)
         # Desktop retains the button. On mobile the central tools landing
         # exposes the HTML gallery without duplicating it in the menu.
-        self.assertIn("('Zelf aan de slag: alle vakken', subjects)", source)
-        self.assertIn("('Explore & create: all subjects', subjects)", source)
+        self.assertIn("('Alle hulpmiddelen', subjects + '#alle-hulpmiddelen')", source)
+        self.assertIn("('All tools', subjects + '#alle-hulpmiddelen')", source)
         for path in ('nl/tools/index.html', 'en/tools/index.html'):
             self.assertIn('href="/tools/html-galerij/"',
                           (ROOT / path).read_text(encoding='utf-8'), path)
