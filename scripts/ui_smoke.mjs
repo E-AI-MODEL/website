@@ -47,24 +47,48 @@ try {
       assert.equal(result.menuCount, 1);
       assert.equal(result.oldNavCount, 0);
       assert.deepEqual(result.narrowParagraphs, [], `${path}: cramped text at ${width}`);
+      if (width > 1180) {
+        // Wide screens: five topics in the bar, one panel at a time, opened by click.
+        assert(!(await page.locator('.eai-site-menu>summary').isVisible()), 'No second menu button beside the bar');
+        const drops = page.locator('.eai-site-drop');
+        assert.equal(await drops.count(), 5);
+        for (let i = 0; i < 5; i += 1) {
+          await drops.nth(i).locator(':scope > summary').click();
+          const box = await drops.nth(i).locator('.eai-site-drop-panel').boundingBox();
+          assert(box && box.x >= 0 && box.x + box.width <= width, `Panel ${i} offscreen at ${path}/${width}: ${JSON.stringify(box)}`);
+          assert.equal(await page.locator('.eai-site-drop[open]').count(), 1, 'Only one panel may be open');
+          assert((await drops.nth(i).locator('a[href]').count()) <= 6, 'Keep panels short');
+        }
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.eai-site-drop[open]').count(), 0, 'Escape closes the panel');
+        assert(await drops.nth(4).locator(':scope > summary').evaluate(e => e === document.activeElement), 'Focus returns to the topic');
+        await page.locator('.eai-site-search-trigger').click();
+        assert(await page.locator('#eai-site-search-input').evaluate(el => document.activeElement === el), 'Search is focused');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.eai-site-menu').getAttribute('open'), null);
+        if (width === 1440) await page.screenshot({ path: `test-results/${path.replaceAll('/', '_') || 'home'}-${width}.png`, fullPage: true });
+        results.push(result);
+        continue;
+      }
       await page.locator('.eai-site-menu>summary').click();
       const panel = await page.locator('.eai-site-menu-panel').boundingBox();
       const visibleWidth = await page.evaluate(() => window.visualViewport?.width ?? document.documentElement.clientWidth);
       assert(panel && panel.x >= 0 && panel.x + panel.width <= visibleWidth + 1, `Menu offscreen: ${JSON.stringify({panel, visibleWidth})}`);
+      assert(await page.locator('#eai-site-search-input').isVisible(), 'Search opens the menu');
       await page.locator('.eai-site-group').nth(1).locator(':scope > summary').click();
-      await page.locator('.eai-site-group').nth(3).locator(':scope > summary').click();
+      await page.locator('.eai-site-group').nth(4).locator(':scope > summary').click();
       assert.equal(await page.locator('.eai-site-group[open]').count(), 1, 'Only one theme may be open');
       // Compact thematic menu; the full experiment/workform catalog lives in search.
       assert.equal(await page.locator('.eai-site-topic').count(), 0, 'No duplicate model catalogue');
-      assert.equal(await page.locator('.eai-site-group').nth(3).locator('a[href="/nl/publicaties/"],a[href="/en/publications/"]').count(), 1);
-      await page.locator('.eai-site-group').nth(4).locator(':scope > summary').click();
-      assert.equal(await page.locator('.eai-site-group').nth(4).locator('a[href="/nl/tools/"], a[href="/en/tools/"]').count(), 1, 'One entry to the eight subject choices');
-      for (const deep of ['/tools/science-observatory/', '/tools/anatomie/', '/tools/eaistudio/', '/tools/wihtml/']) {
-        assert.equal(await page.locator('.eai-site-menu-panel a[href="'+deep+'"]').count(), 0, 'Application links live in the subject overview: '+deep);
+      assert.equal(await page.locator('.eai-site-group').nth(4).locator('a[href="/nl/publicaties/"],a[href="/en/publications/"]').count(), 1);
+      await page.locator('.eai-site-group').nth(2).locator(':scope > summary').click();
+      assert.equal(await page.locator('.eai-site-group').nth(2).locator('a[href="/nl/tools/"], a[href="/en/tools/"]').count(), 1, 'One entry to the eight subject choices');
+      for (const deep of ['/tools/science-observatory/', '/tools/anatomie/', '/tools/kader/']) {
+        assert.equal(await page.locator('.eai-site-menu-panel a[href="'+deep+'"]').count(), 0, 'Detail pages live in their overview: '+deep);
       }
-      assert((await page.locator('.eai-site-menu-panel a[href]').count()) <= 28, 'Keep menu short');
+      assert((await page.locator('.eai-site-menu-panel a[href]').count()) <= 32, 'Keep menu short');
       if (width === 390 && path === '/') {
-        assert(!(await page.locator('.eai-site-search').isVisible()), 'Search is not forced into the menu');
+        await page.keyboard.press('Escape');
         await page.locator('.eai-site-search-trigger').click();
         const search = page.locator('#eai-site-search-input');
         assert(await search.isVisible(), 'Search button reveals search');
@@ -111,7 +135,7 @@ try {
     assert.equal(await homeRoutes.locator('a[href="'+target+'"]').count(), 0, 'Routes themselves are anchors, not nested links');
     assert.equal(await page.locator('.eai-landing-route[href="'+target+'"]').count(), 1, target);
   }
-  assert.equal(await page.locator('.eai-site-primary a').count(), 5, 'Five desktop links plus the complete menu');
+  assert.equal(await page.locator('.eai-site-primary a').count(), 27, 'Five topics with their links on desktop');
   assert.equal(await page.locator('#eai-blog .eai-reading-feature').count(), 1, 'Blog entry');
   assert.equal(await page.locator('.eh-case-output').count(), 0, 'Old homepage explorer is removed');
   const firstPageText = await page.locator('main').innerText();
@@ -401,13 +425,13 @@ try {
   await fallback.goto(base + '/', { waitUntil: 'load' });
   await fallback.locator('.eai-site-menu>summary').click();
   await fallback.locator('.eai-site-group').nth(1).locator(':scope > summary').click();
-  await fallback.locator('.eai-site-group').nth(4).locator(':scope > summary').click();
+  await fallback.locator('.eai-site-group').nth(2).locator(':scope > summary').click();
   assert.equal(await fallback.locator('.eai-site-group[open]').count(), 1, 'Native accordion must be exclusive');
-  const fallbackTools = fallback.locator('.eai-site-group').nth(4);
+  const fallbackTools = fallback.locator('.eai-site-group').nth(2);
   assert.equal(await fallbackTools.locator('a[href="/nl/tools/"]').count(), 1, 'No-JS navigation goes through one subject overview');
   await fallbackTools.locator('a[href="/nl/tools/"]').click();
   assert.equal(await fallback.locator('main .eai-explore-choice').count(), 8, 'Eight subject choices are plain links, even without scripts');
-  assert.equal(await fallback.locator('main a[href="/tools/eaistudio/"]').count(), 1, 'EAIstudio remains available without JavaScript');
+  assert.equal(await fallback.locator('main a[href="/tools/eaistudio/"]').count(), 2, 'EAIstudio remains available without JavaScript');
   assert.equal(await fallback.locator('main a[href="/tools/science-observatory/"]').count(), 1, 'Subject catalogue remains available without JavaScript');
   assert.equal(await fallback.locator('main a[href="/tools/abyss/"]').count(), 1, 'Oceanography remains available without JavaScript');
   await noJS.close();

@@ -24,8 +24,8 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           for path,expected in {
-            'site-build/nl/index.html': 'Zelf aan de slag',
-            'site-build/en/index.html': 'Explore & create',
+            'site-build/nl/index.html': 'Vakken en proeven',
+            'site-build/en/index.html': 'Subjects and labs',
             'site-build/nl/tools/index.html': 'Waar wil je mee aan de slag?',
             'site-build/en/tools/index.html': 'What would you like to explore?',
             'site-build/tools/science-observatory/index.html': 'Natuurkunde en wiskunde',
@@ -109,8 +109,8 @@ jobs:
           from urllib.request import Request,urlopen
           from time import sleep
           checks={
-            '/nl/':b'Zelf aan de slag',
-            '/en/':b'Explore & create',
+            '/nl/':b'Vakken en proeven',
+            '/en/':b'Subjects and labs',
             '/nl/tools/':b'Waar wil je mee aan de slag?',
             '/en/tools/':b'What would you like to explore?',
             '/tools/science-observatory/':b'Natuurkunde en wiskunde',

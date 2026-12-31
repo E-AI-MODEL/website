@@ -205,7 +205,7 @@ body.eai-ui.eai-story-page .eai-story-opening{
  box-shadow:0 8px 24px #244c3a0e
 }
 /* Match the point where the shared navigation changes to its compact menu. */
-@media(max-width:1130px){
+@media(max-width:1180px){
  body.eai-ui.eai-story-page .eai-site-primary{display:none!important}
 }
 @media(max-width:950px){

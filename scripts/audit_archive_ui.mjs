@@ -34,9 +34,11 @@ try {
      visibleButtons:[...document.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.textContent.trim()).slice(0,30),
      textLength:(document.querySelector('main')||document.body).innerText.length
     })));
-    if(await page.locator('.eai-site-menu>summary').count()){
-     await page.locator('.eai-site-menu>summary').click();
-     const rect=await page.locator('.eai-site-menu-panel').boundingBox();
+    if(await page.locator('.eai-site-menu').count()){
+     // Wide screens show the topic bar; smaller screens one menu button.
+     const button=page.locator('.eai-site-menu>summary'),compact=await button.isVisible();
+     await (compact?button:page.locator('.eai-site-drop>summary').last()).click();
+     const rect=await page.locator(compact?'.eai-site-menu-panel':'.eai-site-drop[open] .eai-site-drop-panel').boundingBox();
      entry.menuWithinViewport=!!rect&&rect.x>=0&&rect.x+rect.width<=width+1;
      await page.keyboard.press('Escape');
     }

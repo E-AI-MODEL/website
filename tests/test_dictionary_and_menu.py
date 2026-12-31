@@ -35,12 +35,12 @@ class DictionaryAndMenuTests(unittest.TestCase):
         en = dict(groups(True))
         self.assertEqual(len(nl), 6)
         self.assertEqual(len(en), 6)
-        self.assertEqual(list(nl)[:5], ['Het model', 'Onderwijs', 'Onderzoek', 'Artikelen', 'Zelf aan de slag'])
-        self.assertEqual(list(en)[:5], ['The model', 'Education', 'Research', 'Articles', 'Explore & create'])
+        self.assertEqual(list(nl), ['Het model', 'Onderwijs', 'Vakken en proeven', 'Zelf maken', 'Onderzoek en artikelen', 'Over EAI'])
+        self.assertEqual(list(en), ['The model', 'Education', 'Subjects and labs', 'Create', 'Research and articles', 'About EAI'])
         self.assertIn('/nl/begrippen/', dict(nl['Het model']).values())
         self.assertIn('/en/glossary/', dict(en['The model']).values())
-        self.assertEqual(dict(nl['Artikelen'])['Artikelen en publicaties'], '/nl/publicaties/')
-        self.assertEqual(dict(nl['Zelf aan de slag'])['Kies een vakgebied of hulpmiddel'], '/nl/tools/')
+        self.assertEqual(dict(nl['Onderzoek en artikelen'])['Artikelen en publicaties'], '/nl/publicaties/')
+        self.assertEqual(dict(nl['Vakken en proeven'])['Alle vakken en spellen'], '/nl/tools/')
         self.assertIn('/tools/science-observatory/', (ROOT / 'nl/tools/index.html').read_text(encoding='utf-8'))
 
     def test_begrippen_worden_als_directe_zoekresultaten_geindexeerd(self):

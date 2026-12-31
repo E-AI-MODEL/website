@@ -45,6 +45,9 @@ STORY_PATHS = {
 DASH_CARD_PATHS = {'/nl/tools/', '/en/tools/', '/nl/onderwijs/', '/en/education/', '/nl/onderzoek/', '/en/research/', '/nl/toepassingen/', '/en/applications/', '/nl/publicaties/', '/en/publications/'}
 INDEX_PATHS = {'/nl/', '/en/', '/nl/model/', '/en/model/', '/nl/tools/', '/en/tools/', '/nl/onderwijs/', '/en/education/', '/nl/onderzoek/', '/en/research/', '/nl/toepassingen/', '/en/applications/', '/nl/over/', '/en/about/'}
 
+# Standalone editor: one file, published exactly as reviewed.
+KADER = 'tools/kader/index.html'
+
 def canonical(path: str) -> str:
     path = urlsplit(path).path.removesuffix('index.html')
     path = '/' + path.strip('/') + '/' if path.strip('/') else '/'
@@ -52,34 +55,143 @@ def canonical(path: str) -> str:
 
 @lru_cache(maxsize=2)
 def groups(en: bool):
-    """One short public route per purpose; deep links stay in search and catalogs."""
+    """The site menu: five topics of at most six links, and About.
+
+    Longer collections end with a link to their overview page. Subjects point to
+    their section of the subject overview, so the separate experiments stay in
+    that overview and in search.
+    """
+    subjects = '/en/tools/' if en else '/nl/tools/'
     if en:
         return [
             ('The model', [('Explore the EAI model', '/en/model/'), ('Glossary', '/en/glossary/'),
-                           ('The two pillars', '/twee-pijlers/')]),
+                           ('The two pillars', '/twee-pijlers/'), ('AI in practice', '/en/applications/')]),
             ('Education', [('Begin with a learning question', '/en/education/'),
-                           ('EAI workforms', '/werkvormen/'), ('Language activities (Dutch)', '/taalwerkvormen/')]),
-            ('Research', [('Research and evidence', '/en/research/'), ('Source register', '/bronnen/'),
-                          ('Teaching tools research', '/en/research/teaching-tools/')]),
-            ('Articles', [('Publications and media', '/en/publications/'),
-                          ('The Act of Learning', '/publicaties/the-act-of-learning/'),
-                          ('Research reviews', '/en/research/zhang-genai-language/')]),
-            ('Explore & create', [('Explore and create', '/en/tools/')]),
+                           ('EAI workforms', '/werkvormen/'), ('Language activities (Dutch)', '/taalwerkvormen/'),
+                           ('Teaching practice (Dutch)', '/praktijk/'), ('AI workshop (Dutch)', '/workshop-ai/')]),
+            ('Subjects and labs', [('Physics', subjects + '#vak-natuurkunde'), ('Mathematics', subjects + '#vak-wiskunde'),
+                                   ('Human body', subjects + '#vak-menselijk-lichaam'), ('Space', subjects + '#vak-heelal'),
+                                   ('How AI works', subjects + '#vak-ai'), ('All subjects and games', subjects)]),
+            ('Create', [('EAIstudio (Dutch)', '/tools/eaistudio/'), ('WiHTML lesson studio (Dutch)', '/tools/wihtml/'),
+                        ('EAI Prompt Framework (Dutch)', '/tools/prompt-framework/'),
+                        ('From process to prompt (Dutch)', '/tools/van-proces-naar-prompt/'),
+                        ('EAIspeak (Dutch)', '/tools/eaispeak/'), ('All tools', subjects + '#alle-hulpmiddelen')]),
+            ('Research and articles', [('Publications and media', '/en/publications/'),
+                                       ('Research reviews', '/en/research/zhang-genai-language/'),
+                                       ('Source register', '/bronnen/'), ('LLMscan', '/en/llmscan/'),
+                                       ('AI Model Monitor', '/en/model-monitor/'), ('All research', '/en/research/')]),
             ('About EAI', [('About EAI', '/en/about/'), ('Site insights', '/en/insights/')]),
         ]
     return [
         ('Het model', [('Het EAI-model', '/nl/model/'), ('Begrippen en definities', '/nl/begrippen/'),
-                       ('Twee pijlers', '/twee-pijlers/')]),
+                       ('Twee pijlers', '/twee-pijlers/'), ('AI in de praktijk', '/nl/toepassingen/')]),
         ('Onderwijs', [('Begin bij je lesvraag', '/nl/onderwijs/'), ('EAI Toolbox', '/werkvormen/'),
-                        ('TAALwerkvormen', '/taalwerkvormen/')]),
-        ('Onderzoek', [('Onderzoek en onderbouwing', '/nl/onderzoek/'), ('Bronnenregister', '/bronnen/'),
-                        ('Onderzoek leermiddelen', '/nl/onderzoek/leermiddelen/')]),
-        ('Artikelen', [('Artikelen en publicaties', '/nl/publicaties/'), ('Blog', '/nl/blog/'),
-                       ('De vraag die we vergeten', '/publicaties/de-vraag-die-we-vergeten/'),
-                       ('Wat dot-tie nou?', '/nl/blog/wat-dot-tie-nou/')]),
-        ('Zelf aan de slag', [('Kies een vakgebied of hulpmiddel', '/nl/tools/')]),
+                       ('TAALwerkvormen', '/taalwerkvormen/'), ('Voorbeelden uit de praktijk', '/praktijk/'),
+                       ('AI-workshop', '/workshop-ai/')]),
+        ('Vakken en proeven', [('Natuurkunde', subjects + '#vak-natuurkunde'), ('Wiskunde', subjects + '#vak-wiskunde'),
+                               ('Menselijk lichaam', subjects + '#vak-menselijk-lichaam'), ('Heelal', subjects + '#vak-heelal'),
+                               ('Hoe werkt AI?', subjects + '#vak-ai'), ('Alle vakken en spellen', subjects)]),
+        ('Zelf maken', [('EAIstudio', '/tools/eaistudio/'), ('WiHTML Docentstudio', '/tools/wihtml/'),
+                        ('EAI Prompt Framework', '/tools/prompt-framework/'),
+                        ('Van proces naar prompt', '/tools/van-proces-naar-prompt/'),
+                        ('EAIspeak', '/tools/eaispeak/'), ('Alle hulpmiddelen', subjects + '#alle-hulpmiddelen')]),
+        ('Onderzoek en artikelen', [('Artikelen en publicaties', '/nl/publicaties/'), ('Blog', '/nl/blog/'),
+                                    ('Bronnenregister', '/bronnen/'), ('LLMscan', '/nl/llmscan/'),
+                                    ('AI Model Monitor', '/nl/model-monitor/'), ('Alles over onderzoek', '/nl/onderzoek/')]),
         ('Over EAI', [('Over EAI', '/nl/over/'), ('Websitegebruik', '/nl/insights/')]),
     ]
+
+
+# One line per menu link, shown in the desktop panels.
+MENU_NOTES = {
+    '/nl/model/': 'Hoe leren en AI samenhangen', '/en/model/': 'How learning and AI connect',
+    '/nl/begrippen/': 'Wat bedoelen we precies?', '/en/glossary/': 'What do we mean exactly?',
+    '/twee-pijlers/': ('Didactiek en AI-geletterdheid', 'Pedagogy and AI literacy (Dutch)'),
+    '/nl/toepassingen/': 'Voorbeelden uit scholen en werk', '/en/applications/': 'Examples from schools and work',
+    '/nl/onderwijs/': 'Kies eerst wat leerlingen leren', '/en/education/': 'Start with what students learn',
+    '/werkvormen/': ('Werkvormen voor leren met AI', 'Activities for learning with AI (Dutch)'),
+    '/taalwerkvormen/': ('Oefenen met vaktaal en feedback', 'Subject language and feedback'),
+    '/praktijk/': ('Zo pakken anderen het aan', 'How others do it'),
+    '/workshop-ai/': ('Materiaal voor je team', 'Materials for your team'),
+    '#vak-natuurkunde': ('Krachten, golven, licht', 'Forces, waves, light'),
+    '#vak-wiskunde': ('Kansen, grafieken, functies', 'Probability, graphs, functions'),
+    '#vak-menselijk-lichaam': ('Het lichaam en het hart in 3D', 'The body and heart in 3D'),
+    '#vak-heelal': ('Melkweg, sterren en banen', 'Milky Way, stars and orbits'),
+    '#vak-ai': ('Kijk in een taalmodel', 'Look inside a language model'),
+    '/nl/tools/': 'Ook oceanen, sport en topografie', '/en/tools/': 'Also oceans, sport and topography',
+    '/tools/eaistudio/': ('Presentaties bouwen', 'Build presentations'),
+    '/tools/wihtml/': ('Interactieve lessen maken', 'Make interactive lessons'),
+    '/tools/prompt-framework/': ('Een goede opdracht voor AI', 'A good instruction for AI'),
+    '/tools/van-proces-naar-prompt/': ('Van werkproces naar opdracht', 'From work process to instruction'),
+    '/tools/eaispeak/': ('Vertalen, ondertitelen, voorlezen', 'Translate, caption, read aloud'),
+    '#alle-hulpmiddelen': ('Ook delen en samenwerken', 'Also share and collaborate'),
+    '/nl/publicaties/': 'Analyses, essays en rapporten', '/en/publications/': 'Analyses, essays and reports',
+    '/nl/blog/': 'Korte stukken uit de praktijk', '/en/research/zhang-genai-language/': 'What a study does and does not show',
+    '/bronnen/': ('Waar we ons op baseren', 'What we build on (Dutch)'),
+    '/nl/llmscan/': 'Taalmodellen vergelijken', '/en/llmscan/': 'Compare language models',
+    '/nl/model-monitor/': 'Wat verandert er bij AI?', '/en/model-monitor/': 'What is changing in AI?',
+    '/nl/onderzoek/': 'Dossiers en onderbouwing', '/en/research/': 'Dossiers and evidence',
+}
+
+
+def menu_note(target: str, en: bool) -> str:
+    note = MENU_NOTES.get('#' + target.split('#')[1] if '#' in target else target, '')
+    return note[en] if isinstance(note, tuple) else note
+
+
+# Where a page belongs when it has no menu link of its own (register families).
+FAMILY_GROUP = {'model': 0, 'praktijk': 0, 'onderwijs': 1, 'natuurkunde': 2, 'wiskunde': 2, 'menselijk-lichaam': 2,
+                'heelal': 2, 'sport-en-bewegen': 2, 'oceanen': 2, 'spelen-en-oefenen': 2, 'hulpmiddelen': 3,
+                'onderzoek': 4, 'publicaties': 4, 'ai': 4, 'over': 5}
+GROUP_HUB = {False: ('/nl/model/', '/nl/onderwijs/', '/nl/tools/', '/nl/tools/#alle-hulpmiddelen', '/nl/onderzoek/', '/nl/over/'),
+             True: ('/en/model/', '/en/education/', '/en/tools/', '/en/tools/#alle-hulpmiddelen', '/en/research/', '/en/about/')}
+
+
+@lru_cache(maxsize=1)
+def registered_pages() -> dict:
+    register = Path(__file__).resolve().parent.parent / 'catalog' / 'website-register.json'
+    return {page['url']: page for page in json.loads(register.read_text(encoding='utf-8'))['pages']}
+
+
+def current_group(path: str, en: bool):
+    """Index of the menu group this page belongs to, or None."""
+    here = canonical(path)
+    if here in ('/nl/', '/en/'):
+        return None
+    for index, (_, links) in enumerate(groups(en)):
+        if any('#' not in target and canonical(target) == here for _, target in links):
+            return index
+    raw = '/' + urlsplit(path).path.removesuffix('index.html').strip('/') + '/'
+    return FAMILY_GROUP.get(registered_pages().get(raw, {}).get('family'))
+
+
+def trail(soup: BeautifulSoup, path: str, en: bool) -> str:
+    """Show where a reading page sits. Hubs, tools and pages with their own trail stay as they are."""
+    here = canonical(path)
+    raw = '/' + urlsplit(path).path.removesuffix('index.html').strip('/') + '/'
+    page = registered_pages().get(raw, {})
+    group = current_group(path, en)
+    if (group is None or here in INDEX_PATHS or here in GROUP_HUB[en] or page.get('kind') == 'toepassing'
+            or soup.select_one('main [class*="breadcrumb"]')):
+        return ''
+    menu = {canonical(target): label for _, links in groups(en) for label, target in links if '#' not in target}
+    title = menu.get(here) or page.get('public_title_nl')
+    if not title:
+        heading = soup.select_one('main h1') or soup.h1
+        title = heading.get_text(' ', strip=True) if heading else ''
+    if not title:
+        return ''
+    title = title.rstrip('.')
+    steps = [('Home', '/en/' if en else '/nl/'), (groups(en)[group][0], GROUP_HUB[en][group])]
+    parts = raw.strip('/').split('/')
+    for size in range(len(parts) - 1, 0, -1):
+        parent = canonical('/' + '/'.join(parts[:size]) + '/')
+        if parent in menu and parent != here and parent != GROUP_HUB[en][group]:
+            steps.append((menu[parent], parent))
+            break
+    items = ''.join(f'<li><a href="{html.escape(url, quote=True)}">{html.escape(label)}</a></li>' for label, url in steps)
+    return (f'<nav class="eai-site-trail" aria-label="{"You are here" if en else "Je bent hier"}"><ol>{items}'
+            f'<li aria-current="page">{html.escape(title)}</li></ol></nav>')
 
 
 @lru_cache(maxsize=2)
@@ -198,13 +310,13 @@ def tool_sections(en: bool):
     """Available public tools and their existing subpages."""
     if en:
         return [
-            ('Create lessons and prompts', [('Prompt Framework', '/tools/prompt-framework/', ''), ('Process to prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Library', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Example', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio Editor', '/tools/eaistudio/studio/', '')]),
+            ('Create lessons and prompts', [('Prompt Framework', '/tools/prompt-framework/', ''), ('Process to prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Library', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Example', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio Editor', '/tools/eaistudio/studio/', ''), ('Kader', '/tools/kader/', 'Design a poster, flyer or slide from a blank page (Dutch)')]),
             ('Check models and publications', [('LLMscan', '/en/llmscan/', ''), ('LLMscan research', '/nl/llmscan/onderzoek/', 'Dutch'), ('AI Model Monitor', '/en/model-monitor/', ''), ('Project SIL', '/en/project-sil/', ''), ('Beyond Explainability', '/tools/beyond-explainability/', ''), ('Publication verification', '/nl/tools/verificatie/', 'Dutch')]),
             ('Speech and translation', [('EAIspeak', '/tools/eaispeak/', 'Live translation, captions, transcription, conversation and read-aloud (Dutch interface)')]),
             ('Workspaces and sharing', [('EAImesh', '/tools/eaimesh/', ''), ('EAImesh Start', '/tools/eaimesh/start/', ''), ('EAIwork', '/tools/eaiwork/', ''), ('Upload HTML', '/tools/html-galerij/', '')]),
         ]
     return [
-        ('Lesmateriaal en prompts maken', [('EAI Prompt Framework', '/tools/prompt-framework/', ''), ('Van proces naar prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML Docentstudio', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Bibliotheek', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Voorbeeld', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio bewerken', '/tools/eaistudio/studio/', '')]),
+        ('Lesmateriaal en prompts maken', [('EAI Prompt Framework', '/tools/prompt-framework/', ''), ('Van proces naar prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML Docentstudio', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Bibliotheek', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Voorbeeld', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio bewerken', '/tools/eaistudio/studio/', ''), ('Kader', '/tools/kader/', 'Poster, flyer, uitnodiging of dia ontwerpen vanaf een leeg vel en downloaden als PDF')]),
         ('AI en publicaties controleren', [('LLMscan', '/nl/llmscan/', ''), ('LLMscan onderzoek', '/nl/llmscan/onderzoek/', ''), ('AI Model Monitor', '/nl/model-monitor/', ''), ('Project SIL', '/nl/project-sil/', 'Engels'), ('Beyond Explainability', '/tools/beyond-explainability/', ''), ('Publicatie verifiëren', '/nl/tools/verificatie/', '')]),
         ('Spraak en vertalen', [('EAIspeak', '/tools/eaispeak/', 'Live vertalen, ondertitelen, transcriberen, vrij praten en voorlezen')]),
         ('Werkruimtes en delen', [('EAImesh', '/tools/eaimesh/', ''), ('EAImesh starten', '/tools/eaimesh/start/', ''), ('EAIwork', '/tools/eaiwork/', ''), ('HTML uploaden', '/tools/html-galerij/', '')]),
@@ -320,6 +432,67 @@ def populate_physics_topics(soup: BeautifulSoup, en: bool) -> None:
         holder.append(section)
 
 
+def publish_kader(root: Path) -> None:
+    """Copy the standalone editor byte for byte; its own link check runs in verify_ui."""
+    source = Path(__file__).resolve().parent.parent / KADER
+    target = root / KADER
+    if source.resolve() == target.resolve():
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source.read_bytes())
+
+
+def complete_tools_page(soup: BeautifulSoup, en: bool) -> None:
+    """One complete list of tools and one of games: the targets of the menu overviews."""
+    if soup.select_one('#alle-hulpmiddelen'):
+        return
+    tools = soup.select_one('aside.eai-explore-other')
+    if tools is None:
+        raise ValueError('Lijst met hulpmiddelen ontbreekt op de hulpmiddelenpagina')
+    tools['id'] = 'alle-hulpmiddelen'
+    tools.h2.string = 'All tools' if en else 'Alle hulpmiddelen'
+    holder, dutch = tools.div, ' (Dutch)' if en else ''
+    present = {link['href'] for link in holder.select('a[href]')}
+    def link(url, label):
+        tag = soup.new_tag('a', href=url)
+        tag.string = label + dutch
+        return tag
+    first = [('/tools/eaistudio/', 'EAIstudio'), ('/tools/wihtml/', 'WiHTML'),
+             ('/tools/prompt-framework/', 'EAI Prompt Framework'),
+             ('/tools/van-proces-naar-prompt/', 'From process to prompt' if en else 'Van proces naar prompt')]
+    for position, (url, label) in enumerate(entry for entry in first if entry[0] not in present):
+        holder.insert(position, link(url, label))
+    for url, label in (('/tools/eaigit/', 'EAIgit'), ('/byowrapped/', 'BYO Wrapped'), ('/tools/kader/', 'Kader')):
+        if url not in present:
+            holder.append(link(url, label))
+    games = soup.new_tag('aside', attrs={'class': 'eai-explore-other', 'id': 'spellen'})
+    heading = soup.new_tag('h2')
+    heading.string = 'Games' if en else 'Spellen'
+    games.append(heading)
+    row = soup.new_tag('div')
+    for url, label in (('/tools/eaigame/', 'EAIgame'), ('/topo/', 'Topography' if en else 'Topografie'),
+                       ('/topo/vo/', 'Topography for secondary schools' if en else 'Topografie voor het VO'),
+                       ('/fruitscan/', 'EAI 3Dscan: fruit and vegetables' if en else 'EAI 3Dscan: groente en fruit')):
+        row.append(link(url, label))
+    games.append(row)
+    tools.insert_before(games)
+
+
+def complete_research_page(soup: BeautifulSoup, en: bool) -> None:
+    """Keep every research tool reachable from the research overview."""
+    if soup.select_one('.eai-hub-more'):
+        return
+    entries = [('/en/project-sil/' if en else '/nl/project-sil/', 'Project SIL'),
+               ('/tools/beyond-explainability/', 'Beyond Explainability'),
+               ('/en/llmscan/' if en else '/nl/llmscan/', 'LLMscan'),
+               ('/en/model-monitor/' if en else '/nl/model-monitor/', 'AI Model Monitor'),
+               ('/publicaties/the-act-of-learning/', 'The Act of Learning')]
+    links = ''.join(f'<a href="{url}">{label}</a>' for url, label in entries)
+    title = 'Research tools and projects' if en else 'Onderzoekshulpmiddelen en projecten'
+    soup.main.append(BeautifulSoup(f'<section class="eai-hub-more"><div><h2>{title}</h2><p>{links}</p></div></section>',
+                                   'html.parser').section)
+
+
 def site_search_records(root: Path) -> list:
     """Build a public, local search index from published paths and real module IDs."""
     records = {}
@@ -416,30 +589,30 @@ def navigation(soup: BeautifulSoup, path: str, en: bool) -> str:
         target = target or '/' + language + '/'
         current = ' aria-current="true"' if language == ('en' if en else 'nl') else ''
         language_links.append(f'<a href="{html.escape(target, quote=True)}" lang="{language}" hreflang="{language}"{current} data-preserve-hash>{language.upper()}</a>')
-    # Compact menu: the full 57-workform and 53-physics catalogs are reachable
-    # through their own pages and site-wide search, not duplicated in the menu.
-    menu = []
-    for title, entries in groups(en):
-        active = any(path_here == canonical(target) or
-                     (canonical(target) not in ('/nl/', '/en/') and path_here.startswith(canonical(target)))
-                     for _, target in entries)
-        links = ''.join(
-            f'<a href="{html.escape(target, quote=True)}"' +
-            (' aria-current="page"' if path_here == canonical(target) else '') +
-            f'>{html.escape(label)}</a>'
-            for label, target in entries
-        )
-        menu.append(f'<details class="eai-site-group{" is-current" if active else ""}" name="eai-navigation-theme">'
-                    f'<summary>{html.escape(title)}</summary><div class="eai-site-group-links">{links}</div></details>')
-    primary = []
-    for title, entries in groups(en):
-        # About/Over blijft beschikbaar in Meer en in de voettekst.
-        # De vijf directe routes blijven kort; achtergrondinformatie staat in Meer.
-        if title in ('About EAI', 'Over EAI'):
+    # The full workform and experiment catalogues are reachable through their own
+    # pages and site-wide search, not duplicated in the menu.
+    here_group = current_group(path, en)
+    menu, primary = [], []
+    chevron = '<svg aria-hidden="true" viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg>'
+    for index, (title, entries) in enumerate(groups(en)):
+        overview = entries[-1][1] if index in (2, 3, 4) else None
+        plain, noted = [], []
+        for label, target in entries:
+            attributes = f'href="{html.escape(target, quote=True)}"'
+            if target == overview:
+                attributes += ' class="is-overview"'
+            if '#' not in target and path_here == canonical(target):
+                attributes += ' aria-current="page"'
+            plain.append(f'<a {attributes}>{html.escape(label)}</a>')
+            noted.append(f'<a {attributes}><strong>{html.escape(label)}</strong><span>{html.escape(menu_note(target, en))}</span></a>')
+        current = ' is-current' if index == here_group else ''
+        if index == len(groups(en)) - 1:
+            menu.append('<div class="eai-site-about">' + ''.join(plain) + '</div>')
             continue
-        target = entries[0][1]
-        current = ' aria-current="page"' if any(path_here == canonical(item[1]) or (canonical(item[1]) not in ('/nl/', '/en/') and path_here.startswith(canonical(item[1]))) for item in entries) else ''
-        primary.append(f'<a href="{html.escape(target, quote=True)}"{current}>{html.escape(title)}</a>')
+        menu.append(f'<details class="eai-site-group{current}" name="eai-navigation-theme">'
+                    f'<summary>{html.escape(title)}</summary><div class="eai-site-group-links">{"".join(plain)}</div></details>')
+        primary.append(f'<details class="eai-site-drop{current}" name="eai-navigation-bar">'
+                       f'<summary>{html.escape(title)}{chevron}</summary><div class="eai-site-drop-panel">{"".join(noted)}</div></details>')
     nav_label = 'Main navigation' if en else 'Hoofdnavigatie'
     lang_label = 'Choose language' if en else 'Kies taal'
     more_label = 'Menu'
@@ -457,11 +630,11 @@ def navigation(soup: BeautifulSoup, path: str, en: bool) -> str:
                       '</button>')
     search_label = 'Search this site' if en else 'Zoek op de website'
     result_label = 'Search results' if en else 'Zoekresultaten'
-    search_box = (f'<div class="eai-site-search" hidden><label for="eai-site-search-input">{search_label}</label>'
+    search_box = (f'<div class="eai-site-search"><label for="eai-site-search-input">{search_label}</label>'
                   f'<input id="eai-site-search-input" type="search" autocomplete="off" enterkeyhint="search"'
-                  f' placeholder="{("Search articles, tools and terms" if en else "Zoek artikelen, tools en begrippen")}" aria-controls="eai-site-search-results"></div>'
+                  f' placeholder="{("Search lessons, labs and articles" if en else "Zoek een les, proef of artikel")}" aria-controls="eai-site-search-results"></div>'
                   f'<div class="eai-site-search-results" id="eai-site-search-results" aria-label="{result_label}" hidden></div>')
-    return f'<header class="eai-masthead" data-eai-static-nav><nav class="eai-site-nav" aria-label="{nav_label}"><a class="eai-site-brand" href="{home}" aria-label="{home_label}"><img src="/assets/eai-logo.svg?v=20261117" width="32" height="32" alt=""><span class="eai-site-brand-name">EAI<span class="eai-site-brand-detail">model</span></span></a><div class="eai-site-primary" aria-label="{nav_label}">{"".join(primary)}</div><div class="eai-site-controls">{upload_button}{search_trigger}<div class="eai-site-language" role="group" aria-label="{lang_label}">{"".join(language_links)}</div><details class="eai-site-menu"><summary aria-controls="eai-site-menu-panel" aria-label="{more_label}"><svg aria-hidden="true" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 3h18M1 9h18M1 15h18"/></svg><span>{more_label}</span></summary><div class="eai-site-menu-panel" id="eai-site-menu-panel">{search_box}<div class="eai-site-menu-sections">{"".join(menu)}</div></div></details></div></nav></header>'
+    return f'<header class="eai-masthead" data-eai-static-nav><nav class="eai-site-nav" aria-label="{nav_label}"><a class="eai-site-brand" href="{home}" aria-label="{home_label}"><img src="/assets/eai-logo.svg?v=20261117" width="32" height="32" alt=""><span class="eai-site-brand-name">EAI<span class="eai-site-brand-detail">model</span></span></a><div class="eai-site-primary">{"".join(primary)}</div><div class="eai-site-controls">{upload_button}{search_trigger}<div class="eai-site-language" role="group" aria-label="{lang_label}">{"".join(language_links)}</div><details class="eai-site-menu"><summary aria-controls="eai-site-menu-panel" aria-label="{more_label}"><svg aria-hidden="true" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 3h18M1 9h18M1 15h18"/></svg><span>{more_label}</span></summary><div class="eai-site-menu-panel" id="eai-site-menu-panel">{search_box}<div class="eai-site-menu-sections">{"".join(menu)}</div></div></details></div></nav></header>'
 
 
 def footer(en: bool) -> str:
@@ -473,6 +646,7 @@ def footer(en: bool) -> str:
 
 def prepare(root: Path) -> dict:
     materialize_home_model(root)
+    publish_kader(root)
     assets = root / 'assets'
     manifest = {}
     for name in ASSETS:
@@ -500,6 +674,8 @@ def prepare(root: Path) -> dict:
             continue
         if relative.as_posix().startswith('tools/science-observatory/labs/akoestiek/'):
             continue  # standalone local-only Acoustic Lab; preserve exact bytes
+        if relative.as_posix() == KADER:
+            continue  # standalone editor with its own header; preserve exact bytes
         old_route = '/' + relative.as_posix().removesuffix('index.html')
         destination = LEGACY_HUB_REDIRECTS.get(old_route)
         if destination:
@@ -527,6 +703,9 @@ def prepare(root: Path) -> dict:
         soup = BeautifulSoup(original, 'html.parser')
         if canonical('/' + relative.as_posix()) in ('/nl/tools/', '/en/tools/'):
             populate_physics_topics(soup, soup.html.get('lang', '').startswith('en'))
+            complete_tools_page(soup, soup.html.get('lang', '').startswith('en'))
+        if canonical('/' + relative.as_posix()) in ('/nl/onderzoek/', '/en/research/'):
+            complete_research_page(soup, soup.html.get('lang', '').startswith('en'))
         body = soup.body
         path = '/' + relative.as_posix()
         if not body or not review_archive(soup, canonical(path)):
@@ -539,7 +718,13 @@ def prepare(root: Path) -> dict:
         header = soup.select_one('header.eai-masthead, header.site-header, header.eai-site-nav')
         if header is None:
             raise ValueError(f'No site header in {relative}')
-        header.replace_with(BeautifulSoup(navigation(soup, path, en), 'html.parser').header)
+        for old_trail in soup.select('nav.eai-site-trail'):
+            old_trail.decompose()
+        where = trail(soup, path, en)
+        new_header = BeautifulSoup(navigation(soup, path, en), 'html.parser').header
+        header.replace_with(new_header)
+        if where:
+            new_header.insert_after(BeautifulSoup(where, 'html.parser').nav)
         old_footer = soup.select_one('footer.eai-site-footer, footer.site-footer')
         if old_footer:
             old_footer.replace_with(BeautifulSoup(footer(en), 'html.parser').footer)
