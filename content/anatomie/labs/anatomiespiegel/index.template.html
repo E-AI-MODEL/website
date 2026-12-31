@@ -73,7 +73,7 @@
 <script type="module">
 import {bindMenu,showSelectionInfo,normalizeCover,fitFaceProjection} from "./mirror-ui.mjs";
 import {coverRect,revealMask} from "./mirror-view.mjs";
-import {productPoint,productObservations} from "./product-overlay.mjs";
+import {productPoint,productObservations,productHandRegions} from "./product-overlay.mjs";
 import {createHandFilter,handMatchesPose} from "./hand-validation.mjs";
 import {associateHeadPose,sameHead,cameraCoverProjection,headPoseDue,FACE_ANCHORS,BONE,CHIN_DEFAULT,warpBone,toFace,lockEyes,chinLength,jawAngle,crownFromChin,crownExtent,looksLikeSkin,widthFromEars} from "./head-registration.mjs";
 const $ = id => document.getElementById(id);
@@ -951,7 +951,7 @@ rail.setAligner({
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
 let faceTracker = null, handTracker = null, poseTracker = null, handFactory=null, poseFactory=null, poseLoading=false, poseFailed=false, poseTries=0, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
-let productFrame=null, productClone=null, productTimer=0, productExpiry=0, productItems=[], productEnabled=false;
+let productFrame=null, productClone=null, productTimer=0, productExpiry=0, productItems=[], productEnabled=false, productRegions=[], productRegionsAt=-Infinity;
 // A tracker that crashed inside WebAssembly never returns from close(): drop it.
 const crashed = new WeakSet();
 const closeTracker = tracker => { if (!tracker || crashed.has(tracker)) return; try { tracker.close(); } catch (_) {} };
@@ -1039,7 +1039,7 @@ function closeProductFrame() {
   stopTracks(productClone);productClone=null;
   productFrame?.remove();productFrame=null;
   productItems=[];$("product-labels").replaceChildren();
-  productEnabled=false;$("products-mode").setAttribute("aria-pressed","false");
+  productEnabled=false;productRegions=[];productRegionsAt=-Infinity; productState("off");$("products-mode").setAttribute("aria-pressed","false");
 }
 function productCaller(caller) {
   return mode==="live" && productEnabled && productFrame?.contentWindow===caller && !document.hidden;
@@ -1054,13 +1054,13 @@ function renderProductLabels(){
  const occupied=[];
  for(const item of productItems){
   const pt=productPoint(item.anchor,video.videoWidth,video.videoHeight,W,H,flip);
-  if(!pt||pt[1]<40||pt[1]>H-88)continue;
+  if(!pt)continue;
   const [x,y]=pt;let el=existing.get(item.id);
   if(!el){el=document.createElement("div");el.className="product-mark";el.dataset.id=item.id;
     el.innerHTML='<i class="product-dot"></i><i class="product-line"></i><div class="product-caption"><strong></strong><small></small><div class="product-meter"></div></div>';root.append(el);}
   used.add(item.id);const c=el.querySelector(".product-caption"),name=c.querySelector("strong"),detail=c.querySelector("small"),meter=c.querySelector(".product-meter");
-  name.textContent=item.name+(item.proposed?'?':'');name.setAttribute('aria-label',item.proposed?'Mogelijk '+item.name:item.name);c.title=item.proposed?'Voorgestelde herkenning · referentiewaarden':'';detail.textContent=item.properties.map(p=>p.name+(p.detail?' '+p.detail:'')).join(' · ');
-  meter.replaceChildren(...item.condition.parts.map((v,i)=>{const a=document.createElement('i');a.style.width=(v*100)+'%';a.style.background=item.condition.colours[i]||'#aeb9c4';return a;}));
+  const title=item.name+(item.proposed?'?':'');if(name.textContent!==title)name.textContent=title;name.setAttribute('aria-label',item.proposed?'Mogelijk '+item.name:item.name);c.title=item.proposed?'Voorgestelde herkenning · referentiewaarden':'';detail.textContent=item.properties.map(p=>p.name+(p.detail?' '+p.detail:'')).join(' · ');
+  const meterKey=JSON.stringify(item.condition);if(meter.dataset.value!==meterKey){meter.dataset.value=meterKey;meter.replaceChildren(...item.condition.parts.map((v,i)=>{const a=document.createElement('i');a.style.width=(v*100)+'%';a.style.background=item.condition.colours[i]||'#aeb9c4';return a;}));}
   meter.hidden=!item.condition.parts.length;meter.setAttribute('aria-label',item.condition.label);
   const width=Math.min(170,W-18),height=60,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const options=[1,-1].flatMap(side=>[0,-1,1,-2,2].map(dy=>[clamp(x+side*(width/2+24),width/2+8,W-width/2-8),clamp(y+dy*54,55,H-112)]));
@@ -1069,6 +1069,11 @@ function renderProductLabels(){
   el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--dx',(p[0]-x)+'px');el.style.setProperty('--dy',(p[1]-y)+'px');el.style.setProperty('--len',Math.max(0,Math.hypot(p[0]-x,p[1]-y))+'px');el.style.setProperty('--angle',Math.atan2(p[1]-y,p[0]-x)+'rad');
  }
  for(const [id,el] of existing)if(!used.has(id))el.remove();
+}
+function productState(state){
+ const b=$("products-mode");if(b.dataset.state===state)return;b.dataset.state=state;
+ const title={off:"Producten herkennen",loading:"Productherkenning laden",ready:"Productherkenning actief",failed:"Productherkenning niet beschikbaar; tik om opnieuw te proberen"}[state];
+ b.setAttribute("aria-label",title);b.title=title;
 }
 Object.defineProperty(window,"eaiProductSession",{value:Object.freeze({
   version:2,
@@ -1079,9 +1084,16 @@ Object.defineProperty(window,"eaiProductSession",{value:Object.freeze({
     if(!productClone.active){stopTracks(productClone);productClone=null;return null;}
     return productClone;
   },
-  present(caller,items){
+  regions(caller){
+    if(!productCaller(caller)||performance.now()-productRegionsAt>1000)return [];
+    return productRegions.map(b=>b.slice());
+  },
+  present(caller,items,state){
     if(!productCaller(caller)||!productClone?.active)return;
-    clearTimeout(productTimer);productTimer=0;
+    if(state==="failed"){closeProductFrame();productState("failed");return;}
+    if(state==="loading"){productState("loading");return;}
+    // Legacy children didn't report readiness; only actual observations prove it.
+    if(state==="ready"||state===undefined&&items?.length){clearTimeout(productTimer);productTimer=0;productState("ready");}
     productItems=productObservations(items);renderProductLabels();
     clearTimeout(productExpiry);productExpiry=setTimeout(()=>{productItems=[];renderProductLabels();},1600);
   },
@@ -1089,11 +1101,11 @@ Object.defineProperty(window,"eaiProductSession",{value:Object.freeze({
 function openProducts() {
   if(mode!=="live"||!stream?.active||document.hidden)return;
   if(productEnabled){closeProductFrame();return;}
-  productEnabled=true;$("products-mode").setAttribute("aria-pressed","true");
+  productEnabled=true;productState("loading");$("products-mode").setAttribute("aria-pressed","true");
   const frame=document.createElement("iframe");frame.title="Productherkenning";frame.id="product-frame";
   frame.allow="camera 'none'; microphone 'none'";frame.tabIndex=-1;
   productFrame=frame;frame.src="/fruitscan/?mirror=2";$("product-host").append(frame);
-  productTimer=setTimeout(()=>{if(productFrame===frame){closeProductFrame();setStatus("Productherkenning niet beschikbaar. Probeer opnieuw.","bad");}},30000);
+  productTimer=setTimeout(()=>{if(productFrame===frame){closeProductFrame();productState("failed");}},55000);
 }
 $("products-mode").onclick=openProducts;
 
@@ -1177,7 +1189,7 @@ function liveLoop(token) {
       const wantFace=headLayersOn()||S.showdata,wantArm=armLayersOn();
       // "Just seen" lasts a few pictures, also on a device that manages only one a second.
       const keep=Math.max(900,Math.min(5000,4*(now-lastTurn)));lastTurn=now;stage.dataset.pace=String(Math.round(keep/4));
-      const wantHand=!!handTracker&&(S.skull||S.reveal==="lens"||S.showdata||wantArm&&now-seen.arm<keep);
+      const wantHand=!!handTracker&&(productEnabled||S.skull||S.reveal==="lens"||S.showdata||wantArm&&now-seen.arm<keep);
       if(wantArm)ensureFigure();if(wantArm||S.showdata)ensurePose(token);
       if(!S.showdata){stage.dataset.poseAssist="";stage.dataset.earObservations="0";}
       const all=holdWanted||settle>0,recent=k=>all||now-seen[k]<keep;turn++;
@@ -1225,6 +1237,7 @@ function liveLoop(token) {
           handPending=checked.observed>0;
           stage.dataset.handProposals=String(hr.landmarks?.length||0);stage.dataset.handCandidates=String(checked.observed);
           rawHands=checked.hands;sides=checked.sides;
+          if(productEnabled){productRegions=productHandRegions(rawHands);productRegionsAt=performance.now();}
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
           // Pending valid candidates need consecutive observations too. Waiting
           // until acceptance would only run every fourth frame and reset them.
@@ -1232,7 +1245,7 @@ function liveLoop(token) {
         } catch (error) {
           // The same rescue as for the body: once more, without the GPU.
           console.warn("Anatomiespiegel: handherkenning", String(error?.message || error).slice(0, 160));
-          closeTracker(handTracker); handTracker = null;handPending=false;
+          closeTracker(handTracker); handTracker = null;handPending=false;productRegions=[];productRegionsAt=-Infinity;
           if (handFactory) { const again = handFactory; handFactory = null; (trackerQueue = trackerQueue.catch(() => {}).then(() => current(token) ? again() : null)).then(h => { if (current(token) && h) handTracker = h; else closeTracker(h); }).catch(() => {}); }
         }
       }

@@ -18,3 +18,13 @@ export function productObservations(input){
   return [{id:str(o.id),name:str(o.name),proposed:o.id!=='barcode',anchor:o.anchor.slice(),properties:Array.isArray(o.properties)?o.properties.slice(0,3).filter(p=>p&&str(p.name)).map(p=>({name:str(p.name),detail:str(p.detail)})):[],condition:{label:str(c.label),parts,colours}}];
  });
 }
+
+// Local camera coordinates, before cover projection or selfie mirroring.
+export function productHandRegions(hands){
+ return (hands||[]).slice(0,2).flatMap(points=>{
+  const p=points.filter(q=>Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.x>=-.15&&q.x<=1.15&&q.y>=-.15&&q.y<=1.15);
+  if(p.length<12)return [];
+  const x=Math.max(0,Math.min(...p.map(q=>q.x))),y=Math.max(0,Math.min(...p.map(q=>q.y))),r=Math.min(1,Math.max(...p.map(q=>q.x))),b=Math.min(1,Math.max(...p.map(q=>q.y)));
+  return r-x>.025&&b-y>.025?[[x,y,r-x,b-y]]:[];
+ });
+}

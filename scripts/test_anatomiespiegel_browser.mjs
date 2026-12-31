@@ -131,7 +131,8 @@ try {
       await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><script>
        const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
        parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
-       setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}]),100);
+       bridge.present(window,[],'loading');
+       setTimeout(()=>setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}],'ready'),100),300);
       </script>`}));
       const requests=await page.evaluate(()=>cameraRequests);
       await page.locator('#products-mode').click();
@@ -141,6 +142,7 @@ try {
       assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
       assert(await page.locator('.tool-rail').isVisible());
       assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('#products-mode').getAttribute('data-state'),'ready');
       assert.equal(await page.locator('.lab-layout').getAttribute('data-camera-mode'),'live');
       assert.equal(await page.locator('#stage').getAttribute('data-camera-painted'),'true');
       assert.equal(await page.evaluate(()=>cameraRequests),requests);
