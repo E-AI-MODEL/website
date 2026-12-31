@@ -10,6 +10,10 @@ class FruitscanPublicationTests(unittest.TestCase):
   (self.src/'index.html').write_text('<html><head><title>EAI Fruitscan</title><script type="module" src="./assets/index-a.js"></script><link rel="stylesheet" href="./assets/index-a.css"></head><body></body></html>'); (self.src/'assets').mkdir(); (self.src/'assets/index-a.js').write_bytes(b'test-js'); (self.src/'assets/index-a.css').write_bytes(b'test-css')
   (self.src/'model').mkdir(); (self.src/'model/model.json').write_text('{}'); (self.src/'fixtures').mkdir(); (self.src/'fixtures/banana_orange.jpg').write_bytes(b'test')
   for i in range(5): (self.src/f'model/group{i}').write_bytes(bytes([i]))
+  (self.src/'produce-model').mkdir()
+  for name in pub.ENGINE_FILES: (self.src/'produce-model'/name).write_bytes(name.encode())
+  self.stamp('contour')
+ def stamp(self,engine): (self.src/'product-engine.json').write_text(json.dumps({'engine':engine,'files':{n:pub.sha(n.encode()) for n in pub.ENGINE_FILES}}))
  def tearDown(self): self.tmp.cleanup()
  def test_packages_only_release(self):
   target=self.root/'publication'; pub.package(self.src,target,REV);m=pub.verify(target,REV);self.assertEqual(m['commit'],REV);self.assertIn(f'<base href="./releases/{REV}/">',(target/'index.html').read_text());self.assertEqual(set(x.name for x in target.iterdir()),{'index.html','publication.json','releases'})
@@ -17,6 +21,15 @@ class FruitscanPublicationTests(unittest.TestCase):
   with self.assertRaises(ValueError):pub.package(self.src,self.root/'wrong','main')
   target=self.root/'publication';pub.package(self.src,target,REV);(target/'releases'/REV/'model/group1').write_bytes(b'changed')
   with self.assertRaises(AssertionError):pub.verify(target,REV)
+ def test_only_the_whole_product_engine_goes_out(self):
+  self.stamp('shipped')
+  with self.assertRaisesRegex(ValueError,'wrong product engine'):pub.package(self.src,self.root/'old',REV)
+  self.stamp('contour');model=self.src/'produce-model/outline.onnx';model.write_bytes(b'other')
+  with self.assertRaisesRegex(ValueError,'incomplete'):pub.package(self.src,self.root/'altered',REV)
+  model.unlink()
+  with self.assertRaisesRegex(ValueError,'incomplete'):pub.package(self.src,self.root/'half',REV)
+  (self.src/'product-engine.json').unlink()
+  with self.assertRaisesRegex(ValueError,'missing product-engine.json'):pub.package(self.src,self.root/'none',REV)
  def test_symlink_rejected(self):
   (self.src/'escape').symlink_to(self.root/'not-a-source')
   with self.assertRaises(ValueError):pub.package(self.src,self.root/'publication',REV)
