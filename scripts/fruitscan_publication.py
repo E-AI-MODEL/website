@@ -64,6 +64,40 @@ def page_title(html):
     matches=re.findall(r'<title(?:\s[^>]*)?>([^<]*)</title>',html,re.IGNORECASE)
     if len(matches)!=1 or not matches[0].strip():raise ValueError('missing or ambiguous page title')
     return matches[0]
+# Known Cloudflare edge representations only. Everything else, including
+# HTML body, scripts, attributes, and all release assets, stays byte-exact.
+_SEARCH_META = (
+    b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">'
+    b'<meta name="agent:endpoint" content="{host}/.well-known/search?q={query}">'
+    b'<meta name="agent:method" content="GET">'
+    b'<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
+)
+_EDGE_RUM = re.compile(rb'<script\b(?=[^>]*\bsrc=["\x27]https://static\.cloudflareinsights\.com/beacon\.min\.js/v[^\x22\x27]+["\x27])[^>]*></script>', re.I)
+_BEACON_ATTRS = {'src','type','integrity','data-cf-beacon','crossorigin','async','defer'}
+def _valid_beacon(fragment):
+    class Parser(HTMLParser):
+        def __init__(self):super().__init__();self.tags=[];self.other=False
+        def handle_starttag(self,tag,attrs):self.tags.append((tag,attrs))
+        def handle_endtag(self,tag):self.tags.append((tag,None))
+        def handle_data(self,data):self.other=True
+        def handle_comment(self,data):self.other=True
+    parser=Parser();parser.feed(fragment.decode('utf-8'));parser.close()
+    if parser.other or len(parser.tags)!=2 or parser.tags[0][0]!='script' or parser.tags[-1]!=('script',None):return False
+    attrs=parser.tags[0][1];a=dict(attrs)
+    return len(a)==len(attrs) and not set(a)-_BEACON_ATTRS and bool(re.fullmatch(r'https://static\.cloudflareinsights\.com/beacon\.min\.js/v[a-zA-Z0-9]+',a.get('src') or ''))
+def html_matches_release(received,expected,host):
+    if received==expected:return True
+    if host not in ('https://eaimodel.nl','https://www.eaimodel.nl'):return False
+    meta=_SEARCH_META.replace(b'{host}',host.encode())
+    if received.count(meta)==1 and 0<=received.find(meta)<received.find(b'</head>'):
+        received=received.replace(meta,b'',1)
+    if received==expected:return True
+    candidates=list(_EDGE_RUM.finditer(received))
+    if len(candidates)!=1 or not _valid_beacon(candidates[0].group()):return False
+    match=candidates[0]
+    before,after=received[:match.start()],received[match.end():]
+    return before+after==expected or (after.startswith(b'\n') and before+after[1:]==expected)
+
 def live(root,rev):
     m=verify(root,rev)
     for host in ('https://eaimodel.nl','https://www.eaimodel.nl'):
@@ -72,15 +106,12 @@ def live(root,rev):
         for attempt in range(5):
             try:
                 current=json.loads(get(site+'publication.json?release='+rev));assert current==m
-                html=get(site+'?release='+rev).decode('utf-8');expected=(root/'index.html').read_text();
-                prefix='releases/'+rev+'/';listed={k.removeprefix(prefix):v for k,v in m['files'].items() if k.startswith(prefix)}
-                assert entry_assets(html,listed)==entry_assets(expected,listed) and page_title(html)==page_title(expected) and f'<base href="./releases/{rev}/">' in html and f'name="fruitscan-source" content="{rev}"' in html
+                # Both the route entry and the immutable HTML are verified against
+                # their own complete artifact bytes, with bounded edge exceptions only.
                 for name,r in m['files'].items():
-                    if name=='index.html':continue
-                    b=get(site+name+'?release='+rev)
-                    if name.endswith('/index.html'):
-                        # Source HTML may receive host metadata. Script URL and title must match, every asset is independently exact.
-                        if entry_assets(b.decode(),listed)!=entry_assets(expected,listed) or page_title(b.decode())!=page_title(expected):raise ValueError(name)
+                    b=get(site+('' if name=='index.html' else name)+'?release='+rev)
+                    if name.endswith('index.html'):
+                        if not html_matches_release(b,(root/name).read_bytes(),host):raise ValueError('HTML mismatch '+name)
                     elif len(b)!=r['bytes'] or sha(b)!=r['sha256']:raise ValueError('mismatch '+name)
                 print(host,'verified',len(m['files']),'files and publication manifest');break
             except (OSError,ValueError,AssertionError) as e:

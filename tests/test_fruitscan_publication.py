@@ -25,7 +25,7 @@ class FruitscanPublicationTests(unittest.TestCase):
   target=self.root/'publication';pub.package(self.src,target,REV)
   def response(url):
    relative=urlparse(url).path.removeprefix('/fruitscan/');file=target/(relative or 'index.html');b=file.read_bytes()
-   if file.name=='index.html':return b.replace(b'</head>', b'<meta name="host-test" content="1"></head>')
+   if file.name=='index.html':return b.replace(b'</head>', pub._SEARCH_META.replace(b'{host}',('https://'+urlparse(url).netloc).encode())+b'</head>').replace(b'</body>',b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vabc123" defer></script>\n</body>')
    return b
   with patch.object(pub,'get',side_effect=response):pub.live(target,REV)
   def wrong_title(url):
@@ -34,6 +34,15 @@ class FruitscanPublicationTests(unittest.TestCase):
    return b
   with patch.object(pub,'get',side_effect=wrong_title),patch.object(pub.time,'sleep'):
    with self.assertRaises(ValueError):pub.live(target,REV)
+ def test_edge_exceptions_fail_closed(self):
+  expected=(self.src/'index.html').read_bytes(); host='https://eaimodel.nl'
+  meta=pub._SEARCH_META.replace(b'{host}',host.encode())
+  rum=b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vabc123" defer></script>'
+  valid=expected.replace(b'</head>',meta+b'</head>').replace(b'</body>',rum+b'</body>')
+  self.assertTrue(pub.html_matches_release(valid,expected,host))
+  self.assertFalse(pub.html_matches_release(valid,expected,'https://www.eaimodel.nl'))
+  for bad in (valid.replace(b'</body>',b'<p>changed</p></body>'), valid.replace(rum,rum+rum), valid.replace(meta,meta+meta),valid.replace(b' defer>',b' onload="bad()">'),valid.replace(b' defer>',b' defer src="evil">'),valid.replace(b'vabc123',b'vabc123/evil'),valid.replace(b'></script>',b'>evil</script>'),valid.replace(b'test-js',b'changed').replace(b'./assets/index-a.js',b'./assets/other.js')):
+   self.assertFalse(pub.html_matches_release(bad,expected,host))
  def test_rejects_root_relative_module_and_missing_stylesheet(self):
   path=self.src/'index.html'; original=path.read_text(); path.write_text(original.replace('./assets/index-a.js','/assets/index-a.js'))
   with self.assertRaisesRegex(ValueError,'release asset'):pub.package(self.src,self.root/'bad-root',REV)
