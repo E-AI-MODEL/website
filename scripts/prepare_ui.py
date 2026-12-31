@@ -85,12 +85,12 @@ def groups(en: bool):
                           ('EAIgame (Dutch)', '/tools/eaigame/'), ('Topography (Dutch)', '/topo/'),
                           ('EAI 3Dscan: fruit and vegetables (Dutch)', '/fruitscan/')]),
             ('Create', [('Lessons and presentations', subjects + '#vak-lessen-en-presentaties'),
-                        ('Kader: design from a blank page (Dutch)', '/tools/kader/'),
                         ('EAIstudio (Dutch)', '/tools/eaistudio/'), ('WiHTML lesson studio (Dutch)', '/tools/wihtml/'),
                         ('EAI Prompt Framework (Dutch)', '/tools/prompt-framework/'),
                         ('From process to prompt (Dutch)', '/tools/van-proces-naar-prompt/'),
                         ('EAIspeak (Dutch)', '/tools/eaispeak/'), ('EAIgit (Dutch)', '/tools/eaigit/'),
-                        ('EAIwork (Dutch)', '/tools/eaiwork/'), ('EAImesh (Dutch)', '/tools/eaimesh/')]),
+                        ('EAIwork (Dutch)', '/tools/eaiwork/'), ('EAImesh (Dutch)', '/tools/eaimesh/'),
+                        ('Kader (Dutch)', '/tools/kader/')]),
             ('About EAI', [('About EAI', '/en/about/'), ('Site insights', '/en/insights/')]),
         ]
     return [
@@ -115,12 +115,12 @@ def groups(en: bool):
                        ('EAIgame', '/tools/eaigame/'), ('Topografie', '/topo/'),
                        ('EAI 3Dscan: groente en fruit', '/fruitscan/')]),
         ('Maken', [('Lessen en presentaties', subjects + '#vak-lessen-en-presentaties'),
-                   ('Kader: ontwerp vanaf een leeg vel', '/tools/kader/'),
                    ('EAIstudio', '/tools/eaistudio/'), ('WiHTML Docentstudio', '/tools/wihtml/'),
                    ('EAI Prompt Framework', '/tools/prompt-framework/'),
                    ('Van proces naar prompt', '/tools/van-proces-naar-prompt/'),
                    ('EAIspeak', '/tools/eaispeak/'), ('EAIgit', '/tools/eaigit/'),
-                   ('EAIwork', '/tools/eaiwork/'), ('EAImesh', '/tools/eaimesh/')]),
+                   ('EAIwork', '/tools/eaiwork/'), ('EAImesh', '/tools/eaimesh/'),
+                   ('Kader', '/tools/kader/')]),
         ('Over EAI', [('Over EAI', '/nl/over/'), ('Websitegebruik', '/nl/insights/')]),
     ]
 
@@ -241,13 +241,13 @@ def tool_sections(en: bool):
     """Available public tools and their existing subpages."""
     if en:
         return [
-            ('Create lessons and prompts', [('Prompt Framework', '/tools/prompt-framework/', ''), ('Process to prompt', '/tools/van-proces-naar-prompt/', ''), ('Kader', '/tools/kader/', 'Design a poster, flyer, invitation or slide from a blank page and download it as PDF (Dutch interface)'), ('WiHTML', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Library', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Example', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio Editor', '/tools/eaistudio/studio/', '')]),
+            ('Create lessons and prompts', [('Prompt Framework', '/tools/prompt-framework/', ''), ('Process to prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Library', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Example', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio Editor', '/tools/eaistudio/studio/', ''), ('Kader', '/tools/kader/', 'Design a poster, flyer or slide from a blank page (Dutch)')]),
             ('Check models and publications', [('LLMscan', '/en/llmscan/', ''), ('LLMscan research', '/nl/llmscan/onderzoek/', 'Dutch'), ('AI Model Monitor', '/en/model-monitor/', ''), ('Project SIL', '/en/project-sil/', ''), ('Beyond Explainability', '/tools/beyond-explainability/', ''), ('Publication verification', '/nl/tools/verificatie/', 'Dutch')]),
             ('Speech and translation', [('EAIspeak', '/tools/eaispeak/', 'Live translation, captions, transcription, conversation and read-aloud (Dutch interface)')]),
             ('Workspaces and sharing', [('EAImesh', '/tools/eaimesh/', ''), ('EAImesh Start', '/tools/eaimesh/start/', ''), ('EAIwork', '/tools/eaiwork/', ''), ('Upload HTML', '/tools/html-galerij/', '')]),
         ]
     return [
-        ('Lesmateriaal en prompts maken', [('EAI Prompt Framework', '/tools/prompt-framework/', ''), ('Van proces naar prompt', '/tools/van-proces-naar-prompt/', ''), ('Kader', '/tools/kader/', 'Poster, flyer, uitnodiging of dia ontwerpen vanaf een leeg vel en downloaden als PDF'), ('WiHTML Docentstudio', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Bibliotheek', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Voorbeeld', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio bewerken', '/tools/eaistudio/studio/', '')]),
+        ('Lesmateriaal en prompts maken', [('EAI Prompt Framework', '/tools/prompt-framework/', ''), ('Van proces naar prompt', '/tools/van-proces-naar-prompt/', ''), ('WiHTML Docentstudio', '/tools/wihtml/', ''), ('WiHTML Studio', '/tools/wihtml/studio/', ''), ('WiHTML Bibliotheek', '/tools/wihtml/bibliotheek/', ''), ('WiHTML Voorbeeld', '/tools/wihtml/voorbeeld/', ''), ('EAIstudio', '/tools/eaistudio/', ''), ('EAIstudio bewerken', '/tools/eaistudio/studio/', ''), ('Kader', '/tools/kader/', 'Poster, flyer, uitnodiging of dia ontwerpen vanaf een leeg vel en downloaden als PDF')]),
         ('AI en publicaties controleren', [('LLMscan', '/nl/llmscan/', ''), ('LLMscan onderzoek', '/nl/llmscan/onderzoek/', ''), ('AI Model Monitor', '/nl/model-monitor/', ''), ('Project SIL', '/nl/project-sil/', 'Engels'), ('Beyond Explainability', '/tools/beyond-explainability/', ''), ('Publicatie verifiëren', '/nl/tools/verificatie/', '')]),
         ('Spraak en vertalen', [('EAIspeak', '/tools/eaispeak/', 'Live vertalen, ondertitelen, transcriberen, vrij praten en voorlezen')]),
         ('Werkruimtes en delen', [('EAImesh', '/tools/eaimesh/', ''), ('EAImesh starten', '/tools/eaimesh/start/', ''), ('EAIwork', '/tools/eaiwork/', ''), ('HTML uploaden', '/tools/html-galerij/', '')]),
@@ -374,15 +374,15 @@ def publish_kader(root: Path) -> None:
 
 
 def add_kader_link(soup: BeautifulSoup, en: bool) -> None:
-    """Offer Kader first among the lesson and presentation tools."""
-    links = soup.select_one('#vak-lessen-en-presentaties .eai-explore-links')
+    """List Kader last among the other tools; it is a small extra, not a main route."""
+    links = soup.select_one('aside.eai-explore-other > div')
     if links is None:
-        raise ValueError('Onderdeel Lessen en presentaties ontbreekt op de hulpmiddelenpagina')
+        raise ValueError('Andere hulpmiddelen ontbreekt op de hulpmiddelenpagina')
     if links.select_one('a[href="/tools/kader/"]'):
         return
-    label = 'Kader · design from a blank page (Dutch)' if en else 'Kader · ontwerp vanaf een leeg vel'
-    links.insert(0, BeautifulSoup('<a href="/tools/kader/"><span>' + label +
-                                  '</span><span aria-hidden="true">↗</span></a>', 'html.parser').a)
+    link = soup.new_tag('a', href='/tools/kader/')
+    link.string = 'Kader (Dutch)' if en else 'Kader'
+    links.append(link)
 
 
 def site_search_records(root: Path) -> list:

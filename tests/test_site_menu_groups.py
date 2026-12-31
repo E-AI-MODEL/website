@@ -23,7 +23,8 @@ class PublicMenuTests(unittest.TestCase):
                 self.assertEqual(list(discover.values())[0], overview)
                 self.assertNotIn('/tools/science-observatory/labs/natuurkunde/', discover.values())
                 create = dict(sections['Create' if en else 'Maken'])
-                self.assertIn('/tools/kader/', create.values())
+                # Kader is a small extra: last in its group, never a main route.
+                self.assertEqual(list(create.values())[-1], '/tools/kader/')
                 # Every subject link opens a section that really exists in the overview.
                 page = BeautifulSoup((Path(__file__).resolve().parents[1] / overview.strip('/') / 'index.html')
                                      .read_text(encoding='utf-8'), 'html.parser')
