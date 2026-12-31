@@ -36,8 +36,9 @@ EAIGIT_REQUIRED_FILES = (
 )
 
 
-# Published by its own workflow (deploy-fruitscan.yml), so never part of this build.
-SEPARATELY_DEPLOYED = {'/fruitscan/'}
+# Published by their own workflows (deploy-fruitscan.yml, deploy-topo-theory7.yml),
+# so never part of this build.
+SEPARATELY_DEPLOYED = {'/fruitscan/', '/topo/'}
 
 def eaigit_asset_files(root: Path) -> set[str]:
     """Inventory the complete owned directories, not a list of entry modules."""
