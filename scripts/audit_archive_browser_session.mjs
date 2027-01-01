@@ -45,10 +45,11 @@ const guestTargets=new Map([
 // the first redirect is not readiness of the final, fully styled document.
 const researchAliases=new Set(['verdieping/index.html','kennis/index.html']);
 const researchPages=new Set([...researchAliases,'nl/onderzoek/index.html']);
+const mirrorAlias='tools/anatomie/labs/anatomiespiegel/arm.html';
 
 export async function openArchivePage(page,path,base,timeout=12000){
   await page.goto(base+'/'+path,{
-    waitUntil:(guestTargets.has(path)||researchAliases.has(path))?'commit':'domcontentloaded',
+    waitUntil:(guestTargets.has(path)||researchAliases.has(path)||path===mirrorAlias)?'commit':'domcontentloaded',
     timeout
   });
   return waitForArchivePage(page,path,base,timeout);
@@ -71,6 +72,13 @@ export async function waitForArchivePage(page, path, base, timeout=12000){
     await privateContent.waitFor({state:'attached',timeout});
     await privateContent.waitFor({state:'hidden',timeout});
     return {guestRedirect:page.url()};
+  }
+  if(path===mirrorAlias){
+    // The old arm page redirects immediately; wait for its exact replacement, not the transient document.
+    await page.waitForURL(url=>url.origin===base&&url.pathname.replace(/index\.html$/,'')==='/tools/anatomie/labs/anatomiespiegel/'&&!url.search&&!url.hash,{waitUntil:'load',timeout});
+    await page.locator('#stage').waitFor({state:'visible',timeout});
+    await page.locator('#video').waitFor({state:'attached',timeout});
+    return {mirrorDestination:page.url()};
   }
   if(researchPages.has(path)){
     await page.waitForURL(url=>url.origin===base&&

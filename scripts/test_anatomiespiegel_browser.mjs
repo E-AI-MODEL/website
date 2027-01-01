@@ -129,7 +129,7 @@ try {
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
       // Same live anatomy while the separate product engine reports camera-space positions.
       await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><script>
-       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
+       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);parent.productHandBridge=typeof bridge.handFrame==='function';
        parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
        bridge.present(window,[],'loading');
        setTimeout(()=>setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}],'ready'),100),300);
@@ -140,6 +140,7 @@ try {
       assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
       assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
       assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
+      assert(await page.evaluate(()=>productHandBridge&&eaiProductSession.handFrame(window)===null),'hand snapshots require the same current product iframe');
       assert(await page.locator('.tool-rail').isVisible());
       assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('#products-mode').getAttribute('data-state'),'ready');
