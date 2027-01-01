@@ -129,7 +129,7 @@ try {
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
       // Same live anatomy while the separate product engine reports camera-space positions.
       await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><script>
-       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
+       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);parent.productHandBridge=typeof bridge.handFrame==='function';
        parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
        bridge.present(window,[],'loading');
        setTimeout(()=>setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}],'ready'),100),300);
@@ -140,6 +140,7 @@ try {
       assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
       assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
       assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
+      assert(await page.evaluate(()=>productHandBridge&&eaiProductSession.handFrame(window)===null),'hand snapshots require the same current product iframe');
       assert(await page.locator('.tool-rail').isVisible());
       assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('#products-mode').getAttribute('data-state'),'ready');
@@ -182,8 +183,28 @@ try {
       await page.locator('#start').click();await page.waitForFunction(()=>document.querySelector('#modebadge').textContent.includes('Camera actief'),null,{timeout:55000});
       await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');await page.keyboard.press('Escape');
       // Nobody opens Uitlijnen: the app calibrates itself on an ordinary frame.
-      try{await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured?.includes('oren'),null,{timeout:60000});}catch(error){console.log('Calibration diagnostic',JSON.stringify(await page.evaluate(()=>({...document.querySelector('#stage').dataset,status:document.querySelector('#status').textContent}))));throw error;}
+      try{await page.waitForFunction(()=>document.querySelector('#stage').dataset.measured?.includes('oren'),null,{timeout:60000});}catch(error){try{console.log('Calibration diagnostic',JSON.stringify(await page.evaluate(()=>({...document.querySelector('#stage').dataset,status:document.querySelector('#status').textContent}))));}catch(diagnostic){console.log('Calibration page unavailable',diagnostic.message);}throw error;}
       console.log(`${process.env.GITHUB_ACTIONS?'::notice::':''}Anatomiespiegel ${kind} automatic calibration: ${await page.locator('#stage').getAttribute('data-measured')}`);
+      assert.equal(await page.locator('#stage').getAttribute('data-pose-allocations'),'1','One Pose instance for body and automatic calibration');
+      if(kind==='webkit'){
+        // Exercise the product bridge on the same simulated camera as the real
+        // face-and-body pipeline; no second physical camera or model is started.
+        await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video autoplay playsinline muted></video><script>
+          const bridge=parent.eaiProductSession, clone=bridge.borrow(window);
+          parent.webkitProductClone=clone;
+          if(clone){document.querySelector('video').srcObject=clone;bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[],condition:{label:'',parts:[],colours:[]}}],'ready');}
+        </script>`}));
+        const requests=await page.evaluate(()=>cameraRequests);
+        await page.locator('#products-mode').click();
+        await page.locator('#product-labels .product-caption').waitFor();
+        assert(await page.evaluate(()=>webkitProductClone.active&&cameraTracks.some(t=>t.readyState==='live')));
+        assert.equal(await page.locator('#stage').getAttribute('data-pose-allocations'),'1');
+        await page.locator('#products-mode').click();
+        await page.locator('#product-frame').waitFor({state:'detached'});
+        assert(await page.evaluate(()=>!webkitProductClone.active&&cameraTracks.some(t=>t.readyState==='live')));
+        assert.equal(await page.evaluate(()=>cameraRequests),requests);
+        console.log('PASS WebKit camera clone, product toggle and unchanged Pose instance');
+      }
       await tab('layers');if(!await page.locator('#L_skull').isChecked())await chip('L_skull');if(await page.locator('#L_brain').isChecked())await chip('L_brain');
       await tab('view');await page.locator('#pane-view summary').click();await chip('showdata');
       try{
@@ -196,6 +217,7 @@ try {
         const measured=await page.locator('#stage').getAttribute('data-measured');
         console.log(`${process.env.GITHUB_ACTIONS?'::notice::':''}Anatomiespiegel ${kind} photo measurement: ${measured}`);
         assert(measured.includes('kin')&&measured.includes('oren'),'Face and ear points must drive the alignment');
+        assert.equal(await page.locator('#stage').getAttribute('data-pose-allocations'),'1','Manual calibration reuses the same Pose instance');
         assert(!measured.includes('kruin'),'Hair must not be taken for a bare crown');
         assert(await page.evaluate(()=>document.querySelector('video').paused&&window.cameraTracks.some(t=>t.readyState==='live')));
         await page.screenshot({path:`test-results/anatomiespiegel-aligned-${kind}.png`});

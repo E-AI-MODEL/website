@@ -5,7 +5,7 @@ import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
 import {inspectIsolatedPage,waitForArchivePage,openArchivePage} from './audit_archive_browser_session.mjs';
 
-let badGuestRedirect=false,badResearchRedirect=false;
+let badGuestRedirect=false,badResearchRedirect=false,badMirrorRedirect=false;
 const server=createServer((req,res)=>{
   res.setHeader('Content-Type','text/html; charset=utf-8');
   if(req.url==='/first/'){
@@ -20,6 +20,11 @@ const server=createServer((req,res)=>{
     const destination=badGuestRedirect?'/second/':req.url.includes('/beheer/')?'/leif/?beheer=1':'/leif/';
     // A deliberately late redirect would outlive the old fixed 60 ms wait.
     res.end('<!doctype html><html><body>Redirecting<script>setTimeout(()=>location.replace('+JSON.stringify(destination)+'),250)</script></body></html>');
+  }else if(req.url==='/tools/anatomie/labs/anatomiespiegel/arm.html'){
+    const destination=badMirrorRedirect?'/second/':'/tools/anatomie/labs/anatomiespiegel/';
+    res.end('<!doctype html><html><body>Redirecting<script>setTimeout(()=>location.replace('+JSON.stringify(destination)+'),250)</script></body></html>');
+  }else if(req.url==='/tools/anatomie/labs/anatomiespiegel/'){
+    res.end('<!doctype html><html><body><main id="stage"><video id="video"></video>Mirror destination</main></body></html>');
   }else if(req.url==='/verdieping/index.html'){
     res.end('<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/kennis/"></head><body>Redirecting</body></html>');
   }else if(req.url==='/kennis/'||req.url==='/kennis/index.html'){
@@ -108,6 +113,16 @@ try{
         assert.equal(research.failure,undefined,engine.name()+' '+route+': '+research.failure);
         assert.deepEqual(research.jsErrors,[]);
       }
+      const mirror=await inspectIsolatedPage(browser,options,{},async page=>{
+        const result=await openArchivePage(page,'tools/anatomie/labs/anatomiespiegel/arm.html',base);
+        assert.equal(result.mirrorDestination,base+'/tools/anatomie/labs/anatomiespiegel/');
+        assert.equal(await page.locator('#stage').innerText(),'Mirror destination');
+      },base);
+      assert.equal(mirror.failure,undefined,engine.name()+' arm alias: '+mirror.failure);
+      badMirrorRedirect=true;
+      try{const wrong=await inspectIsolatedPage(browser,options,{},async page=>{
+        await openArchivePage(page,'tools/anatomie/labs/anatomiespiegel/arm.html',base,1500);
+      },base);assert.match(wrong.failure,/Timeout|timeout/,engine.name()+' must reject a wrong arm redirect');}finally{badMirrorRedirect=false;}
       badResearchRedirect=true;
       try{
         const wrong=await inspectIsolatedPage(browser,options,{},async page=>{
@@ -116,7 +131,7 @@ try{
         assert.match(wrong.failure,/Timeout|timeout/,engine.name()+' must reject a wrong research redirect');
       }finally{badResearchRedirect=false;}
       assert.equal(browser.contexts().length,0);
-      console.log(engine.name()+': isolated documents, genuine errors retained, atlas readiness, failed model and four protected LEIF redirects and the loaded research aliases verified');
+      console.log(engine.name()+': isolated documents, genuine errors retained, atlas readiness, failed model and four protected LEIF redirects and the loaded research and anatomy mirror aliases verified');
     }finally{await browser.close();}
   }
 }finally{await new Promise(resolve=>server.close(resolve));}
