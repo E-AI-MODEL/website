@@ -951,7 +951,7 @@ rail.setAligner({
 // Generation tokens guard each asynchronous stage against Stop/navigation/restart.
 let faceTracker = null, handTracker = null, poseTracker = null, handFactory=null, poseFactory=null, poseLoading=false, poseFailed=false, poseTries=0, stream = null, generation = 0, raf = 0;
 let mode = "idle", bootPromise = null, trackerQueue = Promise.resolve();
-let productFrame=null, productClone=null, productTimer=0, productExpiry=0, productItems=[], productEnabled=false, productRegions=[], productRegionsAt=-Infinity;
+let productFrame=null, productClone=null, productTimer=0, productExpiry=0, productItems=[], productEnabled=false, productRegions=[], productRegionsAt=-Infinity, productRegionsCapturedAt=-Infinity, productRegionsMediaTime=-Infinity;
 // A tracker that crashed inside WebAssembly never returns from close(): drop it.
 const crashed = new WeakSet();
 const closeTracker = tracker => { if (!tracker || crashed.has(tracker)) return; try { tracker.close(); } catch (_) {} };
@@ -1039,7 +1039,7 @@ function closeProductFrame() {
   stopTracks(productClone);productClone=null;
   productFrame?.remove();productFrame=null;
   productItems=[];$("product-labels").replaceChildren();
-  productEnabled=false;productRegions=[];productRegionsAt=-Infinity; productState("off");$("products-mode").setAttribute("aria-pressed","false");
+  productEnabled=false;productRegions=[];productRegionsAt=productRegionsCapturedAt=productRegionsMediaTime=-Infinity; productState("off");$("products-mode").setAttribute("aria-pressed","false");
 }
 function productCaller(caller) {
   return mode==="live" && productEnabled && productFrame?.contentWindow===caller && !document.hidden;
@@ -1087,6 +1087,11 @@ Object.defineProperty(window,"eaiProductSession",{value:Object.freeze({
   regions(caller){
     if(!productCaller(caller)||performance.now()-productRegionsAt>1000)return [];
     return productRegions.map(b=>b.slice());
+  },
+  handFrame(caller){
+    // The hand observation is a search hint, not a second detection. It belongs to its capture time.
+    if(!productCaller(caller)||!productClone?.active||performance.now()-productRegionsCapturedAt>220)return null;
+    return {at:performance.timeOrigin+productRegionsCapturedAt,regions:productRegions.map(b=>b.slice())};
   },
   present(caller,items,state){
     if(!productCaller(caller)||!productClone?.active)return;
@@ -1237,7 +1242,7 @@ function liveLoop(token) {
           handPending=checked.observed>0;
           stage.dataset.handProposals=String(hr.landmarks?.length||0);stage.dataset.handCandidates=String(checked.observed);
           rawHands=checked.hands;sides=checked.sides;
-          if(productEnabled){productRegions=productHandRegions(rawHands);productRegionsAt=performance.now();}
+          if(productEnabled&&video.currentTime!==productRegionsMediaTime){productRegions=productHandRegions(rawHands);productRegionsMediaTime=video.currentTime;productRegionsCapturedAt=now;productRegionsAt=performance.now();}
           hands = rawHands.map(points=>normalizeCover(points,video.videoWidth,video.videoHeight,W,H));
           // Pending valid candidates need consecutive observations too. Waiting
           // until acceptance would only run every fourth frame and reset them.
@@ -1245,7 +1250,7 @@ function liveLoop(token) {
         } catch (error) {
           // The same rescue as for the body: once more, without the GPU.
           console.warn("Anatomiespiegel: handherkenning", String(error?.message || error).slice(0, 160));
-          closeTracker(handTracker); handTracker = null;handPending=false;productRegions=[];productRegionsAt=-Infinity;
+          closeTracker(handTracker); handTracker = null;handPending=false;productRegions=[];productRegionsAt=productRegionsCapturedAt=productRegionsMediaTime=-Infinity;
           if (handFactory) { const again = handFactory; handFactory = null; (trackerQueue = trackerQueue.catch(() => {}).then(() => current(token) ? again() : null)).then(h => { if (current(token) && h) handTracker = h; else closeTracker(h); }).catch(() => {}); }
         }
       }

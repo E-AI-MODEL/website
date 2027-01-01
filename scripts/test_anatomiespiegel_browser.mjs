@@ -129,7 +129,7 @@ try {
       assert.equal(await page.evaluate(()=>window.cameraConstraints.audio),false);
       // Same live anatomy while the separate product engine reports camera-space positions.
       await page.route('**/fruitscan/?mirror=2',route=>route.fulfill({contentType:'text/html',body:`<video id="v" autoplay playsinline muted></video><script>
-       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);
+       const bridge=parent.eaiProductSession;const clone=bridge.borrow(window);parent.productHandBridge=typeof bridge.handFrame==='function';
        parent.productBorrowed=clone;document.querySelector('#v').srcObject=clone;
        bridge.present(window,[],'loading');
        setTimeout(()=>setInterval(()=>bridge.present(window,[{id:'fruit',name:'Banaan',anchor:[.25,.4],properties:[{name:'Kalium',detail:'ref.'}],condition:{label:'Geel',parts:[0,1],colours:['#73d3ad','#f4d276']}}],'ready'),100),300);
@@ -140,6 +140,8 @@ try {
       assert.equal(await page.locator('#product-labels .product-caption strong').textContent(),'Banaan?');
       assert.equal(await page.locator('#product-labels .product-caption strong').getAttribute('aria-label'),'Mogelijk Banaan');
       assert(await page.evaluate(()=>productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&document.querySelector('#video').srcObject.active));
+      assert(await page.evaluate(()=>productHandBridge&&eaiProductSession.handFrame(window)===null),'hand snapshots require the same current product iframe');
+      assert(await page.evaluate(()=>{const f=document.querySelector('#product-frame'),a=eaiProductSession.handFrame(f.contentWindow);return a===null||Number.isFinite(a.at)&&Math.abs(performance.timeOrigin+performance.now()-a.at)<300&&Array.isArray(a.regions)&&a.regions.every(b=>b.length===4&&b.every(Number.isFinite));}),'hand snapshot is absent or capture-time bound');
       assert(await page.locator('.tool-rail').isVisible());
       assert.equal(await page.locator('#products-mode').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('#products-mode').getAttribute('data-state'),'ready');
@@ -150,7 +152,7 @@ try {
       const scale=Math.max(mark.w/mark.vw,mark.h/mark.vh),raw=(mark.w-mark.vw*scale)/2+.25*mark.vw*scale;
       assert(Math.abs(mark.x-(mark.flip?mark.w-raw:raw))<1);
       await page.locator('#products-mode').click();await page.locator('#product-frame').waitFor({state:'detached'});
-      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')));
+      assert(await page.evaluate(()=>!productBorrowed.active&&cameraTracks.some(t=>t.readyState==='live')&&eaiProductSession.handFrame(window)===null));
       assert.equal(await page.locator('#product-labels .product-mark').count(),0);
       assert.equal(await page.evaluate(()=>cameraRequests),requests);
       await page.locator('#products-mode').click();await page.locator('#product-labels .product-caption').waitFor();
