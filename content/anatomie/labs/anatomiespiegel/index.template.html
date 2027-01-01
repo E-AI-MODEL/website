@@ -815,7 +815,9 @@ function holdFrame(token, frame) {
 function measureOn(tracker, canvas, raw) {
   const found = person.chinSeen ? ["ogen", "kin"] : ["ogen"];
   const vw = canvas.width, vh = canvas.height, g = canvas.getContext("2d");
-  let result; for (let i = 0; i < 2; i++) { result?.close?.(); result = detect(tracker, canvas, performance.now() + i); }
+  let result;
+  try {
+  for (let i = 0; i < 2; i++) { result?.close?.(); result = null; result = detect(tracker, canvas, performance.now() + i); }
   const crop = cameraCoverProjection(vw, vh, W, H), toStage = p => [(.5 + (p.x - .5) * crop.sx) * W, (.5 + (p.y - .5) * crop.sy) * H];
   const pose = associateHeadPose(raw, result.landmarks || [], vw, vh);
   // project() reads the current smoothed pose, which is this still picture.
@@ -846,26 +848,68 @@ function measureOn(tracker, canvas, raw) {
       }
     }
   }
-  result.close?.();
   stage.dataset.measured = found.join(",");
   return found;
+  } finally { result?.close?.(); }
 }
 // The Pose model aborts on a mask whose width is not a multiple of four.
 const pictureOf = () => { const c = document.createElement("canvas"); c.width = Math.max(4, video.videoWidth & ~3); c.height = video.videoHeight; c.getContext("2d", { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height); return c; };
-const measuringTracker = same => trackerQueue = trackerQueue.catch(() => {}).then(() => same() && poseFactory ? poseFactory(true) : null);
+// A single Pose instance serves both body tracking and the short mask measurement.
+// SetOptions rebuilds its graph, so no frame may enter it until the change completes.
+// The queue also serialises cancellation, camera switching and a new start.
+let poseLease = null;
+function releasePoseMeasurement(lease = poseLease, discard=false) {
+  if (!lease) return;
+  if (discard) lease.discard=true;
+  if (lease.releasing) return;
+  lease.releasing=true;
+  const task=trackerQueue.catch(()=>{}).then(async()=>{
+    const tracker=lease.tracker;
+    try {
+      if (!tracker || lease.discard || !current(lease.token)) { closeTracker(tracker); return; }
+      await tracker.setOptions({outputSegmentationMasks:false});
+      if (current(lease.token) && !lease.discard) poseTracker=tracker;
+      else closeTracker(tracker);
+    } catch (error) { closeTracker(tracker); if(current(lease.token))poseTrouble(error); }
+    finally { if(poseLease===lease)poseLease=null; lease.tracker=null; }
+  });
+  trackerQueue=task.catch(()=>{});
+}
+function measuringTracker(token,same) {
+  // A manual measurement supersedes an unfinished automatic measurement.
+  if(poseLease)releasePoseMeasurement(poseLease);
+  const lease={token,tracker:null,releasing:false,discard:false};
+  poseLease=lease;
+  const task=trackerQueue.catch(()=>{}).then(async()=>{
+    if(!same()||lease.releasing)return null;
+    // ensurePose can finish before this queued operation, but cannot create
+    // another instance while a lease exists.
+    const existing=poseTracker;poseTracker=null;
+    lease.tracker=existing||await poseFactory(false);
+    if(!existing&&lease.tracker&&current(token))recordPoseAllocation();
+    if(!lease.tracker||!same()||lease.releasing)return null;
+    await lease.tracker.setOptions({outputSegmentationMasks:true});
+    return same()&&!lease.releasing?lease:null;
+  });
+  trackerQueue=task.catch(()=>{});
+  return task.then(value=>{if(!value)releasePoseMeasurement(lease);return value;},
+    error=>{releasePoseMeasurement(lease,true);throw error;});
+}
 async function measurePerson(token, frame) {
   if (!poseFactory || frame.measured) return;
   frame.measured = true; rail.setHint("Kruin en oren meten…");
-  let tracker = null, found = []; const same = () => current(token) && held === frame;
+  let lease = null, found = []; const same = () => current(token) && held === frame;
   try {
-    tracker = await measuringTracker(same);
-    if (!tracker || !same()) return;
+    lease = await measuringTracker(token,same);
+    if (!lease || !same()) return;
     const canvas = pictureOf();
-    try { found = measureOn(tracker, canvas, frame.raw); } finally { canvas.width = canvas.height = 0; }
+    try { found = measureOn(lease.tracker, canvas, frame.raw); }
+    catch(error){lease.discard=true;throw error;}
+    finally { canvas.width = canvas.height = 0; }
     calibration.done = true;
-  } catch (_) { stage.dataset.measured = "unavailable"; }                    // the face points still hold
+  } catch (_) { if(same())stage.dataset.measured = "unavailable"; }
   finally {
-    closeTracker(tracker);
+    releasePoseMeasurement(lease);
     if (same()) rail.setHint(HINT.still + (found.length > 2 ? " Gemeten: " + found.join(", ") + "." : ""));
   }
 }
@@ -875,27 +919,28 @@ const newCalibration = () => ({ done: false, tries: 0, at: -1e9, calm: 0, tracke
 let calibration = newCalibration();
 function calibrate(token, now, raw, jawOpen) {
   const c = calibration;
-  if (c.done || holdWanted || !headLayersOn()) return;
+  if (c.done || holdWanted || !headLayersOn()) { if(c.tracker){releasePoseMeasurement(c.tracker);c.tracker=null;} return; }
   const turn = new THREE.Euler().setFromQuaternion(head.quat, "YXZ"), spot = head.pos.clone();
   const still = c.last && c.last.distanceTo(spot) < Math.abs(spot.z) * .012; c.last = spot;
   c.calm = still && jawOpen < .3 && Math.abs(turn.y) < .3 && Math.abs(turn.x) < .4 ? c.calm + 1 : 0;
   stage.dataset.calibration = c.tracker ? "klaar" : c.loading ? "laden" : "wachten"; stage.dataset.calm = String(c.calm);
   if (person.chinSeen < 6 && c.calm < 40 || now - c.at < 2500) return;
+  if(c.calm<4){if(c.tracker){releasePoseMeasurement(c.tracker);c.tracker=null;}return;}
   if (!c.tracker) {
-    if (c.loading || !poseFactory) return;
+    if (c.loading || !poseFactory || poseLease) return;
     c.loading = true;
-    measuringTracker(() => current(token) && calibration === c).then(t => { if (t && current(token) && calibration === c) c.tracker = t; else closeTracker(t); }).catch(() => { c.done = true; }).finally(() => { c.loading = false; });
+    measuringTracker(token,() => current(token) && calibration === c && !holdWanted && headLayersOn()).then(t => { if (t && current(token) && calibration === c && !holdWanted) c.tracker = t; else releasePoseMeasurement(t); }).catch(() => { c.done = true; }).finally(() => { c.loading = false; });
     return;
   }
-  if (c.calm < 4) return;
+  if(c.tracker.releasing){c.tracker=null;return;}
   c.at = now; c.tries++;
   const canvas = pictureOf();
   try {
-    const found = measureOn(c.tracker, canvas, raw);
+    const found = measureOn(c.tracker.tracker, canvas, raw);
     // Ears missing or hidden: try again a little later, but not forever.
     if (found.includes("oren") || c.tries >= 4) { c.done = true; notice = { text: "Afgesteld op jou: " + found.join(", ") + ".", until: now + 2600 }; }
-  } catch (_) { c.done = true; }
-  finally { canvas.width = canvas.height = 0; if (c.done) { closeTracker(c.tracker); c.tracker = null; } }
+  } catch (_) { c.done = true; c.tracker.discard=true; }
+  finally { canvas.width = canvas.height = 0; releasePoseMeasurement(c.tracker); c.tracker = null; }
 }
 let notice = null;
 let CROWN = [];                                       // sparse vault vertices, filled in buildScene
@@ -1022,8 +1067,8 @@ function releaseCamera() {
   $('camera').getContext('2d').clearRect(0,0,W,H);stage.dataset.cameraPainted='false';
   handFilter.clear();
   closeTracker(faceTracker); closeTracker(handTracker); closeTracker(poseTracker);
-  closeTracker(calibration.tracker); calibration = newCalibration(); notice = null;
-  faceTracker = handTracker = poseTracker = null; handFactory=poseFactory=null;poseLoading=poseFailed=false;poseTries=0;
+  releasePoseMeasurement(poseLease,true); calibration = newCalibration(); notice = null;
+  faceTracker = handTracker = poseTracker = null; handFactory=poseFactory=null;poseLoading=poseFailed=false;poseTries=0;stage.dataset.poseAllocations="0";
 }
 function stop(message = "Camera uit. Start opnieuw of bekijk de demo.", cls = "") {
   ++generation;
@@ -1161,11 +1206,14 @@ function poseTrouble(error){
  console.warn("Anatomiespiegel: lichaamsherkenning",poseTries+1,String(error?.message||error).slice(0,160));
  poseFailed=++poseTries>=3;if(poseFailed)stage.dataset.poseAssist="unavailable";
 }
+function recordPoseAllocation(){stage.dataset.poseAllocations=String(Number(stage.dataset.poseAllocations||0)+1);}
 function ensurePose(token){
- if(!current(token)||poseTracker||poseLoading||poseFailed||!poseFactory)return;
+ if(!current(token)||poseTracker||poseLoading||poseFailed||!poseFactory||poseLease)return;
  poseLoading=true;if(S.showdata)stage.dataset.poseAssist="loading";
- (trackerQueue=trackerQueue.catch(()=>{}).then(()=>current(token)?poseFactory():null)).then(p=>{
-   if(current(token)&&p)poseTracker=p;else closeTracker(p);
+ trackerQueue=trackerQueue.catch(()=>{}).then(async()=>{
+   if(!current(token))return;
+   const p=await poseFactory(false);
+   if(current(token)&&p){poseTracker=p;recordPoseAllocation();}else closeTracker(p);
  }).catch(error=>{if(current(token))poseTrouble(error);}).finally(()=>{if(current(token))poseLoading=false;});
 }
 function liveLoop(token) {
@@ -1175,7 +1223,7 @@ function liveLoop(token) {
   const frameCanvas=document.createElement("canvas"),frameContext=frameCanvas.getContext("2d",{alpha:false});
   const say = (t,c) => { if (said !== t) { said = t; setStatus(t,c); } };
   function tick() {
-    let shared=false,processing=false;
+    let shared=false,processing=false,poseResult=null;
     try {
       const now = performance.now();
       if (held) {                                        // still picture while aligning
@@ -1203,7 +1251,7 @@ function liveLoop(token) {
       if((runHand||runPose)&&frameContext){if(frameCanvas.width!==video.videoWidth||frameCanvas.height!==video.videoHeight){frameCanvas.width=video.videoWidth;frameCanvas.height=video.videoHeight;}frameContext.drawImage(video,0,0);shared=true;}
       const input=shared?frameCanvas:video;
       const fr = runFace?detect(faceTracker, input, now):{};
-      let poseObservation=null,poseResult=null;
+      let poseObservation=null;
       if(runPose){
         lastPoseAt=now;const started=performance.now();
         try{poseResult=detect(poseTracker,input,now);}
@@ -1228,8 +1276,9 @@ function liveLoop(token) {
         calibrate(token, now, fr.faceLandmarks[0], jaw);
       } else {
         faceLms = null; if (!lostAt) lostAt = now;
+        if(calibration.tracker){releasePoseMeasurement(calibration.tracker);calibration.tracker=null;}
         // Nobody for a while: the next face may be someone else.
-        if (now - lostAt > 5000 && !goneAt && !holdWanted) { goneAt = now; closeTracker(calibration.tracker); calibration = newCalibration(); Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 }); }
+        if (now - lostAt > 5000 && !goneAt && !holdWanted) { goneAt = now; releasePoseMeasurement(calibration.tracker); calibration = newCalibration(); Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 }); }
         if (now - lostAt > 150) { head.found = false; headGroup.visible = false; }
       }
       let rawHands = [];
@@ -1275,7 +1324,7 @@ function liveLoop(token) {
       if(!faceLms&&!hands.length)if(!figure?.shown().length)$("gl").style.opacity=String(S.opacity*Math.max(0,1-(now-lostAt)/150));
       schedule(token,tick);
     } catch (error) { console.error("Anatomiespiegel:", error); stop("Tracking is gestopt. Probeer opnieuw of gebruik de demo.", "bad"); }
-    finally{if(shared)frameContext.clearRect(0,0,frameCanvas.width,frameCanvas.height);if(processing)lastFrameAt=performance.now();}
+    finally{poseResult?.close?.();if(shared)frameContext.clearRect(0,0,frameCanvas.width,frameCanvas.height);if(processing)lastFrameAt=performance.now();}
   }
   tick();
 }
@@ -1369,7 +1418,7 @@ $("flip-camera").onclick = async () => {
   Object.assign(person, { chin: CHIN_DEFAULT, chinSeen: 0, top: 0, topSeen: false, wide: 0 });
   stopTracks(stream); stream = null; video.pause(); video.srcObject = null;
   // A tracker that was still loading belongs to the previous generation.
-  poseLoading = false; closeTracker(calibration.tracker); calibration = newCalibration();
+  poseLoading = false; releasePoseMeasurement(poseLease,true); calibration = newCalibration();
   clearTracking(); setStatus("Andere camera…");
   try {
     try { if (!await openCamera(token)) return; }
