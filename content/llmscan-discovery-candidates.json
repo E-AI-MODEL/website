@@ -1,0 +1,608 @@
+{
+  "scanned": "2027-01-02",
+  "window_start": "2026-12-26",
+  "review_required": true,
+  "items": [
+    {
+      "id": "doi:10.58245/ipsi.tir.2701.02",
+      "title": "Understanding Secondary School Students’ Acceptance of ChatGPT for Learning Programming",
+      "authors": [
+        "Nemanja Lukić",
+        "Mia Maric",
+        "Vesna Rodić Lukić",
+        "Branislav Dudić",
+        "Mladen Subotić",
+        "Lidija Ivanović"
+      ],
+      "date": "2027-01-01",
+      "source_url": "https://doi.org/10.58245/ipsi.tir.2701.02",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1090/noti3446",
+      "title": "The Crisis of AI-Generated Mathematics",
+      "authors": [
+        "Max Weinreich"
+      ],
+      "date": "2027-01",
+      "source_url": "https://doi.org/10.1090/noti3446",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1016/j.ece.2026.100542",
+      "title": "Generative artificial intelligence in chemical engineering education: From intelligent tutoring to human-AI collaborative engineering learning",
+      "authors": [
+        "Xin He",
+        "Xingdong Qiu"
+      ],
+      "date": "2027-01",
+      "source_url": "https://doi.org/10.1016/j.ece.2026.100542",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1016/j.watres.2026.127082",
+      "title": "Citizen science-Large Language Model alliance for automatic assessment of river hydromorphology",
+      "authors": [
+        "Mateusz Grygoruk",
+        "Paweł Marcinkowski"
+      ],
+      "date": "2027-01",
+      "source_url": "https://doi.org/10.1016/j.watres.2026.127082",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1016/j.jpsychores.2026.113007",
+      "title": "A nurse-guided ChatGPT-assisted dietary learning program and self-efficacy for avoiding high-phosphorus foods in peritoneal dialysis patients",
+      "authors": [
+        "Hui-Chih Wang",
+        "Hengky Arviano",
+        "Tsang-Hsien Wang",
+        "Ying-Wen Chi",
+        "Yu-Juei Hsu",
+        "Chih-Chien Sung"
+      ],
+      "date": "2027-01",
+      "source_url": "https://doi.org/10.1016/j.jpsychores.2026.113007",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1016/j.trgeo.2026.102534",
+      "title": "A large language model framework for automated landslide susceptibility assessment",
+      "authors": [
+        "Chao Song",
+        "Rendi Wu",
+        "Ling Xu",
+        "Wei Feng",
+        "Gang Liu"
+      ],
+      "date": "2027-01",
+      "source_url": "https://doi.org/10.1016/j.trgeo.2026.102534",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1007/978-3-032-40712-2_26",
+      "title": "WhatsApp and ChatGPT as a Learning Ecosystem: How Generative AI and Digital Platforms Are Reshaping Peer-to-Peer Learning in African Markets",
+      "authors": [
+        "Saadat Nakyejwe Lubowa Kimuli",
+        "Samuel Walulumba"
+      ],
+      "date": "2027",
+      "source_url": "https://doi.org/10.1007/978-3-032-40712-2_26",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.54216/ijaiet.060102",
+      "title": "SmartTutor-GPT: An AI-Driven Intelligent Tutoring System Using ChatGPT for Enhancing Personalized Learning in Online Education Platforms",
+      "authors": [],
+      "date": "2027",
+      "source_url": "https://doi.org/10.54216/ijaiet.060102",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.18485/esptoday.2027.15.1.5",
+      "title": "Metadiscourse in AI and Human Feedback: A Comparative Corpus Analysis of ChatGPT and Teacher Evaluative Comments",
+      "authors": [
+        "Hadi Kashiha"
+      ],
+      "date": "2027",
+      "source_url": "https://doi.org/10.18485/esptoday.2027.15.1.5",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1504/ijmc.2027.10083028",
+      "title": "How AI-feedback shapes user engagement with ChatGPT: the dual roles of trust and perceived competence",
+      "authors": [
+        "Daniel Amori Molina",
+        "Vladimir Kharlov",
+        "Ja Shen Chen"
+      ],
+      "date": "2027",
+      "source_url": "https://doi.org/10.1504/ijmc.2027.10083028",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1016/b978-0-443-44338-1.00036-7",
+      "title": "Generative AI and advanced learning paradigms",
+      "authors": [],
+      "date": "2027",
+      "source_url": "https://doi.org/10.1016/b978-0-443-44338-1.00036-7",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1007/978-3-032-42261-3_36",
+      "title": "Ethical Governance of Generative AI in Higher Education",
+      "authors": [
+        "Hussein A. Dawood",
+        "Rose Baker"
+      ],
+      "date": "2027",
+      "source_url": "https://doi.org/10.1007/978-3-032-42261-3_36",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.5040/9798881867324.0004",
+      "title": "Declaration of Generative AI and AI-Assisted Usage in the Writing Process",
+      "authors": [],
+      "date": "2027",
+      "source_url": "https://doi.org/10.5040/9798881867324.0004",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.49711",
+      "title": "Which Aspects of Public Responses to Generative AI Are Associated with National Cultural Dimensions? A 39-Country Comparison of YouTube Comments",
+      "authors": [
+        "Shinichi Honna",
+        "Tsukasa Tanihara",
+        "Taichi Murayama"
+      ],
+      "date": "2026-12-31",
+      "source_url": "https://arxiv.org/abs/2612.49711v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.15294/jess.v15i2.57542",
+      "title": "The Effect of ChatGPT Usage and Digital Literacy on Students’ Critical Thinking Skills in Social Studies Learning",
+      "authors": [
+        "Beni Fadila",
+        "Muhammad Sholeh"
+      ],
+      "date": "2026-12-31",
+      "source_url": "https://doi.org/10.15294/jess.v15i2.57542",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.50525",
+      "title": "Socratic Conversational AI for Critical Thinking: When Challenge Feels Productive or Adversarial",
+      "authors": [
+        "Bingyi Han",
+        "Linxin Hua",
+        "Hendrik Akyol",
+        "Tomohiro Nagashima"
+      ],
+      "date": "2026-12-31",
+      "source_url": "https://arxiv.org/abs/2612.50525v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.64898/2026.12.25.776728",
+      "title": "GrapeLLM 1.0: A large language model for grapevine science and breeding",
+      "authors": [
+        "Xiangnian Su",
+        "Yongfeng Zhou",
+        "Yanshuai Xu",
+        "Chaochao Li",
+        "Xu Wang",
+        "Xiaodong Xu"
+      ],
+      "date": "2026-12-31",
+      "source_url": "https://doi.org/10.64898/2026.12.25.776728",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.31462/jcemi.2026.770",
+      "title": "Comparative assessment of large language models on authentic examinations in construction management education",
+      "authors": [
+        "Olcay Genc",
+        "Buse Un"
+      ],
+      "date": "2026-12-31",
+      "source_url": "https://doi.org/10.31462/jcemi.2026.770",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.48163",
+      "title": "Superconducting Quantum Technology Education in the OpenSuperQPlus project",
+      "authors": [
+        "Baksa Kolok",
+        "Vera P. Bader",
+        "Daniel Bulmash",
+        "Xiaolong Deng",
+        "Michele Faucci Giannelli",
+        "Quentin Ficheux"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://arxiv.org/abs/2612.48163v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.35316/alifmatika.2026.v8i2.293-305",
+      "title": "Students’ perception of ChatGPT use and academic stress in mathematics learning",
+      "authors": [
+        "Hikmatul Husna",
+        "Rahmy Zulmaulida",
+        "Rosimanidar Rosimanidar"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.35316/alifmatika.2026.v8i2.293-305",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.48457",
+      "title": "Robust Judges for Detecting Hallucinations and Biases in Multi-modal Educational Exams",
+      "authors": [
+        "Miriam Coccia",
+        "Renzo Degiovanni",
+        "Jordi Cabot"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://arxiv.org/abs/2612.48457v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.58346/jowua.2026.i4.131",
+      "title": "Integrating Large Language Models into Philological Education and Digital Language Research",
+      "authors": [
+        "Dilnoza Radjabova",
+        "Jasurbek Murodullayev",
+        "Gulshan Khamdamova",
+        "Gʻayrat Murodov",
+        "Makhamatjon Abduvaliyev",
+        "Farangiz Kosimjonova"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.58346/jowua.2026.i4.131",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.29333/ijpce/20269",
+      "title": "Implications of ChatGPT-generated solutions in physics learning: A boon or a bane?",
+      "authors": [
+        "Merino A. Bantasan"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.29333/ijpce/20269",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.17478/jegys.2081014",
+      "title": "Generative AI-supported feedback in mathematics education: A systematic review of feedback characteristics, learning outcomes, and future research trends",
+      "authors": [
+        "İbrahim Ataş",
+        "Melek Çakmak"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.17478/jegys.2081014",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.35542/osf.io/nxj6c_v1",
+      "title": "Essay Length and Fairness for English Language Learners in Large Language Model Essay Scoring",
+      "authors": [
+        "Amirreza Kalantari"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.35542/osf.io/nxj6c_v1",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.35542/osf.io/nxj6c",
+      "title": "Essay Length and Fairness for English Language Learners in Large Language Model Essay Scoring",
+      "authors": [
+        "Amirreza Kalantari"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.35542/osf.io/nxj6c",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1057/s41599-026-09634-2",
+      "title": "Beyond AI detection: traceable assessment design for generative AI-supported professional coursework",
+      "authors": [
+        "Xinhui Li"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.1057/s41599-026-09634-2",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1057/s41599-026-09677-5",
+      "title": "Artificial intelligence feedback in EFL writing: evidence from ChatGPT, Pigai, and Bearly",
+      "authors": [
+        "Azzeddine Boudouaia",
+        "Yan Li",
+        "Jie Gao"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.1057/s41599-026-09677-5",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.24252/ajme.v8i1.68513",
+      "title": "Analysis of Student Perceptions of the Use of Generative AI in Mathematics Learning",
+      "authors": [
+        "Zakiyah Anwar",
+        "Ikrimah Ikrimah"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://doi.org/10.24252/ajme.v8i1.68513",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.48362",
+      "title": "Amar Bornomala (My Bangla Alphabet): a family-voiced primer built with AI to explore the distance between standard and everyday Bangla in Bangladesh",
+      "authors": [
+        "Mahbub Ul Alam"
+      ],
+      "date": "2026-12-30",
+      "source_url": "https://arxiv.org/abs/2612.48362v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.45924",
+      "title": "Scalable photonic neural processing on networking chiplets",
+      "authors": [
+        "Mitsumasa Nakajima",
+        "Hidetaka Nishi",
+        "Yasuhiro Fujiwara",
+        "Taishi Sumiya",
+        "Shiori Konisho",
+        "Takuro Fujii"
+      ],
+      "date": "2026-12-29",
+      "source_url": "https://arxiv.org/abs/2612.45924v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.7759/cureus.121935",
+      "title": "Error Patterns of Large Language Model-Assisted Anemia Assessment: A Multidomain Analysis",
+      "authors": [
+        "Zahra Rashid",
+        "Aamna Latif",
+        "Kamran Khan",
+        "Ayesha Haque",
+        "Huma Shakoor",
+        "Sundas Ali"
+      ],
+      "date": "2026-12-29",
+      "source_url": "https://doi.org/10.7759/cureus.121935",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.23947/2334-8496-2026-14-3-539-550",
+      "title": "ChatGPT Through Five Learning Theories: Pedagogical Possibilities and Limitations",
+      "authors": [
+        "Aleksandra Milanović",
+        "Jelena Maksimović"
+      ],
+      "date": "2026-12-29",
+      "source_url": "https://doi.org/10.23947/2334-8496-2026-14-3-539-550",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.17148/iarjset.2026.1312232",
+      "title": "AI-BASED CYBER ATTACK PREDICTION USING MACHINE LEARNING AND GENERATIVE AI",
+      "authors": [
+        "Dr. Sravankumar B",
+        "Farheen F",
+        "Gundu Kasthuri",
+        "Gundaboina Rakesh"
+      ],
+      "date": "2026-12-29",
+      "source_url": "https://doi.org/10.17148/iarjset.2026.1312232",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1021/acs.jchemed.6c00663",
+      "title": "Representational\nMediation in an Introductory Learning\nSequence on Chemical Equilibrium: Students’ Interactions with\nChatGPT",
+      "authors": [
+        "Débora Fêu",
+        "Carla Morais",
+        "Natália Silva"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.1021/acs.jchemed.6c00663",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.33423/bdvbm111",
+      "title": "Prompting Sustainable Finance: Student Interactions With Generative AI",
+      "authors": [
+        "Leslie Boni",
+        "Amado Mabula",
+        "Georgia Acosta",
+        "Ray Johnson",
+        "Mary Anne Majadillas",
+        "Subhra B. Saha"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.33423/bdvbm111",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.4018/979-8-3373-9459-6.ch008",
+      "title": "Leveraging Generative AI for Student-Centered Personalization",
+      "authors": [
+        "Meta Amalya Dewi"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.4018/979-8-3373-9459-6.ch008",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.4018/979-8-2600-0773-0.ch005",
+      "title": "Integrating Large Language Models in Higher Education",
+      "authors": [
+        "Sanya Kenaphoom",
+        "Watcharaporn Jantanukul",
+        "Busara Niyomves"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.4018/979-8-2600-0773-0.ch005",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.45520",
+      "title": "Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right",
+      "authors": [
+        "Yiwei Liu"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://arxiv.org/abs/2612.45520v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "arxiv:2612.44778",
+      "title": "Gibberish Detector: High-Accuracy Text Classification Model",
+      "authors": [
+        "Madhur Jindal"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://arxiv.org/abs/2612.44778v1",
+      "source": "arXiv",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.4018/979-8-2600-0773-0.ch003",
+      "title": "Generative AI in Education",
+      "authors": [
+        "Divya Kumari",
+        "Deepak Kumar Saxena"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.4018/979-8-2600-0773-0.ch003",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.4018/979-8-3373-9459-6",
+      "title": "Enhancing Student-Centered Learning Through Generative AI",
+      "authors": [],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.4018/979-8-3373-9459-6",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.1371/journal.pone.0354648",
+      "title": "A cognition-aware large language model framework for student cognitive profiling and personalized learning feedback in higher education and online learning",
+      "authors": [
+        "Zan Li",
+        "Yuheng Ren",
+        "Fan Lu"
+      ],
+      "date": "2026-12-28",
+      "source_url": "https://doi.org/10.1371/journal.pone.0354648",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.64388/ire1727177",
+      "title": "Where Mathematics Teachers Draw the Line on Generative AI: A Rapid Qualitative Evidence Synthesis",
+      "authors": [
+        "Andrew Kadima Mulongo"
+      ],
+      "date": "2026-12-27",
+      "source_url": "https://doi.org/10.64388/ire1727177",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.29408/veles.v10i3.36955",
+      "title": "When ChatGPT Feels Supportive, What Happens Next? Exploring Emotional Engagement in EFL Master's Students' Learning",
+      "authors": [
+        "Sufrianti Purnama",
+        "Titin Rahmiatin Rahim",
+        "Yuliyanah Sain",
+        "Jenny q. Estingor"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.29408/veles.v10i3.36955",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.33711/yyuefd.2082955",
+      "title": "University Students’ Views on and Use of ChatGPT: A PLS-SEM Analysis of Perceived Personalized Learning",
+      "authors": [
+        "Eylem Kılıç"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.33711/yyuefd.2082955",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.33806/ijaes1330",
+      "title": "Graduate and Undergraduate Students’ Attitudes Towards Using ChatGPT as a Learning Tool at Middle East University",
+      "authors": [
+        "Juhaina Maan Al-Issawi"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.33806/ijaes1330",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    },
+    {
+      "id": "doi:10.62823/ijemmasss/8.4(i).9749",
+      "title": "From Technology Acceptance to Learning Satisfaction: The Mediating Role of ChatGPT use among University Students in Afghanistan",
+      "authors": [
+        "Salimullah Niazi",
+        "Kapil Sharma"
+      ],
+      "date": "2026-12-26",
+      "source_url": "https://doi.org/10.62823/ijemmasss/8.4(i).9749",
+      "source": "Crossref",
+      "status": "kandidaat - niet inhoudelijk beoordeeld"
+    }
+  ],
+  "source_errors": []
+}
